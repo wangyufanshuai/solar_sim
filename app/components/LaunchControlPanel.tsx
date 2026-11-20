@@ -14,6 +14,7 @@ type Props = {
   onLaunch: (config: LaunchConfig) => void;
   onAbort: () => void;
   isStreaming: boolean;
+  initialProfileId?: string;
 };
 
 const IS = 1.0;
@@ -46,8 +47,8 @@ function StatusLight({ color, label, blink }: { color: string; label: string; bl
   );
 }
 
-export default function LaunchControlPanel({ onLaunch, onAbort, isStreaming }: Props) {
-  const [profileId, setProfileId] = useState("artemis_ii");
+export default function LaunchControlPanel({ onLaunch, onAbort, isStreaming, initialProfileId }: Props) {
+  const [profileId, setProfileId] = useState(initialProfileId ?? "artemis_ii");
   const selectedProfile = useMemo(() => getLaunchMissionProfile(profileId), [profileId]);
   const [site, setSite] = useState(selectedProfile.defaultSite);
   const [targetAlt, setTargetAlt] = useState(selectedProfile.targetAltitudeM);
@@ -57,10 +58,11 @@ export default function LaunchControlPanel({ onLaunch, onAbort, isStreaming }: P
 
   useEffect(() => {
     if (isStreaming) return;
+    if (initialProfileId) setProfileId(initialProfileId);
     setSite(selectedProfile.defaultSite);
     setTargetAlt(selectedProfile.targetAltitudeM);
     setTimeScale(selectedProfile.defaultTimeScale);
-  }, [isStreaming, selectedProfile]);
+  }, [initialProfileId, isStreaming, selectedProfile]);
 
   const handleLaunch = () => setCountdown(5);
 

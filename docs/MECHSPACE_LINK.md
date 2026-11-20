@@ -36,6 +36,29 @@ The Mission Workbench exposes `Handoff JSON` and `Open MechSpace` beside the sel
 
 The existing interplanetary Mission Workbench does not yet produce a planetocentric rendezvous state. Its handoff export therefore marks the frame as `ephemeris`, uses the plan parking-orbit altitude as a prescribed circular target orbit, derives the solar direction from the first leg departure vector, and omits `relative` unless a caller supplies one through `missionPlanToHandoff`. These defaults are explicit in the exported frame and leave the L2 and L3 handoff state for later integration.
 
+## L2 deep links
+
+`app/lib/missionDeepLink.ts` parses the supported query parameters `mission`, `t`, and `focus`.
+
+- `mission` selects a launch mission profile.
+- `t` sets the global simulation time in seconds and pauses playback at that instant.
+- `focus` selects a solar-system body or the `earth-moon` view.
+- Unknown parameters stay in the browser URL and produce a visible warning.
+- Invalid mission, time, or focus values produce a visible warning without redirecting.
+
+The root page opens the launch panel when a valid mission profile is present. The accepted parameter values are applied after the physics engine is ready, so the requested simulation time survives physics initialization.
+
+Browser verification on 2026-11-20 covered the following URLs.
+
+| Scenario | Result | Screenshot |
+| --- | --- | --- |
+| `mission=artemis_ii&t=4500&focus=moon` | Loaded Artemis II, T+4500 s, and locked the Moon | `output/playwright/l2-artemis-moon.png` |
+| `mission=mars_cargo&t=6200&focus=mars` | Loaded Mars Cargo, T+6200 s, and locked Mars | `output/playwright/l2-mars-cargo.png` |
+| `mission=gateway_logistics&t=5200&focus=earth-moon` | Loaded Gateway Logistics, T+5200 s, and opened the Earth–Moon view | `output/playwright/l2-gateway-earth-moon.png` |
+| `mission=unknown&t=-1&focus=not-a-body&debug=true` | Preserved the full query string and displayed warnings for all invalid or unknown values | `output/playwright/l2-invalid-params.png` |
+
 ## Verification
 
 The L1 tests in `app/lib/__tests__/missionHandoff.test.ts` cover JSON and base64url round trips, SI-valued fields, invalid field rejection, unsupported versions, and MechSpace link generation.
+
+The L2 tests in `app/lib/__tests__/missionDeepLink.test.ts` cover valid values, ignored parameters, and invalid values.

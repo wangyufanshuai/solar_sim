@@ -37,7 +37,9 @@ const KerrBlackHolePanel = dynamic(
 import {
   DEFAULT_SIM_DAYS_PER_WORLD_SECOND,
   EARTH_BODY_INDEX,
+  SOLAR_SYSTEM_BODIES,
 } from "./data/planetsJ2000";
+import { DAY_SECONDS } from "./lib/physicalConstants";
 import {
   CAMERA_FOCUS_ORIGIN_EVENT,
   dispatchCameraFocusBody,
@@ -76,6 +78,8 @@ import SkyAtlasExplorer from "./components/SkyAtlasExplorer";
 import SkyAtlasFlightHud from "./components/SkyAtlasFlightHud";
 import useLaunchWebSocket from "./lib/useLaunchWebSocket";
 import type { LaunchConfig } from "./lib/launchTelemetryTypes";
+import { LAUNCH_MISSION_PROFILES } from "./lib/launchMissionProfiles";
+import { parseMissionDeepLink, type MissionDeepLinkState } from "./lib/missionDeepLink";
 import type {
   MissionInspectionSelection,
   MissionOptimizationResult,
@@ -164,6 +168,19 @@ export default function UniversePage() {
       simDaysRef.current = 0;
     }
   }, []);
+  useEffect(() => {
+    if (!physicsReady) return;
+    const parsed = parseMissionDeepLink(
+      window.location.search,
+      LAUNCH_MISSION_PROFILES.map((profile) => profile.id),
+      SOLAR_SYSTEM_BODIES.map((body) => body.id).concat("earth-moon"),
+    );
+    setMissionDeepLink(parsed);
+    if (!parsed.active) return;
+    if (parsed.missionTimeS !== null) simDaysRef.current = parsed.missionTimeS / DAY_SECONDS;
+    setIsPlaying(false);
+    if (parsed.profileId) setActiveSection("launch");
+  }, [physicsReady]);
   const applyPerformanceSafeMode = useCallback(() => {
     setVisualEnhance(false);
     setViewSettings({
@@ -188,6 +205,14 @@ export default function UniversePage() {
   const [leftPanelCollapsed, setLeftPanelCollapsed] = useState(true);
   const [missionResult, setMissionResult] = useState<MissionOptimizationResult | null>(null);
   const [missionPreviewPlan, setMissionPreviewPlan] = useState<MissionPlan | null>(null);
+  const [missionDeepLink, setMissionDeepLink] = useState<MissionDeepLinkState>(() =>
+    parseMissionDeepLink(
+      "",
+      LAUNCH_MISSION_PROFILES.map((profile) => profile.id),
+      SOLAR_SYSTEM_BODIES.map((body) => body.id).concat("earth-moon"),
+    ),
+  );
+  const missionDeepLinkFocusAppliedRef = useRef(false);
   const [missionWorkspaceMode, setMissionWorkspaceMode] = useState<MissionWorkspaceMode>("panel");
   const [missionWorkflowStage, setMissionWorkflowStage] = useState<MissionWorkflowStage>("run");
   const [missionInspectionSelection, setMissionInspectionSelection] =
@@ -640,6 +665,18 @@ export default function UniversePage() {
     dispatchCameraFocusBody(bodyIndex, { mode: "inspect" });
   }, []);
 
+  useEffect(() => {
+    if (!physicsReady || !missionDeepLink.active || missionDeepLinkFocusAppliedRef.current) return;
+    missionDeepLinkFocusAppliedRef.current = true;
+    if (missionDeepLink.focus === "earth-moon") {
+      handleEarthMoon();
+      return;
+    }
+    if (!missionDeepLink.focus) return;
+    const bodyIndex = SOLAR_SYSTEM_BODIES.findIndex((body) => body.id === missionDeepLink.focus);
+    if (bodyIndex >= 0) onBodyFocusFromList(bodyIndex);
+  }, [handleEarthMoon, missionDeepLink, onBodyFocusFromList, physicsReady]);
+
   const toggleRelativity = useCallback(() => {
     setRelativityEnabled((v) => !v);
   }, []);
@@ -738,6 +775,27 @@ export default function UniversePage() {
           }}
         />
       </div>
+      {missionDeepLink.active ? (
+        <div
+          data-solar-deep-link
+          className="pointer-events-auto absolute left-1/2 top-3 z-[180] w-[min(92vw,44rem)] -translate-x-1/2 rounded-[var(--ui-radius)] border border-cyan-200/20 bg-[rgba(3,7,13,0.88)] px-3 py-2 shadow-[0_12px_38px_rgba(0,0,0,0.36)] backdrop-blur-ui"
+        >
+          <div className="flex items-center justify-between gap-3 font-mono text-[8px] uppercase tracking-[0.12em] text-cyan-100/80">
+            <span>Mission deep link</span>
+            <span>{missionDeepLink.profileId ?? "unresolved"}</span>
+          </div>
+          <p className="mt-1 text-[10px] leading-4 text-white/85">
+            {missionDeepLink.profileId
+              ? `Loaded T+${missionDeepLink.missionTimeS?.toFixed(1) ?? "0.0"} s${missionDeepLink.focus ? ` · focus ${missionDeepLink.focus}` : ""}`
+              : "Mission link parameters need attention"}
+          </p>
+          {missionDeepLink.warnings.length > 0 ? (
+            <p data-solar-deep-link-warning className="mt-1 text-[9px] leading-4 text-amber-100/95">
+              {missionDeepLink.warnings.join(" · ")}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       {!suppressOrdinaryHud ? <UniverseSandboxHud
         activeSection={activeSection}
         searchFocusNonce={searchFocusNonce}
@@ -866,6 +924,7 @@ export default function UniversePage() {
             onLaunch={handleLaunchStart}
             onAbort={handleLaunchAbort}
             isStreaming={localLaunchActive}
+            initialProfileId={missionDeepLink.profileId ?? undefined}
           />
         </div>
       ) : null}
