@@ -1,6 +1,20 @@
+import { execFileSync } from "node:child_process";
+
+function gitCommit() {
+  if (process.env.NEXT_PUBLIC_GIT_COMMIT) return process.env.NEXT_PUBLIC_GIT_COMMIT;
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  } catch {
+    return "working-tree";
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    NEXT_PUBLIC_GIT_COMMIT: gitCommit(),
+  },
   webpack(config, { dev }) {
     if (dev) {
       config.watchOptions = {

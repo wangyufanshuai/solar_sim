@@ -7,6 +7,7 @@ import {
   Copy,
   Clock3,
   Download,
+  ExternalLink,
   Maximize2,
   Minimize2,
   Radio,
@@ -57,6 +58,12 @@ import {
 import { runMissionRiskWorker } from "../lib/missionRiskClient";
 import { loadMissionProject, saveMissionProject } from "../lib/missionProjectStore";
 import { runMissionOptimizationWorker } from "../lib/missionHighFidelityClient";
+import {
+  DEFAULT_MECHSPACE_URL,
+  downloadMissionHandoff,
+  missionHandoffToMechSpaceLink,
+  missionPlanToHandoff,
+} from "../lib/missionHandoff";
 import {
   EMPTY_MISSION_INSPECTION_SELECTION,
   INITIAL_MISSION_RUN_PROGRESS,
@@ -237,6 +244,20 @@ export default function MissionDesignerPanel({
       result?.rejectedPlans[0] ??
       null,
     [result, selectedPlanId],
+  );
+  const handoffFrame = useMemo(
+    () => (selectedPlan ? missionPlanToHandoff(selectedPlan) : null),
+    [selectedPlan],
+  );
+  const handoffLink = useMemo(
+    () =>
+      handoffFrame
+        ? missionHandoffToMechSpaceLink(
+            handoffFrame,
+            process.env.NEXT_PUBLIC_MECHSPACE_URL ?? DEFAULT_MECHSPACE_URL,
+          )
+        : null,
+    [handoffFrame],
   );
   const localAdvisor = useMemo(() => explainMissionPlan(selectedPlan), [selectedPlan]);
   const [advisor, setAdvisor] = useState<MissionAdvisorReport>(localAdvisor);
@@ -966,6 +987,38 @@ export default function MissionDesignerPanel({
                     Export MD
                   </button>
                 </div>
+                {handoffFrame && handoffLink ? (
+                  <div className="grid gap-1 rounded-[4px] border border-cyan-200/15 bg-cyan-200/[0.035] p-1.5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[8px] uppercase text-cyan-100/72">
+                      <span>MechSpace handoff v1</span>
+                      <span>{handoffFrame.source.model}</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1">
+                      <button
+                        type="button"
+                        onClick={() => downloadMissionHandoff(handoffFrame)}
+                        data-solar-action="mission-handoff-export-json"
+                        className="flex items-center justify-center gap-1.5 rounded-[3px] border border-cyan-200/15 bg-cyan-200/[0.06] px-2 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-cyan-100/80"
+                      >
+                        <Download className="h-3 w-3" strokeWidth={IS} />
+                        Handoff JSON
+                      </button>
+                      <a
+                        href={handoffLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-solar-action="mission-handoff-open-mechspace"
+                        className="flex items-center justify-center gap-1.5 rounded-[3px] border border-cyan-200/15 bg-cyan-200/[0.06] px-2 py-1.5 text-center font-mono text-[8px] uppercase tracking-[0.1em] text-cyan-100/80"
+                      >
+                        <ExternalLink className="h-3 w-3" strokeWidth={IS} />
+                        Open MechSpace
+                      </a>
+                    </div>
+                    <p className="truncate font-mono text-[7px] text-white/38" title={handoffLink}>
+                      {handoffLink}
+                    </p>
+                  </div>
+                ) : null}
                 <div className="grid grid-cols-3 gap-1.5">
                   <Metric label="Deterministic DV" value={`${selectedPlan.deterministicDeltaVKms.toFixed(2)} km/s`} />
                   <Metric label="DSM reserve" value={`${selectedPlan.dsmReserveDeltaVKms.toFixed(2)} km/s`} />
