@@ -3,6 +3,8 @@ import type { MissionPlan } from "./missionDesignerTypes";
 export const MISSION_HANDOFF_SCHEMA = "mission-handoff" as const;
 export const MISSION_HANDOFF_VERSION = 1 as const;
 export const DEFAULT_MECHSPACE_URL = "http://localhost:4187/";
+export const SOLAR_SOURCE_COMMIT = process.env.NEXT_PUBLIC_GIT_COMMIT ?? "working-tree";
+const MAX_HANDOFF_URL_LENGTH = 2048;
 
 export const MISSION_HANDOFF_UNITS = {
   altitude: "m",
@@ -202,7 +204,7 @@ export function missionPlanToHandoff(plan: MissionPlan, options: MissionPlanHand
   return createMissionHandoffV1({
     source: {
       app: "solar-sim",
-      commit: options.commit ?? process.env.NEXT_PUBLIC_GIT_COMMIT ?? "working-tree",
+      commit: options.commit ?? SOLAR_SOURCE_COMMIT,
       solver: options.solver ?? "mission-workbench-lambert-v1",
       model: options.model ?? "ephemeris",
     },
@@ -289,6 +291,21 @@ export function missionHandoffToMechSpaceLink(
   const url = new URL(baseUrl);
   url.searchParams.set("handoff", encodeMissionHandoff(frame));
   return url.toString();
+}
+
+export function missionHandoffLinkOrDownload(
+  frame: MissionHandoffV1,
+  baseUrl?: string,
+): string | null {
+  let url: URL;
+  try {
+    url = new URL(baseUrl?.trim() || DEFAULT_MECHSPACE_URL);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+  const link = missionHandoffToMechSpaceLink(frame, url.href);
+  return link.length <= MAX_HANDOFF_URL_LENGTH ? link : null;
 }
 
 export function downloadMissionHandoff(frame: MissionHandoffV1): void {

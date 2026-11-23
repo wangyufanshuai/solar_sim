@@ -1,5 +1,7 @@
 import type { LaunchConfig, LaunchMissionMode } from "./launchTelemetryTypes";
 
+export const LEO_VALIDATION_PROFILE_ID = "leo_validation";
+
 export type LaunchMissionProfile = {
   id: string;
   name: string;
@@ -154,7 +156,7 @@ export const LAUNCH_MISSION_PROFILES: LaunchMissionProfile[] = [
     ],
   },
   {
-    id: "leo_validation",
+    id: LEO_VALIDATION_PROFILE_ID,
     name: "LEO VALIDATION",
     shortName: "LEO Test",
     description: "Low Earth orbit shakedown for guidance, staging, Max-Q and circularization validation.",

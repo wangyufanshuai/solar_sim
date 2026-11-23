@@ -39,7 +39,6 @@ import {
   EARTH_BODY_INDEX,
   SOLAR_SYSTEM_BODIES,
 } from "./data/planetsJ2000";
-import { DAY_SECONDS } from "./lib/physicalConstants";
 import {
   CAMERA_FOCUS_ORIGIN_EVENT,
   dispatchCameraFocusBody,
@@ -80,6 +79,8 @@ import useLaunchWebSocket from "./lib/useLaunchWebSocket";
 import type { LaunchConfig } from "./lib/launchTelemetryTypes";
 import { LAUNCH_MISSION_PROFILES } from "./lib/launchMissionProfiles";
 import { parseMissionDeepLink, type MissionDeepLinkState } from "./lib/missionDeepLink";
+import { downloadMissionHandoff, missionHandoffLinkOrDownload } from "./lib/missionHandoff";
+import { missionPreviewHandoff, missionPreviewTime } from "./lib/missionPreview";
 import type {
   MissionInspectionSelection,
   MissionOptimizationResult,
@@ -176,10 +177,10 @@ export default function UniversePage() {
       SOLAR_SYSTEM_BODIES.map((body) => body.id).concat("earth-moon"),
     );
     setMissionDeepLink(parsed);
-    if (!parsed.active) return;
-    if (parsed.missionTimeS !== null) simDaysRef.current = parsed.missionTimeS / DAY_SECONDS;
-    setIsPlaying(false);
-    if (parsed.profileId) setActiveSection("launch");
+    if (parsed.profileId) {
+      setIsPlaying(false);
+      setActiveSection("launch");
+    }
   }, [physicsReady]);
   const applyPerformanceSafeMode = useCallback(() => {
     setVisualEnhance(false);
@@ -213,6 +214,11 @@ export default function UniversePage() {
     ),
   );
   const missionDeepLinkFocusAppliedRef = useRef(false);
+  const previewTime = useMemo(() => missionPreviewTime(missionDeepLink), [missionDeepLink]);
+  const previewHandoff = useMemo(() => {
+    const frame = previewTime && missionPreviewHandoff(previewTime);
+    return frame ? { frame, href: missionHandoffLinkOrDownload(frame, process.env.NEXT_PUBLIC_MECHSPACE_URL) } : null;
+  }, [previewTime]);
   const [missionWorkspaceMode, setMissionWorkspaceMode] = useState<MissionWorkspaceMode>("panel");
   const [missionWorkflowStage, setMissionWorkflowStage] = useState<MissionWorkflowStage>("run");
   const [missionInspectionSelection, setMissionInspectionSelection] =
@@ -784,11 +790,45 @@ export default function UniversePage() {
             <span>Mission deep link</span>
             <span>{missionDeepLink.profileId ?? "unresolved"}</span>
           </div>
-          <p className="mt-1 text-[10px] leading-4 text-white/85">
-            {missionDeepLink.profileId
-              ? `Loaded T+${missionDeepLink.missionTimeS?.toFixed(1) ?? "0.0"} s${missionDeepLink.focus ? ` · focus ${missionDeepLink.focus}` : ""}`
-              : "Mission link parameters need attention"}
-          </p>
+          {previewTime ? (
+            <time
+              dateTime={previewTime.utc}
+              data-mission-profile-id={previewTime.profileId}
+              data-mission-time-s={previewTime.missionTimeS}
+              data-mission-utc={previewTime.utc}
+              data-mission-focus={previewTime.focus ?? ""}
+              data-source-commit={previewTime.sourceCommit}
+              className="mt-1 block font-mono text-xs tabular-nums text-slate-100"
+            >
+              T+{previewTime.missionTimeS} s · {previewTime.utc}
+              {previewTime.focus ? ` · ${previewTime.focus}` : ""}
+            </time>
+          ) : (
+            <p className="mt-1 text-xs text-slate-100">Mission link parameters need attention</p>
+          )}
+          {previewHandoff ? (
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              {previewHandoff.href ? (
+                <a
+                  href={previewHandoff.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-cyan-100 underline underline-offset-4"
+                >
+                  在 MechSpace 中查看机构
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => downloadMissionHandoff(previewHandoff.frame)}
+                  className="text-xs text-cyan-100 underline underline-offset-4"
+                >
+                  下载 MechSpace 交接帧 JSON
+                </button>
+              )}
+              <p className="text-xs text-slate-300">预设近地圆轨道 · 太阳方向和地影为示意</p>
+            </div>
+          ) : null}
           {missionDeepLink.warnings.length > 0 ? (
             <p data-solar-deep-link-warning className="mt-1 text-[9px] leading-4 text-amber-100/95">
               {missionDeepLink.warnings.join(" · ")}

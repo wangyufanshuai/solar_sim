@@ -66,7 +66,7 @@ const PREVIEW_ALBEDO_FILE: Record<string, string> = {
   mercury: "mercury_2k.jpg",
   venus: "venus_2k.jpg",
   earth: "earth_2k.jpg",
-  moon: "moon_2k.jpg",
+  moon: "nasa-hd/moon_2k.jpg",
   mars: "mars_2k.jpg",
   jupiter: "jupiter_2k.jpg",
   saturn: "saturn_2k.jpg",

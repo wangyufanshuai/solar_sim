@@ -41,12 +41,18 @@ The existing interplanetary Mission Workbench does not yet produce a planetocent
 `app/lib/missionDeepLink.ts` parses the supported query parameters `mission`, `t`, and `focus`.
 
 - `mission` selects a launch mission profile.
-- `t` sets the global simulation time in seconds and pauses playback at that instant.
+- `t` gives the selected mission's elapsed time in seconds. Omit it for T+0.
 - `focus` selects a solar-system body or the `earth-moon` view.
 - Unknown parameters stay in the browser URL and produce a visible warning.
 - Invalid mission, time, or focus values produce a visible warning without redirecting.
 
-The root page opens the launch panel when a valid mission profile is present. The accepted parameter values are applied after the physics engine is ready, so the requested simulation time survives physics initialization.
+The root page opens the launch panel and pauses the background solar-system playback when a valid mission profile is present. The task preview has its own clock with a fixed teaching epoch of `2000-01-01T12:00:00.000Z`. Its UTC is that epoch plus T+. The preview leaves the global simulation epoch and the live launch telemetry clock independent.
+
+### U17 task clock and MechSpace handoff
+
+The preview's `<time>` exposes `data-mission-profile-id`, `data-mission-time-s`, `data-mission-utc`, `data-mission-focus`, and `data-source-commit`. For `/?mission=leo_validation&t=600&focus=earth`, **在 MechSpace 中查看机构** opens a v1 handoff for SADA with those same identity and time values. Build with `NEXT_PUBLIC_MECHSPACE_URL=http://127.0.0.1:4188/` for the local dual-preview test. Links exceeding 2,048 characters use a JSON download.
+
+The LEO preview uses the launch profile's parking altitude and inclination, with a prescribed circular orbit advanced to the selected time. The Sun direction and eclipse flag are illustrative. Rendezvous states and physical eclipse computation are planned separately.
 
 Browser verification on 2026-11-20 covered the following URLs.
 
@@ -61,4 +67,4 @@ Browser verification on 2026-11-20 covered the following URLs.
 
 The L1 tests in `app/lib/__tests__/missionHandoff.test.ts` cover JSON and base64url round trips, SI-valued fields, invalid field rejection, unsupported versions, and MechSpace link generation.
 
-The L2 tests in `app/lib/__tests__/missionDeepLink.test.ts` cover valid values, ignored parameters, and invalid values.
+The L2 tests in `app/lib/__tests__/missionDeepLink.test.ts` cover valid values, ignored parameters, invalid values, UTC and payload agreement at T+0 and T+600, and the oversized-link fallback.
