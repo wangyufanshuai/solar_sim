@@ -22,12 +22,14 @@ import { join } from "node:path";
 import { chromium, type Page } from "playwright";
 import sharp from "sharp";
 import type { MissionScript } from "../../app/lib/flight/missionScript";
+import type { MissionProgram } from "../../app/lib/flight/missionProgram";
 
 const require = createRequire(import.meta.url);
 const { DE440S_METADATA } = require("../../app/lib/astro/de440Asset.ts") as typeof import("../../app/lib/astro/de440Asset");
 const { De440Evaluator } = require("../../app/lib/astro/de440Ephemeris.ts") as typeof import("../../app/lib/astro/de440Ephemeris");
 const { parseDe440Kernel } = require("../../app/lib/astro/de440Spk.ts") as typeof import("../../app/lib/astro/de440Spk");
 const { sha256Hex } = require("../../app/lib/astro/sha256.ts") as typeof import("../../app/lib/astro/sha256");
+const { parseMissionOem } = require("../../app/lib/flight/missionOem.ts") as typeof import("../../app/lib/flight/missionOem");
 const { runMissionScript } = require("../../app/lib/flight/missionRuntime.ts") as typeof import("../../app/lib/flight/missionRuntime");
 const { missionEphemerisBodyIds } = require("../../app/lib/flight/missionScript.ts") as typeof import("../../app/lib/flight/missionScript");
 const { missionPresetIds } = require("../../app/lib/flight/missionPresets.ts") as typeof import("../../app/lib/flight/missionPresets");
@@ -106,10 +108,17 @@ for (const id of missionPresetIds) {
   assert.match(await page.locator("[data-testid=mission-parity]").innerText(), /逐位一致/, `${id} parity mark`);
   const again = await recompute(page);
   assert.equal(again.result.valuesSha256, ref.valuesSha256, `${id} recompute digest`);
+  const gmat = page.getByTestId("mission-gmat");
+  const hasGmat = id === "artemis-opf" || id === "earth-mars-2028";
+  assert.equal(await gmat.count(), Number(hasGmat), id + " exact GMAT evidence");
+  if (id === "artemis-opf") assert.match(await gmat.innerText(), /0\.0924186 m/u);
+  if (id === "earth-mars-2028") assert.match(await gmat.innerText(), /12\.7416 m/u);
+  const source = await page.getByTestId("mission-oem-source").innerText();
+  assert.ok(source.includes(ref.scriptSha256.slice(0, 16)), id + " OEM cites the completed script");
   const maxLong = Math.max(0, ...again.longTasks);
   await page.screenshot({ path: `${outDir}/${id}.png` });
   (report.presets as Record<string, unknown>)[id] = {
-    samples: first.samples, valuesSha256: first.valuesSha256, identicalToNode: true, recomputeWorkerMs: again.result.workerMs,
+    samples: first.samples, valuesSha256: first.valuesSha256, identicalToNode: true, recomputeWorkerMs: again.result.workerMs, gmatMatched: hasGmat,
     longTasksOver50Ms: again.longTasks.filter((d) => d > 50), maxLongTaskMs: maxLong,
   };
   console.log(id, first.samples, "samples, bitwise = Node; recompute", again.result.workerMs.toFixed(0), "ms, long tasks", JSON.stringify(again.longTasks));
@@ -153,7 +162,10 @@ for (const edit of edits) {
   const edited = await hook<MissionScript>(page, "d.script()");
   assert.notDeepEqual(edited, before, `${edit.label} changed the script`);
   assert.equal(await page.locator("[data-testid=mission-edit-error]").count(), 0, `${edit.label} accepted`);
+  assert.equal(await page.getByTestId("mission-gmat").count(), 0, edit.label + " clears stale GMAT evidence");
+  assert.ok(await page.getByTestId("mission-oem").isDisabled(), edit.label + " cannot export stale OEM");
   const { result, longTasks } = await recompute(page);
+  assert.equal(await page.getByTestId("mission-gmat").count(), 0, edit.label + " has no matching GMAT evidence");
   const node = await nodeDigest(edited);
   assert.equal(result.scriptSha256, node.scriptSha256, `${edit.label} script digest`);
   assert.equal(result.valuesSha256, node.valuesSha256, `${edit.label} values digest (Worker vs Node)`);
@@ -175,6 +187,54 @@ await waitDone(page);
 await page.locator("[data-testid=mission-events] tr[data-event]").nth(2).click();
 assert.match(await page.locator("[data-testid=mission-cursor-time]").innerText(), /TDB/, "event click sets the cursor");
 await page.screenshot({ path: `${outDir}/earth-mars-2028-cursor.png` });
+
+// Apply a real targeting program through the existing JSON editor and inspect the downloaded OEM.
+const coast = { id: "coast", kind: "propagate", endS: 300, sampleStepS: 10 } as const;
+const directive = {
+  id: "target", kind: "target-vary-achieve", endS: 300,
+  controls: [{ kind: "leg-duration", segmentId: "coast", lower: 100, upper: 500, step: 1 }],
+  goals: [{ kind: "position", segmentId: "coast", axis: 1, target: 800, tolerance: 1e-6 }],
+} as const;
+const program: MissionProgram = {
+  id: "workbench-target-test", revision: 1, epochTdbS: 600_000_000, origin: "SSB", frame: "ICRF",
+  spacecraft: { dryMassKg: 50 },
+  initialState: { positionM: [10_000, 0, 0], velocityMPerSec: [0, 2, 0], massKg: 100 },
+  forceModel: { central: { muM3PerSec2: 0, radiusM: 0 } },
+  segments: [coast, directive],
+};
+const json = page.getByTestId("mission-json");
+await page.getByText("任务脚本 JSON（支持 target-vary-achieve）", { exact: true }).click();
+async function applyProgram(value: MissionProgram) {
+  await json.fill(JSON.stringify(value));
+  await page.getByRole("button", { name: "应用 JSON" }).click();
+  await page.getByText("打靶程序的初值、控制量和约束在此编辑。").waitFor();
+  await page.waitForFunction(() => document.querySelector<HTMLButtonElement>('[data-testid="mission-oem"]')?.disabled);
+}
+await applyProgram(program);
+const targeted = await recompute(page);
+assert.equal(await page.locator('[data-target-status="feasible"]').count(), 1);
+assert.match(await page.getByTestId("mission-targeting").innerText(), /控制量 400/u);
+const download = page.waitForEvent("download");
+await page.getByTestId("mission-oem").click();
+const path = await (await download).path();
+assert.ok(path, "OEM download path");
+const oem = parseMissionOem(readFileSync(path, "utf8"), targeted.result.scriptSha256);
+assert.equal(oem.provenance.missionId, program.id);
+assert.equal(oem.segments[0]!.states.length, targeted.result.samples);
+assert.ok(Math.abs(oem.segments[0]!.states.at(-1)!.tdb.secondsSinceJ2000 - program.epochTdbS - 400) < 1e-6);
+assert.equal(await page.getByTestId("mission-gmat").count(), 0);
+await page.getByTestId("mission-targeting").screenshot({ path: join(outDir, "targeting-feasible.png") });
+
+await applyProgram({ ...program, segments: [coast, { ...directive, controls: [{ ...directive.controls[0], upper: 320 }] }] });
+await page.getByTestId("mission-run").click();
+await page.locator('[data-testid="mission-view"][data-status="targeting-failed"]').waitFor();
+assert.equal(await page.locator('[data-target-status="constraint-violation"]').count(), 1);
+assert.match(await page.getByTestId("mission-targeting").innerText(), /上界/u);
+assert.equal(await page.getByTestId("mission-scene").count(), 0);
+assert.equal(await page.getByTestId("mission-oem").count(), 0);
+await page.getByTestId("mission-targeting").screenshot({ path: join(outDir, "targeting-bound.png") });
+report.targeting = { oemSourceHash: oem.provenance.sourceHash, samples: targeted.result.samples,
+  resolvedDurationS: 400, rejectedStatus: "constraint-violation", rejectedHasTrajectory: false };
 
 // composites (jpg; the per-shot PNGs stay local)
 {

@@ -47,3 +47,9 @@ node scripts/build-atlas-profile.mjs --profile standalone-full `
 本地提交 `eb123388` 已创建。向 `solar-sim` 推送 `codex/f1-time-scales` 两次分别收到 HTTP 504 和 HTTP 500，远端分支查询仍没有该 ref。当前工作树相对远端 `main` 还包含历史科学资产，直接推送会重新发送多个超过 90 MB 的对象，下一次发布应使用过滤后的源码快照或仓库外资产方案。
 
 已配置的 SSH 入口 `01` 和 `02` 都在连接代理 `198.18.1.154` 处关闭连接，尚未进入服务器。线上 `https://solar.wangyufan.xyz` 的健康检查仍返回旧候选，`/flight` 重定向到旧入口，`/api/ephemeris/de440s` 返回 404。因此本文件记录的是本地发布候选，尚未宣称公开站点已切换。
+
+## 2026-11-30 源码快照与现网确认
+
+- 本地 release3 的 BUILD_ID 为 `9-YZOVMguq3cUba_Elk6O`。14 条路由 × 1440×900 与 390×844 两种视口共 28/28 返回 200，控制台错误、页面错误、资源 404 和横向溢出均为 0。DE440、GP manifest 和星链快照的响应散列与上表相同。向公开候选的 agent API 发送 POST 得到 `404 local-demo-only`。
+- 开发提交 `77faac91354ca8f8b00050056b4526d384c35e33` 对应源码快照 `bac89620a951393b1dc11aaa46172d902fc07baa`，已推送并从远端读回 `codex/f10-release-source`。快照保存 11,878 项源文件和小型资产。原始数据缓存、大型纹理和生成的内容包文件通过独立目录提供。凭据扫描的唯一 PEM 命中来自远端已有的 Kerr 签名测试夹具，文件对象与前序提交逐字节相同。
+- 通过既有部署工具和已保存的 SSH 主机指纹，实机确认 Caddy 上游为 `wangyufan-atlas-1`，当前运行 `cosmos-deploy/atlas:20261112-r2`、Node v24.22.3 和 Next 16.3.0。候选的 3,057 个公共文件及内容包文件中，3,005 个可按 Git blob 散列复用，52 个需更新，共 24,190,525 字节。

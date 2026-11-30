@@ -33,7 +33,8 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const hook = <T,>(p: Page, fn: string) => p.evaluate(`(() => { const d = window.__marsViewDebug; return ${fn}; })()`) as Promise<T>;
 
 if (before) {
-  await page.goto(`${base}/flight/windows`, { waitUntil: "networkidle", timeout: 300_000 });
+  // Wait for the route controls below; Next can prefetch links after hydration.
+  await page.goto(`${base}/flight/windows`, { waitUntil: "domcontentloaded", timeout: 300_000 });
   await page.waitForSelector("[data-testid=window-transfer]", { timeout: 120_000 });
   await page.locator('input[aria-label="转移时间"]').evaluate((el, v) => {
     const input = el as HTMLInputElement;
@@ -55,7 +56,7 @@ const ms = (kind: string) => fixture.milestones.find((m) => m.kind === kind)!.td
 const t0 = ms("departure-ignition");
 
 async function open(query = "") {
-  await page.goto(`${base}/flight/mars${query ? `?${query}` : ""}`, { waitUntil: "networkidle", timeout: 300_000 });
+  await page.goto(`${base}/flight/mars${query ? `?${query}` : ""}`, { waitUntil: "domcontentloaded", timeout: 300_000 });
   await page.waitForFunction(() => typeof (window as unknown as { __marsViewDebug?: { seconds?: unknown } }).__marsViewDebug?.seconds === "function" ||
     !!document.querySelector("[data-testid=mars-bplane-panel],[data-testid=mars-cruise-panel]"), undefined, { timeout: 120_000 });
   await page.waitForTimeout(500);

@@ -385,7 +385,7 @@ Apollo 自由返回、毅力号 TCM‑3 也已补齐同历元曲线，与独立 
 
 ## F10 数据诊断接口已收口
 
-`app/lib/flight/missionDiagnostics.ts` 导出 `summarizeMissionProgram(result)`、`missionDiagnostics(result, options)` 和 `readMissionExportEvidence(raw, caseId)`。前两个接口保留 `MissionProgram` 的 `status`、可用时的 `resolvedScript` 与 `MissionRun`，并把每个 targeting directive 的 `stopReason`、残差、容差、边界命中、迭代次数和求值次数整理成页面可读数据。`readMissionExportEvidence` 校验 F10-e 的 OEM 哈希、GMAT 脚本哈希、GMAT 最大误差、误差门槛和分段误差，缺字段或非有限数值直接失败。验证入口为 `node --import tsx scripts/flight/f10-diagnostics-check.mts`，覆盖 `mixedPointMass`、`artemisOpf`、`earthMars2028` 三个案例。该接口只依赖核心类型和 JSON 数据，供 Claude 接入任务工作台，不修改页面样式或视觉组件。
+`app/lib/flight/missionDiagnostics.ts` 导出 `summarizeMissionProgram(result)`、`missionDiagnostics(result, options)` 和 `readMissionExportEvidence(raw, caseId)`。前两个接口保留 `MissionProgram` 的 `status`、可用时的 `resolvedScript` 与 `MissionRun`，并把每个 targeting directive 的 `stopReason`、残差、容差、边界命中、迭代次数和求值次数整理成页面可读数据。`readMissionExportEvidence` 校验 F10-e 的 OEM 哈希、GMAT 脚本哈希、GMAT 最大误差、误差门槛和分段误差，缺字段或非有限数值直接失败。验证入口为 `node --import tsx scripts/flight/f10-diagnostics-check.mts`，覆盖 `mixedPointMass`、`artemisOpf`、`earthMars2028` 三个案例。核心接口只依赖任务类型、求解结果与冻结的验收数据。页面消费路径见下文。
 
 ### F10 工作台数据协议
 
@@ -397,3 +397,19 @@ Apollo 自由返回、毅力号 TCM‑3 也已补齐同历元曲线，与独立 
 | GMAT 对照 | `matchingMissionExportEvidence(run, verifiedEphemerisSha256)` 只在任务 ID、完成脚本散列和实际校验过的 DE440s 散列都匹配时返回冻结报告。Artemis OPF、2028 地火最大位置差分别为 0.092419 m、12.741591 m。返回 `null` 时清除旧对照。Apollo 和毅力号的独立传播误差见 F10-v4 曲线。 |
 
 `node --import tsx scripts/validate-f10-runtime.mts` 在 Edge 验证了可达求解的出口时刻 209.999999984 s、0 m 残差、120 个与 Node 逐位一致的状态量，以及 OEM 重新导入后的来源散列与样本数。将控制量上界收紧到 180 s 时收到 `constraint-violation` 和上界命中，轨迹块与 OEM 均未生成。该检查用实际 Worker 响应匹配两个原始预设的 GMAT 报告，修改推力后的 Artemis 不匹配。冻结的 GMAT 报告源于此前的 R2026a 实跑。
+
+### F10 工作台页面接线
+
+| 路由 | 当前数据与交互 |
+| --- | --- |
+| `/flight/mission` | 原有预设和参数表仍走同一个 Worker。JSON 支持 `target-vary-achieve`，含打靶指令的程序在 JSON 内编辑。求解成功后，轨迹、曲线和下载基于 `resolvedScript`。不可达或未求出结果时显示求解原因、限位和残差，清除上次轨迹。 |
+| `/flight/earth-moon` | NRHO 与 Apollo 式自由返回继续使用现有回放、共转／惯性视角和地月事件。Orion 两分钟档案读取器可用，任务选择仍未提供 Orion 执飞入口。 |
+| `/flight/mars` | 2028 五段回放、B 平面、捕获事件、毅力号 TCM-3 散布以及两个巡航档案由各自的输入夹具驱动。公开的页面仍以现有回放为主，后续的逐历元误差曲线见 [F10-v4 数据交接](f10-v4-comparison.md)。 |
+
+工作台在计算成功后展示 OEM 来源散列，导出后可由 `parseMissionOem` 校验。参数编辑后，重新计算前隐藏已经失效的 GMAT 对照与 OEM 下载。原始 Artemis OPF 和 2028 地火预设可显示匹配的 GMAT R2026a 对照。Apollo 和毅力号关联各自的独立传播对照。
+
+复验入口为 `scripts/flight/f10-mission-check.mts`、`scripts/flight/f10-earth-moon-check.mts` 和 `scripts/flight/f10-mars-check.mts`。第一项从实际页面测试 JSON 打靶、可达轨迹和下载重读、不可达时清除轨迹、预设和改参的逐位一致性。地月与地火验收继续检查事件、轨迹标记和相机投影。
+
+生产模式本地复验使用 BUILD_ID `1nH7MbXn3HXhXv8rgpvxh` 和 Edge。四个预设与四组改参逐位匹配 Node，工作台错误数为 0，重算阶段未观测到超过 50 ms 的主线程长任务。打靶算例将 300 s 初值修正到 400 s，下载重读 41 个样本并核对脚本散列。把上界改为 320 s 后，页面显示上界及 −160 m 残差，无轨迹和下载入口。地月 24 个标记最大偏差为 0.259 px，5 个事件一致。地火 17 个标记最大偏差为 0.112 px，7 个事件、5 个 B 平面读数与 256 个散布点通过。地月侧栏从当前自由返回夹具和同源报告读取首个 30 s 节点间隔、0.0745 m 最大插值位置差、1.94×10⁻⁷ 最大雅可比常数误差。截图与测试 JSON 在 `D:/CodexWorktrees/solar-f10-integration-evidence/f10-workbench-review`。
+
+下一次页面接线可使用 `loadArtemisPlayback({ signal })` 加入 Orion 执飞入口。时间轴应保留全部 15 个事件，覆盖外的 5 个事件不读取轨迹状态，覆盖内的 10 个事件与档案逐项核对。逐历元对照面板应继续按任务与脚本散列绑定数据，区分独立传播误差、历史档案残差和 GMAT 同配置误差。对照曲线的像素验收阈值沿用 0.5 px。

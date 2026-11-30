@@ -36,7 +36,8 @@ const hook = <T,>(p: Page, fn: string) => p.evaluate(`(() => { const d = window.
 
 async function open(query: string, mission: string | null) {
   const q = [query, mission ? `mission=${mission}` : ""].filter(Boolean).join("&");
-  await page.goto(`${base}/flight/earth-moon${q ? `?${q}` : ""}`, { waitUntil: "networkidle", timeout: 300_000 });
+  // Wait for the route controls below; Next can prefetch links after hydration.
+  await page.goto(`${base}/flight/earth-moon${q ? `?${q}` : ""}`, { waitUntil: "domcontentloaded", timeout: 300_000 });
   await page.waitForFunction(() => (window as unknown as { __earthMoonViewDebug?: unknown }).__earthMoonViewDebug !== undefined, undefined, { timeout: 60_000 });
   if (mission) await page.waitForFunction(`window.__earthMoonViewDebug?.mission?.() === "${mission}"`, undefined, { timeout: 60_000 });
   await hook(page, "d.pause()");
@@ -47,6 +48,12 @@ async function open(query: string, mission: string | null) {
 const prefix = before ? "before" : "after";
 for (const v of VIEWS) {
   await open(v.query, before ? null : "free-return");
+  if (!before) {
+    const text = await page.getByTestId("apollo-interpolation").innerText();
+    if (!text.includes("30 s") || !text.includes("0.0745 m") || !text.includes("1.94e-7")) {
+      throw new Error("Apollo display is missing its current interpolation evidence: " + text);
+    }
+  }
   await page.screenshot({ path: `${outDir}/${prefix}-${v.id}.png` });
 }
 if (before) { await browser.close(); process.exit(0); }

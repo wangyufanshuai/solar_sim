@@ -11,22 +11,22 @@
  *
  * Results: an orthographic 3D view per integration centre (ICRF → J2000 ecliptic, drag to turn), the
  * event table, altitude / mass / cumulative-Δv curves on a shared time axis, and CCSDS OEM export
- * through Codex's exportOem.
+ * with provenance from the Worker. Targeting directives are accepted in the JSON editor.
  *
  * Dev hook: window.__missionDebug (loadPreset, setScript, run, cancel, script, result, status).
  */
 import Link from "next/link";
 import { memo, startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { de440Manifest, loadDe440Asset, sha256Hex } from "../../lib/astro/de440Asset";
-import { DE440S_METADATA } from "../../lib/astro/de440Asset";
-import { exportOem } from "../../lib/flight/oemExport";
+import { matchingMissionExportEvidence, summarizeMissionTargeting, type MissionExportEvidence, type MissionTargetingSummary } from "../../lib/flight/missionDiagnostics";
+import type { MissionProgram } from "../../lib/flight/missionProgram";
 import { loadMissionPreset, missionPresetIds, type MissionPresetId } from "../../lib/flight/missionPresets";
 import { missionEphemerisBodyIds, validateMissionScript, type MissionScript, type MissionSegment } from "../../lib/flight/missionScript";
 import type { MissionSimulationWorkerRequest, MissionSimulationWorkerResponse } from "../../workers/missionSimulation.worker";
 import { EPHEMERIS_URL } from "./flightEphemeris";
 import {
   BODY_LABEL, EVENT_LABEL, STRIDE, appendCoast, appendImpulse, concatLegValues, formatElapsed, legAt, legCentralRadiusM,
-  missionOemSegments, missionSeries, originGroups, originId, radiationPressureActive, radiationPressureAvailable, removeSegment,
+  missionSeries, originGroups, originId, radiationPressureActive, radiationPressureAvailable, removeSegment,
   rowAtOrBefore, rowCount, rowPos, rowThrust, rowTime, segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setIsp, setMasses,
   setRadiationPressure, setSegmentDuration, setThirdBody, tdbLabel, thirdBodyActive, thirdBodyIds, timeAxis, viewProjector,
   type SeriesPoint, type WorkbenchLeg, type WorkbenchRun,
@@ -58,13 +58,15 @@ const REF = reference as unknown as Reference;
 // ---------------------------------------------------------------- Worker client
 
 type Done = Extract<MissionSimulationWorkerResponse, { type: "done" }>;
-type Job = { readonly id: number; readonly promise: Promise<WorkbenchRun | "cancelled"> };
+type TargetingFailed = Extract<MissionSimulationWorkerResponse, { type: "targeting-failed" }>;
+type JobResult = { run: WorkbenchRun; program: Done["program"]; oem: Done["oem"] } | TargetingFailed | "cancelled";
+type Job = { readonly id: number; readonly promise: Promise<JobResult> };
 
 class MissionWorkerClient {
   private readonly worker: Worker;
   private nextId = 1;
   private readonly handlers = new Map<number, (r: MissionSimulationWorkerResponse) => void>();
-  private ephemeris: Promise<void> | null = null;
+  private ephemeris: Promise<string> | null = null;
 
   constructor() {
     this.worker = new Worker(new URL("../../workers/missionSimulation.worker.ts", import.meta.url), { type: "module" });
@@ -74,34 +76,37 @@ class MissionWorkerClient {
   private post(request: MissionSimulationWorkerRequest, transfer: Transferable[] = []) { this.worker.postMessage(request, transfer); }
 
   /** Fetch and SHA-check DE440s once, then hand the bytes to the Worker (transferred, not copied). */
-  loadEphemeris(): Promise<void> {
-    this.ephemeris ??= loadDe440Asset(de440Manifest(EPHEMERIS_URL)).then((bytes) => new Promise<void>((resolve, reject) => {
+  loadEphemeris(): Promise<string> {
+    const manifest = de440Manifest(EPHEMERIS_URL);
+    this.ephemeris ??= loadDe440Asset(manifest).then((bytes) => new Promise<string>((resolve, reject) => {
       const requestId = this.nextId++;
       this.handlers.set(requestId, (r) => {
         this.handlers.delete(requestId);
-        if (r.type === "loaded") resolve(); else reject(new Error(r.type === "error" ? r.message : r.type));
+        if (r.type === "loaded") resolve(manifest.sha256); else reject(new Error(r.type === "error" ? r.message : r.type));
       });
-      this.post({ type: "load", requestId, bytes, revision: DE440S_METADATA.revision }, [bytes]);
+      this.post({ type: "load", requestId, bytes, revision: manifest.revision }, [bytes]);
     })).catch((e) => { this.ephemeris = null; throw e; });
     return this.ephemeris;
   }
 
-  run(script: MissionScript, onProgress: (finished: number, total: number) => void): Job {
+  run(script: MissionScript, program: MissionProgram | null, onProgress: (finished: number, total: number) => void): Job {
     const id = this.nextId++;
     const chunks = new Map<string, { offset: number; values: Float64Array }[]>();
-    const promise = new Promise<WorkbenchRun | "cancelled">((resolve, reject) => {
+    const promise = new Promise<JobResult>((resolve, reject) => {
       this.handlers.set(id, (r) => {
         if (r.type === "progress") onProgress(r.finishedSegments, r.totalSegments);
         else if (r.type === "chunk") chunks.set(r.segmentId, [...(chunks.get(r.segmentId) ?? []), { offset: r.sampleOffset, values: r.values }]);
         else {
           this.handlers.delete(id);
-          if (r.type === "done") resolve(assemble(r, chunks));
+          if (r.type === "done") resolve({ run: assemble(r, chunks), program: r.program, oem: r.oem });
+          else if (r.type === "targeting-failed") resolve(r);
           else if (r.type === "cancelled") resolve("cancelled");
           else reject(new Error(r.type === "error" ? r.message : r.type));
         }
       });
     });
-    this.post({ type: "run", requestId: id, script });
+    const oem = { creationDateUtc: new Date().toISOString() };
+    this.post(program ? { type: "run-program", requestId: id, program, oem } : { type: "run", requestId: id, script, oem });
     return { id, promise };
   }
 
@@ -205,8 +210,10 @@ function SegmentTable({ script, onEdit }: { script: MissionScript; onEdit: (f: (
   );
 }
 
-const Editor = memo(function Editor({ script, preset, onEdit, onReplace }: {
-  script: MissionScript; preset: MissionScript; onEdit: (f: (s: MissionScript) => MissionScript) => void; onReplace: (s: MissionScript) => void;
+const Editor = memo(function Editor({ script, program, preset, onEdit, onReplace }: {
+  script: MissionScript; program: MissionProgram | null; preset: MissionScript;
+  onEdit: (f: (s: MissionScript) => MissionScript) => void;
+  onReplace: (s: MissionScript, program?: MissionProgram) => void;
 }) {
   const [coastH, setCoastH] = useState(24);
   const [json, setJson] = useState("");
@@ -214,45 +221,55 @@ const Editor = memo(function Editor({ script, preset, onEdit, onReplace }: {
   const bodies = thirdBodyIds(preset);
   return (
     <section className="flex flex-col gap-3" data-testid="mission-editor">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span style={{ color: TEXT.muted }}>航天器</span>
-        <span>干质量 <NumberField label="干质量" testId="dry-mass" value={script.spacecraft.dryMassKg} unit="kg" onCommit={(v) => onEdit((s) => setMasses(s, v, s.initialState.massKg))} /></span>
-        <span>初始质量 <NumberField label="初始质量" testId="initial-mass" value={script.initialState.massKg} unit="kg" onCommit={(v) => onEdit((s) => setMasses(s, s.spacecraft.dryMassKg, v))} /></span>
-      </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-testid="mission-forces">
-        <span style={{ color: TEXT.muted }}>力模型</span>
-        <span style={{ color: TEXT.secondary }}>中心体点质量（各段中心见下表）</span>
-        {bodies.map((id) => (
-          <label key={id} className="inline-flex items-center gap-1.5">
-            <input type="checkbox" checked={thirdBodyActive(script, id)} data-testid={`third-${id}`}
-              onChange={(e) => onEdit((s) => setThirdBody(s, preset, id, e.target.checked))} />
-            {BODY_LABEL[id] ?? id}引力{preset.forceModel.circularThirdBody?.id === id ? "（圆轨道模型）" : "（DE440s）"}
-          </label>
-        ))}
-        {radiationPressureAvailable(preset) ? (
-          <label className="inline-flex items-center gap-1.5">
-            <input type="checkbox" checked={radiationPressureActive(script)} data-testid="srp"
-              onChange={(e) => onEdit((s) => setRadiationPressure(s, preset, e.target.checked))} />
-            太阳光压（炮弹模型）
-          </label>
-        ) : null}
-      </div>
-      <SegmentTable script={script} onEdit={onEdit} />
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={quiet} onClick={() => onEdit((s) => appendCoast(s, coastH * 3600))}>追加滑行</button>
-        <NumberField label="追加滑行时长" width="w-16" value={coastH} unit="h" onCommit={setCoastH} />
-        <button type="button" className={quiet} onClick={() => onEdit((s) => appendImpulse(s, [0, 0, 0]))}>追加脉冲（Δv 为 0，方向在 JSON 中编辑）</button>
-      </div>
-      <details className="rounded border border-white/10 p-2" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setJson(JSON.stringify(script, null, 1)); }}>
-        <summary className="cursor-pointer" style={{ color: TEXT.secondary }}>任务脚本 JSON（全部字段可改）</summary>
+      <fieldset disabled={program !== null} className="flex min-w-0 flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span style={{ color: TEXT.muted }}>航天器</span>
+          <span>干质量 <NumberField label="干质量" testId="dry-mass" value={script.spacecraft.dryMassKg} unit="kg" onCommit={(v) => onEdit((s) => setMasses(s, v, s.initialState.massKg))} /></span>
+          <span>初始质量 <NumberField label="初始质量" testId="initial-mass" value={script.initialState.massKg} unit="kg" onCommit={(v) => onEdit((s) => setMasses(s, s.spacecraft.dryMassKg, v))} /></span>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-testid="mission-forces">
+          <span style={{ color: TEXT.muted }}>力模型</span>
+          <span style={{ color: TEXT.secondary }}>中心体点质量（各段中心见下表）</span>
+          {bodies.map((id) => (
+            <label key={id} className="inline-flex items-center gap-1.5">
+              <input type="checkbox" checked={thirdBodyActive(script, id)} data-testid={`third-${id}`}
+                onChange={(e) => onEdit((s) => setThirdBody(s, preset, id, e.target.checked))} />
+              {BODY_LABEL[id] ?? id}引力{preset.forceModel.circularThirdBody?.id === id ? "（圆轨道模型）" : "（DE440s）"}
+            </label>
+          ))}
+          {radiationPressureAvailable(preset) ? (
+            <label className="inline-flex items-center gap-1.5">
+              <input type="checkbox" checked={radiationPressureActive(script)} data-testid="srp"
+                onChange={(e) => onEdit((s) => setRadiationPressure(s, preset, e.target.checked))} />
+              太阳光压（炮弹模型）
+            </label>
+          ) : null}
+        </div>
+        <SegmentTable script={script} onEdit={onEdit} />
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className={quiet} onClick={() => onEdit((s) => appendCoast(s, coastH * 3600))}>追加滑行</button>
+          <NumberField label="追加滑行时长" width="w-16" value={coastH} unit="h" onCommit={setCoastH} />
+          <button type="button" className={quiet} onClick={() => onEdit((s) => appendImpulse(s, [0, 0, 0]))}>追加脉冲（Δv 为 0，方向在 JSON 中编辑）</button>
+        </div>
+      </fieldset>
+      <details className="rounded border border-white/10 p-2" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setJson(JSON.stringify(program ?? script, null, 1)); }}>
+        <summary className="cursor-pointer" style={{ color: TEXT.secondary }}>任务脚本 JSON（支持 target-vary-achieve）</summary>
+        {program ? <p style={{ color: TEXT.muted }}>打靶程序的初值、控制量和约束在此编辑。</p> : null}
         <textarea value={json} onChange={(e) => setJson(e.target.value)} spellCheck={false} data-testid="mission-json"
           className="mt-2 h-64 w-full rounded border border-white/15 bg-black/50 p-2 font-mono text-[11px]" style={{ color: TEXT.primary }} />
         <div className="mt-1 flex items-center gap-3">
-          <button type="button" className={quiet} onClick={() => {
+          <button type="button" className={quiet} onClick={async () => {
             try {
-              const next = JSON.parse(json) as MissionScript;
-              validateMissionScript(next);
-              onReplace(next); setJsonError(null);
+              const next = JSON.parse(json) as MissionProgram;
+              if (next.segments?.some((segment) => segment?.kind === "target-vary-achieve")) {
+                const { missionProgramScript } = await import("../../lib/flight/missionProgram");
+                onReplace(missionProgramScript(next), next);
+              } else {
+                const physical = next as MissionScript;
+                validateMissionScript(physical);
+                onReplace(physical);
+              }
+              setJsonError(null);
             } catch (e) { setJsonError(e instanceof Error ? e.message : String(e)); }
           }}>应用 JSON</button>
           {jsonError ? <span className="text-red-300">{jsonError}</span> : null}
@@ -502,14 +519,59 @@ const Charts = memo(function Charts({ script, run, ghost, cursorT, onCursor }: {
 
 // ---------------------------------------------------------------- page
 
-type Status = "idle" | "ephemeris" | "running" | "done" | "cancelled" | "error";
-type Result = { run: WorkbenchRun; script: MissionScript; valuesSha256: string; workerMs: number; previous: Ghost | null };
+type Status = "idle" | "ephemeris" | "running" | "done" | "targeting-failed" | "cancelled" | "error";
+type Result = {
+  run: WorkbenchRun; script: MissionScript; source: MissionProgram;
+  valuesSha256: string; workerMs: number; previous: Ghost | null;
+  targeting: readonly MissionTargetingSummary[]; oem: Done["oem"]; evidence: MissionExportEvidence | null;
+};
+const targetStatus = { feasible: "已达到目标", "constraint-violation": "未满足目标约束", unresolved: "未求得可用解" } as const;
+const boundLabel = { lower: "下界", upper: "上界", fixed: "固定" } as const;
+const stopLabel: Record<MissionTargetingSummary["stopReason"], string> = {
+  converged: "已收敛", "bound-limited": "触及边界", "rank-deficient": "约束方向不足", stalled: "迭代停滞",
+  "max-iterations": "达到迭代上限", cancelled: "已取消", "evaluation-error": "试算出错",
+};
+
+function TargetingReadout({ source, targeting }: {
+  source: MissionProgram | null; targeting: readonly MissionTargetingSummary[];
+}) {
+  if (!source || !targeting.length) return null;
+  return (
+    <section className="rounded border border-white/10 p-3 leading-6" data-testid="mission-targeting" aria-label="打靶结果">
+      {targeting.map((row) => {
+        const directive = source.segments.find((segment) => segment.id === row.id);
+        if (directive?.kind !== "target-vary-achieve") return null;
+        return (
+          <div key={row.id} data-target-status={row.status}>
+            <div>{row.id} · {targetStatus[row.status]}（{stopLabel[row.stopReason]}，{row.iterations} 次迭代，{row.evaluations} 次试算）</div>
+            <div style={{ color: TEXT.muted }}>控制量 {row.controlValues.map((value, i) => {
+              const kind = directive.controls[i]?.kind;
+              const unit = kind === "impulse-component" ? "m/s" : kind === "departure-epoch" ? "s TDB" : "s";
+              const hit = row.boundHits[i];
+              return fmt(value) + " " + unit + (hit ? "（" + boundLabel[hit] + "）" : "");
+            }).join("、")}</div>
+            <div style={{ color: TEXT.muted }}>残差 / 容差 {row.residuals.map((value, i) => {
+              const kind = directive.goals[i]?.kind;
+              const unit = kind === "velocity" ? "m/s" : kind === "event-time" ? "s" : "m";
+              return fmt(value) + " / " + fmt(row.tolerances[i]!) + " " + unit;
+            }).join("，") || "—"}</div>
+            {row.errorMessage ? <div>{row.errorMessage}</div> : null}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
 declare global { interface Window { __missionDebug?: unknown } }
 
 export default function MissionWorkbenchView() {
   const [presetId, setPresetId] = useState<MissionPresetId>("apollo-free-return");
   const [preset, setPreset] = useState<MissionScript | null>(null);
   const [script, setScript] = useState<MissionScript | null>(null);
+  const [program, setProgram] = useState<MissionProgram | null>(null);
+  const [failedTarget, setFailedTarget] = useState<{
+    source: MissionProgram; status: TargetingFailed["status"]; targeting: readonly MissionTargetingSummary[];
+  } | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [progress, setProgress] = useState<[number, number]>([0, 0]);
@@ -519,8 +581,8 @@ export default function MissionWorkbenchView() {
   const [group, setGroup] = useState(0);
   const client = useRef<MissionWorkerClient | null>(null);
   const active = useRef<Job | null>(null);
-  const state = useRef({ script, result, status });
-  state.current = { script, result, status };
+  const state = useRef({ script, program, result, status });
+  state.current = { script, program, result, status };
 
   useEffect(() => {
     client.current = new MissionWorkerClient();
@@ -530,32 +592,57 @@ export default function MissionWorkbenchView() {
   // The Worker takes one job at a time: a newer call cancels the running job, and a call that was
   // overtaken while it waited (for DE440s, or for a cancellation) returns without posting.
   const seq = useRef(0);
-  const run = useCallback(async (s: MissionScript) => {
+  const run = useCallback(async (s: MissionScript, inputProgram: MissionProgram | null = null) => {
     const c = client.current;
     if (!c) return;
     const mine = ++seq.current;
     setRunError(null);
+    setFailedTarget(null);
+    setStatus("running");
     try {
-      if (missionEphemerisBodyIds(s).length) { setStatus("ephemeris"); await c.loadEphemeris(); }
-      while (active.current && mine === seq.current) { c.cancel(active.current.id); await active.current.promise.catch(() => undefined); }
+      while (active.current && mine === seq.current) {
+        const pending = active.current;
+        c.cancel(pending.id);
+        await pending.promise.catch(() => undefined);
+        if (active.current === pending) active.current = null;
+      }
+      if (mine !== seq.current) return;
+      let ephemerisSha256: string | null = null;
+      if (missionEphemerisBodyIds(s).length) {
+        setStatus("ephemeris");
+        ephemerisSha256 = await c.loadEphemeris();
+      }
       if (mine !== seq.current) return;
       setStatus("running"); setProgress([0, s.segments.length]);
       const t0 = performance.now();
-      const job = c.run(s, (f, n) => setProgress([f, n]));
+      const job = c.run(s, inputProgram, (f, n) => { if (mine === seq.current) setProgress([f, n]); });
       active.current = job;
       const out = await job.promise;
       if (active.current === job) active.current = null;
       if (mine !== seq.current) return;
       if (out === "cancelled") { setStatus("cancelled"); return; }
+      const source = inputProgram ?? s;
+      if ("type" in out) {
+        setFailedTarget({ source, status: out.status, targeting: summarizeMissionTargeting(out.targeting) });
+        setResult(null); setStatus("targeting-failed");
+        return;
+      }
       const workerMs = performance.now() - t0;
-      const valuesSha256 = await sha256Hex(concatLegValues(out).buffer as ArrayBuffer);
+      const resolved = out.program?.resolvedScript ?? s;
+      const [valuesSha256, evidence] = await Promise.all([
+        sha256Hex(concatLegValues(out.run).buffer as ArrayBuffer),
+        matchingMissionExportEvidence(out.run, ephemerisSha256).catch(() => null),
+      ]);
       if (mine !== seq.current) return;
       // a transition render yields to the browser, so drawing a few thousand vertices is not one long task
       startTransition(() => {
         // the previous result of the same mission stays as a dashed ghost, so an edit can be compared
         setResult((prev) => ({
-          run: out, script: s, valuesSha256, workerMs,
-          previous: prev && prev.script.id === s.id ? (prev.run.scriptSha256 !== out.scriptSha256 ? { run: prev.run, script: prev.script } : prev.previous) : null,
+          run: out.run, script: resolved, source, valuesSha256, workerMs, evidence, oem: out.oem,
+          targeting: summarizeMissionTargeting(out.program?.targeting ?? []),
+          previous: prev && prev.script.id === resolved.id
+            ? (prev.run.scriptSha256 !== out.run.scriptSha256 ? { run: prev.run, script: prev.script } : prev.previous)
+            : null,
         }));
         setGroup(0); setCursorT(null); setStatus("done");
       });
@@ -566,12 +653,18 @@ export default function MissionWorkbenchView() {
     }
   }, []);
 
+  const cancel = useCallback(() => {
+    seq.current++;
+    if (active.current) client.current?.cancel(active.current.id);
+    setStatus("cancelled");
+  }, []);
+
   const presetSeq = useRef(0);
   const loadPreset = useCallback(async (id: MissionPresetId) => {
     const mine = ++presetSeq.current;
     const s = await loadMissionPreset(id);
     if (mine !== presetSeq.current) return;
-    setPresetId(id); setPreset(s); setScript(s); setEditError(null);
+    setPresetId(id); setPreset(s); setScript(s); setProgram(null); setEditError(null);
     await run(s);
   }, [run]);
 
@@ -580,24 +673,26 @@ export default function MissionWorkbenchView() {
     void loadPreset((missionPresetIds as readonly string[]).includes(q ?? "") ? (q as MissionPresetId) : "apollo-free-return");
   }, [loadPreset]);
 
-  const replace = useCallback((next: MissionScript) => {
+  const replace = useCallback((next: MissionScript, nextProgram?: MissionProgram) => {
     if (!preset) return;
-    setScript({ ...next, revision: Math.max(next.revision, preset.revision + 1) });
+    const revision = Math.max(next.revision, preset.revision + 1);
+    setScript({ ...next, revision });
+    setProgram(nextProgram ? { ...nextProgram, revision } : null);
   }, [preset]);
   const edit = useCallback((f: (s: MissionScript) => MissionScript) => {
-    if (!script) return;
+    if (!script || program) return;
     try {
       const next = f(script);
       validateMissionScript(next);
       replace(next); setEditError(null);
     } catch (e) { setEditError(e instanceof Error ? e.message : String(e)); }
-  }, [script, replace]);
+  }, [script, program, replace]);
 
   useEffect(() => {
     window.__missionDebug = {
-      loadPreset, run: () => (state.current.script ? run(state.current.script) : undefined),
-      setScript: (s: MissionScript) => { validateMissionScript(s); setScript(s); },
-      cancel: () => { if (active.current) client.current?.cancel(active.current.id); },
+      loadPreset, run: () => (state.current.script ? run(state.current.script, state.current.program) : undefined),
+      setScript: (s: MissionScript) => { validateMissionScript(s); setScript(s); setProgram(null); },
+      cancel,
       script: () => state.current.script,
       status: () => state.current.status,
       result: () => {
@@ -607,10 +702,11 @@ export default function MissionWorkbenchView() {
       },
     };
     return () => { delete window.__missionDebug; };
-  }, [loadPreset, run]);
+  }, [cancel, loadPreset, run]);
 
   const ref = REF.presets[presetId];
-  const stale = !!result && !!script && result.script !== script;
+  const stale = !!result && result.source !== (program ?? script);
+  const currentFailure = failedTarget?.source === (program ?? script) ? failedTarget : null;
   const identical = result && ref && result.run.scriptSha256 === ref.scriptSha256;
   const groups = useMemo(() => (result ? originGroups(result.run) : []), [result]);
   const [showGhost, setShowGhost] = useState(true);
@@ -621,12 +717,8 @@ export default function MissionWorkbenchView() {
   const finalMass = result ? (() => { const l = result.run.legs.at(-1)!; return l.values[(rowCount(l) - 1) * STRIDE + 7]!; })() : NaN;
 
   const downloadOem = () => {
-    if (!result) return;
-    const segments = missionOemSegments(result.script, result.run);
-    if (!segments?.length) return;
-    const text = exportOem({ objectName: result.script.id, objectId: `ORBIT-ATLAS-${result.script.id}-R${result.script.revision}`,
-      creationDateUtc: new Date().toISOString().slice(0, 19) + "Z", segments });
-    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    if (!result || stale || result.oem?.status !== "ready") return;
+    const url = URL.createObjectURL(new Blob([result.oem.text], { type: "text/plain" }));
     const a = document.createElement("a");
     a.href = url; a.download = `${result.script.id}-r${result.script.revision}.oem`; a.click();
     URL.revokeObjectURL(url);
@@ -640,8 +732,7 @@ export default function MissionWorkbenchView() {
         <Link href="/flight/mars" className="text-cyan-300/80 hover:underline">火星任务 →</Link>
       </div>
       <p className="mb-3 max-w-5xl leading-5" style={{ color: TEXT.secondary }}>
-        载入 Codex F10-a 的任务脚本，修改参数后在 Web Worker 里重新积分（与 Node 端同一个 runMissionScript）。未修改的预设，页面结果的 SHA-256 与 Node 参考逐位比对；
-        对照数字是 Codex 对各自参考解的误差。2028 地火任务是假想设计，不是实际或计划中的任务。
+        修改参数后在 Web Worker 里重算轨迹。任务 JSON 可加入打靶指令。预设的轨迹与 Node 参考逐位比对。2028 地火任务是假想设计。
       </p>
       <div className="mb-3 flex flex-wrap items-center gap-2" data-testid="mission-presets">
         {missionPresetIds.map((id) => (
@@ -654,19 +745,23 @@ export default function MissionWorkbenchView() {
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 max-xl:grid-cols-1">
         <div className="flex flex-col gap-3">
-          {script && preset ? <Editor script={script} preset={preset} onEdit={edit} onReplace={replace} /> : <p style={{ color: TEXT.muted }}>载入预设…</p>}
+          {script && preset ? <Editor script={script} program={program} preset={preset} onEdit={edit} onReplace={replace} /> : <p style={{ color: TEXT.muted }}>载入预设…</p>}
           {editError ? <p className="text-red-300" data-testid="mission-edit-error">修改未应用：{editError}</p> : null}
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className={primary} disabled={!script || busy} onClick={() => script && void run(script)} data-testid="mission-run">重新计算</button>
-            <button type="button" className={quiet} disabled={!busy} onClick={() => active.current && client.current?.cancel(active.current.id)}>取消</button>
+            <button type="button" className={primary} disabled={!script || busy} onClick={() => script && void run(script, program)} data-testid="mission-run">重新计算</button>
+            <button type="button" className={quiet} disabled={!busy} onClick={cancel}>取消</button>
             <button type="button" className={quiet} disabled={!preset || busy} onClick={() => void loadPreset(presetId)}>恢复预设</button>
-            <span className="tabular-nums" style={{ color: status === "error" ? "#f0a0a0" : TEXT.secondary }} data-testid="mission-status">
+            <span className="tabular-nums" style={{ color: status === "error" || currentFailure ? "#f0a0a0" : TEXT.secondary }} data-testid="mission-status">
               {status === "ephemeris" ? "载入 DE440s 星历（约 31 MB，校验 SHA-256）…"
                 : status === "running" ? `Worker 积分中：${progress[0]} / ${progress[1]} 段`
                 : status === "cancelled" ? "已取消" : status === "error" ? `出错：${runError}`
-                : status === "done" && stale ? "脚本已修改，结果是修改前的，点“重新计算”" : status === "done" ? "已完成" : ""}
+                : currentFailure ? targetStatus[currentFailure.status]
+                : (status === "done" && stale) || status === "targeting-failed" ? "脚本已修改，点“重新计算”"
+                : status === "done" ? "已完成" : ""}
             </span>
           </div>
+          <TargetingReadout source={currentFailure?.source ?? result?.source ?? null}
+            targeting={currentFailure?.targeting ?? (stale ? [] : result?.targeting ?? [])} />
           {result ? (
             <section className="rounded border border-white/10 p-3 leading-6" data-testid="mission-summary">
               <div className="grid grid-cols-[auto_1fr] gap-x-4">
@@ -684,7 +779,7 @@ export default function MissionWorkbenchView() {
                     : <span className="font-sans text-[12px]" style={{ color: TEXT.muted }}>已修改的脚本没有存档参考；scripts/flight/f10-mission-check.mts 逐位对照 Node</span>}
                 </span>
               </div>
-              {identical && ref ? (
+              {!stale && identical && ref ? (
                 <table className="mt-2 w-full text-[12px]" data-testid="mission-comparisons">
                   <tbody>
                     {ref.comparisons.map((c) => (
@@ -697,10 +792,24 @@ export default function MissionWorkbenchView() {
                   </tbody>
                 </table>
               ) : null}
+              {!stale && result.evidence ? (
+                <div className="mt-2 border-t border-white/10 pt-1" data-testid="mission-gmat">
+                  {result.evidence.gmat.tool ?? "GMAT"} 存档对照（{result.evidence.gmat.rows} 个同历元状态）
+                  <div className="tabular-nums">
+                    最大位置差 {fmt(result.evidence.gmat.max.positionM)} m · 速度差 {fmt(result.evidence.gmat.max.velocityMPerSec)} m/s
+                  </div>
+                </div>
+              ) : null}
               <div className="mt-2">
-                <button type="button" className={quiet} onClick={downloadOem} disabled={result.script.frame !== "ICRF"} data-testid="mission-oem">
-                  导出 CCSDS OEM（ICRF / TDB，{result.run.legs.filter((l) => l.kind !== "impulsive-burn" && rowCount(l) > 1).length} 个数据块）
+                <button type="button" className={quiet} onClick={downloadOem} disabled={stale || result.oem?.status !== "ready"} data-testid="mission-oem">
+                  导出 CCSDS OEM（ICRF / TDB）
                 </button>
+                {!stale && result.oem?.status === "ready" ? (
+                  <div style={{ color: TEXT.muted }} data-testid="mission-oem-source">
+                    积分轨迹 · {result.oem.provenance.ephemerisRevision ?? "解析力模型"} · SHA-256 {result.oem.provenance.sourceHash.slice(0, 16)}…
+                  </div>
+                ) : null}
+                {!stale && result.oem?.status === "error" ? <div role="status">{result.oem.message}</div> : null}
               </div>
             </section>
           ) : null}
@@ -753,7 +862,7 @@ export default function MissionWorkbenchView() {
                 时刻是 TDB 按 J2000 起算的均匀日历（{rowTime(result.run.legs[0]!, 0).toFixed(3)} s 起）。
               </p>
             </>
-          ) : status === "error" ? null : <p style={{ color: TEXT.muted }}>计算中…</p>}
+          ) : status === "error" || status === "targeting-failed" || status === "cancelled" ? null : <p style={{ color: TEXT.muted }}>计算中…</p>}
         </div>
       </div>
     </main>

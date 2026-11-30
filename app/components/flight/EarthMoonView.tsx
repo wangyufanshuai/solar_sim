@@ -45,6 +45,7 @@ import {
 } from "./earthMoonDisplay";
 import { loadApolloFreeReturnPlayback } from "../../lib/flight/flightPlayback";
 import artemisEngineering from "../../../docs/handoff/f7-artemis-engineering-report.json";
+import apolloReport from "../../../docs/handoff/f7-apollo-free-return-report.json";
 import {
   formatElapsed, freeReturnEndCanonical, freeReturnPath, freeReturnReadout, freeReturnRotatingState, freeReturnTimeline,
   type EarthMoonMissionId, type FreeReturnPlayback, type TimelineTick,
@@ -655,7 +656,13 @@ export default function EarthMoonView() {
               <div>TLI：200 km 停泊轨道上单次脉冲 {freeReturn.archive.design.burns[0]!.magnitudeKmPerSec.toFixed(4)} km/s</div>
               <div>近月高度 {freeReturn.archive.moonPeriluneAltitudeKm.toFixed(6)} km（目标 250）· 真空近地点 {freeReturn.archive.earthReturnAltitudeKm.toFixed(6)} km（目标 45）</div>
               <div>再入界面 {freeReturn.archive.returnWindow.interfaceAltitudeKm} km：速度 {freeReturn.archive.returnWindow.inboundSpeedKmPerSec.toFixed(3)} km/s，航迹角 {freeReturn.archive.returnWindow.inboundFlightPathAngleDeg.toFixed(3)}°</div>
-              <div>积分全程雅可比常数漂移 {freeReturn.archive.maxJacobiDrift.toExponential(1)}。页面插值：TLI 后第一个 600 s 间隔里位置差 0.55 km（对 0.375 s 步长积分），离地 12,000 km 以外雅可比误差小于 10⁻⁶。</div>
+              <div>积分全程雅可比常数漂移 {freeReturn.archive.maxJacobiDrift.toExponential(1)}。</div>
+              <div data-testid="apollo-interpolation">
+                TLI 后首个节点间隔 {freeReturn.archive.samples[1]!.timeS - freeReturn.archive.samples[0]!.timeS} s。
+                {apolloReport.playbackInterpolation.probes.toLocaleString("zh-CN")} 个全程插值探针中，
+                最大位置差 {apolloReport.playbackInterpolation.maxPosition.errorM.toFixed(4)} m，
+                最大雅可比常数误差 {apolloReport.playbackInterpolation.maxJacobi.error.toExponential(2)}。
+              </div>
             </div>
             <div style={{ color: TEXT.muted }}>
               模型：同一个地月 CR3BP（μ = {MU.toFixed(9)}），平面轨道，不含月球偏心运动、太阳摄动、非球形引力、大气，也没有导航与制导误差；近地点以下按真空计算。设计与数据：Codex（<code>apolloFreeReturn.ts</code>），经 <code>flightPlayback.ts</code> 读取。
