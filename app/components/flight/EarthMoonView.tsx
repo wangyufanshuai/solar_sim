@@ -30,6 +30,7 @@
  * has no forbidden region and the zero-velocity layer is off; the NRHO loop can be overlaid for scale in
  * the rotating frame. Events (TLI, perilune, entry interface in and out, vacuum perigee) come from the
  * playback's event list and are listed in the panel; clicking one moves the clock to it.
+ * Orion uses the published Earth-centred states and the real Moon from the same DE440 epochs.
  *
  * Markers and labels are a display layer drawn over everything (no depth test). Lines are 1 px.
  * Dev hook: window.__earthMoonViewDebug (time, frame, mission, events, and screen projection of each marker).
@@ -44,8 +45,11 @@ import {
   nrhoReadout, nrhoRotatingState, type EarthMoonFrame, type Vec3,
 } from "./earthMoonDisplay";
 import { loadApolloFreeReturnPlayback } from "../../lib/flight/flightPlayback";
+import { loadArtemisEarthMoonPlayback, type ArtemisEarthMoonPlayback } from "../../lib/flight/artemisEarthMoon";
+import type { ArtemisTimelineEvent } from "../../lib/flight/artemisReplay";
 import artemisEngineering from "../../../docs/handoff/f7-artemis-engineering-report.json";
 import apolloReport from "../../../docs/handoff/f7-apollo-free-return-report.json";
+import { loadDe440Service } from "./flightEphemeris";
 import {
   formatElapsed, freeReturnEndCanonical, freeReturnPath, freeReturnReadout, freeReturnRotatingState, freeReturnTimeline,
   type EarthMoonMissionId, type FreeReturnPlayback, type TimelineTick,
@@ -62,7 +66,7 @@ const EARTH_POS: Vec3 = [-MU * DU, 0, 0];
 const MOON_POS: Vec3 = [(1 - MU) * DU, 0, 0];
 
 /** reference palette, dark steps: categorical slots for NRHO craft, Earth, Moon, free return; text ink for annotations */
-const COLOR = { nrho: "#d95926", earth: "#3987e5", moon: "#c3c2b7", freeReturn: "#199e70", lpoint: "#f0efec", zvc: "#7d8fb8", orbit: "#6b6a64" };
+const COLOR = { nrho: "#d95926", earth: "#3987e5", moon: "#c3c2b7", freeReturn: "#199e70", artemis: "#f0b871", lpoint: "#f0efec", zvc: "#7d8fb8", orbit: "#6b6a64" };
 const TEXT = { primary: "#f0efec", secondary: "#c3c2b7", muted: "#8f8e86" };
 const SPEEDS = [
   { label: "1 时/秒", daysPerSec: 1 / 24 },
@@ -98,15 +102,14 @@ const EARTH_COLORS = [COLOR.earth], MOON_COLORS = [COLOR.moon];
 type Clock = { t: number; playing: boolean; daysPerSec: number };
 type Layers = { lagrange: boolean; zvc: boolean; path: boolean; nrhoRef: boolean };
 type PathData = { positions: Float32Array; times: Float32Array };
+type MissionId = EarthMoonMissionId | "artemis";
+type MissionTick = TimelineTick | (Omit<TimelineTick, "kind"> & { kind: string; source: ArtemisTimelineEvent });
 
-/** what the scene needs from a mission; t is canonical CR3BP time (the NRHO's from its fixture epoch, the free return's from TLI) */
+/** The display clock uses the same seconds per slider unit in every mission. */
 type MissionModel = {
-  id: EarthMoonMissionId;
   /** end of the time slider */
   tEnd: number;
-  /** NRHO: the slider wraps; free return: the clock stops at the last node */
   loop: boolean;
-  craftDu: (t: number) => Vec3;
   path: (frame: EarthMoonFrame) => PathData;
   /** fade the path by age (bright for the last fadeSpan before the clock, faint after it) in this frame */
   fades: (frame: EarthMoonFrame) => boolean;
@@ -114,9 +117,12 @@ type MissionModel = {
   color: string;
   craftLabel: string;
   pathLabel: string;
-  timeline: TimelineTick[];
+  timeline: MissionTick[];
   eventsAt: (timeS: number) => string[];
-};
+} & (
+  | { id: EarthMoonMissionId; craftDu: (t: number) => Vec3 }
+  | { id: "artemis"; replay: ArtemisEarthMoonPlayback }
+);
 
 const NRHO_MODEL: MissionModel = {
   id: "nrho", tEnd: T_END, loop: true,
@@ -140,20 +146,50 @@ function freeReturnModel(pb: FreeReturnPlayback): MissionModel {
   };
 }
 
+async function artemisModel(replay: ArtemisEarthMoonPlayback, signal: AbortSignal): Promise<Extract<MissionModel, { id: "artemis" }>> {
+  const secondsPerUnit = REPLAY.parameters.timeUnitS;
+  const samples = replay.playback.segments[0]!.samples;
+  const times = new Float32Array(samples.length);
+  const paths = { rotating: new Float32Array(samples.length * 3), inertial: new Float32Array(samples.length * 3) };
+  for (const [i, sample] of samples.entries()) {
+    if (i > 0 && i % 512 === 0) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      signal.throwIfAborted();
+    }
+    const timeS = sample.tdb.secondsSinceJ2000;
+    times[i] = (timeS - replay.startS) / secondsPerUnit;
+    for (const frame of ["rotating", "inertial"] as const) {
+      const pos = replay.projectSample(timeS, sample.pos, frame);
+      paths[frame].set(scaled(pos, 1 / KM_PER_UNIT), i * 3);
+    }
+  }
+  return {
+    id: "artemis", replay, tEnd: (replay.endS - replay.startS) / secondsPerUnit, loop: false,
+    path: (frame) => ({ positions: paths[frame], times }),
+    fades: () => true, fadeSpan: (replay.endS - replay.startS) / secondsPerUnit,
+    color: COLOR.artemis, craftLabel: "Orion", pathLabel: "Orion 执飞轨迹",
+    timeline: replay.playback.events.map(({ timeS, source }) => ({
+      id: source.id, kind: source.id, label: source.label, timeS: timeS - replay.startS,
+      t: (timeS - replay.startS) / secondsPerUnit, source,
+    })),
+    eventsAt: (timeS) => replay.playback.eventsAt(replay.startS + timeS).map(({ source }) => source.id),
+  };
+}
+
 type DebugMarker = "earth" | "moon" | "craft" | "L1" | "L2" | "L3" | "L4" | "L5";
 type DebugHook = {
   t: () => number;
   /** model seconds: since TLI for the free return, since the fixture epoch for the NRHO */
   seconds: () => number;
   frame: () => EarthMoonFrame;
-  mission: () => EarthMoonMissionId;
+  mission: () => MissionId;
   /** the playback's eventsAt(timeS), as event kinds */
   eventsAt: (timeS: number) => string[];
   setDays: (days: number) => void;
   pause: () => void;
   /** CSS-pixel position of a marker's centre in the canvas, from the last rendered camera */
-  project: (id: DebugMarker) => [number, number];
-  worldOf: (id: DebugMarker) => Vec3;
+  project: (id: DebugMarker) => [number, number] | null;
+  worldOf: (id: DebugMarker) => Vec3 | null;
 };
 declare global {
   interface Window { __earthMoonViewDebug?: DebugHook }
@@ -329,6 +365,8 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
   const controls = useThree((s) => s.controls) as unknown as { target: THREE.Vector3; update: () => void } | null;
   const synodic = useRef<THREE.Group | null>(null);
   const earthGroup = useRef<THREE.Group | null>(null);
+  const moonGroup = useRef<THREE.Group | null>(null);
+  const nrhoReference = useRef<THREE.Group | null>(null);
   const craft = useRef<THREE.Group | null>(null);
   const earthRing = useRef<THREE.ShaderMaterial | null>(null);
   const moonRing = useRef<THREE.ShaderMaterial | null>(null);
@@ -350,13 +388,21 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
     camera.updateProjectionMatrix();
   }, [camera, narrow, size.width, size.height]);
 
-  const moonNow = (t: number): Vec3 => rotZ(MOON_POS, frameAngle(frame, t));
-  const worldOf = (id: DebugMarker): Vec3 => {
-    const t = clockRef.current.t, a = frameAngle(frame, t);
-    if (id === "earth") return rotZ(EARTH_POS, a);
-    if (id === "moon") return rotZ(MOON_POS, a);
-    if (id === "craft") return rotZ(scaled(model.craftDu(t), DU), a);
-    return rotZ(lPoints.find((p) => p.id === id)!.pos, a);
+  const poseAt = (t: number) => {
+    if (model.id !== "artemis") return { a: frameAngle(frame, t), earth: EARTH_POS, moon: MOON_POS, craft: scaled(model.craftDu(t), DU) };
+    const timeS = Math.min(model.replay.endS, model.replay.startS + t * REPLAY.parameters.timeUnitS);
+    const state = model.replay.stateAt(timeS, frame);
+    return {
+      a: 0, earth: AT_ORIGIN[0]!, moon: state ? scaled(state.moonKm, 1 / KM_PER_UNIT) : MOON_POS,
+      craft: state?.craftKm ? scaled(state.craftKm, 1 / KM_PER_UNIT) : null,
+    };
+  };
+  const worldOf = (id: DebugMarker): Vec3 | null => {
+    const pose = poseAt(clockRef.current.t);
+    if (id === "earth") return rotZ(pose.earth, pose.a);
+    if (id === "moon") return rotZ(pose.moon, pose.a);
+    if (id === "craft") return pose.craft ? rotZ(pose.craft, pose.a) : null;
+    return model.id === "artemis" ? null : rotZ(lPoints.find((p) => p.id === id)!.pos, pose.a);
   };
 
   useFrame((_, dt) => {
@@ -368,14 +414,18 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
         else { clock.t = model.tEnd; clock.playing = false; }
       }
     }
-    const t = clock.t, a = frameAngle(frame, t);
+    const { a, earth, moon: localMoon, craft: localCraft } = poseAt(clock.t);
     synodic.current?.rotation.set(0, 0, a);
-    const e = rotZ(EARTH_POS, a);
+    const e = rotZ(earth, a);
     earthGroup.current?.position.set(...e);
-    const craftDu = model.craftDu(t);
-    craft.current?.position.set(...scaled(craftDu, DU));
+    moonGroup.current?.position.set(...localMoon);
+    nrhoReference.current?.position.set(localMoon[0] - MOON_POS[0], localMoon[1], localMoon[2]);
+    if (craft.current) {
+      craft.current.visible = localCraft !== null;
+      if (localCraft) craft.current.position.set(...localCraft);
+    }
     // camera: place on a new focus request; while focused on the Moon, follow it
-    const moon = moonNow(t);
+    const moon = rotZ(localMoon, a);
     // re-placed on a new focus request and on a canvas resize (the first frames can report a provisional size)
     const placeKey = `${focusSeq}|${size.width}x${size.height}`;
     if (controls) {
@@ -397,10 +447,12 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
     lastMoon.current = moon;
     // the craft label gives way to the Moon's when the two anchors are closer than CRAFT_LABEL_MIN_PX on screen
     if (craftLabel.current) {
-      const pc = new THREE.Vector3(...rotZ(scaled(craftDu, DU), a)).project(camera);
-      const pm = new THREE.Vector3(...moon).project(camera);
-      const px = Math.hypot(((pc.x - pm.x) / 2) * size.width, ((pc.y - pm.y) / 2) * size.height);
-      craftLabel.current.style.visibility = px < CRAFT_LABEL_MIN_PX ? "hidden" : "visible";
+      if (localCraft) {
+        const pc = new THREE.Vector3(...rotZ(localCraft, a)).project(camera);
+        const pm = new THREE.Vector3(...moon).project(camera);
+        const px = Math.hypot(((pc.x - pm.x) / 2) * size.width, ((pc.y - pm.y) / 2) * size.height);
+        craftLabel.current.style.visibility = px < CRAFT_LABEL_MIN_PX ? "hidden" : "visible";
+      } else craftLabel.current.style.visibility = "hidden";
     }
     // ring markers stay 6 px wider than the sphere's projected diameter
     const pxPerUnitAt = (p: Vec3) => size.height / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.distanceTo(new THREE.Vector3(...p)));
@@ -421,7 +473,9 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
       pause: () => { clockRef.current.playing = false; },
       worldOf,
       project: (id) => {
-        v.set(...worldOf(id)).project(camera);
+        const world = worldOf(id);
+        if (!world) return null;
+        v.set(...world).project(camera);
         return [((v.x + 1) / 2) * size.width, ((1 - v.y) / 2) * size.height];
       },
     };
@@ -437,19 +491,21 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
         <Label at={[0, 0, 0]} color={COLOR.earth} testId="earth"><span className="pl-2">地球</span></Label>
       </group>
       <group ref={synodic}>
-        <group position={MOON_POS as [number, number, number]}>
+        <group ref={moonGroup} position={MOON_POS as [number, number, number]}>
           <Suspense fallback={null}><TexturedSphere url="/textures/candidate-v589/lite/desktop/moon-albedo.webp" radius={MOON_MEAN_RADIUS_KM / KM_PER_UNIT} nearSideToMinusX /></Suspense>
           <Dots positions={AT_ORIGIN} colors={MOON_COLORS} size={13} ring={1.5} sizeRef={moonRing} />
           <Label at={[0, 0, 0]} color={COLOR.moon} testId="moon"><span className="pl-1.5">月球</span></Label>
         </group>
-        {layers.lagrange ? (
+        {layers.lagrange && model.id !== "artemis" ? (
           <>
             <Dots positions={lPositions} colors={lColors} size={7} />
             {lPoints.map((p) => <Label key={p.id} at={p.pos} color={TEXT.primary} testId={p.id}>{p.id}</Label>)}
           </>
         ) : null}
         {layers.zvc && frame === "rotating" && model.id === "nrho" ? <ZeroVelocityPlane /> : null}
-        {layers.nrhoRef && nrhoRefData ? <PathLine data={nrhoRefData} fade={false} fadeSpan={PERIOD} color={COLOR.nrho} alpha={0.45} clockRef={clockRef} /> : null}
+        {layers.nrhoRef && nrhoRefData ? (
+          <group ref={nrhoReference}><PathLine data={nrhoRefData} fade={false} fadeSpan={PERIOD} color={COLOR.nrho} alpha={0.45} clockRef={clockRef} /></group>
+        ) : null}
         {layers.path && frame === "rotating" ? <PathLine data={pathData} fade={model.fades(frame)} fadeSpan={model.fadeSpan} color={model.color} clockRef={clockRef} /> : null}
         <group ref={craft}>
           <Dots positions={AT_ORIGIN} colors={craftColors} size={8} />
@@ -457,7 +513,7 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
         </group>
       </group>
       {layers.path && frame === "inertial" ? <PathLine data={pathData} fade={model.fades(frame)} fadeSpan={model.fadeSpan} color={model.color} clockRef={clockRef} /> : null}
-      {frame === "inertial" ? <MoonOrbitCircle /> : null}
+      {frame === "inertial" && model.id !== "artemis" ? <MoonOrbitCircle /> : null}
     </>
   );
 }
@@ -494,21 +550,27 @@ const ARTEMIS = (() => {
   };
 })();
 
-const MISSIONS = [{ id: "nrho", label: "NRHO" }, { id: "free-return", label: "自由返回" }] as const;
-const TITLE: Record<EarthMoonMissionId, string> = { nrho: "地月 CR3BP · L2 南族 9:2 NRHO", "free-return": "地月 CR3BP · 阿波罗式自由返回" };
+const MISSIONS = [{ id: "nrho", label: "NRHO" }, { id: "free-return", label: "自由返回" }, { id: "artemis", label: "Orion 执飞" }] as const;
+const TITLE: Record<MissionId, string> = {
+  nrho: "地月 CR3BP · L2 南族 9:2 NRHO", "free-return": "地月 CR3BP · 阿波罗式自由返回", artemis: "Artemis I · Orion 执飞",
+};
 /** a tick counts as reached when the clock is within this much canonical time of it (float rounding of the slider) */
 const EVENT_EPS = 1e-9;
 
 export default function EarthMoonView() {
-  const [mission, setMission] = useState<EarthMoonMissionId>("nrho");
+  const [mission, setMission] = useState<MissionId>("nrho");
   const [freeReturn, setFreeReturn] = useState<FreeReturnPlayback | null>(null);
+  const [artemis, setArtemis] = useState<Extract<MissionModel, { id: "artemis" }> | null>(null);
+  const [artemisError, setArtemisError] = useState<string | null>(null);
+  const [retryArtemis, setRetryArtemis] = useState(0);
   const [frame, setFrame] = useState<EarthMoonFrame>("rotating");
   const [focus, setFocus] = useState<Focus>("system");
   const [focusSeq, setFocusSeq] = useState(0);
-  // ?mission=free-return, ?frame=inertial and ?view=moon pick the initial mission, frame and camera (read after mount: the page is server-rendered)
+  // Read the initial mission, frame and camera query after mounting the server-rendered page.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    if (q.get("mission") === "free-return") setMission("free-return");
+    const selectedMission = MISSIONS.find(({ id }) => id === q.get("mission"));
+    if (selectedMission) setMission(selectedMission.id);
     if (q.get("frame") === "inertial") setFrame("inertial");
     if (q.get("view") === "moon") { setFocus("moon"); setFocusSeq((n) => n + 1); }
   }, []);
@@ -519,7 +581,22 @@ export default function EarthMoonView() {
     void loadApolloFreeReturnPlayback("earth-moon-synodic").then((pb) => { if (live) setFreeReturn(pb); });
     return () => { live = false; };
   }, [mission, freeReturn]);
-  const model = useMemo(() => (mission === "free-return" && freeReturn ? freeReturnModel(freeReturn) : NRHO_MODEL), [mission, freeReturn]);
+  useEffect(() => {
+    if (mission !== "artemis" || artemis) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    setArtemisError(null);
+    void loadArtemisEarthMoonPlayback(loadDe440Service, signal)
+      .then((replay) => artemisModel(replay, signal))
+      .then((model) => { if (!signal.aborted) setArtemis(model); })
+      .catch((error: unknown) => { if (!signal.aborted) setArtemisError(error instanceof Error ? error.message : String(error)); });
+    return () => controller.abort();
+  }, [mission, artemis, retryArtemis]);
+  const model = useMemo(() => {
+    if (mission === "artemis" && artemis) return artemis;
+    if (mission === "free-return" && freeReturn) return freeReturnModel(freeReturn);
+    return NRHO_MODEL;
+  }, [mission, artemis, freeReturn]);
   const [layers, setLayers] = useState<Layers>({ lagrange: true, zvc: true, path: true, nrhoRef: true });
   const clockRef = useRef<Clock>({ t: 0, playing: false, daysPerSec: SPEEDS[1].daysPerSec });
   // a mission switch restarts its clock at t = 0, paused
@@ -532,10 +609,14 @@ export default function EarthMoonView() {
     }, 100);
     return () => window.clearInterval(id);
   }, []);
-  const isNrho = model.id === "nrho";
+  const isNrho = model.id === "nrho" && mission !== "artemis";
+  const artemisReplay = model.id === "artemis" ? model.replay : null;
+  const showScene = mission !== "artemis" || artemisReplay !== null;
   const loading = mission === "free-return" && !freeReturn;
   const nrho = isNrho ? nrhoReadout(REPLAY, ui.t) : null;
-  const fr = !isNrho && freeReturn ? freeReturnReadout(freeReturn, ui.t) : null;
+  const fr = model.id === "free-return" && freeReturn ? freeReturnReadout(freeReturn, ui.t) : null;
+  const elapsedS = ui.t * REPLAY.parameters.timeUnitS;
+  const orion = artemisReplay?.stateAt(Math.min(artemisReplay.endS, artemisReplay.startS + elapsedS), frame);
   const days = daysFromCanonical(REPLAY, ui.t);
   const endDays = daysFromCanonical(REPLAY, model.tEnd);
   const chooseFocus = (f: Focus) => { setFocus(f); setFocusSeq((s) => s + 1); };
@@ -547,7 +628,7 @@ export default function EarthMoonView() {
 
   return (
     <div className="relative h-[100dvh] w-screen overflow-hidden bg-black text-slate-200" data-testid="earth-moon-view">
-      <Canvas
+      {showScene ? <Canvas
         className="absolute inset-0 max-lg:touch-none"
         flat
         camera={{ fov: 45, near: 0.05, far: 1e5, up: [0, 0, 1], position: [SYSTEM_TARGET[0] + CAMERA.system.offset[0], SYSTEM_TARGET[1] + CAMERA.system.offset[1], SYSTEM_TARGET[2] + CAMERA.system.offset[2]] }}
@@ -556,7 +637,7 @@ export default function EarthMoonView() {
         data-testid="earth-moon-canvas"
       >
         <Scene model={model} frame={frame} layers={layers} focus={focus} focusSeq={focusSeq} clockRef={clockRef} />
-      </Canvas>
+      </Canvas> : null}
 
       <aside className="absolute left-3 top-3 z-20 max-h-[calc(100dvh-96px)] w-[300px] max-w-[calc(100vw-24px)] space-y-2.5 overflow-y-auto rounded border border-white/10 bg-black/85 p-3 text-[12px] leading-snug max-lg:max-h-[48dvh]" data-testid="earth-moon-panel">
         <div className="flex items-baseline justify-between gap-2">
@@ -565,9 +646,19 @@ export default function EarthMoonView() {
         </div>
         <Toggle label="任务" value={mission} onChange={setMission} options={MISSIONS} />
         {loading ? <div style={{ color: TEXT.muted }}>正在读取自由返回数据…</div> : null}
+        {mission === "artemis" && !artemisReplay ? (
+          <div role="status" className="space-y-2">
+            <p>{artemisError ? "Orion 档案或 DE440 月球星历读取失败。" : "正在读取 Orion 档案与 DE440 月球星历…"}</p>
+            {artemisError ? <button type="button" className="rounded border border-white/20 px-2 py-1" title={artemisError}
+              onClick={() => setRetryArtemis((count) => count + 1)}>重试</button> : null}
+          </div>
+        ) : null}
         <Toggle label="坐标系" value={frame} onChange={setFrame} options={[{ id: "rotating", label: "共转系" }, { id: "inertial", label: "惯性系" }] as const} />
         <div style={{ color: TEXT.muted }} data-testid="earth-moon-frame-note">
-          {frame === "rotating"
+          {mission === "artemis"
+            ? frame === "rotating" ? "地心共转系。x 轴沿同历元的地月连线，z 轴沿月球瞬时轨道法向。"
+              : "地心惯性系。显示轴固定于档案首个历元的地月方向和月球轨道平面。"
+            : frame === "rotating"
             ? isNrho
               ? "x 轴从质心指向月球，随地月一起转；地球、月球和 L 点不动，NRHO 是一条闭合曲线。"
               : "x 轴从质心指向月球，随地月一起转；地球、月球和 L 点不动。飞船绕到月球背面再回地球，轨道画整段：时钟之前亮、之后淡。"
@@ -576,30 +667,30 @@ export default function EarthMoonView() {
               : "TLI 时刻与共转系重合的不转动坐标系（轴为 ICRF 中的固定方向，按模型月轨平面摆正）。每个轨道点按它自己的时刻转过去，画的是惯性系里实际走过的路径。"}
         </div>
         <Toggle label="视角" value={focus} onChange={chooseFocus} options={[{ id: "system", label: "地月全景" }, { id: "moon", label: "月球附近" }] as const} />
-        <div className="space-y-1">
-          <label className="flex items-center justify-between gap-2">
+        {showScene ? <div className="space-y-1">
+          {mission !== "artemis" ? <label className="flex items-center justify-between gap-2">
             <span>拉格朗日点 L1–L5</span>
             <input type="checkbox" checked={layers.lagrange} onChange={(e) => setLayers((l) => ({ ...l, lagrange: e.target.checked }))} />
-          </label>
+          </label> : null}
           {isNrho ? (
             <label className="flex items-center justify-between gap-2">
               <span>零速度曲线（z = 0 平面，仅共转系）</span>
               <input type="checkbox" checked={layers.zvc} onChange={(e) => setLayers((l) => ({ ...l, zvc: e.target.checked }))} />
             </label>
-          ) : (
+          ) : fr ? (
             <div style={{ color: TEXT.muted }}>零速度曲线不画：C = {frC.toFixed(4)}，低于 L4、L5 的 2.988，z = 0 平面上处处可达。</div>
-          )}
+          ) : null}
           <label className="flex items-center justify-between gap-2">
             <span>{model.pathLabel}</span>
             <input type="checkbox" checked={layers.path} onChange={(e) => setLayers((l) => ({ ...l, path: e.target.checked }))} />
           </label>
-          {!isNrho ? (
+          {!isNrho && (!artemisReplay || frame === "rotating") ? (
             <label className="flex items-center justify-between gap-2">
-              <span>NRHO 参考轨道（仅共转系）</span>
+              <span>{artemisReplay ? "NRHO 参考轨道（圆轨道模型，月心对齐）" : "NRHO 参考轨道（仅共转系）"}</span>
               <input type="checkbox" checked={layers.nrhoRef} onChange={(e) => setLayers((l) => ({ ...l, nrhoRef: e.target.checked }))} />
             </label>
           ) : null}
-        </div>
+        </div> : null}
         {nrho ? (
           <div className="space-y-0.5 font-mono text-[11px]" data-testid="earth-moon-readout">
             <div>第 {nrho.revolution} 圈 · t = {days.toFixed(3)} 天</div>
@@ -616,6 +707,18 @@ export default function EarthMoonView() {
             <div>雅可比常数 {frC.toFixed(9)}（插值状态 {fr.jacobiFromInterpolation.toFixed(9)}）</div>
           </div>
         ) : null}
+        {artemisReplay ? (
+          <div className="space-y-0.5 font-mono text-[11px]" data-testid="orion-readout" data-covered={orion?.craftKm ? "yes" : "no"}>
+            <div>发射后 {formatElapsed(elapsedS)} · {days.toFixed(3)} 天</div>
+            {orion?.earthDistanceKm != null && orion.moonDistanceKm != null && orion.inertialSpeedKmPerSec != null ? (
+              <>
+                <div>距地心 {Math.round(orion.earthDistanceKm).toLocaleString("zh-CN")} km · 距月心 {Math.round(orion.moonDistanceKm).toLocaleString("zh-CN")} km</div>
+                <div>地心惯性速度 {orion.inertialSpeedKmPerSec.toFixed(3)} km/s</div>
+              </>
+            ) : <div>当前时刻在 Orion 状态档案覆盖范围外</div>}
+            <div>位置 JPL Horizons · 月球 DE440s · 天体纹理朝向为示意</div>
+          </div>
+        ) : null}
         {ticks.length ? (
           <div className="space-y-1" data-testid="earth-moon-events">
             <div style={{ color: TEXT.secondary }}>
@@ -626,10 +729,13 @@ export default function EarthMoonView() {
                 const passed = k.t <= ui.t + EVENT_EPS;
                 return (
                   <li key={k.id}>
-                    <button type="button" data-earth-moon-event={k.kind} data-time-s={k.timeS} onClick={() => seekTo(k.t)} aria-current={k === current ? "step" : undefined}
+                    <button type="button" data-earth-moon-event={k.kind} data-time-s={k.timeS}
+                      data-coverage={"source" in k ? k.source.coverage : undefined}
+                      data-tdb-s={"source" in k ? k.source.tdb.secondsSinceJ2000 : undefined}
+                      onClick={() => seekTo(k.t)} aria-current={k === current ? "step" : undefined}
                       className={`flex w-full items-baseline justify-between gap-2 rounded px-1.5 py-0.5 text-left ${k === current ? "bg-white/10" : "hover:bg-white/5"}`}
                       style={{ color: passed ? TEXT.primary : TEXT.muted }}>
-                      <span>{k.label}</span>
+                      <span>{k.label}{"source" in k && k.source.coverage !== "covered" ? <small className="ml-1">档案覆盖外</small> : null}</span>
                       <span className="shrink-0 font-mono text-[11px]">{formatElapsed(k.timeS)}</span>
                     </button>
                   </li>
@@ -650,7 +756,7 @@ export default function EarthMoonView() {
               <code>cr3bp.ts</code>）。地月按真实大小画，不打光（模型里没有太阳）；月球近侧朝地球，地球不自转，两者自转轴都画成沿模型 +z（示意）。
             </div>
           </>
-        ) : freeReturn ? (
+        ) : fr && freeReturn ? (
           <>
             <div className="space-y-0.5" style={{ color: TEXT.secondary }}>
               <div>TLI：200 km 停泊轨道上单次脉冲 {freeReturn.archive.design.burns[0]!.magnitudeKmPerSec.toFixed(4)} km/s</div>
@@ -674,16 +780,18 @@ export default function EarthMoonView() {
           <div className="font-mono text-[11px]">滑行 {ARTEMIS.coast.map((c) => `${c.hours} h ${c.errorM.toFixed(1)} m`).join(" · ")}</div>
           <div className="font-mono text-[11px]">去程近月点火 {ARTEMIS.burnS} s / {ARTEMIS.thrustKn.toFixed(1)} kN：近月点{ARTEMIS.periluneDtS < 0 ? "早" : "晚"} {Math.abs(ARTEMIS.periluneDtS).toFixed(3)} s、{ARTEMIS.periluneDhM >= 0 ? "高" : "低"} {Math.abs(ARTEMIS.periluneDhM).toFixed(1)} m</div>
           <div className="font-mono text-[11px]">同输入 GMAT：滑行最大差 {ARTEMIS.gmatCoastM.toFixed(3)} m · 点火段 {ARTEMIS.gmatFlybyM.toFixed(3)} m</div>
-          <div style={{ color: TEXT.muted }}>Orion 实飞全程档案还在仓库外，本页尚未接入；SLS 上升段只有几百公里，在地月尺度上看不出，留给近地视图。</div>
+          <div style={{ color: TEXT.muted }}>
+            Orion 时间轴从发射到溅落，轨迹显示 Horizons 的覆盖区间。
+          </div>
         </div>
       </aside>
 
-      <div className="absolute inset-x-3 bottom-3 z-20 rounded border border-white/10 bg-black/70 px-3 py-2 text-[12px]" data-testid="earth-moon-timebar">
+      {showScene ? <div className="absolute inset-x-3 bottom-3 z-20 rounded border border-white/10 bg-black/70 px-3 py-2 text-[12px]" data-testid="earth-moon-timebar">
         {ticks.length ? (
           <div className="relative mb-1 h-3" aria-hidden data-testid="earth-moon-event-strip">
             <div className="absolute inset-x-0 top-1/2 h-px bg-white/15" />
             {ticks.map((k) => (
-              <div key={k.id} title={`${k.label} · TLI 后 ${formatElapsed(k.timeS)}`} className="absolute top-0 h-3 w-px"
+              <div key={k.id} title={"source" in k ? k.label + " · " + k.source.utc : k.label + " · TLI 后 " + formatElapsed(k.timeS)} className="absolute top-0 h-3 w-px"
                 style={{ left: `${(100 * k.t) / model.tEnd}%`, background: k.t <= ui.t + EVENT_EPS ? model.color : TEXT.muted }} />
             ))}
             <div className="absolute top-0 h-3 w-0.5" style={{ left: `${(100 * Math.min(ui.t, model.tEnd)) / model.tEnd}%`, background: TEXT.primary }} />
@@ -706,7 +814,7 @@ export default function EarthMoonView() {
             onChange={(e) => { clockRef.current.t = canonicalFromDays(REPLAY, Number(e.target.value)); }} />
           <span className="shrink-0 font-mono text-[11px]" style={{ color: TEXT.secondary }}>{days.toFixed(2)} / {endDays.toFixed(2)} 天</span>
         </div>
-      </div>
+      </div> : null}
     </div>
   );
 }

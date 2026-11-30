@@ -53,3 +53,16 @@ node --import tsx scripts/validate-f10-reference-curves.mts --check
 ```powershell
 node --import tsx scripts/validate-f10-mars-comparison.mts --check
 ```
+
+## 工作台验收
+
+`/flight/mission` 的“轨迹误差曲线”按完成脚本和星历散列读取数据。编辑任务后隐藏存档曲线。Artemis I 24 小时滑行可切换点质量、J2 和 8×8，使用上表的 6、12、24 小时节点。2028 地火的连续窗口方案单独显示 310.001 天的到捕获航时、4.988483 km/s 的总 Δv 和 213.25 kg 的推进剂余量。历史任务档案差值与同配置传播差值各用一张图。设计任务仅显示已有的独立传播对照。
+
+`gmat-reference-curves.json` 保存 GMAT R2026a 重跑的逐历元差值，字段含任务脚本散列、GMAT 脚本及输出散列。Artemis OPF 的 305 点对 GMAT 最大差 0.092419 m，对 Horizons 最大差 875.753 m。OPF 快速机动段的档案差值包含 120 秒源采样的插值误差。2028 地火的五段 2,198 点对 GMAT 最大差 12.741591 m，与 F10-e 的最大值一致。毅力号与 Apollo 曲线沿用上文的 CSPICE/SciPy 对照。[GMAT 曲线夹具](../../app/lib/flight/fixtures/gmat-reference-curves.json)
+
+Edge 从源 JSON 按列读取并检查 8 个场景或受力配置的 14,404 个 SVG 顶点，最大反投影误差 0.000707 px。程序也逐项检查表格最大值、24 小时基准节点、OD138 覆盖外的断线，以及把 Artemis 推力提高 5% 后清除存档曲线。390 px 视口横向溢出 0 px。[点质量与 8×8 对照截图](../screenshots/f10-comparison/artemis-gravity-before-after.jpg)
+
+```powershell
+node --import tsx scripts/validate-f10-export.mts --run-gmat --write-curves app/lib/flight/fixtures/gmat-reference-curves.json
+node --import tsx scripts/flight/f10-curve-check.mts http://127.0.0.1:3002 docs/screenshots/f10-comparison
+```

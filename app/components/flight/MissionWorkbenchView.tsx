@@ -24,6 +24,7 @@ import { loadMissionPreset, missionPresetIds, type MissionPresetId } from "../..
 import { missionEphemerisBodyIds, validateMissionScript, type MissionScript, type MissionSegment } from "../../lib/flight/missionScript";
 import type { MissionSimulationWorkerRequest, MissionSimulationWorkerResponse } from "../../workers/missionSimulation.worker";
 import { EPHEMERIS_URL } from "./flightEphemeris";
+import { MissionComparisonPanel } from "./MissionComparisonPanel";
 import {
   BODY_LABEL, EVENT_LABEL, STRIDE, appendCoast, appendImpulse, concatLegValues, formatElapsed, legAt, legCentralRadiusM,
   missionSeries, originGroups, originId, radiationPressureActive, radiationPressureAvailable, removeSegment,
@@ -523,6 +524,7 @@ type Status = "idle" | "ephemeris" | "running" | "done" | "targeting-failed" | "
 type Result = {
   run: WorkbenchRun; script: MissionScript; source: MissionProgram;
   valuesSha256: string; workerMs: number; previous: Ghost | null;
+  ephemerisSha256: string | null;
   targeting: readonly MissionTargetingSummary[]; oem: Done["oem"]; evidence: MissionExportEvidence | null;
 };
 const targetStatus = { feasible: "已达到目标", "constraint-violation": "未满足目标约束", unresolved: "未求得可用解" } as const;
@@ -638,7 +640,7 @@ export default function MissionWorkbenchView() {
       startTransition(() => {
         // the previous result of the same mission stays as a dashed ghost, so an edit can be compared
         setResult((prev) => ({
-          run: out.run, script: resolved, source, valuesSha256, workerMs, evidence, oem: out.oem,
+          run: out.run, script: resolved, source, valuesSha256, workerMs, evidence, ephemerisSha256, oem: out.oem,
           targeting: summarizeMissionTargeting(out.program?.targeting ?? []),
           previous: prev && prev.script.id === resolved.id
             ? (prev.run.scriptSha256 !== out.run.scriptSha256 ? { run: prev.run, script: prev.script } : prev.previous)
@@ -857,6 +859,10 @@ export default function MissionWorkbenchView() {
               <SceneLegend ghost={!!ghost} />
               {groups[group] ? <TrajectoryScene run={result.run} script={result.script} legs={groups[group]!.legs} cursorT={cursorT} ghost={ghost} ghostLegs={ghostLegs} /> : null}
               <Charts script={result.script} run={result.run} ghost={ghost} cursorT={cursorT} onCursor={setCursorT} />
+              {!stale && identical && result.valuesSha256 === ref!.valuesSha256 ? (
+                <MissionComparisonPanel key={result.run.scriptSha256} missionId={result.run.id}
+                  scriptSha256={result.run.scriptSha256} ephemerisSha256={result.ephemerisSha256} />
+              ) : null}
               <p className="max-w-[640px] leading-5" style={{ color: TEXT.muted }}>
                 高度是到该段积分中心的距离减去中心天体半径，换中心处曲线断开。Δv 是推进剂消耗对应的理想速度增量：有限推力段 g₀·Isp·ln(m₀/m)，脉冲段按脚本给定值；滑行段不变。
                 时刻是 TDB 按 J2000 起算的均匀日历（{rowTime(result.run.legs[0]!, 0).toFixed(3)} s 起）。

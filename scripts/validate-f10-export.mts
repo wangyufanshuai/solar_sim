@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import type { TdbTime } from "../app/lib/astro/contract";
+import type { ArtemisReplay } from "../app/lib/flight/artemisReplay";
 import type { MissionRun } from "../app/lib/flight/missionRuntime";
 import type { MissionScript } from "../app/lib/flight/missionScript";
 import { writeGmatStartup } from "./gmat-startup.mts";
@@ -19,8 +20,12 @@ const { GMAT_J2000_TDB_MOD_JULIAN, exportMissionGmatScript, exportMissionOem, pa
   require("../app/lib/flight/missionOem.ts") as typeof import("../app/lib/flight/missionOem");
 const { runMissionScript } = require("../app/lib/flight/missionRuntime.ts") as typeof import("../app/lib/flight/missionRuntime");
 const { missionEphemerisBodyIds } = require("../app/lib/flight/missionScript.ts") as typeof import("../app/lib/flight/missionScript");
+const { createArtemisPlayback } = require("../app/lib/flight/flightPlayback.ts") as typeof import("../app/lib/flight/flightPlayback");
 
-const { values } = parseArgs({ options: { check: { type: "boolean" }, "run-gmat": { type: "boolean" } } });
+const { values } = parseArgs({ options: {
+  check: { type: "boolean" }, "run-gmat": { type: "boolean" }, "write-curves": { type: "string" },
+} });
+if (values["write-curves"]) assert.ok(values["run-gmat"], "--write-curves requires --run-gmat");
 const gmatConsole = resolve(process.env.GMAT_CONSOLE_PATH ?? "D:/SolarSimData/reference/gmat/R2026a/bin/GmatConsole.exe");
 const gmatBin = dirname(gmatConsole);
 const startupPath = join(gmatBin, "gmat_startup_file.txt");
@@ -66,6 +71,11 @@ function checkOem(run: MissionRun) {
 }
 
 type Limits = { epochS: number; positionM: number; velocityMPerSec: number; massKg: number };
+type CurveRow = [number, number, number | null, number | null];
+const curves = new Map<string, {
+  id: string; scriptSha256: string; gmatScriptSha256: string; gmatCsvSha256: string;
+  archiveSha256: string | null; series: { segmentId: string; rows: CurveRow[] }[];
+}>();
 
 function runGmat(script: MissionScript, mission: MissionRun, limits: Limits, ephemerisSpkPath?: string, clock: "native" | "tdb" = "native") {
   const temporaryParent = realpathSync(tmpdir());
@@ -97,12 +107,19 @@ function runGmat(script: MissionScript, mission: MissionRun, limits: Limits, eph
     });
     const max = { epochS: 0, positionM: 0, velocityMPerSec: 0, massKg: 0, burnEventEpochS: 0 };
     const segmentErrors = [];
+    const publishCurve = !!values["write-curves"] && (script.id === "artemis-opf" || script.id === "earth-mars-2028");
+    const series: { segmentId: string; rows: CurveRow[] }[] = [];
+    const archiveBytes = publishCurve && script.id === "artemis-opf" ? readFileSync(join(
+      process.env.SOLAR_SIM_ARTEMIS_DIR ?? "D:/SolarSimData/missions/artemis-i", "artemis-i-replay.json",
+    )) : null;
+    const archive = archiveBytes ? createArtemisPlayback(JSON.parse(archiveBytes.toString("utf8")) as ArtemisReplay) : null;
     let rowIndex = 0;
     let burnEventsChecked = 0;
     const rowTdb = (row: number[]) => (row[1]! - GMAT_J2000_TDB_MOD_JULIAN) * 86_400;
     for (const [segmentIndex, { id, trajectory }] of mission.segments.entries()) {
       const firstRow = rowIndex;
       let startPositionM = 0, endPositionM = 0, segmentMaxPositionM = 0, segmentMaxVelocityMPerSec = 0;
+      const curve: CurveRow[] = [];
       for (const sample of trajectory.samples) {
         const row = rows[rowIndex++];
         assert.equal(row?.[0], segmentIndex + 1, "Unexpected GMAT report segment index");
@@ -116,6 +133,13 @@ function runGmat(script: MissionScript, mission: MissionRun, limits: Limits, eph
         max.positionM = Math.max(max.positionM, positionM);
         max.velocityMPerSec = Math.max(max.velocityMPerSec, velocityMPerSec);
         max.massKg = Math.max(max.massKg, Math.abs(sample.massKg - row![8]!));
+        if (publishCurve) {
+          const timeS = sample.tdb.secondsSinceJ2000;
+          const reference = archive?.stateAt(timeS);
+          const archivePositionM = reference ? Math.hypot(...sample.pos.map((value, axis) => (value - reference.posKm[axis]!) * 1000)) : null;
+          const gmatArchivePositionM = reference ? Math.hypot(...reference.posKm.map((value, axis) => (value - row![2 + axis]!) * 1000)) : null;
+          curve.push([timeS, positionM, archivePositionM, gmatArchivePositionM]);
+        }
       }
       for (const event of trajectory.events) {
         if (event.kind !== "burn-start" && event.kind !== "burn-end") continue;
@@ -127,10 +151,15 @@ function runGmat(script: MissionScript, mission: MissionRun, limits: Limits, eph
         burnEventsChecked++;
       }
       segmentErrors.push({ id, startPositionM, endPositionM, maxPositionM: segmentMaxPositionM, maxVelocityMPerSec: segmentMaxVelocityMPerSec });
+      if (publishCurve) series.push({ segmentId: id, rows: curve });
     }
     assert.equal(rows.length, rowIndex, "Unexpected extra GMAT sampling rows");
     const withinLimits = max.epochS <= limits.epochS && max.burnEventEpochS <= limits.epochS &&
       max.positionM <= limits.positionM && max.velocityMPerSec <= limits.velocityMPerSec && max.massKg <= limits.massKg;
+    if (publishCurve && withinLimits) curves.set(script.id, {
+      id: script.id, scriptSha256: mission.scriptSha256, gmatScriptSha256: sha256(contents),
+      gmatCsvSha256: sha256(csv), archiveSha256: archiveBytes ? sha256(archiveBytes) : null, series,
+    });
     return { status: withinLimits ? "passed" : "out-of-tolerance", clock, rows: rows.length, burnEventsChecked, max, limits, segmentErrors,
       scriptSha256: sha256(contents), csvSha256: sha256(csv) };
   } finally {
@@ -183,6 +212,14 @@ if (values["run-gmat"]) {
     gmatStatus = Object.values(cases).every(result => result.status === "passed") ? "passed" : "failed";
   }
   if (gmatStatus !== "passed") process.exitCode = 1;
+}
+if (values["write-curves"] && gmatStatus === "passed") {
+  assert.equal(curves.size, 2);
+  const data = {
+    frame: "ICRF", timeScale: "TDB", de440Sha256: DE440S_METADATA.sha256, tool: "GMAT R2026a",
+    columns: ["tdbSeconds", "positionVsGmatM", "positionVsArchiveM", "gmatVsArchiveM"], comparisons: [...curves.values()],
+  };
+  writeFileSync(resolve(values["write-curves"]), JSON.stringify(data).replaceAll("],[", "],\n[") + "\n");
 }
 console.log(JSON.stringify({
   oem, gmatScript: { status: "generated", sha256: sha256(gmatScript) },

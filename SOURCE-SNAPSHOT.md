@@ -1,7 +1,7 @@
 # Orbit Atlas F10 engineering mission source snapshot
 
-Source commit: `13a4db64e5652dfda7d7ff69e5b79d3d9e63424f` on the Codex development branch.
-Published parent: `bac89620a951393b1dc11aaa46172d902fc07baa`.
+Source commit: `e7c7ccef243c8ad8642216fac1320e4642aed932` on the Codex development branch.
+Published parent: `46790add5bc066775c32f16a66c7c791ca5eadb0`.
 
 The snapshot preserves the source commit's web application, workers, verification scripts,
 handoff reports and compact fixtures. The deployment stages the required runtime assets

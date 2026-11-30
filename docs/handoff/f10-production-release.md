@@ -53,3 +53,9 @@ node scripts/build-atlas-profile.mjs --profile standalone-full `
 - 本地 release3 的 BUILD_ID 为 `9-YZOVMguq3cUba_Elk6O`。14 条路由 × 1440×900 与 390×844 两种视口共 28/28 返回 200，控制台错误、页面错误、资源 404 和横向溢出均为 0。DE440、GP manifest 和星链快照的响应散列与上表相同。向公开候选的 agent API 发送 POST 得到 `404 local-demo-only`。
 - 开发提交 `77faac91354ca8f8b00050056b4526d384c35e33` 对应源码快照 `bac89620a951393b1dc11aaa46172d902fc07baa`，已推送并从远端读回 `codex/f10-release-source`。快照保存 11,878 项源文件和小型资产。原始数据缓存、大型纹理和生成的内容包文件通过独立目录提供。凭据扫描的唯一 PEM 命中来自远端已有的 Kerr 签名测试夹具，文件对象与前序提交逐字节相同。
 - 通过既有部署工具和已保存的 SSH 主机指纹，实机确认 Caddy 上游为 `wangyufan-atlas-1`，当前运行 `cosmos-deploy/atlas:20261112-r2`、Node v24.22.3 和 Next 16.3.0。候选的 3,057 个公共文件及内容包文件中，3,005 个可按 Git blob 散列复用，52 个需更新，共 24,190,525 字节。
+
+### 工作台接线生产版
+
+2026-11-30 02:20 UTC，`solar.wangyufan.xyz` 切换至 `f10-46790add5bc0`，来源为本地 `13a4db64` 与公开快照 `46790add5bc066775c32f16a66c7c791ca5eadb0`。Linux BUILD_ID 为 `X6gcISglDdgGbEwmpb3vh`。回滚镜像 `20261112-r2` 与切换前的环境文件保存在服务器，compose 只重建 Atlas 容器。
+
+公网 14 条路由的桌面和手机视口 28/28 通过，控制台错误、页面错误、资源 404、横向溢出均为 0。DE440、GP manifest 和 Starlink 响应按长度及 SHA-256 核对，Orion 二进制与七个内容包均可读取。Edge 在同一候选上逐位复算四个预设与四组改参，重算期间未观测到超过 50 ms 的主线程长任务。公网端点、截图和启动收据见本机归档 `D:/SolarSimData/maintenance/f10-release/13a4db64e565`。
