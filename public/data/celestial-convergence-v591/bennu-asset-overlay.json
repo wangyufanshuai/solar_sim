@@ -1,0 +1,380 @@
+{
+  "version": "v591-bennu-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "bennu-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "7c2df60ee610ba33a42e346bd371ab2672139e256b654f777bdc06d95b3aafd8",
+  "noNetworkRequestsPerformedDuringDerivation": true,
+  "noModelBytesCopied": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "inheritedModel": {
+    "candidate": "v589-readonly",
+    "manifestPath": "public/data/celestial-art-v589/manifest.json",
+    "manifestSha256": "55b7d584969502b83444523726fa983cd11695b5d6abe6245e9faa42f2212671",
+    "assetId": "bennu-model",
+    "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a005000/a005069/g_00880mm_alt_ptm_0000n00000_v020.glb",
+    "sourceBytes": 60591548,
+    "sourceSha256": "bd580d0d01ee7e93b25e0262b5c986cacb21ff240a8600158fa570c7d085b95f",
+    "license": {
+      "id": "NASA-public-domain",
+      "url": "https://svs.gsfc.nasa.gov/5069/"
+    },
+    "lodReceiptPath": "docs/release/v589/bennu-lod-receipt-v589.json",
+    "lodReceiptSha256": "1329e20befa500150b8eadbb81577c69d4b2c7c42a3f849ecad1fe9e65375195",
+    "lods": [
+      {
+        "lod": 0,
+        "path": "public/models/candidate-v589/bennu/bennu-lod0.glb",
+        "bytes": 875748,
+        "sha256": "b18127153437a6ea8ed9c29fe0af7341bb464efe08870f12b63778a0763f2083",
+        "triangleCount": 201962,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "source-frame-y-up"
+      },
+      {
+        "lod": 1,
+        "path": "public/models/candidate-v589/bennu/bennu-lod1.glb",
+        "bytes": 230012,
+        "sha256": "b9991bd5bac057a79d8f860b70d9120444261a4f454f859635b2b98c101c1ebb",
+        "triangleCount": 50416,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "source-frame-y-up"
+      },
+      {
+        "lod": 2,
+        "path": "public/models/candidate-v589/bennu/bennu-lod2.glb",
+        "bytes": 48904,
+        "sha256": "5b494905c23d3fd905025679035b22597b7f4442c6bcc7bc7ad4f19cdae2714c",
+        "triangleCount": 10028,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "source-frame-y-up"
+      }
+    ]
+  },
+  "materialPolicy": {
+    "substrate": "bounded-low-albedo-carbonaceous-reference",
+    "microtexture": "poly-haven-cc0-presentation-only-not-bennu-observation",
+    "reflectance": "oren-nayar-plus-bounded-opposition-no-glossy-specular"
+  },
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "bennu-regolith-albedo",
+      "body": "bennu",
+      "role": "cc0-regolith-micro-albedo",
+      "source": {
+        "acquisitionReceiptSha256": "7c2df60ee610ba33a42e346bd371ab2672139e256b654f777bdc06d95b3aafd8",
+        "path": "source-cache/celestial-convergence-v591/bennu/aerial-ground-rock-diffuse-4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_ground_rock/aerial_ground_rock_diff_4k.jpg",
+        "finalUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_ground_rock/aerial_ground_rock_diff_4k.jpg",
+        "host": "dl.polyhaven.org",
+        "license": {
+          "id": "Poly-Haven-CC0",
+          "url": "https://polyhaven.com/a/aerial_ground_rock"
+        },
+        "bytes": 9194295,
+        "sha256": "b345b2512fd23098be99a9ec36df2ebf5b665c500e9ef419da1b5515961bfe51",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "Poly Haven aerial_ground_rock 4K diffuse CC0 microtexture",
+        "observationLimit": "Terrestrial CC0 microtexture used only for bounded triplanar surface variation; it is not Bennu observation data and does not alter the NASA shape model."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "exact 4K source or deterministic Lanczos3 2K/1K/512 derivatives; UASTC-RDO q2 lambda 0.75; single thread; zstd10; mipmapped",
+        "physicalPolicy": "CC0 texture contributes bounded microvariation only; NASA Bennu geometry and calibrated dark carbonaceous substrate remain independent."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-albedo.ktx2",
+          "bytes": 20683842,
+          "sha256": "bd82e260b2ce0d652b2baa8d08572a89368f6409fd35c13655feefeb0a810bcc",
+          "width": 4096,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-albedo.webp",
+          "bytes": 7080428,
+          "sha256": "eaa46d04149d9a00e627d4477ceaa318c1fc4aa2e7cc098a5aedde50ee104a93",
+          "width": 4096,
+          "height": 4096,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-albedo.ktx2",
+          "bytes": 5344308,
+          "sha256": "4e8b705b6b57224a4c4c5d1c142286f03462e9025a540100e587ae98c3800363",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-albedo.webp",
+          "bytes": 2021804,
+          "sha256": "3e31e9d802e91df2ad64d14f9c881a79997af9c34c54bc533eb95ab9159c4ba3",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-albedo.webp",
+          "bytes": 387738,
+          "sha256": "351b3931d2097d453b83dd646a14e9f20784859da89237a98fdad1445a1a70db",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-albedo.webp",
+          "bytes": 75744,
+          "sha256": "e39dc0da5f5785947422183890191d49960f869751e86ec885c95ec8b54162f1",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "bennu-regolith-normal",
+      "body": "bennu",
+      "role": "cc0-regolith-micro-normal",
+      "source": {
+        "acquisitionReceiptSha256": "7c2df60ee610ba33a42e346bd371ab2672139e256b654f777bdc06d95b3aafd8",
+        "path": "source-cache/celestial-convergence-v591/bennu/aerial-ground-rock-normal-gl-4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_ground_rock/aerial_ground_rock_nor_gl_4k.jpg",
+        "finalUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_ground_rock/aerial_ground_rock_nor_gl_4k.jpg",
+        "host": "dl.polyhaven.org",
+        "license": {
+          "id": "Poly-Haven-CC0",
+          "url": "https://polyhaven.com/a/aerial_ground_rock"
+        },
+        "bytes": 9331501,
+        "sha256": "ce9b7df42a7cf68603b279e173e9f9bd57403306974220d94677c6d4f373e776",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "Poly Haven aerial_ground_rock 4K OpenGL normal CC0 microtexture",
+        "observationLimit": "Terrestrial CC0 microtexture used only for bounded triplanar surface variation; it is not Bennu topography or observation data."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "exact 4K source or deterministic Lanczos3 2K/1K/512 derivatives; UASTC-RDO q2 lambda 0.55; single thread; zstd10; mipmapped",
+        "physicalPolicy": "CC0 texture contributes bounded microvariation only; NASA Bennu geometry and calibrated dark carbonaceous substrate remain independent."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-normal.ktx2",
+          "bytes": 18313570,
+          "sha256": "95f582bd6e67cffccb2beb877533095929788e46a794d53ac3bfe16e0677328b",
+          "width": 4096,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-normal.webp",
+          "bytes": 24310922,
+          "sha256": "d5160322dc9030e7c914a82eb570d2c9c3113ffd84ac86d2c8603bb6e65f1573",
+          "width": 4096,
+          "height": 4096,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-normal.ktx2",
+          "bytes": 4945918,
+          "sha256": "7a739a367a4ee5f543b32018b7b3f0ad1fafbece13904d1d3414348fe4e05c71",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-normal.webp",
+          "bytes": 6740914,
+          "sha256": "08e4f40f0f84742d18b0343153eebf6b4071f3f1039c1930e3cfa9232ac5fb5a",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-normal.webp",
+          "bytes": 273696,
+          "sha256": "1bef8acf392af3832abb83872e7e252b5027a58a2e1fc7a39f447e457288f13e",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-90-linear-lite"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-normal.webp",
+          "bytes": 64812,
+          "sha256": "f3592ef2cd2f616f00cd7487e6c394c84d61b29fc699cf1662f963bc852c358b",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-90-linear-lite"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "bennu-regolith-roughness",
+      "body": "bennu",
+      "role": "cc0-regolith-micro-roughness",
+      "source": {
+        "acquisitionReceiptSha256": "7c2df60ee610ba33a42e346bd371ab2672139e256b654f777bdc06d95b3aafd8",
+        "path": "source-cache/celestial-convergence-v591/bennu/aerial-ground-rock-roughness-4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_ground_rock/aerial_ground_rock_rough_4k.jpg",
+        "finalUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_ground_rock/aerial_ground_rock_rough_4k.jpg",
+        "host": "dl.polyhaven.org",
+        "license": {
+          "id": "Poly-Haven-CC0",
+          "url": "https://polyhaven.com/a/aerial_ground_rock"
+        },
+        "bytes": 5776276,
+        "sha256": "dc181549c164c6639fd2e1093144709094614bb6723749175c2e21442a2e1587",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "Poly Haven aerial_ground_rock 4K roughness CC0 microtexture",
+        "observationLimit": "Terrestrial CC0 microtexture used only for bounded triplanar surface variation; it is not Bennu photometry or observation data."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "exact 4K source or deterministic Lanczos3 2K/1K/512 derivatives; UASTC-RDO q2 lambda 0.7; single thread; zstd10; mipmapped",
+        "physicalPolicy": "CC0 texture contributes bounded microvariation only; NASA Bennu geometry and calibrated dark carbonaceous substrate remain independent."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-roughness.ktx2",
+          "bytes": 14750661,
+          "sha256": "f37ce03f50447a534bc3545051911d73a4dbd37d97f0fc85dce059f236d65237",
+          "width": 4096,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.7-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-roughness.webp",
+          "bytes": 8915362,
+          "sha256": "9b1ebaab0af919012c748d2793fd96ab13ba483c24e90257cf0af912d53618bb",
+          "width": 4096,
+          "height": 4096,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-roughness.ktx2",
+          "bytes": 3905202,
+          "sha256": "2471dd744a4c8e237205f9ce0bbcd7a8b482f7a45432ff9e0991e2ce09b7aac6",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.7-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-roughness.webp",
+          "bytes": 2600690,
+          "sha256": "49c4fdec856a8a8d581cf1aeab2b72e6eb7a97199915a7cafcc9678e5c71a70e",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-roughness.webp",
+          "bytes": 284148,
+          "sha256": "32774091124ea9ee604186e3386c3a996150f1d6a10ed1dfa900a7ca5edc05b5",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-90-linear-lite"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-roughness.webp",
+          "bytes": 61832,
+          "sha256": "1b3214fab30b58a23810a0f079cd36b2ebd76cf1c50e85eec5e083ebd00c1ae2",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-90-linear-lite"
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "receiptSha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed"
+}

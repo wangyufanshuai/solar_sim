@@ -1,0 +1,124 @@
+{
+  "published": {
+    "launchUtc": "2020-07-30T11:50:00Z",
+    "entryUtc": "2021-02-18T20:36:50Z",
+    "touchdownUtc": "2021-02-18T20:43:49Z",
+    "plannedSeparationC3Km2PerS2": 14.49,
+    "flightReconstruction": "https://ntrs.nasa.gov/citations/20230006978",
+    "launchBook": "https://www.jpl.nasa.gov/news/press_kits/mars_2020/download/mars_2020_launch_press_kit.pdf"
+  },
+  "model": {
+    "frame": "ICRF",
+    "center": "sun",
+    "ephemeris": "DE440s",
+    "ephemerisSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "target": "Mars system barycenter at the published Mars atmospheric entry epoch",
+    "launchEpochTdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 649381869.1832919
+    },
+    "targetedArrivalEpochTdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 666952679.1852022
+    },
+    "flightDays": 203.36585650359177,
+    "lambertDepartureC3Km2PerSec2": 14.570520449988944,
+    "refinedDepartureC3Km2PerSec2": 15.077474505168045,
+    "lambertMinusPlannedC3Km2PerSec2": 0.08052044998894381,
+    "refinedMinusPlannedC3Km2PerSec2": 0.5874745051680446,
+    "arrivalPositionErrorKm": 0.000014565601171612398,
+    "arrivalVInfKmPerSec": 2.5709496028172825,
+    "departureCorrectionKmPerSec": 0.06680309183818749,
+    "correctionIterations": 3,
+    "integration": {
+      "acceptedSteps": 4885,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.14432434175506695,
+      "minStepS": 1,
+      "maxStepS": 3600
+    },
+    "thirdBodyExclusionRadiiM": {
+      "earth": 924000000,
+      "mars-barycenter": 577000000
+    }
+  },
+  "source": {
+    "file": "mars2020-cruise-horizons.txt",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-168%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27YES%27&EPHEM_TYPE=%27VECTORS%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&TIME_TYPE=%27TDB%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&START_TIME=%272020-07-30+12%3A55%3A00%27&STOP_TIME=%272021-02-18+20%3A30%3A00%27&STEP_SIZE=%271+h%27",
+    "metadataUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=-168&MAKE_EPHEM=NO&OBJ_DATA=YES",
+    "bytes": 959583,
+    "sha256": "50cc12713578cc6804ecc8020e127426beae9517da4d3c9e5cf917f09e783aca",
+    "classification": "JPL Navigation tracking fit",
+    "revisionDate": "2021-02-18"
+  },
+  "comparison": {
+    "referenceRows": 4880,
+    "firstTdbSeconds": 649385699.9999616,
+    "lastTdbSeconds": 666950099.9999903,
+    "positionP50Km": 50720.2399885797,
+    "positionP95Km": 54138.397191442695,
+    "largestPositionDifference": {
+      "tdbSeconds": 649695300.0000192,
+      "km": 58394.52801873561
+    },
+    "largestVelocityDifferenceKmPerSec": 6.420157035174868,
+    "largestVelocityDifferenceTdbS": 649385699.9999616,
+    "lastVectorBeforePublishedArrivalS": 2579.1852118968964,
+    "revisionDayEndTdb": null,
+    "byReferenceRevision": null,
+    "departure": {
+      "firstEpochTdbS": 649385699.9999616,
+      "earthDistanceKm": 9888.612091720614,
+      "earthSpeedKmPerSec": 9.751726446851665,
+      "archiveOsculatingC3Km2PerSec2": 14.478093718718412,
+      "minusPlannedC3Km2PerSec2": -0.011906281281587994
+    },
+    "entryInterfaceComparison": {
+      "type": "spherical-proxy-for-geodetic-entry-interface",
+      "plannedEntryAltitudeKm": 125,
+      "equatorialRadiusKm": 3396.19,
+      "entryShellRadiusKm": 3521.19,
+      "altitudeReference": "https://ntrs.nasa.gov/citations/20240015538",
+      "radiusReference": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+      "publishedEntryTdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 666952679.1852022
+      },
+      "model": {
+        "tdbSeconds": 666951309.5783925,
+        "bracketTdbSeconds": [
+          666949869.1832919,
+          666952679.1852022
+        ],
+        "coarseMinusNominalS": 0
+      },
+      "modelMinusPublishedEntryS": -1369.6068097352982,
+      "archive": null
+    },
+    "inboundApproach": {
+      "radiusKm": 100000,
+      "model": {
+        "tdbSeconds": 666913782.9667945,
+        "bracketTdbSeconds": [
+          666910269.1832919,
+          666913869.1832919
+        ],
+        "coarseMinusNominalS": 0
+      },
+      "archive": {
+        "tdbSeconds": 666919266.6327982,
+        "bracketTdbSeconds": [
+          666917699.9999903,
+          666921300.0000192
+        ],
+        "coarseMinusNominalS": 0.025730371475219727
+      },
+      "modelMinusArchiveS": -5483.666003704071
+    }
+  },
+  "dataset": {
+    "file": "mars2020-transfer-comparison.json",
+    "sha256": "a10d12cc335b18d5d30f917b97491fe3962b146971458dfabbccf5e02f8ead5a",
+    "bytes": 2510294
+  }
+}

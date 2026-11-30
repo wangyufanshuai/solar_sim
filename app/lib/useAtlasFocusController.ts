@@ -76,7 +76,8 @@ export type AtlasFocusControllerOptions = {
 };
 
 export type AtlasFocusControllerResult = {
-  clearFocusLock: () => void;
+  /** Clears focus and returns the camera to the opening shot, or to the top-down chart with "map". Accepts and ignores a DOM event so it can be an onClick. */
+  clearFocusLock: (view?: unknown) => void;
   focusSelected: () => void;
   focusEarthMoon: () => void;
   requestBodyFocus: (bodyIndex: number, mode: "inspect" | "lock", source: AtlasFocusSource) => void;
@@ -220,7 +221,7 @@ export function useAtlasFocusController({
     if (state.selectedBodyIndex === null) closeOrbitAnalysis();
   }, [closeOrbitAnalysis, state.selectedBodyIndex]);
 
-  const clearFocusLock = useCallback(() => {
+  const clearFocusLock = useCallback((view?: unknown) => {
     presentationRouteRef.current?.release();
     atlasRuntimeStore.resetFocus();
     setEarthMoonView(false);
@@ -229,7 +230,7 @@ export function useAtlasFocusController({
     setSelectedStellarSearchDocument(null);
     setSelectedExoplanetSystemId("");
     setCameraBodyFocusRequest(null);
-    dispatchCameraFocusOrigin();
+    dispatchCameraFocusOrigin(view === "map" ? "map" : "opening");
   }, [
     setCameraBodyFocusRequest,
     setEarthMoonView,

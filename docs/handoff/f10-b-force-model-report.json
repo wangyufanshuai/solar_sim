@@ -1,0 +1,107 @@
+{
+  "fields": [
+    {
+      "body": "earth",
+      "name": "EGM2008",
+      "gm": 398600441500000,
+      "radiusM": 6378136.3,
+      "coefficientSha256": "63367934b3584dbd60368fccf764b305d3bec98be052410bc291ef4ae08a3507",
+      "source": "https://icgem.gfz.de/getmodel/gfc/c50128797a9cb62e936337c890e4425f03f0461d7329b09a8cc8561504465340/EGM2008.gfc"
+    },
+    {
+      "body": "moon",
+      "name": "GL0660B",
+      "gm": 4902800305555.4,
+      "radiusM": 1738000,
+      "coefficientSha256": "5daa043b15f76f9a87d67a09d427c2fc4db462e88aa19256b03404d7549570c3",
+      "source": "https://pds-geosciences.wustl.edu/grail/grail-l-lgrs-5-rdr-v1/grail_1001/shadr/jggrx_0660b_sha.tab"
+    },
+    {
+      "body": "mars",
+      "name": "JGMRO120D",
+      "gm": 42828375815756.1,
+      "radiusM": 3396000,
+      "coefficientSha256": "46415ab1321b060651b27c9d8f797010ac61ef30d23cd237c261437d79d1a4a7",
+      "source": "https://pds-geosciences.wustl.edu/mro/mro-m-rss-5-sdp-v1/mrors_1xxx/data/shadr/jgmro_120d_sha.tab"
+    }
+  ],
+  "orientationAssetSha256": "475809036aa1c204ac049b25da43a581a23ed78bc880c75b1966bbdf69f34fe4",
+  "artemisHorizons": [
+    {
+      "hours": 6,
+      "pointMassM": 5.102327243875413,
+      "harmonicsM": 4.8057857856273
+    },
+    {
+      "hours": 12,
+      "pointMassM": 20.14586327065785,
+      "harmonicsM": 19.02415182449182
+    },
+    {
+      "hours": 24,
+      "pointMassM": 80.0068825092568,
+      "harmonicsM": 75.8960147659677
+    }
+  ],
+  "apolloModelShiftM": 602458801.6647192,
+  "marsOneOrbitPositionShiftM": 304990.4708002877,
+  "eclipseEvents": [
+    {
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722402010.1130946
+      },
+      "kind": "eclipse-out",
+      "bodyId": "earth"
+    },
+    {
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722405368.3859625
+      },
+      "kind": "eclipse-in",
+      "bodyId": "earth"
+    }
+  ],
+  "reference": {
+    "implementation": "CSPICE and SciPy 1.17.1, spherical partial derivatives",
+    "kernelSha256": {
+      "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "SPICEEarthPredictedKernel.bpc": "f5ed4d1f460dbcf40bf24f657ab9021718048e18fb723093bfd229066b4e3a49",
+      "SPICEEarthCurrentKernel.bpc": "6d899c83542e32dfd77f3b3b79383db88860adca59adf60f4823780760589a52",
+      "earth_latest_high_prec.bpc": "94b3cedf59698eedf429ed50e25a2c9cec3e916cbc1bc5ce405671ce11b3a527",
+      "SPICELunaCurrentKernel.bpc": "656f90616403d75a75f0cd6c8830fc5b44f8cb4facb5ccb8915e752b397520cf",
+      "SPICELunaFrameKernel.tf": "5e085087f440c933abed1001a271e35c7cceb442496e4c556da54692f7d771ab"
+    },
+    "cases": [
+      {
+        "id": "artemis-coast",
+        "samples": 721,
+        "maxPositionM": 0.000004244215896316205,
+        "maxSpeedMPerSec": 1.5481876733274648e-11,
+        "initialAccelerationMPerSec2": 1.7726211488410707e-16
+      },
+      {
+        "id": "opf-moon-local",
+        "samples": 61,
+        "maxPositionM": 8.773730919424805e-9,
+        "maxSpeedMPerSec": 4.82903709457408e-12,
+        "initialAccelerationMPerSec2": 1.688305753616065e-15
+      },
+      {
+        "id": "earth-environment-synthetic",
+        "samples": 51,
+        "maxPositionM": 0.000059208306467966876,
+        "maxSpeedMPerSec": 4.608375423910407e-8,
+        "initialAccelerationMPerSec2": 5.001124220347099e-15
+      },
+      {
+        "id": "earth-mars-captured",
+        "samples": 201,
+        "maxPositionM": 0.0001260257798198198,
+        "maxSpeedMPerSec": 9.261493661113387e-8,
+        "initialAccelerationMPerSec2": 1.7342238036525468e-15
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "published": {
+    "launchUtc": "2020-07-23T04:41:00Z",
+    "captureUtc": "2021-02-10T11:52:00Z",
+    "eventPrecisionS": 60,
+    "launchReport": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809893/content.html",
+    "captureReport": "https://www.cas.cn/kj/202102/t20210218_4778075.shtml"
+  },
+  "model": {
+    "frame": "ICRF",
+    "center": "sun",
+    "ephemeris": "DE440s",
+    "ephemerisSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "target": "Mars system barycenter at the published Mars capture burn epoch",
+    "launchEpochTdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 648751329.183485
+    },
+    "targetedArrivalEpochTdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 666229989.1850181
+    },
+    "flightDays": 202.29930557329897,
+    "lambertDepartureC3Km2PerSec2": 13.413332462084341,
+    "refinedDepartureC3Km2PerSec2": 13.944685523118569,
+    "lambertMinusPlannedC3Km2PerSec2": null,
+    "refinedMinusPlannedC3Km2PerSec2": null,
+    "arrivalPositionErrorKm": 0.00002339714385067771,
+    "arrivalVInfKmPerSec": 2.6741694451366174,
+    "departureCorrectionKmPerSec": 0.07293360866638059,
+    "correctionIterations": 3,
+    "integration": {
+      "acceptedSteps": 4860,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.3202561840068239,
+      "minStepS": 1,
+      "maxStepS": 3600
+    },
+    "thirdBodyExclusionRadiiM": {
+      "earth": 924000000,
+      "mars-barycenter": 577000000
+    }
+  },
+  "source": {
+    "file": "tianwen-1-cruise-horizons.txt",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-9901491%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27YES%27&EPHEM_TYPE=%27VECTORS%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&TIME_TYPE=%27TDB%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&START_TIME=%272020-07-24+00%3A00%3A00%27&STOP_TIME=%272021-02-09+00%3A00%3A00%27&STEP_SIZE=%271+h%27",
+    "metadataUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=-9901491&MAKE_EPHEM=NO&OBJ_DATA=YES",
+    "bytes": 944213,
+    "sha256": "6da8624ada8612a8d96cf25fba2ac9141b32d15bc1d516bae608e62bd5a1712e",
+    "classification": "volunteer-ground-tracking-fit-and-extrapolation",
+    "revisionDate": "2020-11-05"
+  },
+  "comparison": {
+    "referenceRows": 4801,
+    "firstTdbSeconds": 648820800,
+    "lastTdbSeconds": 666100800,
+    "positionP50Km": 1883665.7259546379,
+    "positionP95Km": 2976238.2549345456,
+    "largestPositionDifference": {
+      "tdbSeconds": 655527600,
+      "km": 3032606.9141380936
+    },
+    "largestVelocityDifferenceKmPerSec": 0.5862652441787994,
+    "largestVelocityDifferenceTdbS": 648820800,
+    "lastVectorBeforePublishedArrivalS": 129189.18501806259,
+    "revisionDayEndTdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 657892800
+    },
+    "byReferenceRevision": {
+      "throughRevisionDay": {
+        "rows": 2520,
+        "positionP50Km": 2341223.9800493107,
+        "positionP95Km": 3005647.116676119,
+        "largestPositionDifference": {
+          "tdbSeconds": 655527600,
+          "km": 3032606.9141380936
+        },
+        "largestVelocityDifferenceKmPerSec": 0.5862652441787994,
+        "largestVelocityDifferenceTdbS": 648820800
+      },
+      "afterRevisionDay": {
+        "rows": 2281,
+        "positionP50Km": 1532211.3534044214,
+        "positionP95Km": 2609026.203617379,
+        "largestPositionDifference": {
+          "tdbSeconds": 657892800,
+          "km": 2698462.0286497986
+        },
+        "largestVelocityDifferenceKmPerSec": 0.37458668528945094,
+        "largestVelocityDifferenceTdbS": 665863200
+      }
+    },
+    "departure": {
+      "firstEpochTdbS": 648820800,
+      "earthDistanceKm": 295859.8110523322,
+      "earthSpeedKmPerSec": 3.8259463624732417,
+      "archiveOsculatingC3Km2PerSec2": 11.943343226408535,
+      "minusPlannedC3Km2PerSec2": null
+    },
+    "entryInterfaceComparison": null,
+    "inboundApproach": {
+      "radiusKm": 100000,
+      "model": {
+        "tdbSeconds": 666192594.3384666,
+        "bracketTdbSeconds": [
+          666189729.183485,
+          666193329.183485
+        ],
+        "coarseMinusNominalS": 0
+      },
+      "archive": null,
+      "modelMinusArchiveS": null
+    }
+  },
+  "dataset": {
+    "file": "tianwen-1-transfer-comparison.json",
+    "sha256": "86f609f3dba7d6320c8856c14b4aab065dca5676c51ba553ba7f076c6be23e29",
+    "bytes": 2444817
+  }
+}

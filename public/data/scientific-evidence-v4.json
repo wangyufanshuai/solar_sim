@@ -1,0 +1,48 @@
+{
+  "version": "v145-scientific-evidence-bundle-v4",
+  "generatedAt": "2026-07-13T04:44:14.641Z",
+  "ephemeris": {
+    "tenYearPositionRmsKm": 20.64520763976463,
+    "tenYearVelocityRmsMS": 0.05001448075551245,
+    "convergencePositionRmsKm": 0.2961819722586993,
+    "reversalPositionRmsM": 3.1613280873121954,
+    "reversalVelocityRmsMS": 0.000007703104375229158,
+    "gate": {
+      "passed": true,
+      "measured": "20.64520763976463 km / 0.05001448075551245 m/s",
+      "threshold": "<10000 km / <1 m/s; convergence <1 km; reversal <10 m / <1e-4 m/s",
+      "artifact": "dist/science/relativity-promotion-v3-report.json",
+      "sha256": "6df8bfbcc763c630a90cd06bdaa3d29f8863d5ccb6c1b085b0b050c3f9027d97"
+    }
+  },
+  "kerr": {
+    "passed": true,
+    "measured": "Hamiltonian 1.1368683772161603e-12; Carter 1.7763568394002505e-15",
+    "threshold": "Hamiltonian <1e-8; Carter <1e-10; turning continuation",
+    "artifact": "dist/science/kerr-v4-report.json",
+    "sha256": "e5b7dd8be776c360ac0d21642e106e4f1318607818a2e9144d923e7b33bb5955",
+    "maxHamiltonianDrift": 1.1368683772161603e-12,
+    "maxCarterDrift": 1.7763568394002505e-15,
+    "turningPointContinuationPassed": true
+  },
+  "performance": {
+    "passed": false,
+    "measured": "pending or failed",
+    "threshold": "overview >=55 FPS; science scenes >=45 FPS",
+    "artifact": "",
+    "sha256": ""
+  },
+  "regression": {
+    "passed": true,
+    "measured": "serial full regression passed",
+    "threshold": "tsc, focused, full tests, build and browser QA",
+    "artifact": "dist/science/regression-v4-report.json",
+    "sha256": "208989f485511215c4f61ad9d1757ad58edf3722add4be3177f4a3e51d8e459f"
+  },
+  "decision": "blocked-shadow-retained",
+  "defaultKernel": "legacy-eih-1pn",
+  "blockers": [
+    "hardware-performance-v4"
+  ],
+  "boundary": "single-generated-source-fail-closed-legacy-retained"
+}

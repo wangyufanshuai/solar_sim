@@ -14,14 +14,13 @@ import {
   type StellarHeroIdV592,
 } from "./stellarHeroesV592";
 import { getStellarProvenanceHeroV1 } from "./stellarProvenanceCandidate";
+import { sceneSkyDirection } from "./skyFrame";
 
 const GAIA_PREFIX = "gaia-dr3:";
 const STELLAR_HERO_PREFIX = "stellar-hero:";
 
 function stellarHeroDirection(hero: { raDeg: number; decDeg: number }): [number, number, number] {
-  const ra = (hero.raDeg * Math.PI) / 180;
-  const dec = (hero.decDeg * Math.PI) / 180;
-  return [Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra)];
+  return sceneSkyDirection(hero.raDeg, hero.decDeg);
 }
 
 export function selectedSkyTargetDescriptor(

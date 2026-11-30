@@ -2,7 +2,6 @@ import {
   hdTextureManifestEntryForBodyId,
   v49TextureManifestEntryForBodyId,
 } from "../data/planetTextureManifest";
-import { ORBIT_ATLAS_SKY, ORBIT_ATLAS_V9_SKY } from "./orbitAtlasPresentation";
 import type { AtlasCloseupVisualFidelitySummary } from "./simulationDiagnosticsTypes";
 
 export const ATLAS_CLOSEUP_VISUAL_FIDELITY_VERSION =
@@ -76,7 +75,8 @@ export const V76_CLOSEUP_REQUIRED_TEXTURES = {
   earth: ["hd.albedo", "hd.clouds", "hd.night", "v49.cloudAlpha", "v49.nightMask", "v49.roughness"],
   saturn: ["hd.albedo", "v49.albedo", "v49.bandMask", "v49.ringColorMap", "v49.ringAlphaMap", "v49.roughness"],
   sun: ["hd.albedo", "v49.albedo", "v49.roughness"],
-  jupiter: ["hd.albedo", "v49.albedo", "v49.bandMask", "v49.roughness"],
+  // 美 5: Jupiter has no HD/v49 entries; its one albedo is the Cassini map at the base path.
+  jupiter: [],
 } as const;
 
 export function createAtlasCloseupVisualFidelitySummary(): AtlasCloseupVisualFidelitySummary {
@@ -95,7 +95,7 @@ export function createAtlasCloseupVisualFidelitySummary(): AtlasCloseupVisualFid
     saturnProfileId: V76_CLOSEUP_VISUAL_PROFILE_IDS.saturn,
     sunProfileId: V76_CLOSEUP_VISUAL_PROFILE_IDS.sun,
     jupiterProfileId: V76_CLOSEUP_VISUAL_PROFILE_IDS.jupiter,
-    protectedSkyManifest: ORBIT_ATLAS_SKY === ORBIT_ATLAS_V9_SKY ? "orbit-atlas-v9" : "orbit-atlas-v9",
+    protectedSkyManifest: "orbit-atlas-v9",
     skyAssetMutation: "not-applied",
     physicsMutation: "not-applied",
     kerrKernelMutation: "not-applied",

@@ -1,0 +1,183 @@
+{
+  "schema": "f7-sls-finite-thrust-report-v1",
+  "interpretation": "finite-thrust demonstrator with endpoint-calibrated guidance",
+  "sourceReferences": [
+    "https://www.nasa.gov/artemis-i-press-kit/",
+    "https://www.nasa.gov/wp-content/uploads/2023/05/artemis-i-reference-guide-inter.pdf",
+    "https://ntrs.nasa.gov/citations/20230017105",
+    "https://ntrs.nasa.gov/citations/20230010480"
+  ],
+  "eventEpochsTdb": [
+    {
+      "id": "liftoff",
+      "label": "SLS liftoff",
+      "tdbSecondsSinceJ2000": 721853333.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "booster-cutoff",
+      "label": "SRB cutoff",
+      "tdbSecondsSinceJ2000": 721853459.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "booster-separation",
+      "label": "SRB separation",
+      "tdbSecondsSinceJ2000": 721853465.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "fairing-separation",
+      "label": "service module fairing jettison",
+      "tdbSecondsSinceJ2000": 721853524.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "abort-tower-separation",
+      "label": "launch abort tower jettison",
+      "tdbSecondsSinceJ2000": 721853529.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "core-cutoff",
+      "label": "core-stage cutoff",
+      "tdbSecondsSinceJ2000": 721853816.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "orbit-insertion",
+      "label": "initial Earth-orbit insertion",
+      "tdbSecondsSinceJ2000": 721853816.1827288,
+      "source": "modeled osculating orbit at main engine cutoff"
+    },
+    {
+      "id": "core-separation",
+      "label": "core-stage separation",
+      "tdbSecondsSinceJ2000": 721853828.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "icps-ignition",
+      "label": "ICPS ignition (perigee raise)",
+      "tdbSecondsSinceJ2000": 721856509.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "icps-cutoff",
+      "label": "ICPS cutoff (perigee raise)",
+      "tdbSecondsSinceJ2000": 721856531.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "tli-ignition",
+      "label": "ICPS ignition (TLI)",
+      "tdbSecondsSinceJ2000": 721858700.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "tli-cutoff",
+      "label": "ICPS cutoff (TLI)",
+      "tdbSecondsSinceJ2000": 721859780.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    },
+    {
+      "id": "modeled-payload-separation",
+      "label": "Orion/ICPS separation",
+      "tdbSecondsSinceJ2000": 721860389.1827288,
+      "source": "NASA Artemis I press kit and SLS Post-Flight Data Analysis (NASA NTRS 20230017105)"
+    }
+  ],
+  "stagingMassDropsKg": [
+    {
+      "timeS": 132,
+      "massDropKg": 198600,
+      "label": "SRB separation"
+    },
+    {
+      "timeS": 191,
+      "massDropKg": 3000,
+      "label": "service module fairing jettison"
+    },
+    {
+      "timeS": 196,
+      "massDropKg": 6000,
+      "label": "launch abort tower jettison"
+    },
+    {
+      "timeS": 495,
+      "massDropKg": 105000,
+      "label": "core-stage separation"
+    },
+    {
+      "timeS": 7056,
+      "massDropKg": 4500,
+      "label": "Orion/ICPS separation"
+    }
+  ],
+  "sampleCount": 914,
+  "integration": {
+    "nominalMaxStepS": 2,
+    "refinedMaxStepS": 1,
+    "maxDifference": {
+      "positionKm": 0.0003851843895956084,
+      "velocityKmPerSec": 3.908749408168209e-7,
+      "massKg": 0.0006308117881417274
+    }
+  },
+  "insertion": {
+    "sampleIndex": 245,
+    "altitudeKm": 473.14724370271506,
+    "speedKmPerSec": 7.795859970670667,
+    "apogeeAltitudeKm": 1561.9840053775251,
+    "perigeeAltitudeKm": 24.416540947458998,
+    "state": {
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 721853816.1827288
+      },
+      "pos": [
+        163.49551457015608,
+        6044.67626264715,
+        3221.0640919600787
+      ],
+      "vel": [
+        -7.689284138505249,
+        1.2430051660403272,
+        -0.3244692232460658
+      ],
+      "massKg": 160000.00013629283,
+      "thrustN": [
+        0,
+        0,
+        0
+      ],
+      "attitude": [
+        0,
+        0.25170806453680306,
+        0.9642653359329107,
+        0.08267655148424563
+      ]
+    },
+    "publishedComparators": {
+      "speedKmPerSec": 7.79674,
+      "apogeeAltitudeKm": 1564.4433024000002,
+      "perigeeAltitudeKm": 25.749504
+    },
+    "signedErrors": {
+      "speedKmPerSec": -0.0008800293293331762,
+      "apogeeAltitudeKm": -2.4592970224750843,
+      "perigeeAltitudeKm": -1.332963052541004
+    },
+    "comparisonBasis": "Guidance is calibrated to the scale of the published insertion. This is an endpoint comparison."
+  },
+  "finalState": {
+    "tdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 721860389.1827288
+    },
+    "altitudeKm": 4625.10226235394,
+    "speedKmPerSec": 8.551194126826127,
+    "massKg": 23031.111394696596,
+    "minSampledAltitudeKm": 0.0010000000002037268
+  }
+}

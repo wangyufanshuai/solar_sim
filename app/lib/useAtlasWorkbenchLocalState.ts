@@ -62,7 +62,6 @@ export function useAtlasWorkbenchLocalState() {
     ...DEFAULT_SIMULATION_VIEW_SETTINGS,
     showOrbitTrails: false,
     showOsculatingOrbits: false,
-    showRelativisticOptics: false,
   }));
   const lagrangeSpawnNonceRef = useRef(0);
   const missionCapsuleImportInputRef = useRef<HTMLInputElement>(null);

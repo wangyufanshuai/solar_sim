@@ -1,0 +1,330 @@
+{
+  "version": "v591-nasa-small-body-asset-overlay-v1",
+  "generatedAt": "2026-08-13T00:00:00Z",
+  "status": "kleopatra-assets-derived-awaiting-runtime-admission",
+  "body": "kleopatra",
+  "acquisitionReceiptPath": "docs/release/v591/acquisition-assets-nasa-git-blobs/kleopatra-nasa-shape-source.json",
+  "acquisitionReceiptSha256": "bfd0f5ade3c3a555ea02878375fe2683255ded18307402cefe3e5b9a16ec0223",
+  "modelLodReceiptPath": "docs/release/v591/kleopatra-model-lod-receipt-v591.json",
+  "modelLodReceiptSha256": "5689f7c26a5326dfba9e527626bce13037fc3e574a9b84cb3802b789c39df3f6",
+  "noNetworkRequestsPerformedDuringDerivation": true,
+  "noTextureBytesCopied": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "model": {
+    "candidate": "v591-owned",
+    "sourcePath": "source-cache/celestial-convergence-v591/small-bodies/kleopatra/kleopatra-nasa.stl",
+    "sourceBytes": 204684,
+    "sourceSha256": "add3cb00a0ee66898204aea39f95c7fb56fbf68a5ac817318a30fae3a07f78b3",
+    "sourceUrl": "https://api.github.com/repos/nasa/NASA-3D-Resources/git/blobs/fb3429e7d0810650a877a1a8cbb644942ead9643",
+    "sourceFinalUrl": "https://api.github.com/repos/nasa/NASA-3D-Resources/git/blobs/fb3429e7d0810650a877a1a8cbb644942ead9643",
+    "sourceRepositoryPath": "3D Printing/Asteroid 216 Kleopatra/Asteroid 216 Kleopatra.stl",
+    "sourceGitBlobSha1": "fb3429e7d0810650a877a1a8cbb644942ead9643",
+    "license": {
+      "id": "NASA-public-domain",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    "observationIdentity": "NASA 3D Resources Asteroid 216 Kleopatra/Asteroid 216 Kleopatra.stl",
+    "observationLimit": "low-resolution radar-derived shape presentation source; source-detail ceiling disclosed; no measured photometry claim",
+    "sourceDetailCeiling": "nasa-low-resolution-radar-shape-4092-triangles",
+    "printableSplitReconstruction": null,
+    "units": "normalized-diameter-2",
+    "pivot": "bounds-midpoint",
+    "rotationAxis": "positive-y",
+    "normals": true,
+    "watertight": true,
+    "lods": [
+      {
+        "lod": 0,
+        "path": "public/models/candidate-v591/kleopatra/kleopatra-lod0.glb",
+        "bytes": 20612,
+        "sha256": "3c7f1f42eecd325c1e81d4cb40e52ab88ae74a9318abcc3557cbf229f33898ca",
+        "triangleCount": 4092,
+        "vertexCount": 2048,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "positive-y"
+      },
+      {
+        "lod": 1,
+        "path": "public/models/candidate-v591/kleopatra/kleopatra-lod1.glb",
+        "bytes": 11876,
+        "sha256": "e38ef2f46fbdd4ad06a2942dca3915d137be58d2687e1bc8a28a9801326cdb88",
+        "triangleCount": 2046,
+        "vertexCount": 1025,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "positive-y"
+      },
+      {
+        "lod": 2,
+        "path": "public/models/candidate-v591/kleopatra/kleopatra-lod2.glb",
+        "bytes": 7264,
+        "sha256": "ae8fbc0738de65d5b949893445b25c8069f00d85c0b92761fb4ffb53571c36d4",
+        "triangleCount": 1022,
+        "vertexCount": 513,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "positive-y"
+      }
+    ]
+  },
+  "microtextureReuse": {
+    "candidate": "v591-readonly-exact-byte-reuse",
+    "sourceOverlayPath": "public/data/celestial-convergence-v591/bennu-asset-overlay.json",
+    "sourceOverlaySha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed",
+    "noTextureBytesCopied": true,
+    "assets": [
+      {
+        "id": "kleopatra-regolith-albedo",
+        "inheritedAssetId": "bennu-regolith-albedo",
+        "body": "kleopatra",
+        "role": "cc0-regolith-micro-albedo",
+        "sourcePath": "source-cache/celestial-convergence-v591/bennu/aerial-ground-rock-diffuse-4k.jpg",
+        "sourceSha256": "b345b2512fd23098be99a9ec36df2ebf5b665c500e9ef419da1b5515961bfe51",
+        "license": {
+          "id": "Poly-Haven-CC0",
+          "url": "https://polyhaven.com/a/aerial_ground_rock"
+        },
+        "observationLimit": "Exact-byte CC0 microtexture reuse for bounded presentation variation only; it is not kleopatra observation data.",
+        "variants": {
+          "desktopKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-albedo.ktx2",
+            "bytes": 20683842,
+            "sha256": "bd82e260b2ce0d652b2baa8d08572a89368f6409fd35c13655feefeb0a810bcc",
+            "width": 4096,
+            "height": 4096,
+            "format": "ktx2",
+            "colorSpace": "srgb",
+            "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+          },
+          "desktopFallback": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-albedo.webp",
+            "bytes": 7080428,
+            "sha256": "eaa46d04149d9a00e627d4477ceaa318c1fc4aa2e7cc098a5aedde50ee104a93",
+            "width": 4096,
+            "height": 4096,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-94"
+          },
+          "mobileKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-albedo.ktx2",
+            "bytes": 5344308,
+            "sha256": "4e8b705b6b57224a4c4c5d1c142286f03462e9025a540100e587ae98c3800363",
+            "width": 2048,
+            "height": 2048,
+            "format": "ktx2",
+            "colorSpace": "srgb",
+            "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+          },
+          "mobileFallback": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-albedo.webp",
+            "bytes": 2021804,
+            "sha256": "3e31e9d802e91df2ad64d14f9c881a79997af9c34c54bc533eb95ab9159c4ba3",
+            "width": 2048,
+            "height": 2048,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-92"
+          },
+          "liteDesktop": {
+            "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-albedo.webp",
+            "bytes": 387738,
+            "sha256": "351b3931d2097d453b83dd646a14e9f20784859da89237a98fdad1445a1a70db",
+            "width": 1024,
+            "height": 1024,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-88"
+          },
+          "liteMobile": {
+            "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-albedo.webp",
+            "bytes": 75744,
+            "sha256": "e39dc0da5f5785947422183890191d49960f869751e86ec885c95ec8b54162f1",
+            "width": 512,
+            "height": 512,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-86"
+          }
+        },
+        "exactByteReuse": true,
+        "presentationOnly": true
+      },
+      {
+        "id": "kleopatra-regolith-normal",
+        "inheritedAssetId": "bennu-regolith-normal",
+        "body": "kleopatra",
+        "role": "cc0-regolith-micro-normal",
+        "sourcePath": "source-cache/celestial-convergence-v591/bennu/aerial-ground-rock-normal-gl-4k.jpg",
+        "sourceSha256": "ce9b7df42a7cf68603b279e173e9f9bd57403306974220d94677c6d4f373e776",
+        "license": {
+          "id": "Poly-Haven-CC0",
+          "url": "https://polyhaven.com/a/aerial_ground_rock"
+        },
+        "observationLimit": "Exact-byte CC0 microtexture reuse for bounded presentation variation only; it is not kleopatra observation data.",
+        "variants": {
+          "desktopKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-normal.ktx2",
+            "bytes": 18313570,
+            "sha256": "95f582bd6e67cffccb2beb877533095929788e46a794d53ac3bfe16e0677328b",
+            "width": 4096,
+            "height": 4096,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+          },
+          "desktopFallback": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-normal.webp",
+            "bytes": 24310922,
+            "sha256": "d5160322dc9030e7c914a82eb570d2c9c3113ffd84ac86d2c8603bb6e65f1573",
+            "width": 4096,
+            "height": 4096,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "mobileKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-normal.ktx2",
+            "bytes": 4945918,
+            "sha256": "7a739a367a4ee5f543b32018b7b3f0ad1fafbece13904d1d3414348fe4e05c71",
+            "width": 2048,
+            "height": 2048,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+          },
+          "mobileFallback": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-normal.webp",
+            "bytes": 6740914,
+            "sha256": "08e4f40f0f84742d18b0343153eebf6b4071f3f1039c1930e3cfa9232ac5fb5a",
+            "width": 2048,
+            "height": 2048,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "liteDesktop": {
+            "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-normal.webp",
+            "bytes": 273696,
+            "sha256": "1bef8acf392af3832abb83872e7e252b5027a58a2e1fc7a39f447e457288f13e",
+            "width": 1024,
+            "height": 1024,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          },
+          "liteMobile": {
+            "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-normal.webp",
+            "bytes": 64812,
+            "sha256": "f3592ef2cd2f616f00cd7487e6c394c84d61b29fc699cf1662f963bc852c358b",
+            "width": 512,
+            "height": 512,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          }
+        },
+        "exactByteReuse": true,
+        "presentationOnly": true
+      },
+      {
+        "id": "kleopatra-regolith-roughness",
+        "inheritedAssetId": "bennu-regolith-roughness",
+        "body": "kleopatra",
+        "role": "cc0-regolith-micro-roughness",
+        "sourcePath": "source-cache/celestial-convergence-v591/bennu/aerial-ground-rock-roughness-4k.jpg",
+        "sourceSha256": "dc181549c164c6639fd2e1093144709094614bb6723749175c2e21442a2e1587",
+        "license": {
+          "id": "Poly-Haven-CC0",
+          "url": "https://polyhaven.com/a/aerial_ground_rock"
+        },
+        "observationLimit": "Exact-byte CC0 microtexture reuse for bounded presentation variation only; it is not kleopatra observation data.",
+        "variants": {
+          "desktopKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-roughness.ktx2",
+            "bytes": 14750661,
+            "sha256": "f37ce03f50447a534bc3545051911d73a4dbd37d97f0fc85dce059f236d65237",
+            "width": 4096,
+            "height": 4096,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.7-single-thread-zstd10-mipmapped"
+          },
+          "desktopFallback": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-roughness.webp",
+            "bytes": 8915362,
+            "sha256": "9b1ebaab0af919012c748d2793fd96ab13ba483c24e90257cf0af912d53618bb",
+            "width": 4096,
+            "height": 4096,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "mobileKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-roughness.ktx2",
+            "bytes": 3905202,
+            "sha256": "2471dd744a4c8e237205f9ce0bbcd7a8b482f7a45432ff9e0991e2ce09b7aac6",
+            "width": 2048,
+            "height": 2048,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.7-single-thread-zstd10-mipmapped"
+          },
+          "mobileFallback": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-roughness.webp",
+            "bytes": 2600690,
+            "sha256": "49c4fdec856a8a8d581cf1aeab2b72e6eb7a97199915a7cafcc9678e5c71a70e",
+            "width": 2048,
+            "height": 2048,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "liteDesktop": {
+            "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-roughness.webp",
+            "bytes": 284148,
+            "sha256": "32774091124ea9ee604186e3386c3a996150f1d6a10ed1dfa900a7ca5edc05b5",
+            "width": 1024,
+            "height": 1024,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          },
+          "liteMobile": {
+            "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-roughness.webp",
+            "bytes": 61832,
+            "sha256": "1b3214fab30b58a23810a0f079cd36b2ebd76cf1c50e85eec5e083ebd00c1ae2",
+            "width": 512,
+            "height": 512,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          }
+        },
+        "exactByteReuse": true,
+        "presentationOnly": true
+      }
+    ]
+  },
+  "materialPolicy": {
+    "substrate": "bounded-metal-rich-m-type-reference",
+    "microtexture": "poly-haven-cc0-presentation-only-not-kleopatra-observation",
+    "reflectance": "oren-nayar-plus-bounded-metallic-edge-response-no-glossy-specular"
+  },
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredPhotometryClaim": false,
+    "measuredAuthorityGranted": false
+  },
+  "receiptSha256": "860392c7900a193f695bb96f84eace277eb2694da58c88188c955da12cca7b65"
+}

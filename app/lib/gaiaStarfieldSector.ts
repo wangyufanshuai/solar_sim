@@ -1,6 +1,6 @@
 import {
   gaiaOverlaySelectionScore,
-  gaiaStarToGalacticPc,
+  gaiaStarToScenePc,
   type GaiaStarRecord,
 } from "../data/gaiaStarCatalog";
 
@@ -25,7 +25,7 @@ function sectorForStar(star: GaiaStarRecord): number {
 }
 
 function starDirection(star: GaiaStarRecord): [number, number, number] {
-  const [x, y, z] = gaiaStarToGalacticPc(star);
+  const [x, y, z] = gaiaStarToScenePc(star);
   const length = Math.hypot(x, y, z) || 1;
   return [x / length, y / length, z / length];
 }

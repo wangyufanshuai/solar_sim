@@ -1,0 +1,10 @@
+import { writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url);
+const { evaluateGravityAssist }=require("../app/lib/flight/gravityAssist.ts") as typeof import("../app/lib/flight/gravityAssist");
+const earth=evaluateGravityAssist({bodyId:"earth",bodyRadiusKm:6378.137,bodyMuKm3PerSec2:398600.4418,bodyVelocityKmPerSec:[29.8,0,0],incomingVInfKmPerSec:[5,0,0],periapsisRadiusKm:6678.137,flybyAxis:[0,0,1]});
+const jupiter=evaluateGravityAssist({bodyId:"jupiter",bodyRadiusKm:71492,bodyMuKm3PerSec2:126712764.8,bodyVelocityKmPerSec:[0,13,0],incomingVInfKmPerSec:[8,0,0],periapsisRadiusKm:150000,flybyAxis:[0,0,1]});
+const report={generatedAt:new Date().toISOString(),source:"patched-conic unpowered hyperbolic flyby",cases:[earth,jupiter],invariants:{earthRelativeSpeedError:Math.abs(earth.outgoingVInfKmPerSec-earth.incomingVInfKmPerSec),jupiterRelativeSpeedError:Math.abs(jupiter.outgoingVInfKmPerSec-jupiter.incomingVInfKmPerSec)},passed:Math.abs(earth.outgoingVInfKmPerSec-earth.incomingVInfKmPerSec)<1e-12&&Math.abs(jupiter.outgoingVInfKmPerSec-jupiter.incomingVInfKmPerSec)<1e-12};
+writeFileSync("docs/handoff/f5-gravity-assist-validation.json",JSON.stringify(report,null,2)+"\n");
+console.log(JSON.stringify(report));
+if(!report.passed)process.exitCode=1;

@@ -1,0 +1,58 @@
+{
+  "fixture": "app/lib/flight/fixtures/apollo-free-return.json",
+  "fixtureSha256": "28cc7b5a9dd2bfa60b0260a355a5585c512ba026f81fb8891c17443c019fca6e",
+  "sampleCount": 1603,
+  "scope": {
+    "source": "designed planar Earth–Moon CR3BP, single impulsive TLI",
+    "reference": "F3 geocentric inertial gravity with direct and indirect lunar acceleration",
+    "orientation": "DE440s at J2000 TDB, followed by the CR3BP circular mean motion",
+    "omissions": [
+      "real lunar eccentricity",
+      "solar perturbations",
+      "gravity harmonics",
+      "entry atmosphere",
+      "navigation and targeting errors"
+    ]
+  },
+  "designTargets": {
+    "lunarPeriluneAltitudeKm": 250,
+    "vacuumEarthPerigeeAltitudeKm": 45,
+    "entryInterfaceAltitudeKm": 121.92
+  },
+  "maxJacobiDrift": 4.200728653813712e-11,
+  "moonPeriluneAltitudeKm": 249.9999999819754,
+  "moonPeriluneErrorKm": -1.8024593373411335e-8,
+  "earthPerigeeAltitudeKm": 45.00000019478375,
+  "earthPerigeeErrorKm": 1.9478375179460272e-7,
+  "returnWindow": {
+    "interfaceAltitudeKm": 121.92,
+    "opensTimeS": 495336.6778332078,
+    "closesTimeS": 495593.0133734192,
+    "inboundSpeedKmPerSec": 11.01024472315489,
+    "inboundFlightPathAngleDeg": -6.20878086782583
+  },
+  "playbackInterpolation": {
+    "probes": 11214,
+    "preciseFirstIntervalStepS": 0.375,
+    "referenceStepS": 8,
+    "maxPosition": {
+      "timeS": 495520.4278332078,
+      "errorM": 0.07454614344002791
+    },
+    "maxFirstIntervalPosition": {
+      "timeS": 15,
+      "errorM": 0.00001907001298410707
+    },
+    "maxJacobi": {
+      "timeS": 251550,
+      "error": 1.9441262910646628e-7
+    }
+  },
+  "tliDeltaVKmPerSec": 3.461117194344019,
+  "f3Reference": {
+    "maxPositionDifferenceKm": 0.00006658974037735535,
+    "maxVelocityDifferenceKmPerSec": 5.809821771180989e-8,
+    "referenceReturnAltitudeKm": 44.999998708515704,
+    "referencePerigeeTimeDifferenceS": -0.000007150403689593077
+  }
+}

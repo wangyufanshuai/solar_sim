@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-11-17T02:26:30Z",
+  "tool": "NASA GSFC GMAT R2026a Windows",
+  "package": {
+    "path": "D:\\SolarSimData\\reference\\gmat\\gmat-win-R2026a.zip",
+    "bytes": 403517137,
+    "sha256": "f7b00bdeb51e75f5f0a93380a97109f0505e75396f69a43cd5583c21f5fed9fc"
+  },
+  "script": "D:/SolarSimData/reference/gmat/output/f3-pointmass-gmat.script",
+  "result": "partial_admitted",
+  "reason": "GmatConsole R2026a rejects the package gravity resource before mission execution. Its bundled Ex_ForceModels.script fails with the same error. The file exists and is readable from PowerShell, but GMAT reports the configured JGM2.cof path as nonexistent.",
+  "observedPath": "D:/SolarSimData/reference/gmat/R2026a/bin/../data/gravity/earth/JGM2.cof",
+  "localFileExists": true,
+  "nextAction": "Re-run with PrimaryBodies and harmonic JGM2 after repairing the GMAT resource path; the pure point-mass external cross-check is admitted separately.",
+  "admittedModel": "pure Earth point mass via PointMass.PointMasses={Earth}; no PrimaryBodies or harmonic gravity resource",
+  "crosscheckReport": "docs/handoff/f3-gmat-pointmass-validation.json",
+  "maxPositionErrorM": 0.10034694127753276,
+  "maxVelocityErrorMPerSec": 0.00011943031720851584,
+  "rows": 121,
+  "resourceIssue": "The normal PrimaryBodies/JGM2 path is still rejected by this R2026a package. The admitted point-mass script avoids that resource path."
+}

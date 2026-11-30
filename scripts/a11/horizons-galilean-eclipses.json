@@ -1,0 +1,873 @@
+{
+  "schema": "a11-galilean-umbra-reference-v1",
+  "definition": "Galilean satellite centres on the anti-solar side crossing Jupiter's umbra and penumbra cones. Geometric vectors at 5-minute intervals, linear contact interpolation.",
+  "notes": [
+    "Events describe satellite centres crossing the finite-Sun umbra or penumbra cone.",
+    "A contact at a window edge is included only if it has a two-sided bracket in the vectors."
+  ],
+  "bodyRadiusKm": {
+    "sun": 695700,
+    "jupiter": 69911
+  },
+  "metadata": {
+    "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "targets": {
+      "jupiter": "599",
+      "io": "501",
+      "europa": "502",
+      "ganymede": "503",
+      "callisto": "504"
+    },
+    "center": "500@10 (Sun)",
+    "frame": "ECLIPTIC J2000",
+    "timeScale": "TDB",
+    "correction": "NONE",
+    "units": "KM-S",
+    "startJdTdb": 2451545,
+    "stopJdTdb": 2451575,
+    "stepMinutes": 5,
+    "rowCount": 8641,
+    "sourceFetchedAt": "2026-11-20T14:46:21.088Z",
+    "responseSha256": {
+      "jupiter": "c20181009a693ad59c742d1af1901d6a4846e7f7ff7c62b673e14512ecea2897",
+      "io": "5fdafbd8cc11ca2bde3e68f1a1445afd3b7e76a87671ea94feb1865da9ef5b8f",
+      "europa": "d48fea99b0cfa83a1db7192c488e0b1be1679471d7eb5fd3d93e299f6f28c906",
+      "ganymede": "1ff41b75a8cb5666997dbd472a28f5523ba24ef1041bf3b578928c14f65b4df5",
+      "callisto": "2ceaaf6d40903d84071de6dc6261f3f1dbede4137fd5f36f5c4048968bd77b56"
+    }
+  },
+  "events": {
+    "io": [
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451545.0453135166,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.35389420389
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451545.0893334853,
+        "depthKm": 46989.50676504545,
+        "umbraRadiusKm": 69557.66650244762
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451545.1333344085,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.7909724601
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451546.815194097,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.84069515514
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451546.8591982503,
+        "depthKm": 46976.68332157447,
+        "umbraRadiusKm": 69557.67829088417
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451546.9032107163,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.98199720406
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451548.5850630156,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.69212442289
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451548.6290599178,
+        "depthKm": 46970.09587002219,
+        "umbraRadiusKm": 69557.7042267262
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451548.673071562,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.52757946684
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451550.3549281787,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.53385454367
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451550.3989344584,
+        "depthKm": 46960.495495719035,
+        "umbraRadiusKm": 69557.72175797645
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451550.4429308223,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.72035885183
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451552.1248118198,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.05249465458
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451552.1688188114,
+        "depthKm": 46948.952758028136,
+        "umbraRadiusKm": 69557.75850533722
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451552.212810039,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.93029986387
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451553.8946943684,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.8787870057
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451553.9386826754,
+        "depthKm": 46939.17360371229,
+        "umbraRadiusKm": 69557.76396890315
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451553.982689334,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.11839023343
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451555.6645603105,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.72565560849
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451555.7085510567,
+        "depthKm": 46932.263145095465,
+        "umbraRadiusKm": 69557.78585054
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451555.7525477996,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.6563456292
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451557.4344227044,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.56403089235
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451557.4784234846,
+        "depthKm": 46921.77903716174,
+        "umbraRadiusKm": 69557.80000465366
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451557.5224071513,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.84544172947
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451559.2043041363,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.07605649906
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451559.2482949635,
+        "depthKm": 46910.287115840176,
+        "umbraRadiusKm": 69557.83496152693
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451559.2922841455,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.0541401686
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451560.9741860316,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.9011603048
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451561.018165456,
+        "depthKm": 46903.525491127446,
+        "umbraRadiusKm": 69557.83498561956
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451561.0621626964,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.57744083197
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451562.7440494453,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.74525350444
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451562.7880374296,
+        "depthKm": 46896.012004516044,
+        "umbraRadiusKm": 69557.85457690789
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451562.832021045,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.77252220392
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451564.513910977,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.5814097421
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451564.55790612,
+        "depthKm": 46884.84354566996,
+        "umbraRadiusKm": 69557.86633614586
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451564.6018823073,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.95881403275
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451566.283792585,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.08740618233
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451566.3277688213,
+        "depthKm": 46876.16587825545,
+        "umbraRadiusKm": 69557.89667351672
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451566.371759246,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.16635867476
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451568.0536760166,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.91156505194
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451568.0976519776,
+        "depthKm": 46869.67178975682,
+        "umbraRadiusKm": 69557.89431546081
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451568.141639131,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.68359049043
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451569.823539303,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.75265704098
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451569.8675263994,
+        "depthKm": 46861.36064800548,
+        "umbraRadiusKm": 69557.91117175634
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451569.911500042,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.87593010013
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451571.593403505,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.24171386746
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451571.637389411,
+        "depthKm": 46849.7816328123,
+        "umbraRadiusKm": 69557.91899237112
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451571.681364789,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.05775978812
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451573.3632824556,
+        "depthKm": 0,
+        "umbraRadiusKm": 69562.08368823437
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451573.407251897,
+        "depthKm": 46844.14302806319,
+        "umbraRadiusKm": 69557.9425577227
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451573.4512402443,
+        "depthKm": 0,
+        "umbraRadiusKm": 69561.60660254606
+      }
+    ],
+    "europa": [
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451546.7588964105,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.33061169072
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451546.810992646,
+        "depthKm": 36488.39554674873,
+        "umbraRadiusKm": 69341.03927381246
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451546.8630860928,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.13744577997
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451550.313519813,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.27134312694
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451550.365610679,
+        "depthKm": 36481.19205233304,
+        "umbraRadiusKm": 69341.08000304682
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451550.4177069934,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.27089438119
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451553.868787145,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.22907099151
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451553.9208798134,
+        "depthKm": 36474.27393983509,
+        "umbraRadiusKm": 69341.09699615694
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451553.9729772867,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.35046303074
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451557.423395471,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.4804873184
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451557.475492724,
+        "depthKm": 36469.0811951307,
+        "umbraRadiusKm": 69341.14022010706
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451557.527588577,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.19073006198
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451560.9786510426,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.48270337164
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451561.030745524,
+        "depthKm": 36466.43638380652,
+        "umbraRadiusKm": 69341.20719413419
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451561.082836188,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.3178333619
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451564.533260094,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.45195583838
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451564.5853497,
+        "depthKm": 36463.907410253494,
+        "umbraRadiusKm": 69341.2771729031
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451564.637435879,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.48153284893
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451568.0885136696,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.50447727805
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451568.1405966617,
+        "depthKm": 36465.72119664305,
+        "umbraRadiusKm": 69341.38833110603
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451568.192679884,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.65791200631
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451571.6431327653,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.48921509644
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451571.69521387,
+        "depthKm": 36466.41935823179,
+        "umbraRadiusKm": 69341.46692775034
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451571.747299844,
+        "depthKm": 0,
+        "umbraRadiusKm": 69343.83688057207
+      }
+    ],
+    "ganymede": [
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451548.460773294,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.14965975186
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451548.505130651,
+        "depthKm": 13926.330279313186,
+        "umbraRadiusKm": 69010.45247838003
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451548.549489818,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.05293339801
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451555.628895328,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.15886080774
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451555.6730333716,
+        "depthKm": 13762.108121051346,
+        "umbraRadiusKm": 69010.5319484366
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451555.717158249,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.10600019118
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451562.796589524,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.37808694718
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451562.8405002384,
+        "depthKm": 13612.386574487093,
+        "umbraRadiusKm": 69010.73009656224
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451562.884414592,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.28285277473
+      },
+      {
+        "kind": "umbra-ingress",
+        "jdTdb": 2451569.9644360384,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.75164148964
+      },
+      {
+        "kind": "umbra-maximum",
+        "jdTdb": 2451570.0081505245,
+        "depthKm": 13478.039639197688,
+        "umbraRadiusKm": 69011.07653268012
+      },
+      {
+        "kind": "umbra-egress",
+        "jdTdb": 2451570.051877247,
+        "depthKm": 0,
+        "umbraRadiusKm": 69011.60224302558
+      }
+    ],
+    "callisto": []
+  },
+  "penumbraEvents": {
+    "io": [
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451545.044760887,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451545.1338872323,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451546.8146417076,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451546.9037626763,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451548.5845097443,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451548.673625917,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451550.3543738974,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451550.443484224,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451552.1242600675,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451552.2133624693,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451553.894141733,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451553.983240942,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451555.6640067357,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451555.753101825,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451557.4338690424,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451557.5229601804,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451559.2037521144,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451559.2928362386,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451560.973633083,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451561.0627160813,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451562.743495504,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451562.8325746977,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451564.5133593106,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451564.602435009,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451566.283240239,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451566.3723110473,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451568.053122702,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451568.1421934934,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451569.8229849422,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451569.912053374,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451571.592851646,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451571.681917221,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451573.3627297264,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451573.451792752,
+        "depthKm": 0
+      }
+    ],
+    "europa": [
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451546.757671564,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451546.864313608,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451550.312292958,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451550.418929804,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451553.867562589,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451553.974198743,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451557.422176689,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451557.5288082263,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451560.977430891,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451561.0840584813,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451564.5320354146,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451564.638663216,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451568.0872877743,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451568.193905143,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451571.641908482,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451571.7485202164,
+        "depthKm": 0
+      }
+    ],
+    "ganymede": [
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451548.457307722,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451548.552955575,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451555.6254136,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451555.7206417215,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451562.7930913763,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451562.8879128466,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-ingress",
+        "jdTdb": 2451569.960926662,
+        "depthKm": 0
+      },
+      {
+        "kind": "penumbra-egress",
+        "jdTdb": 2451570.0553867803,
+        "depthKm": 0
+      }
+    ],
+    "callisto": []
+  },
+  "callistoMinimumGapKm": {
+    "umbra": 26465.346887692445,
+    "penumbra": 22963.687169543904
+  }
+}

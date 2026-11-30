@@ -1,0 +1,179 @@
+{
+  "counterfactual": true,
+  "seed": 20261119,
+  "fixtureSha256": "eda859a2b7c3423c405c43870d517ea2281e3814187ad2ffc7336bf167d15616",
+  "proposalCases": [
+    {
+      "timeJulianYears": 2,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/pulse",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "unsupported-observation",
+      "actual": "unsupported-observation"
+    },
+    {
+      "timeJulianYears": 4,
+      "civilizationId": "fiction:civ/source-a",
+      "probeId": "fiction:probe/pulse",
+      "destinationId": "fiction:civ/receiver",
+      "expected": "craft-unavailable",
+      "actual": "craft-unavailable"
+    },
+    {
+      "timeJulianYears": 6,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/pulse",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "unsupported-observation",
+      "actual": "unsupported-observation"
+    },
+    {
+      "timeJulianYears": 10,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/absent",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "craft-unavailable",
+      "actual": "craft-unavailable"
+    },
+    {
+      "timeJulianYears": 12,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/low-fuel",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "insufficient-fuel",
+      "actual": "insufficient-fuel"
+    },
+    {
+      "timeJulianYears": 14,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/low-rapidity",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "delta-v-limit",
+      "actual": "delta-v-limit"
+    },
+    {
+      "timeJulianYears": 16,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/pulse",
+      "destinationId": "fiction:civ/source-a",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "timeJulianYears": 18,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/pulse",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "craft-unavailable",
+      "actual": "craft-unavailable"
+    },
+    {
+      "timeJulianYears": 20,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/sail",
+      "destinationId": "fiction:civ/source-b",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "timeJulianYears": 22,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/low-output",
+      "destinationId": "fiction:civ/source-b",
+      "expected": "insufficient-energy",
+      "actual": "insufficient-energy"
+    },
+    {
+      "timeJulianYears": 24,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/low-braking-energy",
+      "destinationId": "fiction:civ/source-b",
+      "expected": "insufficient-energy",
+      "actual": "insufficient-energy"
+    },
+    {
+      "timeJulianYears": 26,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/low-fuel",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "invalid-json-or-schema",
+      "actual": "invalid-json-or-schema"
+    },
+    {
+      "timeJulianYears": 28,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/wrong-slot",
+      "destinationId": "fiction:civ/source-b",
+      "expected": "craft-unavailable",
+      "actual": "craft-unavailable"
+    },
+    {
+      "timeJulianYears": 30,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/wrong-slot",
+      "destinationId": "fiction:civ/source-a",
+      "expected": "craft-unavailable",
+      "actual": "craft-unavailable"
+    },
+    {
+      "timeJulianYears": 32,
+      "civilizationId": "fiction:civ/receiver",
+      "probeId": "fiction:probe/low-fuel",
+      "destinationId": "fiction:civ/receiver",
+      "expected": "unsupported-observation",
+      "actual": "unsupported-observation"
+    }
+  ],
+  "invalidRejected": 13,
+  "civilizationFrames": 17,
+  "matchingPlaybackFrames": 273,
+  "networkRequests": 0,
+  "flights": [
+    {
+      "probeId": "fiction:probe/pulse",
+      "propulsion": "nuclear-pulse",
+      "distanceLy": 11.3,
+      "launchAtJulianYears": 16,
+      "arrivalAtJulianYears": 29.094881503727613,
+      "coordinateDurationJulianYears": 13.094881503727613,
+      "properDurationJulianYears": 5.055596770666024,
+      "peakBeta": 0.9892313950892883,
+      "deltaRapidity": 5.2188686614625555,
+      "fuelConsumedKg": 9999999721.44318,
+      "arrivalMassKg": 278.55681952557404,
+      "logMassRatio": 17.396228871541854,
+      "coordinateTimeErrorS": 5.960464477539063e-8,
+      "arrivalTimestampErrorS": 5.960464477539063e-8,
+      "properTimeErrorS": 2.9802322387695312e-8,
+      "maxPositionErrorLy": 3.552713678800501e-15,
+      "maxBetaError": 1.915134717478395e-15,
+      "maxPropulsionRelativeError": 2.886579864025407e-15
+    },
+    {
+      "probeId": "fiction:probe/sail",
+      "propulsion": "light-sail",
+      "distanceLy": 3,
+      "launchAtJulianYears": 20,
+      "arrivalAtJulianYears": 24.54142939556121,
+      "coordinateDurationJulianYears": 4.541429395561211,
+      "properDurationJulianYears": 3.07606091355941,
+      "peakBeta": 0.919796179222923,
+      "deltaRapidity": 3.175403148382459,
+      "fuelConsumedKg": 0,
+      "arrivalMassKg": 100,
+      "beam": {
+        "launchEnergyJ": 17491982078288984000,
+        "launchPeakPowerW": 3518612555034.644,
+        "brakingEnergyJ": 3575271204948813000,
+        "brakingPeakPowerW": 146997985412.285,
+        "firstBrakeEmissionJulianYears": 20.770714697780605
+      },
+      "coordinateTimeErrorS": 2.9802322387695312e-8,
+      "arrivalTimestampErrorS": 5.960464477539063e-8,
+      "properTimeErrorS": 1.4901161193847656e-8,
+      "maxPositionErrorLy": 1.1102230246251565e-15,
+      "maxBetaError": 1.949755152568196e-15,
+      "maxPropulsionRelativeError": 3.885780586188048e-15
+    }
+  ]
+}

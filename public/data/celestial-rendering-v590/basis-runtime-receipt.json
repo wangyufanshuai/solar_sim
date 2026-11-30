@@ -1,0 +1,45 @@
+{
+  "version": "v590-csp-safe-basis-runtime-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "derived-runtime-complete",
+  "policy": {
+    "unsafeEvalRequired": false,
+    "wasmUnsafeEvalRequired": true,
+    "historicalBasisRewritten": false,
+    "sourceRuntime": "three-basis-readonly"
+  },
+  "source": {
+    "js": {
+      "path": "public/basis/basis_transcoder.js",
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    "wasm": {
+      "path": "public/basis/basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    },
+    "licenses": [
+      "three-MIT",
+      "Basis-Universal-Apache-2.0"
+    ]
+  },
+  "output": {
+    "path": "/basis-v590/",
+    "js": {
+      "path": "public/basis-v590/basis_transcoder.js",
+      "bytes": 57644,
+      "sha256": "ffe9afd5f33623d11cc04ffe1cc2fa6a96769c95948256c2bc9a55d25f5d2fdf"
+    },
+    "wasm": {
+      "path": "public/basis-v590/basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    },
+    "replacements": [
+      "craftInvokerFunction",
+      "__emval_get_method_caller"
+    ]
+  },
+  "receiptSha256": "31acf05e7441bd75308d7eba3871ac6c82e53c63d117f9fd8aa14736af20184e"
+}

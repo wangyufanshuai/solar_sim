@@ -1,4 +1,5 @@
 import type { StarMetadataV607WithArtDirection } from "./celestialObjectContractV607";
+import { sceneSkyDirection } from "./skyFrame";
 
 export type StellarAtlasFamily = "all" | "cool" | "warm" | "hot" | "flattened";
 export type StellarAtlasScale = "normalized" | "shared-radius";
@@ -70,8 +71,6 @@ export function stellarAtlasFocusTarget(star: StarMetadataV607WithArtDirection) 
   if (raDeg === undefined || decDeg === undefined || !Number.isFinite(raDeg) || !Number.isFinite(decDeg)) {
     throw new Error(`Missing stellar focus coordinates: ${star.id}`);
   }
-  const ra = raDeg * Math.PI / 180;
-  const dec = decDeg * Math.PI / 180;
-  const direction: [number, number, number] = [Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra)];
+  const direction: [number, number, number] = sceneSkyDirection(raDeg, decDeg);
   return { direction, catalogId: `stellar-hero:${star.id}` };
 }

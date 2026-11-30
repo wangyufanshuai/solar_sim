@@ -44,8 +44,6 @@ export type SunBodyProps = {
   onBodyPointerDown?: (e: ThreeEvent<PointerEvent>) => void;
   onBodyDoubleClick?: (e: ThreeEvent<PointerEvent>) => void;
   selected?: boolean;
-  opticsBodyIndex?: number;
-  opticsPhysicsRef?: MutableRefObject<SolarSystemPhysicsRef | null>;
   detailShadowBodyIndex?: number;
   detailShadowPhysicsRef?: MutableRefObject<SolarSystemPhysicsRef | null>;
   detailShadowMaxCameraDist?: number;

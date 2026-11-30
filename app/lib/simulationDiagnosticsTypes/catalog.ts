@@ -26,6 +26,7 @@ export type CelestialObjectKind =
   | "star-cluster"
   | "galaxy"
   | "pulsar"
+  | "black-hole"
   | "constellation";
 
 export type CelestialCatalogSource =

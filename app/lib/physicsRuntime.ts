@@ -10,6 +10,7 @@ import {
   META_I32_FALLBACK_REASON,
   META_I32_MODE,
   META_I32_REJECTED_SUBSTEPS,
+  META_I32_SEQ,
   PHYSICS_ACTIVE_BODY_COUNT,
   PHYSICS_FALLBACK_MAX_ACCEL_EVALS,
   PHYSICS_FALLBACK_MAX_ATTEMPTS,
@@ -102,6 +103,11 @@ export class PhysicsRuntime {
 
   getSimDays(): number {
     return this.executionPolicy.mode === "scientific-shadow" ? this.scientificSimDays : this.metaF64[META_F64_SIM_DAYS]!;
+  }
+
+  /** count of steps the worker has completed and published (positions and calendar), from the shared buffer */
+  getCompletedStepSeq(): number {
+    return this.metaI32[META_I32_SEQ] ?? 0;
   }
 
   getStepsLastFrame(): number {

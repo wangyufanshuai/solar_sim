@@ -1,0 +1,606 @@
+{
+  "version": "v591-saturn-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "saturn-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "9eba7e8c9a194ea4b321c9ef368cf40028a6c8d2e6c12ea7a608f4c51435a15b",
+  "atmosphereSupplementReceiptSha256": "3d4fc5ffeb67c23f90bc1927934a04df46f7f92483976026e1e76b1422eaafbf",
+  "noNetworkRequestsPerformed": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "mirroredObservedSectorDisclosure": true,
+  "ringGeometry": {
+    "innerRadiusSaturnEquatorial": 1.1100418132342205,
+    "outerRadiusSaturnEquatorial": 2.326607818411097,
+    "cassiniNormalizedRange": [
+      0.6912165848336062,
+      0.7538188761593017
+    ],
+    "enckeNormalizedCenter": 0.9095608292416804,
+    "enckeNormalizedHalfWidth": 0.002216312056737589,
+    "radialUv": true,
+    "premultipliedAlpha": true,
+    "depthWrite": false,
+    "depthTest": true
+  },
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "saturn-atmosphere-albedo",
+      "body": "saturn",
+      "role": "cassini-global-atmosphere-albedo",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-atmosphere-albedo.ktx2",
+          "bytes": 17799,
+          "sha256": "9e5fbadf9a4fbfcc0dadd551c97dacf690dbe14a004da02912bb4b5d145c3491",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.78-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-atmosphere-albedo.webp",
+          "bytes": 189432,
+          "sha256": "9369a769f076f43928d481673e35d6200f706a5af7806fd0a8d2e6c9753ccd59",
+          "width": 8192,
+          "height": 4096,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-atmosphere-albedo.ktx2",
+          "bytes": 5065,
+          "sha256": "bf21adcbf9bd74aae86897c080dae76c7fe65af38f3ba545f62b37cafbe77a26",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.78-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-atmosphere-albedo.webp",
+          "bytes": 10844,
+          "sha256": "d33ff16a1798984420b769381ca069420baaa3b83ad3b7614ea09aed841f19cd",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/saturn/lite/desktop/saturn-atmosphere-albedo.webp",
+          "bytes": 2916,
+          "sha256": "60271d45c901ac1880887dc015467e0a23022cda3b0c77fc4af284c25dcd81ce",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/saturn/lite/mobile/saturn-atmosphere-albedo.webp",
+          "bytes": 836,
+          "sha256": "cf317a05119006a1e1ef85d24fa565090bac25bf5f543ff1ba60c40e2dc76182",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "3d4fc5ffeb67c23f90bc1927934a04df46f7f92483976026e1e76b1422eaafbf",
+        "path": "source-cache/celestial-convergence-v591/saturn/PIA06193-saturn-natural-color-global.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://images.nasa.gov/details/PIA06193"
+        },
+        "bytes": 5667919,
+        "sha256": "1095bbfe968cbac1a5b905fac02a244ed4686ff04fb3d55ebc1a71a67b387b77",
+        "width": 8888,
+        "height": 4544,
+        "bitDepth": null,
+        "observationIdentity": "Cassini natural-color global Saturn portrait PIA06193",
+        "observationLimit": "Presentation source for deterministic global atmosphere and latitudinal color extraction; rings and unseen longitudes are not treated as observed surface data."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "PIA06193 registered Saturn disk; illumination-neutral source-derived latitude profile repeated axisymmetrically to a seam-safe 8192x4096 presentation map; ring-occluded rows interpolated; no unseen-longitude observation claim",
+        "sourceDetailCeiling": "8888x4544",
+        "seamMeanAbsoluteDelta": 0,
+        "sphereRegistration": {
+          "centerX": 4590,
+          "centerY": 2600,
+          "radiusX": 1630,
+          "radiusY": 1510,
+          "ringOcclusionY": [
+            1320,
+            2020
+          ]
+        }
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "saturn-band-mask",
+      "body": "saturn",
+      "role": "cassini-derived-latitudinal-band-mask",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-band-mask.ktx2",
+          "bytes": 8932,
+          "sha256": "5bfb27c917ef440003c5069f89c853e5953ee5455e5a01f0cdef38d0d1d0ba94",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.52-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-band-mask.webp",
+          "bytes": 3520,
+          "sha256": "13c2328906f7c0ed7d5ae1dd0f56182771730a371b0af757e0fdfccb04b25dd1",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-band-mask.ktx2",
+          "bytes": 4686,
+          "sha256": "7c8041462b52529d1d70853bb295460301cd2a35d60b24ea68f4bd50bad8b50e",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.52-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-band-mask.webp",
+          "bytes": 1248,
+          "sha256": "0c874dfea785f91ae49ed141aaee3b4556b3b2059382dd499ac514dd29f70f3d",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/saturn/lite/desktop/saturn-band-mask.webp",
+          "bytes": 526,
+          "sha256": "2323d1d05a11e364c3305ad2d61ea1a89786622a99564ca135b505eaa89418d4",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/saturn/lite/mobile/saturn-band-mask.webp",
+          "bytes": 252,
+          "sha256": "021caa1cd07e34e799c1c0892e8ebcc9f54ae68d931a6d4c5c86bd534e20b397",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "3d4fc5ffeb67c23f90bc1927934a04df46f7f92483976026e1e76b1422eaafbf",
+        "path": "source-cache/celestial-convergence-v591/saturn/PIA06193-saturn-natural-color-global.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://images.nasa.gov/details/PIA06193"
+        },
+        "bytes": 5667919,
+        "sha256": "1095bbfe968cbac1a5b905fac02a244ed4686ff04fb3d55ebc1a71a67b387b77",
+        "width": 8888,
+        "height": 4544,
+        "bitDepth": null,
+        "observationIdentity": "Cassini natural-color global Saturn portrait PIA06193",
+        "observationLimit": "Presentation source for deterministic global atmosphere and latitudinal color extraction; rings and unseen longitudes are not treated as observed surface data."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "PIA06193 source-derived latitude profile minus fixed 97-row low-pass baseline; no random signal",
+        "sourceDetailCeiling": "8888x4544",
+        "seamMeanAbsoluteDelta": 0,
+        "sphereRegistration": {
+          "centerX": 4590,
+          "centerY": 2600,
+          "radiusX": 1630,
+          "radiusY": 1510,
+          "ringOcclusionY": [
+            1320,
+            2020
+          ]
+        }
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "saturn-polar-detail",
+      "body": "saturn",
+      "role": "cassini-north-polar-morphology",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-polar-detail.ktx2",
+          "bytes": 606357,
+          "sha256": "aae4dfba90e31e09a8f8f3a3b2b9eb0297bcd5c38ffa62935f810919151f7094",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.5-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-polar-detail.webp",
+          "bytes": 230258,
+          "sha256": "73ecb6d161db0ae1759da25ca44734abba759d02d16dd713837fa9b63bb16b1e",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-polar-detail.ktx2",
+          "bytes": 606357,
+          "sha256": "aae4dfba90e31e09a8f8f3a3b2b9eb0297bcd5c38ffa62935f810919151f7094",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.5-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-polar-detail.webp",
+          "bytes": 230258,
+          "sha256": "73ecb6d161db0ae1759da25ca44734abba759d02d16dd713837fa9b63bb16b1e",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/saturn/lite/desktop/saturn-polar-detail.webp",
+          "bytes": 79594,
+          "sha256": "0b9faf04a68b18063d066be739fdb0302e1be6ae0f48059f440446b2c3481813",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/saturn/lite/mobile/saturn-polar-detail.webp",
+          "bytes": 21294,
+          "sha256": "176ba5372e24de013df2ef1c450bf2ad8128ffae0eda0685c5301b5ff20908b1",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "9eba7e8c9a194ea4b321c9ef368cf40028a6c8d2e6c12ea7a608f4c51435a15b",
+        "path": "source-cache/celestial-convergence-v591/saturn/PIA21617-saturn-noodle-mosaic.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA21617/PIA21617~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA21617/PIA21617~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://images.nasa.gov/details/PIA21617"
+        },
+        "bytes": 471751,
+        "sha256": "6eb81d651f115a557dc27de310c7e02a0a417b4089738894680c6aeca4a00c0f",
+        "width": 5001,
+        "height": 5301,
+        "bitDepth": null,
+        "observationIdentity": "Cassini narrow-angle natural-color Saturn mosaic PIA21617",
+        "observationLimit": "Presentation source for Saturn atmosphere and source-derived zonal structure; no scientific authority or inferred unseen longitude detail."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "PIA21617 fixed 760x760 north-polar crop, grayscale normalization and 0.35px blur; shader-gated to the north polar cap",
+        "sourceDetailCeiling": "5001x5301"
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 1024,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "saturn-ring-color",
+      "body": "saturn",
+      "role": "cassini-derived-radial-ring-color",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-ring-color.ktx2",
+          "bytes": 25624,
+          "sha256": "c6e9da2e16a57af7f513e4dac76a5e75683c731ce49dd7810d43b54a9d310de4",
+          "width": 4096,
+          "height": 64,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.72-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-ring-color.webp",
+          "bytes": 2946,
+          "sha256": "2f0b88b75037bcdd9c205578f94a9cae4870c1df33b1a4df80a40e972d1ad09e",
+          "width": 4096,
+          "height": 64,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-ring-color.ktx2",
+          "bytes": 13288,
+          "sha256": "ea68bcbdef3b4d4fff3b0833bfba51a24ba4507604551a244fb245b5ab26a6ac",
+          "width": 2048,
+          "height": 64,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.72-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-ring-color.webp",
+          "bytes": 1620,
+          "sha256": "7376a25da5feda4227113946d0948bc028a73deade09b859393dafb4c47e68db",
+          "width": 2048,
+          "height": 64,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/saturn/lite/desktop/saturn-ring-color.webp",
+          "bytes": 666,
+          "sha256": "0c320c50683f3e30fc9e2d9f83ff61522ce9d8930027eed18383daf9a49972da",
+          "width": 1024,
+          "height": 32,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/saturn/lite/mobile/saturn-ring-color.webp",
+          "bytes": 336,
+          "sha256": "d5fe5008254e1e7f04199adaee692c7f85b71cd26c59a6dc3c462e7c46c17acc",
+          "width": 512,
+          "height": 16,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "9eba7e8c9a194ea4b321c9ef368cf40028a6c8d2e6c12ea7a608f4c51435a15b",
+        "path": "source-cache/celestial-convergence-v591/saturn/PIA21628-saturn-rings.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA21628/PIA21628~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA21628/PIA21628~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://images.nasa.gov/details/PIA21628"
+        },
+        "bytes": 223582,
+        "sha256": "bfc76184160b70e7647a2a8d2609372378059be5e62ab73675345fc35343e21f",
+        "width": 1959,
+        "height": 1000,
+        "bitDepth": null,
+        "observationIdentity": "Cassini natural-color high-resolution Saturn ring mosaic PIA21628",
+        "observationLimit": "Presentation source for deterministic radial color and optical-depth profiles; geometric gap radii remain explicitly registered presentation parameters."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "PIA21628 structure-tensor radial gradient 24.601021407481408deg; 55%-coverage bins; registered D/C/B/A/F zones, Cassini Division and Encke gap",
+        "sourceDetailCeiling": "1959x1000",
+        "radialGradientAngleDeg": 24.601021407481408,
+        "radialValidBinRange": [
+          434,
+          3661
+        ],
+        "ringKilometers": {
+          "inner": 66900,
+          "outer": 140220,
+          "saturnEquatorialRadius": 60268,
+          "cassiniStart": 117580,
+          "cassiniEnd": 122170,
+          "enckeCenter": 133589,
+          "enckeWidth": 325
+        },
+        "cassiniNormalizedRange": [
+          0.6912165848336062,
+          0.7538188761593017
+        ],
+        "enckeNormalizedCenter": 0.9095608292416804,
+        "enckeNormalizedHalfWidth": 0.002216312056737589
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 64
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 64
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "saturn-ring-optical-depth",
+      "body": "saturn",
+      "role": "cassini-derived-radial-ring-optical-depth",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-ring-optical-depth.ktx2",
+          "bytes": 17522,
+          "sha256": "4af1d2df5247d150594ec00945948b19212ea3b717c7380e70abd042f5ad7962",
+          "width": 4096,
+          "height": 64,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.42-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/saturn/full/desktop/saturn-ring-optical-depth.webp",
+          "bytes": 1128,
+          "sha256": "58469098a0fbe357fce6744416b47d0e81694d23319179014f4e5ae1ccf79c15",
+          "width": 4096,
+          "height": 64,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-ring-optical-depth.ktx2",
+          "bytes": 10760,
+          "sha256": "a54a7b6a7c7e80518c432a31173e4b346d4ce78ba367969a3e954cb0425f6824",
+          "width": 2048,
+          "height": 64,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.42-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/saturn/full/mobile/saturn-ring-optical-depth.webp",
+          "bytes": 1410,
+          "sha256": "2bdcf70b254c10ac0a1b16cca11b836b917b4afce8650e952078d83e6a611f3a",
+          "width": 2048,
+          "height": 64,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/saturn/lite/desktop/saturn-ring-optical-depth.webp",
+          "bytes": 524,
+          "sha256": "6421ddaa6122a9ded77fc21cbb65282b04b417e2c24ca7b4273da6d00df8dc68",
+          "width": 1024,
+          "height": 32,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/saturn/lite/mobile/saturn-ring-optical-depth.webp",
+          "bytes": 350,
+          "sha256": "17fcf135744a62fbeb7ad6e7e81876608f6c6b4630615b65a74ab73ae2d89122",
+          "width": 512,
+          "height": 16,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "9eba7e8c9a194ea4b321c9ef368cf40028a6c8d2e6c12ea7a608f4c51435a15b",
+        "path": "source-cache/celestial-convergence-v591/saturn/PIA21628-saturn-rings.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA21628/PIA21628~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA21628/PIA21628~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://images.nasa.gov/details/PIA21628"
+        },
+        "bytes": 223582,
+        "sha256": "bfc76184160b70e7647a2a8d2609372378059be5e62ab73675345fc35343e21f",
+        "width": 1959,
+        "height": 1000,
+        "bitDepth": null,
+        "observationIdentity": "Cassini natural-color high-resolution Saturn ring mosaic PIA21628",
+        "observationLimit": "Presentation source for deterministic radial color and optical-depth profiles; geometric gap radii remain explicitly registered presentation parameters."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "PIA21628 structure-tensor radial gradient 24.601021407481408deg; 55%-coverage bins; registered D/C/B/A/F zones, Cassini Division and Encke gap",
+        "sourceDetailCeiling": "1959x1000",
+        "radialGradientAngleDeg": 24.601021407481408,
+        "radialValidBinRange": [
+          434,
+          3661
+        ],
+        "ringKilometers": {
+          "inner": 66900,
+          "outer": 140220,
+          "saturnEquatorialRadius": 60268,
+          "cassiniStart": 117580,
+          "cassiniEnd": 122170,
+          "enckeCenter": 133589,
+          "enckeWidth": 325
+        },
+        "cassiniNormalizedRange": [
+          0.6912165848336062,
+          0.7538188761593017
+        ],
+        "enckeNormalizedCenter": 0.9095608292416804,
+        "enckeNormalizedHalfWidth": 0.002216312056737589
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 64
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 64
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "receiptSha256": "061d5394d765806999cbcef88560814cb5e0a004a79a4f2cdc3cb4325bb787f1"
+}

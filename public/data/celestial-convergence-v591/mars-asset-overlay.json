@@ -1,0 +1,467 @@
+{
+  "version": "v591-mars-asset-overlay-v3",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "mars-usgs-viking-color-mola-terrain-admitted",
+  "acquisitionReceiptSha256": "716141e3e6c98e582a7ffc0350c08649b47577a7480a6bd07fcb176cb06e24b0",
+  "albedoIdentityAuditReceiptSha256": "f7acac6bd69edb339b003a9b8facd1b4d1b81c496b56f15f69b63111684288d8",
+  "fullAlbedoBlockedReceiptSha256": "e9c7c217b14c36ed93d0879f9049c1ed18b4af2a5148336b595b870a92b2ca74",
+  "noNetworkRequestsPerformed": true,
+  "derivationDeterministic": true,
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "blockers": [],
+  "assets": [
+    {
+      "id": "mars-albedo",
+      "body": "mars",
+      "role": "usgs-viking-color-bounded-resample",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-albedo.ktx2",
+          "bytes": 16171806,
+          "sha256": "14192fc1c8a73a47aab8f4400382be270153e786d7013f155e15be9eb0e3d811",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-albedo.webp",
+          "bytes": 473130,
+          "sha256": "2294f8bfd4548c2db12029aa079da2f8f1923f6fb09ea0999f437e439b22f21f",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-albedo.ktx2",
+          "bytes": 1495514,
+          "sha256": "699bcddd49c2d67fdff6a8ccf30f2992192e1bf819827ff2eb20053b87e63ba4",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-albedo.webp",
+          "bytes": 201500,
+          "sha256": "d743662f09a7433766b0f0a58f4c37a9e446ece9fbbb792adeafcb5fbd9c2ddd",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mars/lite/desktop/mars-albedo.webp",
+          "bytes": 62730,
+          "sha256": "7a5c148af50a7488965aa09c7d692571e843b258ec66d1691be4dc695b1dd6b9",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mars/lite/mobile/mars-albedo.webp",
+          "bytes": 23094,
+          "sha256": "93e2934495e9a691e94b7639a4aa2dfb68f58dc89e84461dc9eac164e32ba8b5",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "716141e3e6c98e582a7ffc0350c08649b47577a7480a6bd07fcb176cb06e24b0",
+        "path": "source-cache/celestial-convergence-v591/mars/mars_viking_clrmosaic_global_1024.jpg",
+        "url": "https://astrogeology.usgs.gov/ckan/dataset/dfdc2242-52dc-4126-bc89-03af8253ae79/resource/0d7b31dc-0b2e-4ca6-89dc-e3c1404c0232/download/mars_viking_clrmosaic_global_1024.jpg",
+        "finalUrl": "https://astrogeology.usgs.gov/ckan/dataset/dfdc2242-52dc-4126-bc89-03af8253ae79/resource/0d7b31dc-0b2e-4ca6-89dc-e3c1404c0232/download/mars_viking_clrmosaic_global_1024.jpg",
+        "host": "astrogeology.usgs.gov",
+        "license": {
+          "id": "NASA-USGS-public-domain",
+          "url": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m"
+        },
+        "bytes": 60229,
+        "sha256": "1368021e0416da0f626a337bd79d8b26e6e67b2b8b49cccb6103dad25b333a9b",
+        "width": 1024,
+        "height": 512,
+        "observationIdentity": "USGS Mars Viking Global Color Mosaic 925 m product preview in global equirectangular projection",
+        "observationLimit": "USGS color/albedo detail is bounded to 1024x512; MOLA supplies the independently observed topographic detail at runtime."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": {
+          "resizeKernel": "lanczos3",
+          "longitudeSeam": "last-column-exact-copy-of-first-column",
+          "sourceDetailCeiling": "1024x512",
+          "desktopDeliveryContainer": "8192x4096",
+          "mobileDeliveryContainer": "2048x1024",
+          "highFrequencySourceAdded": false,
+          "generativeOrAiDetail": false
+        }
+      },
+      "resampleAuditReceiptSha256": "b97619365064d0102b4abe176d2c3458625a02423792ff5ec1c5db4a5bb8b856",
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "observationDisclosure": "8K is a delivery container, not native 8K observation detail. Albedo detail ceiling is 1024x512; MOLA normal, height and roughness remain independent observed terrain channels.",
+      "presentationOnly": true
+    },
+    {
+      "id": "mars-normal",
+      "body": "mars",
+      "role": "mola-height-derived-normal",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-normal.ktx2",
+          "bytes": 5564916,
+          "sha256": "9da0cde441c2e26e4f6389ab38262b25d6e63f66948ce480bb8a55be969f46d4",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-normal.webp",
+          "bytes": 5558664,
+          "sha256": "0a94996fd330fae8d49c1275e95f6ae75539da132892a9b29c623dfcb7bf5ebc",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-normal.ktx2",
+          "bytes": 1477990,
+          "sha256": "49c346d493ef8fc1b2d456a518806373311626bde407d7a5a3faa279e70dae39",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-normal.webp",
+          "bytes": 1586278,
+          "sha256": "0bda2442057bab7ff02ef57e7f1ff2d1df5fa6e4f829142dad7d6665fdc3e006",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mars/lite/desktop/mars-normal.webp",
+          "bytes": 376066,
+          "sha256": "181b341bfd00067040dcd49cebc0ef68596164bca54ca22eb80a45e973076992",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mars/lite/mobile/mars-normal.webp",
+          "bytes": 83532,
+          "sha256": "da57b2bbf573c71c7ef3f07b01634d1783ecb408c60ee5812c884ba743e3882c",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "716141e3e6c98e582a7ffc0350c08649b47577a7480a6bd07fcb176cb06e24b0",
+        "path": "source-cache/celestial-convergence-v591/mars/megt90n000eb.img",
+        "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+        "finalUrl": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+        "host": "pds-geosciences.wustl.edu",
+        "license": {
+          "id": "NASA-PDS-public-domain",
+          "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_3001/"
+        },
+        "bytes": 33177600,
+        "sha256": "d18d9b9ab8c5516d02e157dd2cde0f1d0d160c21940e953ba22391269a545e7b",
+        "width": 5760,
+        "height": 2880,
+        "bitDepth": 16,
+        "units": "meter",
+        "observationIdentity": "MGS MOLA MEGDR 16 pixels/degree global topography, signed MSB 16-bit integer",
+        "observationLimit": "MOLA elevation drives presentation normal, relief and terrain-scale roughness only; it does not write to Orbit Atlas scientific state."
+      },
+      "derivation": {
+        "tool": "v591-pds3-msb-int16-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "MOLA signed MSB int16 meters; source range -8177..21171; mean -721.1070361930941; spherical gradient gain 1.6; exact duplicated longitude seam",
+        "sourceRangeMeters": {
+          "minimum": -8177,
+          "maximum": 21171,
+          "mean": -721.1070361930941
+        },
+        "marsRadiusMeters": 3396000,
+        "normalReliefGain": 1.6
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "mars-roughness",
+      "body": "mars",
+      "role": "mola-height-derived-dust-roughness",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-roughness.ktx2",
+          "bytes": 1688689,
+          "sha256": "450d2ac4d992c52be714b82fc2d6d2083bb2a1992149448cf7b8457dbe95acc1",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-roughness.webp",
+          "bytes": 1028142,
+          "sha256": "4a8b16a88aefca25b922f7ff0abce20b44a6f9b06b6a116e7969e95ffd6b91b6",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-roughness.ktx2",
+          "bytes": 1688777,
+          "sha256": "ebda525d99784b10c51729f7628d55a2ec62ccb8346149572ae85b0cba0d4ffb",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-roughness.webp",
+          "bytes": 1028174,
+          "sha256": "705e84187e24eae90bbf7357b8c0d29a5379b315d9c0e6675dab0696b295d637",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mars/lite/desktop/mars-roughness.webp",
+          "bytes": 258950,
+          "sha256": "d82e967b684f075ded59e172ffbf3f36081b5ee3cc48ceb4473be17be5b474a9",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mars/lite/mobile/mars-roughness.webp",
+          "bytes": 62636,
+          "sha256": "3cd1a329c2e387565dcb85c4c17c917b26158ca0e012891304cbe311bda6ed89",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "716141e3e6c98e582a7ffc0350c08649b47577a7480a6bd07fcb176cb06e24b0",
+        "path": "source-cache/celestial-convergence-v591/mars/megt90n000eb.img",
+        "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+        "finalUrl": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+        "host": "pds-geosciences.wustl.edu",
+        "license": {
+          "id": "NASA-PDS-public-domain",
+          "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_3001/"
+        },
+        "bytes": 33177600,
+        "sha256": "d18d9b9ab8c5516d02e157dd2cde0f1d0d160c21940e953ba22391269a545e7b",
+        "width": 5760,
+        "height": 2880,
+        "bitDepth": 16,
+        "units": "meter",
+        "observationIdentity": "MGS MOLA MEGDR 16 pixels/degree global topography, signed MSB 16-bit integer",
+        "observationLimit": "MOLA elevation drives presentation normal, relief and terrain-scale roughness only; it does not write to Orbit Atlas scientific state."
+      },
+      "derivation": {
+        "tool": "v591-pds3-msb-int16-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "MOLA signed MSB int16 meters; source range -8177..21171; mean -721.1070361930941; spherical gradient gain 1.6; exact duplicated longitude seam",
+        "sourceRangeMeters": {
+          "minimum": -8177,
+          "maximum": 21171,
+          "mean": -721.1070361930941
+        },
+        "marsRadiusMeters": 3396000,
+        "normalReliefGain": 1.6
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "mars-height",
+      "body": "mars",
+      "role": "mola-height-presentation-relief",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-height.ktx2",
+          "bytes": 3649540,
+          "sha256": "9722adcbe8b2f47b1d92d351d79e7b76e40fc3d3e990e9d3b1ad8263f66a12ce",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.35-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mars/full/desktop/mars-height.webp",
+          "bytes": 1389164,
+          "sha256": "4a13f79303090a376703e1cd67fa0c1ee537e3caa23788345912d65f149ec8fd",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-height.ktx2",
+          "bytes": 1174485,
+          "sha256": "fbceb6d8bc4e7ee59061b2cf498d6f7c0354ed0e4cf18080f9246f5c153b1899",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.35-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mars/full/mobile/mars-height.webp",
+          "bytes": 450518,
+          "sha256": "82a52f3863b1f5e17d299e25ab0ad087ba5002ab221c86edb3501931c1e4d336",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mars/lite/desktop/mars-height.webp",
+          "bytes": 137988,
+          "sha256": "8b8a6c1fb154a29996adec24f391a7fccdb403e8515303689a63969f2da7d914",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mars/lite/mobile/mars-height.webp",
+          "bytes": 39634,
+          "sha256": "a6570343ee44fc0da81da1fefb99c838d8aec6de151bd4e0eb8572137914671e",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "716141e3e6c98e582a7ffc0350c08649b47577a7480a6bd07fcb176cb06e24b0",
+        "path": "source-cache/celestial-convergence-v591/mars/megt90n000eb.img",
+        "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+        "finalUrl": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+        "host": "pds-geosciences.wustl.edu",
+        "license": {
+          "id": "NASA-PDS-public-domain",
+          "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_3001/"
+        },
+        "bytes": 33177600,
+        "sha256": "d18d9b9ab8c5516d02e157dd2cde0f1d0d160c21940e953ba22391269a545e7b",
+        "width": 5760,
+        "height": 2880,
+        "bitDepth": 16,
+        "units": "meter",
+        "observationIdentity": "MGS MOLA MEGDR 16 pixels/degree global topography, signed MSB 16-bit integer",
+        "observationLimit": "MOLA elevation drives presentation normal, relief and terrain-scale roughness only; it does not write to Orbit Atlas scientific state."
+      },
+      "derivation": {
+        "tool": "v591-pds3-msb-int16-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "MOLA signed MSB int16 meters; source range -8177..21171; mean -721.1070361930941; spherical gradient gain 1.6; exact duplicated longitude seam",
+        "sourceRangeMeters": {
+          "minimum": -8177,
+          "maximum": 21171,
+          "mean": -721.1070361930941
+        },
+        "marsRadiusMeters": 3396000,
+        "normalReliefGain": 1.6
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "proceduralFallback": false,
+  "albedoResampleAuditReceiptSha256": "b97619365064d0102b4abe176d2c3458625a02423792ff5ec1c5db4a5bb8b856",
+  "compositeRejectionReceiptSha256": "7e4ecd303c0cd229da38cbbffc81b78d3f966fb77df50b2fd15161fca4db3dff",
+  "preservedNegativeEvidence": {
+    "directIdentityAuditReceiptSha256": "f7acac6bd69edb339b003a9b8facd1b4d1b81c496b56f15f69b63111684288d8",
+    "fullAlbedoBlockedReceiptSha256": "e9c7c217b14c36ed93d0879f9049c1ed18b4af2a5148336b595b870a92b2ca74",
+    "nasa3dTiffBlockedReceiptSha256": "486e5b95ae253b453008b8ba273d03c470d8167feda6288054448d9c77e48e98",
+    "nasa3dJpegBlockedReceiptSha256": "9c92e6de88f723924a0b1d80a1cd965598bd303fd306d6a4b81a5af9e476af5e",
+    "experimentalCompositeAuditReceiptSha256": "e58c628183e9878ce793b2ea57746daa363c90add67d6ba513a15c6a35f68f0f"
+  },
+  "receiptSha256": "0995c65fdc6290be0d4e4a6719d63d99f43b21d4c5d5d48e611eb946f9b1ae3e"
+}

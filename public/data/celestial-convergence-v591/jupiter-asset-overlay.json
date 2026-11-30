@@ -1,0 +1,330 @@
+{
+  "version": "v591-jupiter-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "jupiter-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "f69fe164189ffd29d5dd8d805cace552b5281a1446c60ebec344c7e72379660d",
+  "noNetworkRequestsPerformed": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "jupiter-albedo",
+      "body": "jupiter",
+      "role": "cassini-global-albedo",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/jupiter/full/desktop/jupiter-albedo.ktx2",
+          "bytes": 5413541,
+          "sha256": "715f08dabdd770bbb0985996a135cea3cc280000b2974e88ae84522967f48a86",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/jupiter/full/desktop/jupiter-albedo.webp",
+          "bytes": 844072,
+          "sha256": "6fa1e0993585b74325163aa130c483e1cd311ddcfdc34411b7a2b72dc3ba1abc",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/jupiter/full/mobile/jupiter-albedo.ktx2",
+          "bytes": 1702424,
+          "sha256": "1af539fa14651cfee0fd767cce9877408382f299ba711bc4a110037fc281aec1",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/jupiter/full/mobile/jupiter-albedo.webp",
+          "bytes": 276924,
+          "sha256": "9a123078b273aac5de034668bf4fcdd029353f4973666beb2b1d0f4c956eff7c",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/jupiter/lite/desktop/jupiter-albedo.webp",
+          "bytes": 71096,
+          "sha256": "81a995a161c83457c331ee4622893348cbec91191ad290dd8a78731385a8e476",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/jupiter/lite/mobile/jupiter-albedo.webp",
+          "bytes": 19594,
+          "sha256": "21b95c3d33b1d7019dbc5742861da0bc9689e13333e914913e0c4669c7cf3094",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "f69fe164189ffd29d5dd8d805cace552b5281a1446c60ebec344c7e72379660d",
+        "path": "source-cache/celestial-convergence-v591/jupiter/PIA07782-cassini-global.tif",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif",
+        "finalUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif",
+        "host": "assets.science.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://photojournal.jpl.nasa.gov/catalog/PIA07782"
+        },
+        "bytes": 19456427,
+        "sha256": "f92ffc7a2fa0235c47ec8f1f168dd36bffeb6acc318292b237878a00a48cf7d9",
+        "width": 3601,
+        "height": 1801,
+        "bitDepth": 8,
+        "observationIdentity": "Cassini-derived Jupiter global cylindrical color map PIA07782",
+        "observationLimit": "Presentation albedo; delivery dimensions cannot add detail beyond the admitted source."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "Cassini PIA07782 3601x1801 to seam-safe 4096x2048 delivery resampling; no added observation detail",
+        "sourceDetailCeiling": "3601x1801",
+        "stormMaskMaximum": 255,
+        "stormMaskMean": 4.747074755206474
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "jupiter-band-mask",
+      "body": "jupiter",
+      "role": "cassini-derived-latitudinal-flow-mask",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/jupiter/full/desktop/jupiter-band-mask.ktx2",
+          "bytes": 1490128,
+          "sha256": "5866bc008cb7e956205e26b335283aa12096027a195386847b213cc121b789e1",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.5-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/jupiter/full/desktop/jupiter-band-mask.webp",
+          "bytes": 655700,
+          "sha256": "c66a4e4070ddda84c67a63d811b181754b0a71b37ee0b2c45e65583de8341f38",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/jupiter/full/mobile/jupiter-band-mask.ktx2",
+          "bytes": 1490128,
+          "sha256": "5866bc008cb7e956205e26b335283aa12096027a195386847b213cc121b789e1",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.5-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/jupiter/full/mobile/jupiter-band-mask.webp",
+          "bytes": 655700,
+          "sha256": "c66a4e4070ddda84c67a63d811b181754b0a71b37ee0b2c45e65583de8341f38",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/jupiter/lite/desktop/jupiter-band-mask.webp",
+          "bytes": 207162,
+          "sha256": "c4a7fa44d2a8b6b39c282c45ea92e9ebcdcb0260b3fb19b58a929d044fbbedd5",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/jupiter/lite/mobile/jupiter-band-mask.webp",
+          "bytes": 57856,
+          "sha256": "a761fd2f18e61ac8193d3c2291fa5cb73c3da4e12f27108841646c786f11e962",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "f69fe164189ffd29d5dd8d805cace552b5281a1446c60ebec344c7e72379660d",
+        "path": "source-cache/celestial-convergence-v591/jupiter/PIA07782-cassini-global.tif",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif",
+        "finalUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif",
+        "host": "assets.science.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://photojournal.jpl.nasa.gov/catalog/PIA07782"
+        },
+        "bytes": 19456427,
+        "sha256": "f92ffc7a2fa0235c47ec8f1f168dd36bffeb6acc318292b237878a00a48cf7d9",
+        "width": 3601,
+        "height": 1801,
+        "bitDepth": 8,
+        "observationIdentity": "Cassini-derived Jupiter global cylindrical color map PIA07782",
+        "observationLimit": "Presentation albedo; delivery dimensions cannot add detail beyond the admitted source."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "deterministic source-derived latitude/local-contrast mask; fixed GRS latitude prior; seam-safe; no random noise",
+        "sourceDetailCeiling": "3601x1801",
+        "stormMaskMaximum": 255,
+        "stormMaskMean": 4.747074755206474
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "jupiter-storm-mask",
+      "body": "jupiter",
+      "role": "cassini-derived-great-red-spot-mask",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/jupiter/full/desktop/jupiter-storm-mask.ktx2",
+          "bytes": 214126,
+          "sha256": "e3b8610529fb7b9500fec8ada4236772a29d488c0344a62f39b35eeef5d23b05",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/jupiter/full/desktop/jupiter-storm-mask.webp",
+          "bytes": 82532,
+          "sha256": "a307565daac7c1d14c0c7e913105a83417d5a1f835043f5b2183ba1f0b0cfb2e",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/jupiter/full/mobile/jupiter-storm-mask.ktx2",
+          "bytes": 214182,
+          "sha256": "48ff39bfdc44b8a86e6ef1c2f10c931733d1a560c71d1d036aae04675ce17112",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/jupiter/full/mobile/jupiter-storm-mask.webp",
+          "bytes": 82530,
+          "sha256": "480dd6d6c0b0fb17f9502364025af42bcd15223178fdac318c09010553f91939",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/jupiter/lite/desktop/jupiter-storm-mask.webp",
+          "bytes": 32322,
+          "sha256": "f82708a553611543d3b5a73800ce194f0aa417b73e28beab6f27223b5d139dc4",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/jupiter/lite/mobile/jupiter-storm-mask.webp",
+          "bytes": 10640,
+          "sha256": "9c378ad84c4e8bb6bba58ac32a3ea205e5ab44930afac110a1eee040bb42496f",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "f69fe164189ffd29d5dd8d805cace552b5281a1446c60ebec344c7e72379660d",
+        "path": "source-cache/celestial-convergence-v591/jupiter/PIA07782-cassini-global.tif",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif",
+        "finalUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif",
+        "host": "assets.science.nasa.gov",
+        "license": {
+          "id": "NASA-JPL-public-domain",
+          "url": "https://photojournal.jpl.nasa.gov/catalog/PIA07782"
+        },
+        "bytes": 19456427,
+        "sha256": "f92ffc7a2fa0235c47ec8f1f168dd36bffeb6acc318292b237878a00a48cf7d9",
+        "width": 3601,
+        "height": 1801,
+        "bitDepth": 8,
+        "observationIdentity": "Cassini-derived Jupiter global cylindrical color map PIA07782",
+        "observationLimit": "Presentation albedo; delivery dimensions cannot add detail beyond the admitted source."
+      },
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "deterministic source-derived latitude/local-contrast mask; fixed GRS latitude prior; seam-safe; no random noise",
+        "sourceDetailCeiling": "3601x1801",
+        "stormMaskMaximum": 255,
+        "stormMaskMean": 4.747074755206474
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "receiptSha256": "08b66eb0e8437c92d240676d2b04260f4acb3e32fbf6291425c5a47ad7d34113"
+}

@@ -33,6 +33,7 @@ const KIND_ORDER: readonly CelestialObjectKind[] = [
   "star-cluster",
   "galaxy",
   "pulsar",
+  "black-hole",
   "constellation",
 ];
 
@@ -50,6 +51,8 @@ const FEATURED_LABEL_IDS = new Map<string, number>([
   ["bright-star:rigel", 8],
   ["bright-star:deneb", 8],
   ["nebula:m42", 10],
+  ["black-hole:sgra", 9],
+  ["black-hole:m87", 8],
   ["nebula:m1", 8],
   ["nebula:ngc1499", 7],
   ["nebula:ic5146", 7],
@@ -106,6 +109,8 @@ const CELESTIAL_DISPLAY_NAME_ZH = new Map<string, string>([
   ["star-cluster:m11", "野鸭星团"],
   ["star-cluster:m67", "M67 疏散星团"],
   ["galaxy:m31", "仙女座星系"],
+  ["black-hole:sgra", "人马座 A*"],
+  ["black-hole:m87", "M87*"],
   ["galaxy:m33", "三角座星系"],
   ["galaxy:lmc", "大麦哲伦云"],
   ["galaxy:smc", "小麦哲伦云"],
@@ -183,6 +188,8 @@ export function celestialKindLabelZh(kind: CelestialObjectKind): string {
       return "星系";
     case "pulsar":
       return "脉冲星";
+    case "black-hole":
+      return "黑洞";
     case "constellation":
       return "星座";
   }
@@ -343,6 +350,40 @@ export const CELESTIAL_CATALOG_ENTRIES: readonly CelestialCatalogEntry[] = [
       metadata: `${pulsar.name}; period ${pulsar.periodS}s; ${formatDistance(pulsar.distancePc)}`,
       boundary: "Curated pulsar marker with visually normalized pulse timing.",
     });
+  }),
+  // A12: supermassive black holes with EHT 230 GHz ring measurements. Positions: Sgr A* radio
+  // source (Reid & Brunthaler 2020), M87 nucleus. Masses/distances as in scripts/a12/ring-diameter.mts.
+  entry({
+    sourceId: "sgra",
+    kind: "black-hole",
+    source: "curated-local-v22",
+    primaryName: "Sagittarius A*",
+    catalogName: "Sgr A*",
+    subtitle: "supermassive black hole",
+    color: "#ffb35c",
+    raHours: 17.761122,
+    decDeg: -29.007811,
+    distancePc: 8277,
+    magV: null,
+    angularSizeArcmin: null,
+    metadata: "M = 4.297e6 M☉ (GRAVITY 2022); D = 8.277 kpc; EHT 2022 ring 51.8 ± 2.3 µas",
+    boundary: "230 GHz image is a Kerr ray-traced RIAF thin-disk theory model, not EHT data.",
+  }),
+  entry({
+    sourceId: "m87",
+    kind: "black-hole",
+    source: "curated-local-v22",
+    primaryName: "M87*",
+    catalogName: "M87* / Virgo A nucleus",
+    subtitle: "supermassive black hole",
+    color: "#ff9a3c",
+    raHours: 12.513729,
+    decDeg: 12.391123,
+    distancePc: 16_800_000,
+    magV: null,
+    angularSizeArcmin: null,
+    metadata: "M = 6.2e9 M☉ (Gebhardt 2011, at 16.8 Mpc); D = 16.8 Mpc; EHT 2019 ring 42 ± 3 µas",
+    boundary: "230 GHz image is a Kerr ray-traced RIAF thin-disk theory model, not EHT data.",
   }),
   ...CONSTELLATION_LINES.map((constellation) => {
     const [raHours, decDeg] = constellationCentroid(constellation.waypoints);
@@ -514,18 +555,15 @@ function countDeepSkyEntries(entries: readonly CelestialCatalogEntry[]): number 
     entryItem.kind === "nebula" ||
     entryItem.kind === "star-cluster" ||
     entryItem.kind === "galaxy" ||
-    entryItem.kind === "pulsar",
+    entryItem.kind === "pulsar" ||
+    entryItem.kind === "black-hole",
   ).length;
 }
 
 export function celestialEntryToDirection(entryItem: CelestialCatalogEntry): [number, number, number] | null {
   if (entryItem.raHours == null || entryItem.decDeg == null) return null;
-  const direction = starToDirection(entryItem.raHours, entryItem.decDeg);
-  // Constellation figures and labels use positive Z for increasing RA.
-  // Preserve the existing negative-Z camera basis for other catalog kinds.
-  return entryItem.kind === "constellation"
-    ? [direction[0], direction[1], -direction[2]]
-    : direction;
+  // One basis for every kind (see starToDirection), so a nebula lies inside its constellation's figure.
+  return starToDirection(entryItem.raHours, entryItem.decDeg);
 }
 
 export function celestialEntriesForKinds(
@@ -787,6 +825,8 @@ function kindLabel(kind: CelestialObjectKind): string {
       return "Galaxy";
     case "pulsar":
       return "Pulsar";
+    case "black-hole":
+      return "Black hole";
     case "constellation":
       return "Constellation";
   }

@@ -1,0 +1,69 @@
+{
+  "version": "v150-scientific-evidence-bundle-v5",
+  "generatedAt": "2026-07-13T08:21:31.383Z",
+  "dataCatalog": {
+    "passed": true,
+    "measured": "1224219 objects; 218617 rich; 63091 priority rich",
+    "threshold": ">=1224219 objects; >=180000 parameter-rich; >=15000 priority rich; provenance/checksum clean",
+    "artifact": "dist/catalog-v7/catalog-v7.report.json",
+    "sha256": "acc600acef848c9022c8c9ce11898540ff61eea3b2816405278995f81fac4036",
+    "independent": true
+  },
+  "observationModels": {
+    "passed": true,
+    "measured": "0.16211777369207206 ppm; 9.809581171243233e-15 m/s",
+    "threshold": "batman transit RMS <50 ppm; independent RV RMS <0.1 m/s",
+    "artifact": "dist/science/observation-model-validation-v2.json",
+    "sha256": "3d91ddb91c64175a4691e576b2d21dae6780bdc41180261ba825c5eb5d86a105",
+    "independent": true,
+    "transitRmsPpm": 0.16211777369207206,
+    "radialVelocityRmsMS": 9.809581171243233e-15
+  },
+  "ephemeris": {
+    "passed": true,
+    "measured": "56.65267986520084 km / 0.1603358592443529 m/s; convergence 0.0001922518611489052 km; reversal 0.0013303912756456758 m",
+    "threshold": "independent ten-year DOP853 <10000 km / <1 m/s; convergence <1 km; reversal <10 m / <1e-4 m/s",
+    "artifact": "dist/science/relativity-dop853-v5-report.json",
+    "sha256": "f3c10434e14078ccb8c61c2b0918488423b922a684667af09fd5d5d5113ba1b9",
+    "independent": true,
+    "tenYearPositionRmsKm": 56.65267986520084,
+    "tenYearVelocityRmsMS": 0.1603358592443529,
+    "convergencePositionRmsKm": 0.0001922518611489052,
+    "reversalPositionRmsM": 0.0013303912756456758,
+    "reversalVelocityRmsMS": 4.451941606871175e-11,
+    "durationDays": 3652.5
+  },
+  "kerr": {
+    "passed": true,
+    "measured": "Hamiltonian 1.1368683772161603e-12; Carter 1.7763568394002505e-15; independent fixtures 4",
+    "threshold": "independent Kerr fixtures; Hamiltonian <1e-8; Carter <1e-10; turning continuation",
+    "artifact": "dist/science/kerr-validation-v5.json",
+    "sha256": "2d6e60d0039f458798b2a32bffa07580af0111b2b0d21ad9604b20e102cac1e1",
+    "independent": true,
+    "maxHamiltonianDrift": 1.1368683772161603e-12,
+    "maxCarterDrift": 1.7763568394002505e-15,
+    "turningPointContinuationPassed": true
+  },
+  "performance": {
+    "passed": true,
+    "measured": "hardware performance gate passed on ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "threshold": "overview >=55 FPS; science scenes >=45 FPS; lifecycle returns to baseline",
+    "artifact": "dist/science/performance-v5-report.json",
+    "sha256": "441dfeeddf7a91bd403b191cd6157793b3f97a9640f8a93fb2fd4c0b09c30f75",
+    "independent": true
+  },
+  "regression": {
+    "passed": true,
+    "measured": "serial full regression report present",
+    "threshold": "serial tsc, focused tests, full regression, build and browser QA",
+    "artifact": "dist/science/regression-v5-report.json",
+    "sha256": "bc265e9c64f0e6a9bf8d37faf61c4087e3eb66b5c9df321773fb7c87af3fc453",
+    "independent": true
+  },
+  "promotionEligible": true,
+  "promotionApplied": false,
+  "decision": "promotion-eligible-shadow-retained",
+  "defaultKernel": "legacy-eih-1pn",
+  "blockers": [],
+  "boundary": "independent-artifacts-required-no-v4-fallback-fail-closed"
+}

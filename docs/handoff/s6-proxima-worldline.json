@@ -1,0 +1,124 @@
+{
+  "checks": {
+    "sampleAccuracy": true,
+    "sampleCount": true,
+    "arrival": true,
+    "turnaround": true,
+    "velocitySymmetry": true,
+    "finiteRangePhotometry": true
+  },
+  "passed": true,
+  "fixtureSha256": "bd39f388244c75ba50297876d358d3ed781c1a4480744d8d3721a24255fe2c4d",
+  "target": {
+    "gaiaDr3SourceId": "5853498713190525696",
+    "inputKind": "complete-gaia-hipparcos-table",
+    "table": "near-stars.json",
+    "inputSha256": "af7ee2626a8041e66b64b9b2f796d750368e09bc5f8ca54ea97fa4cad5dee5f1",
+    "tableSource": "Gaia DR3 (ARI TAP, https://gaia.ari.uni-heidelberg.de/tap/sync); van Leeuwen (2007), CDS I/311; ESA Hipparcos (1997), NASA HEASARC. Proxima V: https://doi.org/10.1051/0004-6361/202140985 Table 1. HYG v4.1 (CC BY-SA 4.0) supplies names and the bright-star comparison.",
+    "positionPc": [
+      -0.47452884078679414,
+      -0.3631846601821965,
+      -1.15673961888841
+    ],
+    "parallaxMas": 768.0665391873573,
+    "distancePc": 1.3019705311704333,
+    "distanceM": 40174612797950136,
+    "distanceLy": 4.246459923404928,
+    "absMagV": 15.55699422743708,
+    "photometry": {
+      "apparentV": 11.13,
+      "reference": "https://doi.org/10.1051/0004-6361/202140985"
+    }
+  },
+  "model": {
+    "reference": "Two analytic flat-spacetime hyperbolae, joined at equal forward velocity",
+    "standardGravityMPerSec2": 9.80665,
+    "samplesPerLeg": 4097,
+    "turnaroundIndex": 4096,
+    "properTimeS": 111779569.94067615,
+    "coordinateTimeS": 185323630.70949155,
+    "properTimeJulianYears": 3.542080828094537,
+    "coordinateTimeJulianYears": 5.87255148393704,
+    "betaMid": 0.9496532773939435,
+    "gammaMid": 3.1918002583792973,
+    "turnaroundPositionM": 20087306398975068,
+    "turnaroundBetaError": 0,
+    "endPositionRelativeError": 0,
+    "endBeta": 0,
+    "maximumErrors": {
+      "gamma": {
+        "sampleIndex": 3577,
+        "properTimeS": 48808047.0798094,
+        "leg": "acceleration",
+        "actual": 2.569361341479551,
+        "expected": 2.5693613414795524,
+        "absolute": 1.3322676295501878e-15,
+        "relative": 5.185209289336505e-16
+      },
+      "positionM": {
+        "sampleIndex": 2610,
+        "properTimeS": 35613363.95814999,
+        "leg": "acceleration",
+        "actual": 6954878375820682,
+        "expected": 6954878375820689,
+        "absolute": 7,
+        "relative": 1.0064877661033126e-15
+      },
+      "coordinateTimeS": {
+        "sampleIndex": 4134,
+        "properTimeS": 56408293.71762148,
+        "leg": "deceleration",
+        "actual": 94303542.19024009,
+        "expected": 94303542.19024017,
+        "absolute": 8.940696716308594e-8,
+        "relative": 9.480764464045657e-16
+      },
+      "beta": {
+        "sampleIndex": 766,
+        "properTimeS": 10452044.747870842,
+        "leg": "acceleration",
+        "actual": 0.329174075999001,
+        "expected": 0.32917407599900084,
+        "absolute": 1.6653345369377348e-16,
+        "relative": 5.059130285043436e-16
+      },
+      "properTimeS": {
+        "sampleIndex": 4953,
+        "properTimeS": 67583521.71828234,
+        "leg": "deceleration",
+        "actual": 67583521.71828234,
+        "expected": 67583521.71828237,
+        "absolute": 2.9802322387695312e-8,
+        "relative": 4.409702488118983e-16
+      }
+    },
+    "zeroReferenceRule": "At analytic zeros, the check requires absolute error zero."
+  },
+  "interpolation": {
+    "sampleCount": 8193,
+    "parameter": "proper-time",
+    "interpolation": "coordinate-time cubic Hermite",
+    "maximumMidpointPositionErrorM": 40,
+    "maximumMidpointProperTimeErrorS": 8.940696716308594e-8,
+    "maximumPositionInterval": 4114,
+    "maximumProperTimeInterval": 7331
+  },
+  "arrivalCameraReference": {
+    "beta": 0,
+    "observerIcrsPc": [
+      -0.4708841435419171,
+      -0.3603951603318757,
+      -1.1478550889302048
+    ],
+    "rangePc": 0.01,
+    "measuredRangePc": 0.009999999999999993,
+    "apparentV": 0.5569942274370785,
+    "referenceApparentV": 0.556994227437082,
+    "referenceRelativeFlux": 0.5986904203130778,
+    "exactTrajectoryEndpoint": {
+      "rangePc": 0,
+      "apparentV": null,
+      "reason": "Point-source model is singular at the star centre."
+    }
+  }
+}

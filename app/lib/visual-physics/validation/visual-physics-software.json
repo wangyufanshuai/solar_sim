@@ -1,0 +1,593 @@
+{
+  "generatedAt": "2026-11-12T04:26:25.015Z",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "passed": 65,
+  "total": 65,
+  "checks": [
+    {
+      "id": "sun-centre-r",
+      "quantity": "disc-centre linear radiance",
+      "expected": 1.1103875914379198,
+      "measured": 1.1103515625,
+      "error": 0.00003602893791976314,
+      "tolerance": 0.011103875914379198,
+      "pass": true
+    },
+    {
+      "id": "sun-centre-g",
+      "quantity": "disc-centre linear radiance",
+      "expected": 0.9761519253884504,
+      "measured": 0.97607421875,
+      "error": 0.00007770663845041437,
+      "tolerance": 0.009761519253884505,
+      "pass": true
+    },
+    {
+      "id": "sun-centre-b",
+      "quantity": "disc-centre linear radiance",
+      "expected": 0.9117945100295447,
+      "measured": 0.91162109375,
+      "error": 0.0001734162795447025,
+      "tolerance": 0.009117945100295448,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.9-r",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.958,
+      "measured": 0.9579856684266741,
+      "error": 0.000014331573325865321,
+      "tolerance": 0.028739999999999998,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.9-g",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.948,
+      "measured": 0.9482038069045807,
+      "error": 0.00020380690458077222,
+      "tolerance": 0.028439999999999997,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.9-b",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.9362,
+      "measured": 0.9365074504564846,
+      "error": 0.0003074504564846148,
+      "tolerance": 0.028086,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.7-r",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.862,
+      "measured": 0.8621199806204763,
+      "error": 0.00011998062047635649,
+      "tolerance": 0.025859999999999998,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.7-g",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.832,
+      "measured": 0.8321464912110872,
+      "error": 0.00014649121108722962,
+      "tolerance": 0.02496,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.7-b",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.7978,
+      "measured": 0.797913395064876,
+      "error": 0.0001133950648760651,
+      "tolerance": 0.023933999999999997,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.5-r",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.75,
+      "measured": 0.7500074735543845,
+      "error": 0.000007473554384462844,
+      "tolerance": 0.0225,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.5-g",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.7,
+      "measured": 0.7001085517071889,
+      "error": 0.00010855170718893081,
+      "tolerance": 0.020999999999999998,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.5-b",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.6449999999999999,
+      "measured": 0.6451201824544827,
+      "error": 0.00012018245448275344,
+      "tolerance": 0.019349999999999996,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.3-r",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.622,
+      "measured": 0.6221251862473858,
+      "error": 0.00012518624738577788,
+      "tolerance": 0.01866,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.3-g",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.552,
+      "measured": 0.5521324029647601,
+      "error": 0.00013240296476002555,
+      "tolerance": 0.016560000000000002,
+      "pass": true
+    },
+    {
+      "id": "sun-limb-mu0.3-b",
+      "quantity": "I(mu)/I(1)",
+      "expected": 0.47780000000000006,
+      "measured": 0.47787664316694645,
+      "error": 0.00007664316694638851,
+      "tolerance": 0.014334000000000001,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-transmission-C",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.8187307530779818,
+      "measured": 0.81878662109375,
+      "error": 0.000055868015768179013,
+      "tolerance": 0.024561922592339455,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-radiance-C",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.060133997132095905,
+      "measured": 0.06011962890625,
+      "error": 0.000014368225845905191,
+      "tolerance": 0.003,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-transmission-B2-B4",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.0024787521766663585,
+      "measured": 0.00244140625,
+      "error": 0.00003734592666635849,
+      "tolerance": 0.004,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-radiance-B2-B4",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.31024561039917964,
+      "measured": 0.310302734375,
+      "error": 0.00005712397582036122,
+      "tolerance": 0.009307368311975388,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-transmission-Cassini Division",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.7866278610665535,
+      "measured": 0.7864990234375,
+      "error": 0.00012883762905346874,
+      "tolerance": 0.023598835831996602,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-radiance-Cassini Division",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.0782725166442611,
+      "measured": 0.0782470703125,
+      "error": 0.000025446331761103114,
+      "tolerance": 0.003,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-transmission-A inner",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.33287108369807955,
+      "measured": 0.3327636718750109,
+      "error": 0.00010741182306867048,
+      "tolerance": 0.009986132510942386,
+      "pass": true
+    },
+    {
+      "id": "ring-lit-radiance-A inner",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.25770365731134326,
+      "measured": 0.2578125,
+      "error": 0.00010884268865674063,
+      "tolerance": 0.007731109719340297,
+      "pass": true
+    },
+    {
+      "id": "ring-planet-shadow-edge",
+      "quantity": "shadow edge radius / R_S",
+      "expected": 1.7959684265516596,
+      "measured": 1.796999999999987,
+      "error": 0.001031573448327494,
+      "tolerance": 0.015,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-transmission-C",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.8187307530779818,
+      "measured": 0.81878662109375,
+      "error": 0.000055868015768179013,
+      "tolerance": 0.024561922592339455,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-radiance-C",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.0596358089444788,
+      "measured": 0.05963134765625,
+      "error": 0.0000044612882287992095,
+      "tolerance": 0.003,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-transmission-B2-B4",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.0024787521766663585,
+      "measured": 0.0024814605712889775,
+      "error": 0.000002708394622619008,
+      "tolerance": 0.004,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-radiance-B2-B4",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.0053768772280131955,
+      "measured": 0.0053768157958985225,
+      "error": 6.143211467302123e-8,
+      "tolerance": 0.003,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-transmission-Cassini Division",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.7866278610665535,
+      "measured": 0.78643798828125,
+      "error": 0.00018987278530346874,
+      "tolerance": 0.023598835831996602,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-radiance-Cassini Division",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.07734113215586029,
+      "measured": 0.07733154296875,
+      "error": 0.000009589187110289887,
+      "tolerance": 0.003,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-transmission-A inner",
+      "quantity": "T = e^(−τ/μ)",
+      "expected": 0.33287108369807955,
+      "measured": 0.3330078125,
+      "error": 0.00013672880192044934,
+      "tolerance": 0.009986132510942386,
+      "pass": true
+    },
+    {
+      "id": "ring-unlit-radiance-A inner",
+      "quantity": "G radiance = albedo·(I/F)·E/π",
+      "expected": 0.20267761861226263,
+      "measured": 0.20263671875,
+      "error": 0.00004089986226263331,
+      "tolerance": 0.006080328558367879,
+      "pass": true
+    },
+    {
+      "id": "planet-terminator-phase30",
+      "quantity": "terminator x / R on the centre row",
+      "expected": -0.8660254037844387,
+      "measured": -0.8725848080356651,
+      "error": 0.006559404251226364,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "id": "planet-terminator-phase60",
+      "quantity": "terminator x / R on the centre row",
+      "expected": -0.5000000000000001,
+      "measured": -0.5037839532990429,
+      "error": 0.003783953299042797,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "id": "planet-terminator-phase90",
+      "quantity": "terminator x / R on the centre row",
+      "expected": -6.123233995736766e-17,
+      "measured": -0.00007227958739658424,
+      "error": 0.00007227958739652301,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "id": "planet-terminator-phase120",
+      "quantity": "terminator x / R on the centre row",
+      "expected": 0.4999999999999998,
+      "measured": 0.5033742548427415,
+      "error": 0.003374254842741675,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "id": "planet-lambert-subsolar",
+      "quantity": "radiance A·E/π",
+      "expected": 0.5411268065124442,
+      "measured": 0.541015625,
+      "error": 0.00011118151244415841,
+      "tolerance": 0.010822536130248884,
+      "pass": true
+    },
+    {
+      "id": "planet-sunlight-no-falloff",
+      "quantity": "radiance ratio, light at 1e2 vs 1e4",
+      "expected": 1,
+      "measured": 1,
+      "error": 0,
+      "tolerance": 0.005,
+      "pass": true
+    },
+    {
+      "id": "kerr-schwarzschild-shadow-radius",
+      "quantity": "angular radius (rad), D = 50 M",
+      "expected": 0.10200015330371326,
+      "measured": 0.1019950621672138,
+      "error": 0.000005091136499463245,
+      "tolerance": 0.0005100007665185663,
+      "pass": true
+    },
+    {
+      "id": "kerr-a0.9-edge-prograde",
+      "quantity": "left shadow edge (M)",
+      "expected": -2.8444214034761672,
+      "measured": -2.834585536298383,
+      "error": 0.009835867177784063,
+      "tolerance": 0.03,
+      "pass": true
+    },
+    {
+      "id": "kerr-a0.9-edge-retrograde",
+      "quantity": "right shadow edge (M)",
+      "expected": 6.832319230446666,
+      "measured": 6.828741333205356,
+      "error": 0.0035778972413105237,
+      "tolerance": 0.03,
+      "pass": true
+    },
+    {
+      "id": "kerr-a0.9-undecided-pixels",
+      "quantity": "step-budget pixels at the two edges (count)",
+      "expected": 0,
+      "measured": 3,
+      "error": 3,
+      "tolerance": 8,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Bellatrix",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.20053856092567138,
+      "error": 0.20053856092567138,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Alnilam",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.31219620191761627,
+      "error": 0.31219620191761627,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Xi Geminorum",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.0665166313367609,
+      "error": 0.0665166313367609,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Lambda Tauri",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.05195804918760693,
+      "error": 0.05195804918760693,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Ain",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.06196249798518466,
+      "error": 0.06196249798518466,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Wasat",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.05831612840801198,
+      "error": 0.05831612840801198,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Tau3 Eridani",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.033687333510659404,
+      "error": 0.033687333510659404,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Thabit",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.08480621135184205,
+      "error": 0.08480621135184205,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Omega Canis Majoris",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.0512017549178828,
+      "error": 0.0512017549178828,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra82.43",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.24487813557896734,
+      "error": 0.24487813557896734,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra99.47",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.07310629272812177,
+      "error": 0.07310629272812177,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Rho Geminorum",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.05508563625137173,
+      "error": 0.05508563625137173,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Sigma Geminorum",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.04371724035536312,
+      "error": 0.04371724035536312,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra73.22",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.09382110430898119,
+      "error": 0.09382110430898119,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra66.37",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.05923295686466446,
+      "error": 0.05923295686466446,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra114.87",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.04850213396588441,
+      "error": 0.04850213396588441,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra122.26",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.03540028005219732,
+      "error": 0.03540028005219732,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra91.89",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.11716594499354122,
+      "error": 0.11716594499354122,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-ra66.65",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.06641029679046913,
+      "error": 0.06641029679046913,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-star-position-Keid",
+      "quantity": "PSF centroid offset from ICRS projection (px)",
+      "expected": 0,
+      "measured": 0.06147102789317645,
+      "error": 0.06147102789317645,
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "id": "sky-mirror-east-left",
+      "quantity": "Betelgeuse left of Bellatrix with north up (1 = yes)",
+      "expected": 1,
+      "measured": 1,
+      "error": 0,
+      "tolerance": 0,
+      "pass": true
+    },
+    {
+      "id": "sky-mirror-north-up",
+      "quantity": "Betelgeuse above Rigel (1 = yes)",
+      "expected": 1,
+      "measured": 1,
+      "error": 0,
+      "tolerance": 0,
+      "pass": true
+    },
+    {
+      "id": "sky-cell-collisions",
+      "quantity": "catalogue stars with no free slot in their cell (count)",
+      "expected": 0,
+      "measured": 9,
+      "error": 9,
+      "tolerance": 26.8,
+      "pass": true
+    }
+  ]
+}

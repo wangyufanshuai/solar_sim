@@ -9,10 +9,10 @@ import { getLaunchVisualProfile } from "../lib/launchVisualProfiles";
 import { getAtlasRuntimeQualityProfile } from "../lib/launchSequenceDirector";
 import type { AtlasLaunchSequenceDirectorPhase, AtlasRuntimeQualityTier } from "../lib/simulationDiagnosticsTypes";
 import type { AtlasAssetLoadState } from "../lib/atlasAssetResolver";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299, sampleAtlasCinematicDetailV299 } from "../lib/atlasVisualProfileV299";
+import { sampleAtlasCinematicDetailV299 } from "../lib/atlasVisualProfileV299";
 import type { LaunchSceneViewProps } from "./LaunchSceneViewProps";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 export const PARTICLE_COUNT = 72;
 export const TRAJECTORY_POINTS = 180;
 
@@ -26,9 +26,7 @@ export function useLaunchSceneResources({
   runtimeQualityTier,
 }: LaunchSceneResourcesArgs) {
   const { camera } = useThree();
-  const visualRendererProfile = useAtlasRuntimeStore(
-    (snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile),
-  );
+  const visualRendererProfile = ATLAS_RENDER_STYLE;
   const destinationLabel = launchConfigRef?.current?.destination ?? "Moon";
   const runtimeQuality = useMemo(
     () => getAtlasRuntimeQualityProfile(runtimeQualityTier),

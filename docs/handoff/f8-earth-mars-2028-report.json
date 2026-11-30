@@ -1,0 +1,603 @@
+{
+  "ephemerisSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "fixtureSha256": "ec6c480d155ea6348f37cd456b32b23315061a19183a663741387dff8c1b23c2",
+  "fixtureBytes": 691310,
+  "window": {
+    "departureLabel": "2028-11-30T00:00:00Z",
+    "nominalArrivalLabel": "2029-10-16T00:00:00Z",
+    "departure": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 912427269.1830742
+    },
+    "nominalArrival": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 940075269.182364
+    }
+  },
+  "limits": {
+    "maxReferenceInsertionRadiusErrorKm": 0.005,
+    "maxBPlanePeriapsisTimeErrorS": 0.001,
+    "maxPropagationPositionKm": 0.02,
+    "maxPropagationVelocityKmPerSec": 0.00002,
+    "maxPropagationMassKg": 0.00001,
+    "maxHandoffPositionKm": 1e-7,
+    "maxHandoffVelocityKmPerSec": 1e-10,
+    "maxHandoffAccelerationMPerSec2": 0.000001,
+    "maxInsertionRadiusErrorKm": 0.001,
+    "maxBPlaneErrorKm": 0.001,
+    "maxOrbitReturnPositionKm": 1
+  },
+  "calibration": {
+    "design": {
+      "departureTdbS": 912427269.1830742,
+      "earthBurnEndTdbS": 912427419.1830742,
+      "earthThrustN": 164284.82888453925,
+      "cruiseStartTdbS": 912772869.1830742,
+      "marsApproachTdbS": 939945669.182364,
+      "unpoweredPeriapsisTdbS": 940075258.5314689,
+      "captureStartTdbS": 940075177.1932276,
+      "captureEndTdbS": 940075339.8697101,
+      "orbitEndTdbS": 940099221.5257722,
+      "parkingStateEarthCentered": {
+        "positionM": [
+          5696349.625178073,
+          3053461.989178976,
+          -1680916.2015497228
+        ],
+        "velocityMPerSec": [
+          -2063.5091847803346,
+          6155.231580732646,
+          4188.368158148144
+        ],
+        "massKg": 10000
+      }
+    },
+    "aimPeriapsisRadiusKm": 3678.146904056856,
+    "departureAimKmPerSec": [
+      -2.67434498777926,
+      -0.30034962299003654,
+      1.3477706178187587
+    ],
+    "approachPositionResidualKm": 0.00003202265032969331,
+    "departureCorrections": 8,
+    "captureCorrections": 2,
+    "seed": {
+      "lambertDepartureC3Km2PerSec2": 9.018890375539918,
+      "refinedDepartureC3Km2PerSec2": 9.56645534995006,
+      "refinedArrivalSpeedKmPerSec": 3.2773390758998997
+    }
+  },
+  "departureC3Km2PerSec2": 8.942556699758256,
+  "bPlane": {
+    "tdb": {
+      "scale": "TDB",
+      "secondsSinceJ2000": 939945669.182364
+    },
+    "sHat": [
+      -0.9962856323004383,
+      0.06799839432479537,
+      -0.05283140392764074
+    ],
+    "tHat": [
+      0.041490667101627215,
+      0.9166920104832879,
+      0.39743462664892404
+    ],
+    "rHat": [
+      0.07545504234428502,
+      0.39376639811613856,
+      -0.9161083780314777
+    ],
+    "bVectorKm": [
+      272.48435339108244,
+      6020.250992456371,
+      2610.098243801037
+    ],
+    "bDotTKm": 6567.364964527869,
+    "bDotRKm": -0.000001153443463408621,
+    "periapsisRadiusKm": 3678.146882594055,
+    "secondsToPeriapsis": 129599.99999051722,
+    "excessSpeedKmPerSec": 3.2624085185117337
+  },
+  "bPlaneVsTarget": {
+    "bDotTKm": -0.00002517128723411588,
+    "bDotRKm": -0.000001153443463408621,
+    "conicPeriapsisTimeS": -0.0000095367431640625
+  },
+  "burns": {
+    "departure": {
+      "durationS": 150,
+      "propellantKg": 5584.13011866232,
+      "idealDeltaVKmPerSec": 3.6070929117072996
+    },
+    "capture": {
+      "durationS": 162.67648243904114,
+      "propellantKg": 1382.365388444236,
+      "idealDeltaVKmPerSec": 1.546550318386067
+    }
+  },
+  "earthMinSampledAltitudeKm": 300,
+  "marsMinSampledAltitudeKm": 250.77803392349642,
+  "massAfterCaptureKg": 3033.5044928934444,
+  "dryMassKg": 2500,
+  "parking": {
+    "semimajorAxisKm": 6678.136599999999,
+    "eccentricity": 1.2412670766236366e-16,
+    "eccentricityVector": [
+      0,
+      -1.1102230246251565e-16,
+      5.551115123125783e-17
+    ],
+    "inclinationDeg": 36.70624447270392,
+    "angularMomentumDirection": [
+      0.44841635590310674,
+      -0.39519999465607114,
+      0.8017105063440417
+    ],
+    "periapsisRadiusKm": 6678.136599999998,
+    "apoapsisRadiusKm": 6678.136600000001,
+    "periodS": 5431.176684053689
+  },
+  "insertionVsDesign": {
+    "periapsisAltitudeKm": -0.00004285134991732775,
+    "apoapsisAltitudeKm": 0.000017800417481339537,
+    "semimajorAxisKm": -0.000012525466445367783,
+    "eccentricity": 4.399824837797439e-9
+  },
+  "referenceInsertionVsDesign": {
+    "periapsisAltitudeKm": -0.00014385422082341393,
+    "apoapsisAltitudeKm": -0.00043949308565061074,
+    "semimajorAxisKm": -0.00029167365391913336,
+    "eccentricity": 2.23536811283509e-9
+  },
+  "insertionElements": {
+    "semimajorAxisKm": 8521.189987474534,
+    "eccentricity": 0.5721031965596053,
+    "eccentricityVector": [
+      -0.2732357455433675,
+      0.46961632806432796,
+      0.17917812167353436
+    ],
+    "inclinationDeg": 23.61864680768074,
+    "angularMomentumDirection": [
+      -0.07544889749943312,
+      -0.39347893811255985,
+      0.9162323881679431
+    ],
+    "periapsisRadiusKm": 3646.18995714865,
+    "apoapsisRadiusKm": 13396.190017800418,
+    "periodS": 23881.656009450886
+  },
+  "onePeriodLaterElements": {
+    "semimajorAxisKm": 8521.189983790959,
+    "eccentricity": 0.5721038745434744,
+    "eccentricityVector": [
+      -0.27323829554854506,
+      0.46961582900718235,
+      0.17917770580984232
+    ],
+    "inclinationDeg": 23.61863676125577,
+    "angularMomentumDirection": [
+      -0.07544863009650757,
+      -0.39347882580463406,
+      0.9162324584186956
+    ],
+    "periapsisRadiusKm": 3646.184178343105,
+    "apoapsisRadiusKm": 13396.19578923881,
+    "periodS": 23881.655993965393
+  },
+  "orbitClosure": {
+    "positionKm": 0.1691053172008718,
+    "velocityKmPerSec": 0.00011962314905244582
+  },
+  "joins": [
+    {
+      "enteringLeg": "cruise",
+      "tdbSecondsSinceJ2000": 912772869.1830742,
+      "positionKm": 0,
+      "velocityKmPerSec": 0,
+      "massKg": 0
+    },
+    {
+      "enteringLeg": "mars-approach",
+      "tdbSecondsSinceJ2000": 939945669.182364,
+      "positionKm": 0,
+      "velocityKmPerSec": 0,
+      "massKg": 0
+    },
+    {
+      "enteringLeg": "mars-capture",
+      "tdbSecondsSinceJ2000": 940075177.1932276,
+      "positionKm": 0,
+      "velocityKmPerSec": 0,
+      "massKg": 0
+    },
+    {
+      "enteringLeg": "mars-orbit",
+      "tdbSecondsSinceJ2000": 940075339.8697101,
+      "positionKm": 0,
+      "velocityKmPerSec": 0,
+      "massKg": 0
+    }
+  ],
+  "convergence": [
+    {
+      "id": "earth-departure",
+      "center": "earth",
+      "samples": 431,
+      "diagnostics": {
+        "acceptedSteps": 451,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.29797519434098385,
+        "minStepS": 0.5706701740818971,
+        "maxStepS": 1200
+      },
+      "tighterDiagnostics": {
+        "acceptedSteps": 724,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.29746114058687917,
+        "minStepS": 1,
+        "maxStepS": 900
+      },
+      "positionKm": {
+        "value": 2.864198805312383e-8,
+        "index": 430,
+        "tdbSecondsSinceJ2000": 912772869.1830742
+      },
+      "velocityKmPerSec": {
+        "value": 8.791851855985592e-14,
+        "index": 203,
+        "tdbSecondsSinceJ2000": 912500469.1830742
+      },
+      "massKg": {
+        "value": 0,
+        "index": 0,
+        "tdbSecondsSinceJ2000": 912427269.1830742
+      }
+    },
+    {
+      "id": "cruise",
+      "center": "sun",
+      "samples": 1259,
+      "diagnostics": {
+        "acceptedSteps": 1264,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.3194554806758955,
+        "minStepS": 1,
+        "maxStepS": 21600
+      },
+      "tighterDiagnostics": {
+        "acceptedSteps": 2522,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.006479766115572446,
+        "minStepS": 1,
+        "maxStepS": 10800
+      },
+      "positionKm": {
+        "value": 0.00006454213796169049,
+        "index": 1258,
+        "tdbSecondsSinceJ2000": 939945669.182364
+      },
+      "velocityKmPerSec": {
+        "value": 7.101186275062851e-12,
+        "index": 1242,
+        "tdbSecondsSinceJ2000": 939600069.1830742
+      },
+      "massKg": {
+        "value": 0,
+        "index": 0,
+        "tdbSecondsSinceJ2000": 912772869.1830742
+      }
+    },
+    {
+      "id": "mars-approach",
+      "center": "mars-barycenter",
+      "samples": 265,
+      "diagnostics": {
+        "acceptedSteps": 276,
+        "rejectedSteps": 1,
+        "maxNormalizedError": 0.9630875337817025,
+        "minStepS": 1,
+        "maxStepS": 900
+      },
+      "tighterDiagnostics": {
+        "acceptedSteps": 276,
+        "rejectedSteps": 1,
+        "maxNormalizedError": 0.938752773186675,
+        "minStepS": 1,
+        "maxStepS": 900
+      },
+      "positionKm": {
+        "value": 0.00013196562795932812,
+        "index": 264,
+        "tdbSecondsSinceJ2000": 940075177.1932276
+      },
+      "velocityKmPerSec": {
+        "value": 8.254095950145746e-8,
+        "index": 264,
+        "tdbSecondsSinceJ2000": 940075177.1932276
+      },
+      "massKg": {
+        "value": 0,
+        "index": 0,
+        "tdbSecondsSinceJ2000": 939945669.182364
+      }
+    },
+    {
+      "id": "mars-capture",
+      "center": "mars-barycenter",
+      "samples": 42,
+      "diagnostics": {
+        "acceptedSteps": 42,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 2.9190350338350508e-8,
+        "minStepS": 1,
+        "maxStepS": 4
+      },
+      "tighterDiagnostics": {
+        "acceptedSteps": 42,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 4.0608769196125786e-8,
+        "minStepS": 1,
+        "maxStepS": 4
+      },
+      "positionKm": {
+        "value": 0.00013869551463802673,
+        "index": 41,
+        "tdbSecondsSinceJ2000": 940075339.8697101
+      },
+      "velocityKmPerSec": {
+        "value": 8.254095950145746e-8,
+        "index": 0,
+        "tdbSecondsSinceJ2000": 940075177.1932276
+      },
+      "massKg": {
+        "value": 0,
+        "index": 0,
+        "tdbSecondsSinceJ2000": 940075177.1932276
+      }
+    },
+    {
+      "id": "mars-orbit",
+      "center": "mars-barycenter",
+      "samples": 201,
+      "diagnostics": {
+        "acceptedSteps": 214,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.8338779141627013,
+        "minStepS": 0.1903331555222394,
+        "maxStepS": 120
+      },
+      "tighterDiagnostics": {
+        "acceptedSteps": 401,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.014865374723350437,
+        "minStepS": 1,
+        "maxStepS": 60
+      },
+      "positionKm": {
+        "value": 0.002143451640819328,
+        "index": 199,
+        "tdbSecondsSinceJ2000": 940099219.8697101
+      },
+      "velocityKmPerSec": {
+        "value": 0.000001567628370945945,
+        "index": 198,
+        "tdbSecondsSinceJ2000": 940099099.8697101
+      },
+      "massKg": {
+        "value": 0,
+        "index": 0,
+        "tdbSecondsSinceJ2000": 940075339.8697101
+      }
+    }
+  ],
+  "reference": {
+    "scipyVersion": "1.17.1",
+    "legs": [
+      {
+        "id": "earth-departure",
+        "independentLeg": {
+          "positionKm": {
+            "value": 4.3604264050457475e-7,
+            "index": 430,
+            "tdbSecondsSinceJ2000": 912772869.1830742
+          },
+          "velocityKmPerSec": {
+            "value": 2.0655841365443808e-12,
+            "index": 43,
+            "tdbSecondsSinceJ2000": 912427809.1830742
+          },
+          "massKg": {
+            "value": 1.6370904631912708e-11,
+            "index": 30,
+            "tdbSecondsSinceJ2000": 912427419.1830742
+          }
+        },
+        "continuousFromParkingOrbit": {
+          "positionKm": {
+            "value": 4.3604264050457475e-7,
+            "index": 430,
+            "tdbSecondsSinceJ2000": 912772869.1830742
+          },
+          "velocityKmPerSec": {
+            "value": 2.0655841365443808e-12,
+            "index": 43,
+            "tdbSecondsSinceJ2000": 912427809.1830742
+          },
+          "massKg": {
+            "value": 1.6370904631912708e-11,
+            "index": 30,
+            "tdbSecondsSinceJ2000": 912427419.1830742
+          }
+        }
+      },
+      {
+        "id": "cruise",
+        "independentLeg": {
+          "positionKm": {
+            "value": 0.00004256770408878118,
+            "index": 1258,
+            "tdbSecondsSinceJ2000": 939945669.182364
+          },
+          "velocityKmPerSec": {
+            "value": 4.567210709257321e-12,
+            "index": 1242,
+            "tdbSecondsSinceJ2000": 939600069.1830742
+          },
+          "massKg": {
+            "value": 0,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 912772869.1830742
+          }
+        },
+        "continuousFromParkingOrbit": {
+          "positionKm": {
+            "value": 0.00017040486865176345,
+            "index": 1258,
+            "tdbSecondsSinceJ2000": 939945669.182364
+          },
+          "velocityKmPerSec": {
+            "value": 1.8058849097547753e-11,
+            "index": 1240,
+            "tdbSecondsSinceJ2000": 939556869.1830742
+          },
+          "massKg": {
+            "value": 1.6370904631912708e-11,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 912772869.1830742
+          }
+        }
+      },
+      {
+        "id": "mars-approach",
+        "independentLeg": {
+          "positionKm": {
+            "value": 6.5667140713330095e-9,
+            "index": 171,
+            "tdbSecondsSinceJ2000": 940072477.1932276
+          },
+          "velocityKmPerSec": {
+            "value": 2.530739111688327e-12,
+            "index": 260,
+            "tdbSecondsSinceJ2000": 940075057.1932276
+          },
+          "massKg": {
+            "value": 0,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 939945669.182364
+          }
+        },
+        "continuousFromParkingOrbit": {
+          "positionKm": {
+            "value": 0.0003505984090854254,
+            "index": 264,
+            "tdbSecondsSinceJ2000": 940075177.1932276
+          },
+          "velocityKmPerSec": {
+            "value": 2.1788537118783391e-7,
+            "index": 264,
+            "tdbSecondsSinceJ2000": 940075177.1932276
+          },
+          "massKg": {
+            "value": 1.6370904631912708e-11,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 939945669.182364
+          }
+        }
+      },
+      {
+        "id": "mars-capture",
+        "independentLeg": {
+          "positionKm": {
+            "value": 5.6340976213340884e-12,
+            "index": 34,
+            "tdbSecondsSinceJ2000": 940075313.1932276
+          },
+          "velocityKmPerSec": {
+            "value": 4.657646926676369e-15,
+            "index": 17,
+            "tdbSecondsSinceJ2000": 940075245.1932276
+          },
+          "massKg": {
+            "value": 1.1823431123048067e-11,
+            "index": 40,
+            "tdbSecondsSinceJ2000": 940075337.1932276
+          }
+        },
+        "continuousFromParkingOrbit": {
+          "positionKm": {
+            "value": 0.00036747420499729975,
+            "index": 41,
+            "tdbSecondsSinceJ2000": 940075339.8697101
+          },
+          "velocityKmPerSec": {
+            "value": 2.1788537118783391e-7,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 940075177.1932276
+          },
+          "massKg": {
+            "value": 1.9099388737231493e-11,
+            "index": 4,
+            "tdbSecondsSinceJ2000": 940075193.1932276
+          }
+        }
+      },
+      {
+        "id": "mars-orbit",
+        "independentLeg": {
+          "positionKm": {
+            "value": 1.2509933589328338e-7,
+            "index": 199,
+            "tdbSecondsSinceJ2000": 940099219.8697101
+          },
+          "velocityKmPerSec": {
+            "value": 9.193042875456132e-11,
+            "index": 198,
+            "tdbSecondsSinceJ2000": 940099099.8697101
+          },
+          "massKg": {
+            "value": 0,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 940075339.8697101
+          }
+        },
+        "continuousFromParkingOrbit": {
+          "positionKm": {
+            "value": 0.005392654271491266,
+            "index": 199,
+            "tdbSecondsSinceJ2000": 940099219.8697101
+          },
+          "velocityKmPerSec": {
+            "value": 0.000003937281599358959,
+            "index": 198,
+            "tdbSecondsSinceJ2000": 940099099.8697101
+          },
+          "massKg": {
+            "value": 5.002220859751105e-12,
+            "index": 0,
+            "tdbSecondsSinceJ2000": 940075339.8697101
+          }
+        }
+      }
+    ],
+    "referenceInsertion": {
+      "semimajorAxisKm": 8521.189708326347,
+      "eccentricity": 0.5721031943951486,
+      "periapsisRadiusKm": 3646.1898561457792,
+      "apoapsisRadiusKm": 13396.189560506915
+    },
+    "frameSwitches": [
+      {
+        "enteringLeg": "cruise",
+        "tdbSecondsSinceJ2000": 912772869.1830742,
+        "differentialAccelerationMPerSec2": 1.88741752758983e-10
+      },
+      {
+        "enteringLeg": "mars-approach",
+        "tdbSecondsSinceJ2000": 939945669.182364,
+        "differentialAccelerationMPerSec2": 6.075430317826689e-11
+      }
+    ]
+  }
+}

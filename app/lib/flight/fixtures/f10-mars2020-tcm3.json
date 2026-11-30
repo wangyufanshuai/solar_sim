@@ -1,0 +1,177 @@
+{
+  "id": "mars2020-tcm3",
+  "revision": 1,
+  "epochTdbS": 661589699.9999616,
+  "origin": {
+    "bodyId": "sun"
+  },
+  "frame": "ICRF",
+  "spacecraft": {
+    "dryMassKg": 3930
+  },
+  "initialState": {
+    "positionM": [
+      105213423331.5721,
+      167050820995.2561,
+      80083770149.79274
+    ],
+    "velocityMPerSec": [
+      -17722.481686504078,
+      14832.31661633729,
+      6255.755437076684
+    ],
+    "massKg": 3995.4283979275688
+  },
+  "forceModel": {
+    "central": {
+      "muM3PerSec2": 132711853632949320000,
+      "radiusM": 695700000
+    },
+    "thirdBodies": [
+      {
+        "id": "mercury-barycenter",
+        "muM3PerSec2": 22031868551400.004
+      },
+      {
+        "id": "venus-barycenter",
+        "muM3PerSec2": 324858592000000
+      },
+      {
+        "id": "earth",
+        "muM3PerSec2": 398600435507022.7
+      },
+      {
+        "id": "moon",
+        "muM3PerSec2": 4902800118457.55
+      },
+      {
+        "id": "mars-barycenter",
+        "muM3PerSec2": 42828375815756.1
+      },
+      {
+        "id": "jupiter-barycenter",
+        "muM3PerSec2": 126712764099999980
+      },
+      {
+        "id": "saturn-barycenter",
+        "muM3PerSec2": 37940584841800000
+      },
+      {
+        "id": "uranus-barycenter",
+        "muM3PerSec2": 5794556399999998
+      },
+      {
+        "id": "neptune-barycenter",
+        "muM3PerSec2": 6836527100580399
+      },
+      {
+        "id": "pluto-barycenter",
+        "muM3PerSec2": 975500000000
+      }
+    ]
+  },
+  "integrator": {
+    "maxStepS": 600,
+    "relativeTolerance": 3e-13
+  },
+  "segments": [
+    {
+      "id": "pre-tcm3",
+      "kind": "propagate",
+      "endS": 2659.467339873314,
+      "sampleStepS": 2659.467339873314
+    },
+    {
+      "id": "tcm3",
+      "kind": "impulsive-burn",
+      "endS": 2659.467339873314,
+      "deltaVMPerSec": [
+        -0.004443868412806751,
+        0.10792141531901223,
+        0.01453866077127941
+      ],
+      "ispS": 220
+    },
+    {
+      "id": "post-tcm3",
+      "kind": "propagate",
+      "endS": 3600.000028729439,
+      "sampleStepS": 940.5326888561249
+    },
+    {
+      "id": "heliocentric-cruise",
+      "kind": "propagate",
+      "endS": 5276579.185240626,
+      "sampleStepS": 5272979.185211897,
+      "integrator": {
+        "maxStepS": 21600,
+        "relativeTolerance": 3e-13
+      }
+    },
+    {
+      "id": "mars-approach",
+      "kind": "propagate",
+      "endS": 5449379.185240626,
+      "origin": {
+        "bodyId": "mars-barycenter"
+      },
+      "integrator": {
+        "maxStepS": 240,
+        "relativeTolerance": 3e-13
+      },
+      "sampleStepS": 1200,
+      "forceModel": {
+        "central": {
+          "muM3PerSec2": 42828375815756.1,
+          "radiusM": 3396190,
+          "soiRadiusM": 3522200
+        },
+        "thirdBodies": [
+          {
+            "id": "sun",
+            "muM3PerSec2": 132712440041279420000
+          },
+          {
+            "id": "mercury-barycenter",
+            "muM3PerSec2": 22031868551400.004
+          },
+          {
+            "id": "venus-barycenter",
+            "muM3PerSec2": 324858592000000
+          },
+          {
+            "id": "earth",
+            "muM3PerSec2": 398600435507022.7
+          },
+          {
+            "id": "moon",
+            "muM3PerSec2": 4902800118457.55
+          },
+          {
+            "id": "jupiter-barycenter",
+            "muM3PerSec2": 126712764099999980
+          },
+          {
+            "id": "saturn-barycenter",
+            "muM3PerSec2": 37940584841800000
+          },
+          {
+            "id": "uranus-barycenter",
+            "muM3PerSec2": 5794556399999998
+          },
+          {
+            "id": "neptune-barycenter",
+            "muM3PerSec2": 6836527100580399
+          },
+          {
+            "id": "pluto-barycenter",
+            "muM3PerSec2": 975500000000
+          }
+        ],
+        "radiationPressure": {
+          "areaM2": 23.059681139533392
+        }
+      }
+    }
+  ]
+}

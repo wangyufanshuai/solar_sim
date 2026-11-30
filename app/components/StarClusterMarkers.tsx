@@ -9,9 +9,9 @@ import type { AtlasCinematicCameraProfile } from "../lib/simulationDiagnosticsTy
 import { STAR_CLUSTERS } from "../data/starClusterCatalog";
 import type { StarClusterDef } from "../data/starClusterCatalog";
 import { getStarClustersV255Sync, loadStarClustersV255 } from "../lib/deepSkyCatalogRuntimeV255";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
+import { sceneFromGalactic } from "../lib/skyFrame";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 const GALAXY_VISUAL_SCALE = 36;
 
 const CLUSTER_VERTEX = /* glsl */ `
@@ -60,14 +60,11 @@ void main() {
 }
 `;
 
+/** Galactic (l, b, distance) to scene XYZ: true sky direction via skyFrame, distance × GALAXY_VISUAL_SCALE. */
 function galacticToScene(lonDeg: number, latDeg: number, distPc: number): [number, number, number] {
-  const l = (lonDeg * Math.PI) / 180;
-  const b = (latDeg * Math.PI) / 180;
-  const s = GALAXY_VISUAL_SCALE;
-  const x = -distPc * Math.cos(b) * Math.cos(l) * s;
-  const y = distPc * Math.sin(b) * s;
-  const z = distPc * Math.cos(b) * Math.sin(l) * s;
-  return [x, y, z];
+  const [x, y, z] = sceneFromGalactic(lonDeg, latDeg);
+  const r = distPc * GALAXY_VISUAL_SCALE;
+  return [x * r, y * r, z * r];
 }
 
 export default function StarClusterMarkers({
@@ -82,7 +79,7 @@ export default function StarClusterMarkers({
   cinematicCameraProfile?: AtlasCinematicCameraProfile;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
-  const profileOpacity = useAtlasRuntimeStore((snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile).groups.catalog.deepSkyMarkerOpacity);
+  const profileOpacity = ATLAS_RENDER_STYLE.groups.catalog.deepSkyMarkerOpacity;
   const [starClusters, setStarClusters] = useState<readonly StarClusterDef[]>(() => getStarClustersV255Sync());
 
   useEffect(() => {

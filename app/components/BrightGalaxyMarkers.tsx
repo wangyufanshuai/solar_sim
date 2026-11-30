@@ -7,6 +7,7 @@ import type { MutableRefObject } from "react";
 import { BRIGHT_GALAXIES } from "../data/brightGalaxyCatalog";
 import type { FloatingOriginState } from "../lib/floatingOrigin";
 import type { AtlasCinematicCameraProfile } from "../lib/simulationDiagnosticsTypes";
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 const GALAXY_SHELL_DISTANCE_SCENE = 26_000;
 
@@ -52,13 +53,8 @@ void main() {
 `;
 
 function raDecToScene(raHours: number, decDeg: number): [number, number, number] {
-  const ra = (raHours * 15 * Math.PI) / 180;
-  const dec = (decDeg * Math.PI) / 180;
-  return [
-    Math.cos(dec) * Math.cos(ra) * GALAXY_SHELL_DISTANCE_SCENE,
-    Math.sin(dec) * GALAXY_SHELL_DISTANCE_SCENE,
-    Math.cos(dec) * Math.sin(ra) * GALAXY_SHELL_DISTANCE_SCENE,
-  ];
+  const [x, y, z] = sceneSkyDirection(raHours * 15, decDeg);
+  return [x * GALAXY_SHELL_DISTANCE_SCENE, y * GALAXY_SHELL_DISTANCE_SCENE, z * GALAXY_SHELL_DISTANCE_SCENE];
 }
 
 export default function BrightGalaxyMarkers({

@@ -1,0 +1,218 @@
+{
+  "version": "v591-sun-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "sun-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "876c8e394d5161f25b236407eae112d0fd716bd52211b9fcd04e6e127489ff4d",
+  "noNetworkRequestsPerformed": true,
+  "mirroredHemisphereDisclosure": true,
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "sun-photosphere",
+      "body": "sun",
+      "role": "photosphere",
+      "source": {
+        "acquisitionReceiptSha256": "876c8e394d5161f25b236407eae112d0fd716bd52211b9fcd04e6e127489ff4d",
+        "path": "source-cache/celestial-convergence-v591/sun/hmi-continuum-4096.jpg",
+        "url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_HMIIC.jpg",
+        "finalUrl": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_HMIIC.jpg",
+        "host": "sdo.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 2995245,
+        "sha256": "289e627060e2223abdb62e9ea856f92ae153fefb820788bdc680293eb1ee7f6e",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "SDO/HMI intensitygram, acquisition-time latest frame"
+      },
+      "derivation": {
+        "tool": "sharp+v591-orthographic-to-equirectangular+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "8192x4096; detected disk 2048.000,2048.000,r=1876.000; deterministic tri-axis spherical blend; seam-safe J2000-independent presentation map; HMI bounded limb normalization; UASTC q2 zstd10 mipmapped",
+        "observationLimit": "A single visible SDO hemisphere is reused through three continuous projections for complete presentation coverage; the result is not a synoptic scientific map.",
+        "seamMeanAbsoluteDelta": 0
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/sun/full/desktop/sun-photosphere.ktx2",
+          "bytes": 31284870,
+          "sha256": "b173b0390917bfb6f8b522967ec8f5b1ae3446291c257d2b0b52229747a4284c",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/sun/full/desktop/sun-photosphere.webp",
+          "bytes": 5050700,
+          "sha256": "e5a411d4c6c614ae67ed936ac773e3092492ae53993a1962597842dd3b0b01d7",
+          "width": 8192,
+          "height": 4096,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/sun/full/mobile/sun-photosphere.ktx2",
+          "bytes": 2013057,
+          "sha256": "7ccb8d993bc09ed79b587c731e356d440a2930bd6b78c848a6dc07fdc167e4f3",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/sun/full/mobile/sun-photosphere.webp",
+          "bytes": 359060,
+          "sha256": "b7aa5d8e53d5e6e7cdb75f5814cfb6d1eddff60fd1b7d921e452367a960dceff",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-91"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/sun/lite/desktop/sun-photosphere.webp",
+          "bytes": 29364,
+          "sha256": "c692711c73fdacc2b6115283785f50f60d0708163c223d37cd42b31dabee4122",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/sun/lite/mobile/sun-photosphere.webp",
+          "bytes": 2504,
+          "sha256": "4f7dd0e1bb90fa3fd3e48825757d31016a74611941f831c9c93445afd592a52d",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "sun-chromosphere",
+      "body": "sun",
+      "role": "chromosphere",
+      "source": {
+        "acquisitionReceiptSha256": "876c8e394d5161f25b236407eae112d0fd716bd52211b9fcd04e6e127489ff4d",
+        "path": "source-cache/celestial-convergence-v591/sun/aia-304-4096.jpg",
+        "url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0304.jpg",
+        "finalUrl": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0304.jpg",
+        "host": "sdo.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 4523701,
+        "sha256": "5ff0c22b8e6c4d7d10229d34808a4128667aad99051eb1671448640172892a4f",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "SDO/AIA 304 angstrom, acquisition-time latest frame"
+      },
+      "derivation": {
+        "tool": "sharp+v591-orthographic-to-equirectangular+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "4096x2048; detected disk 2061.500,2035.500,r=1631.500; deterministic tri-axis spherical blend; seam-safe J2000-independent presentation map; AIA radiance preserved; UASTC q2 zstd10 mipmapped",
+        "observationLimit": "A single visible SDO hemisphere is reused through three continuous projections for complete presentation coverage; the result is not a synoptic scientific map.",
+        "seamMeanAbsoluteDelta": 0
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/sun/full/desktop/sun-chromosphere.ktx2",
+          "bytes": 9332669,
+          "sha256": "aa310a68472ede92fc583a86f2d5c72ac3d32cca9123e56f1550596b4797b8ec",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/sun/full/desktop/sun-chromosphere.webp",
+          "bytes": 2766962,
+          "sha256": "ce320958e24735d2c7496e0350d73b146a9592e560c65b5afa3c29abb0a65103",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/sun/full/mobile/sun-chromosphere.ktx2",
+          "bytes": 2350097,
+          "sha256": "f8c8f742c73b0f4685f345de58d27d54cd3026e71a7b92a52f121a1f98e24254",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/sun/full/mobile/sun-chromosphere.webp",
+          "bytes": 687472,
+          "sha256": "598e9e248142be7e106972bd0795718f055e51adec41c34effd22f2d935f7499",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-91"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/sun/lite/desktop/sun-chromosphere.webp",
+          "bytes": 168144,
+          "sha256": "54d9accf739cbdbad29aa629533938908b2adfe9ba83eaa7dc332da11059ed2b",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/sun/lite/mobile/sun-chromosphere.webp",
+          "bytes": 46594,
+          "sha256": "78392536aafe44340ddc8a48793b5fc03fcdaf7695cd867856fab83c83689493",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "receiptSha256": "d420c232741444a9802141b0ac11bf8bf15bd044a3f077a2b80cd1251f7148a7"
+}

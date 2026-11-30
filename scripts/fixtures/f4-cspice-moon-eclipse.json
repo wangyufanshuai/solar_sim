@@ -1,0 +1,52 @@
+{
+  "source": "CSPICE_N0067 gfoclt_c",
+  "kernel": {
+    "file": "de440s.bsp",
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  "pck": {
+    "file": "pck00011.tpc",
+    "sha256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1"
+  },
+  "occlusion": {
+    "type": "ANY",
+    "front": "Earth",
+    "frontShape": "ELLIPSOID",
+    "frontFrame": "IAU_EARTH",
+    "back": "Sun",
+    "backShape": "ELLIPSOID",
+    "backFrame": "IAU_SUN",
+    "abcorr": "NONE",
+    "observer": "Moon"
+  },
+  "sphericalModel": {
+    "sunRadiusKm": 695700.0,
+    "earthRadiusKm": 6378.137,
+    "stateSource": "CSPICE_N0067 spkez_c NONE",
+    "intervalsTdbSeconds": [
+      [
+        856432752.3807194,
+        856441802.3905017
+      ],
+      [
+        871757587.2471766,
+        871760298.0341172
+      ]
+    ]
+  },
+  "window": {
+    "startTdbSeconds": 848103218.6091766,
+    "endTdbSeconds": 879639218.6091766,
+    "stepS": 300.0
+  },
+  "ellipsoidIntervalsTdbSeconds": [
+    [
+      856432761.0400896,
+      856441766.5913877
+    ],
+    [
+      871757701.1769576,
+      871760149.7146108
+    ]
+  ]
+}

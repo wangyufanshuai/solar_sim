@@ -1,0 +1,64 @@
+{
+  "version": "v264-healpix-stream-catalog-v9",
+  "scheme": "NESTED",
+  "orders": [
+    3,
+    5,
+    6
+  ],
+  "generatedAt": "2026-07-19T14:42:14.119815Z",
+  "sourceV8ManifestSha256": "e3375fa7b9f290383a0d7a872cb416402ac84100b9185c2455d89aab2ef1199e",
+  "counts": {
+    "searchable": 1224219,
+    "renderable": 1221242,
+    "spatial3d": 758955
+  },
+  "archive": {
+    "url": "data/catalog-healpix-v8/catalog-v8.bin",
+    "sha256": "d95af95cded3e608bcadbae4b02c157a25034fc646a795aa79e5b1cea25d1066",
+    "byteLength": 39393216,
+    "headerBytes": 128,
+    "recordBytes": 32,
+    "recordsOffset": 313472
+  },
+  "index": {
+    "url": "data/catalog-healpix-v9/catalog-v9.index.bin",
+    "sha256": "3f7e7ac0c083e8a6cfa97366c5ad1b514ce546e6d6e978e5ecfba11e343d2724",
+    "byteLength": 1572864,
+    "entryBytes": 32,
+    "cellCount": 49152,
+    "checksum": "crc32-per-tile"
+  },
+  "sourceIndex": {
+    "version": "catalog-source-index-v1",
+    "entryBytes": 16,
+    "entryCount": 1221242,
+    "pageEntries": 4096,
+    "data": {
+      "url": "data/catalog-healpix-v9/catalog-v9.source-index.bin",
+      "sha256": "e8e6c688111b206a0231b58952982eb4a88a87344530c0d42bc2e5458272bbfb",
+      "byteLength": 19539872
+    },
+    "directory": {
+      "url": "data/catalog-healpix-v9/catalog-v9.source-directory.bin",
+      "sha256": "1401ec8dab5b21c5a36f45e6a24e0b48fd429a2d0b4f1ca816b0f65d184ee138",
+      "byteLength": 7176,
+      "entryBytes": 24,
+      "pageCount": 299
+    }
+  },
+  "cache": {
+    "memoryBytes": 67108864,
+    "persistentBytes": 134217728,
+    "maxConcurrentRanges": 4
+  },
+  "fallbacks": [
+    "data/catalog-healpix-v8/manifest.json",
+    "data/gaia-dr3-nearby-46000-v255.json",
+    "data/gaia-dr3-bright-5000.json"
+  ],
+  "canonical": true,
+  "livePhysicsMutation": "not-applied",
+  "workerPhysicsMutation": "not-applied",
+  "manifestSha256": "68ea2f7972213bd420ffe9b85f6b02a3be977c58e3f3094d57d3796fbd45f421"
+}

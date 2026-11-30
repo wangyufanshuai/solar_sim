@@ -1,0 +1,1068 @@
+{
+  "passed": true,
+  "model": {
+    "shape": "sphere",
+    "illumination": "finite-sun-disc",
+    "correction": "geometric-NONE",
+    "frame": "ICRF",
+    "sunBodyId": "sun",
+    "sunRadiusKm": 695700,
+    "occulterBodyId": "earth",
+    "occulterRadiusKm": 6378.137
+  },
+  "inputs": {
+    "kernel": {
+      "file": "de440s.bsp",
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "revision": "de440s-2020-12-21"
+    },
+    "issOemSha256": "abae9ce3c7b0a73520a9cc0a25fafd532c0cbb0347c0d779ef68bde49eaddd0a",
+    "tleExcerptSha256": "a2d8dbc8a242470a3684670badd7bd3948d3e12ea81ef3c1f3fdef3cc2c68e8c"
+  },
+  "reference": {
+    "toolkit": "CSPICE_N0067",
+    "algorithm": "gfoclt_c on SPK Type 13 degree-3 ICRF replay states",
+    "stepS": 1,
+    "pck": {
+      "file": "pck00011.tpc",
+      "sha256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1"
+    },
+    "spherical": {
+      "issOem": {
+        "ANY": [
+          [
+            848103263.0976373,
+            848105417.6653415
+          ],
+          [
+            848108839.5522281,
+            848109669.1827806
+          ]
+        ],
+        "FULL": [
+          [
+            848103271.66037,
+            848105409.0673982
+          ],
+          [
+            848108848.1095945,
+            848109669.1827806
+          ]
+        ]
+      },
+      "issTle": {
+        "ANY": [
+          [
+            848103263.1736804,
+            848105417.6692735
+          ],
+          [
+            848108839.6232034,
+            848109669.1827806
+          ]
+        ],
+        "FULL": [
+          [
+            848103271.7390596,
+            848105409.0755483
+          ],
+          [
+            848108848.1791211,
+            848109669.1827806
+          ]
+        ]
+      },
+      "starlinkTle": {
+        "ANY": [
+          [
+            848103973.1372113,
+            848105340.7528028
+          ],
+          [
+            848108661.0929747,
+            848110842.598587
+          ],
+          [
+            848114162.4711084,
+            848116344.3406916
+          ],
+          [
+            848119663.7605906,
+            848121845.9794769
+          ],
+          [
+            848125164.9616737,
+            848125573.1372161
+          ]
+        ],
+        "FULL": [
+          [
+            848103973.1372113,
+            848105332.4608364
+          ],
+          [
+            848108669.3999443,
+            848110834.3123493
+          ],
+          [
+            848114170.7725658,
+            848116336.0600185
+          ],
+          [
+            848119672.0566463,
+            848121837.7042503
+          ],
+          [
+            848125173.2524986,
+            848125573.1372161
+          ]
+        ]
+      }
+    },
+    "earthEllipsoid": {
+      "issOem": {
+        "ANY": [
+          [
+            848103266.9813548,
+            848105415.0080377
+          ],
+          [
+            848108843.4441339,
+            848109669.1827806
+          ]
+        ],
+        "FULL": [
+          [
+            848103275.5979768,
+            848105406.4545919
+          ],
+          [
+            848108852.0550777,
+            848109669.1827806
+          ]
+        ]
+      },
+      "issTle": {
+        "ANY": [
+          [
+            848103267.0582238,
+            848105415.0126973
+          ],
+          [
+            848108843.5138761,
+            848109669.1827806
+          ]
+        ],
+        "FULL": [
+          [
+            848103275.6772758,
+            848105406.4635059
+          ],
+          [
+            848108852.1230613,
+            848109669.1827806
+          ]
+        ]
+      },
+      "starlinkTle": {
+        "ANY": [
+          [
+            848103973.1372113,
+            848105336.0417538
+          ],
+          [
+            848108666.3952026,
+            848110837.8910103
+          ],
+          [
+            848114167.7455511,
+            848116339.6366758
+          ],
+          [
+            848119669.0071688,
+            848121841.2791576
+          ],
+          [
+            848125170.1803646,
+            848125573.1372161
+          ]
+        ],
+        "FULL": [
+          [
+            848103973.1372113,
+            848105327.7206593
+          ],
+          [
+            848108674.6711016,
+            848110829.5752506
+          ],
+          [
+            848114176.0156031,
+            848116331.3261442
+          ],
+          [
+            848119677.2715845,
+            848121832.9736404
+          ],
+          [
+            848125178.4392538,
+            848125573.1372161
+          ]
+        ]
+      }
+    }
+  },
+  "missions": {
+    "issOem": {
+      "passed": true,
+      "stateCount": 31,
+      "phasesMatch": true,
+      "result": {
+        "craftId": "1998-067-A",
+        "segmentIndex": 0,
+        "start": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 848102469.182779
+        },
+        "end": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 848109669.1827806
+        },
+        "initialPhase": "sunlit",
+        "finalPhase": "umbra",
+        "model": {
+          "shape": "sphere",
+          "illumination": "finite-sun-disc",
+          "correction": "geometric-NONE",
+          "frame": "ICRF",
+          "sunBodyId": "sun",
+          "sunRadiusKm": 695700,
+          "occulterBodyId": "earth",
+          "occulterRadiusKm": 6378.137
+        },
+        "boundaries": [
+          "penumbra",
+          "umbra"
+        ],
+        "events": [
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848103263.0967889
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+            "bracketTdbSeconds": [
+              848103263.0958772,
+              848103263.0977006
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 9.316033786621603e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848103271.6597428
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+            "bracketTdbSeconds": [
+              848103271.6588311,
+              848103271.6606545
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 6.889842754098652e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848105409.066747
+            },
+            "kind": "eclipse-out",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+            "bracketTdbSeconds": [
+              848105409.0658352,
+              848105409.0676587
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 7.123721121882198e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848105417.6661701
+            },
+            "kind": "eclipse-out",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+            "bracketTdbSeconds": [
+              848105417.6652584,
+              848105417.6670818
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 9.064736568031861e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848108839.5527191
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+            "bracketTdbSeconds": [
+              848108839.5518074,
+              848108839.553631
+            ],
+            "timeUncertaintyS": 0.0009118318557739258,
+            "angularResidualRad": 5.397610207680259e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848108848.1102028
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+            "bracketTdbSeconds": [
+              848108848.109291,
+              848108848.1111145
+            ],
+            "timeUncertaintyS": 0.0009118318557739258,
+            "angularResidualRad": 6.682301387783696e-7
+          }
+        ],
+        "contacts": [],
+        "provenance": {
+          "basis": "derived",
+          "sourceReference": "NASA/JSC ISS OEM excerpt (31 states)",
+          "ephemerisRevision": "de440s-2020-12-21",
+          "interpolation": "cubic-Hermite-in-replay-ICRF"
+        },
+        "search": {
+          "scanStepS": 30,
+          "timeToleranceS": 0.002,
+          "grazingAngleToleranceRad": 1e-10,
+          "geometryEvaluations": 6516,
+          "extremaAssumption": "at-most-one-extremum-per-scan-interval"
+        }
+      },
+      "errors": [
+        {
+          "boundary": "penumbra",
+          "cspiceType": "ANY",
+          "sameSequence": true,
+          "maximumEndpointErrorS": 0.0008484125137329102,
+          "maxShapeShiftS": 3.8919057846069336,
+          "rows": [
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848103263.0967889,
+              "cspiceTdbSeconds": 848103263.0976373,
+              "signedErrorS": -0.0008484125137329102
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848105417.6661701,
+              "cspiceTdbSeconds": 848105417.6653415,
+              "signedErrorS": 0.0008286237716674805
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848108839.5527191,
+              "cspiceTdbSeconds": 848108839.5522281,
+              "signedErrorS": 0.000491023063659668
+            }
+          ]
+        },
+        {
+          "boundary": "umbra",
+          "cspiceType": "FULL",
+          "sameSequence": true,
+          "maximumEndpointErrorS": 0.000651240348815918,
+          "maxShapeShiftS": 3.9454832077026367,
+          "rows": [
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848103271.6597428,
+              "cspiceTdbSeconds": 848103271.66037,
+              "signedErrorS": -0.0006271600723266602
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848105409.066747,
+              "cspiceTdbSeconds": 848105409.0673982,
+              "signedErrorS": -0.000651240348815918
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848108848.1102028,
+              "cspiceTdbSeconds": 848108848.1095945,
+              "signedErrorS": 0.0006083250045776367
+            }
+          ]
+        }
+      ]
+    },
+    "issTle": {
+      "passed": true,
+      "stateCount": 121,
+      "phasesMatch": true,
+      "result": {
+        "craftId": "norad:25544",
+        "segmentIndex": 0,
+        "start": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 848102469.182779
+        },
+        "end": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 848109669.1827806
+        },
+        "initialPhase": "sunlit",
+        "finalPhase": "umbra",
+        "model": {
+          "shape": "sphere",
+          "illumination": "finite-sun-disc",
+          "correction": "geometric-NONE",
+          "frame": "ICRF",
+          "sunBodyId": "sun",
+          "sunRadiusKm": 695700,
+          "occulterBodyId": "earth",
+          "occulterRadiusKm": 6378.137
+        },
+        "boundaries": [
+          "penumbra",
+          "umbra"
+        ],
+        "events": [
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848103263.1733742
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+            "bracketTdbSeconds": [
+              848103263.1724625,
+              848103263.1742859
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 3.362283980123948e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848103271.7381516
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+            "bracketTdbSeconds": [
+              848103271.7372397,
+              848103271.7390633
+            ],
+            "timeUncertaintyS": 0.0009118318557739258,
+            "angularResidualRad": 9.96427397037536e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848105409.0758643
+            },
+            "kind": "eclipse-out",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+            "bracketTdbSeconds": [
+              848105409.0749526,
+              848105409.076776
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 3.4582077024225555e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848105417.669817
+            },
+            "kind": "eclipse-out",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+            "bracketTdbSeconds": [
+              848105417.6689053,
+              848105417.6707287
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 5.943321588208761e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848108839.6238341
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+            "bracketTdbSeconds": [
+              848108839.6229224,
+              848108839.6247458
+            ],
+            "timeUncertaintyS": 0.000911712646484375,
+            "angularResidualRad": 6.93654884864614e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848108848.1794941
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+            "bracketTdbSeconds": [
+              848108848.1785823,
+              848108848.1804059
+            ],
+            "timeUncertaintyS": 0.0009118318557739258,
+            "angularResidualRad": 4.097478656372999e-7
+          }
+        ],
+        "contacts": [],
+        "provenance": {
+          "basis": "derived",
+          "sourceReference": "CelesTrak GP excerpt, NORAD 25544",
+          "ephemerisRevision": "de440s-2020-12-21",
+          "interpolation": "cubic-Hermite-in-replay-ICRF"
+        },
+        "search": {
+          "scanStepS": 30,
+          "timeToleranceS": 0.002,
+          "grazingAngleToleranceRad": 1e-10,
+          "geometryEvaluations": 6516,
+          "extremaAssumption": "at-most-one-extremum-per-scan-interval"
+        }
+      },
+      "errors": [
+        {
+          "boundary": "penumbra",
+          "cspiceType": "ANY",
+          "sameSequence": true,
+          "maximumEndpointErrorS": 0.0006307363510131836,
+          "maxShapeShiftS": 3.8906726837158203,
+          "rows": [
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848103263.1733742,
+              "cspiceTdbSeconds": 848103263.1736804,
+              "signedErrorS": -0.00030624866485595703
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848105417.669817,
+              "cspiceTdbSeconds": 848105417.6692735,
+              "signedErrorS": 0.0005434751510620117
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848108839.6238341,
+              "cspiceTdbSeconds": 848108839.6232034,
+              "signedErrorS": 0.0006307363510131836
+            }
+          ]
+        },
+        {
+          "boundary": "umbra",
+          "cspiceType": "FULL",
+          "sameSequence": true,
+          "maximumEndpointErrorS": 0.0009080171585083008,
+          "maxShapeShiftS": 3.9439401626586914,
+          "rows": [
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848103271.7381516,
+              "cspiceTdbSeconds": 848103271.7390596,
+              "signedErrorS": -0.0009080171585083008
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848105409.0758643,
+              "cspiceTdbSeconds": 848105409.0755483,
+              "signedErrorS": 0.0003160238265991211
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848108848.1794941,
+              "cspiceTdbSeconds": 848108848.1791211,
+              "signedErrorS": 0.00037300586700439453
+            }
+          ]
+        }
+      ]
+    },
+    "starlinkTle": {
+      "passed": true,
+      "stateCount": 361,
+      "phasesMatch": true,
+      "result": {
+        "craftId": "norad:44714",
+        "segmentIndex": 0,
+        "start": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 848103973.1372113
+        },
+        "end": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 848125573.1372161
+        },
+        "initialPhase": "umbra",
+        "finalPhase": "umbra",
+        "model": {
+          "shape": "sphere",
+          "illumination": "finite-sun-disc",
+          "correction": "geometric-NONE",
+          "frame": "ICRF",
+          "sunBodyId": "sun",
+          "sunRadiusKm": 695700,
+          "occulterBodyId": "earth",
+          "occulterRadiusKm": 6378.137
+        },
+        "boundaries": [
+          "penumbra",
+          "umbra"
+        ],
+        "events": [
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848105332.4617244
+            },
+            "kind": "eclipse-out",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848105332.4608102,
+              848105332.4626386
+            ],
+            "timeUncertaintyS": 0.0009142160415649414,
+            "angularResidualRad": 0.0000010067225710841399
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848105340.7522118
+            },
+            "kind": "eclipse-out",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848105340.7512976,
+              848105340.7531261
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 6.708941961974801e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848108661.092411
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848108661.0914968,
+              848108661.0933254
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 6.385457227420233e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848108669.3993552
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848108669.3984408,
+              848108669.4002694
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 6.666539227317969e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848110834.3118441
+            },
+            "kind": "eclipse-out",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848110834.3109299,
+              848110834.3127584
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 5.729858854053305e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848110842.5986745
+            },
+            "kind": "eclipse-out",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848110842.5977603,
+              848110842.5995889
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 9.924024091390038e-8
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848114162.4707739
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848114162.4698597,
+              848114162.4716883
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 3.7904454974757584e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848114170.7722324
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848114170.7713182,
+              848114170.7731466
+            ],
+            "timeUncertaintyS": 0.0009142160415649414,
+            "angularResidualRad": 3.7802846675205615e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848116336.0595671
+            },
+            "kind": "eclipse-out",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848116336.0586529,
+              848116336.0604813
+            ],
+            "timeUncertaintyS": 0.0009142160415649414,
+            "angularResidualRad": 5.128761104700175e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848116344.340912
+            },
+            "kind": "eclipse-out",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848116344.3399978,
+              848116344.3418262
+            ],
+            "timeUncertaintyS": 0.0009142160415649414,
+            "angularResidualRad": 2.502395601844398e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848119663.7613683
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848119663.7604539,
+              848119663.7622825
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 8.815909569026559e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848119672.0573411
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848119672.0564268,
+              848119672.0582553
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 7.879028660617848e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848121837.7048934
+            },
+            "kind": "eclipse-out",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848121837.703979,
+              848121837.7058076
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 7.308291309904291e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848121845.9789243
+            },
+            "kind": "eclipse-out",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848121845.9780099,
+              848121845.9798385
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 6.276109358882564e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848125164.9623652
+            },
+            "kind": "eclipse-in",
+            "boundary": "penumbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（penumbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848125164.9614509,
+              848125164.9632795
+            ],
+            "timeUncertaintyS": 0.0009143352508544922,
+            "angularResidualRad": 7.839675908449806e-7
+          },
+          {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 848125173.2528526
+            },
+            "kind": "eclipse-in",
+            "boundary": "umbra",
+            "bodyId": "earth",
+            "label": "由有限太阳圆盘几何根推导（umbra）",
+            "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+            "bracketTdbSeconds": [
+              848125173.2519383,
+              848125173.2537668
+            ],
+            "timeUncertaintyS": 0.0009142160415649414,
+            "angularResidualRad": 4.019533899057848e-7
+          }
+        ],
+        "contacts": [],
+        "provenance": {
+          "basis": "derived",
+          "sourceReference": "CelesTrak GP excerpt, NORAD 44714",
+          "ephemerisRevision": "de440s-2020-12-21",
+          "interpolation": "cubic-Hermite-in-replay-ICRF"
+        },
+        "search": {
+          "scanStepS": 30,
+          "timeToleranceS": 0.002,
+          "grazingAngleToleranceRad": 1e-10,
+          "geometryEvaluations": 19516,
+          "extremaAssumption": "at-most-one-extremum-per-scan-interval"
+        }
+      },
+      "errors": [
+        {
+          "boundary": "penumbra",
+          "cspiceType": "ANY",
+          "sameSequence": true,
+          "maximumEndpointErrorS": 0.0007777214050292969,
+          "maxShapeShiftS": 5.302227973937988,
+          "rows": [
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848105340.7522118,
+              "cspiceTdbSeconds": 848105340.7528028,
+              "signedErrorS": -0.0005910396575927734
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848108661.092411,
+              "cspiceTdbSeconds": 848108661.0929747,
+              "signedErrorS": -0.0005636215209960938
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848110842.5986745,
+              "cspiceTdbSeconds": 848110842.598587,
+              "signedErrorS": 0.00008749961853027344
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848114162.4707739,
+              "cspiceTdbSeconds": 848114162.4711084,
+              "signedErrorS": -0.0003345012664794922
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848116344.340912,
+              "cspiceTdbSeconds": 848116344.3406916,
+              "signedErrorS": 0.00022041797637939453
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848119663.7613683,
+              "cspiceTdbSeconds": 848119663.7605906,
+              "signedErrorS": 0.0007777214050292969
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848121845.9789243,
+              "cspiceTdbSeconds": 848121845.9794769,
+              "signedErrorS": -0.0005526542663574219
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848125164.9623652,
+              "cspiceTdbSeconds": 848125164.9616737,
+              "signedErrorS": 0.0006914138793945312
+            }
+          ]
+        },
+        {
+          "boundary": "umbra",
+          "cspiceType": "FULL",
+          "sameSequence": true,
+          "maximumEndpointErrorS": 0.0008879899978637695,
+          "maxShapeShiftS": 5.271157264709473,
+          "rows": [
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848105332.4617244,
+              "cspiceTdbSeconds": 848105332.4608364,
+              "signedErrorS": 0.0008879899978637695
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848108669.3993552,
+              "cspiceTdbSeconds": 848108669.3999443,
+              "signedErrorS": -0.0005891323089599609
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848110834.3118441,
+              "cspiceTdbSeconds": 848110834.3123493,
+              "signedErrorS": -0.0005052089691162109
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848114170.7722324,
+              "cspiceTdbSeconds": 848114170.7725658,
+              "signedErrorS": -0.00033342838287353516
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848116336.0595671,
+              "cspiceTdbSeconds": 848116336.0600185,
+              "signedErrorS": -0.0004514455795288086
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848119672.0573411,
+              "cspiceTdbSeconds": 848119672.0566463,
+              "signedErrorS": 0.0006947517395019531
+            },
+            {
+              "kind": "eclipse-out",
+              "derivedTdbSeconds": 848121837.7048934,
+              "cspiceTdbSeconds": 848121837.7042503,
+              "signedErrorS": 0.0006430149078369141
+            },
+            {
+              "kind": "eclipse-in",
+              "derivedTdbSeconds": 848125173.2528526,
+              "cspiceTdbSeconds": 848125173.2524986,
+              "signedErrorS": 0.00035393238067626953
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

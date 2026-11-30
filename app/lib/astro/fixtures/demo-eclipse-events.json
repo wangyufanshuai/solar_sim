@@ -1,0 +1,19 @@
+{
+  "craftId": "fixture:eclipse-timeline",
+  "segmentIndex": 0,
+  "start": {"scale": "TDB", "secondsSinceJ2000": 0},
+  "end": {"scale": "TDB", "secondsSinceJ2000": 2400},
+  "initialPhase": "sunlit",
+  "finalPhase": "sunlit",
+  "model": {"shape": "sphere", "illumination": "finite-sun-disc", "correction": "geometric-NONE", "frame": "ICRF", "sunBodyId": "sun", "sunRadiusKm": 695700, "occulterBodyId": "earth", "occulterRadiusKm": 6378.137},
+  "boundaries": ["penumbra", "umbra"],
+  "events": [
+    {"tdb": {"scale": "TDB", "secondsSinceJ2000": 600}, "kind": "eclipse-in", "boundary": "penumbra", "bodyId": "earth", "label": "半影进入（假事件）", "sourceReference": "UI mock; not detected from a trajectory", "bracketTdbSeconds": null, "timeUncertaintyS": null, "angularResidualRad": null},
+    {"tdb": {"scale": "TDB", "secondsSinceJ2000": 602}, "kind": "eclipse-in", "boundary": "umbra", "bodyId": "earth", "label": "本影进入（假事件）", "sourceReference": "UI mock; not detected from a trajectory", "bracketTdbSeconds": null, "timeUncertaintyS": null, "angularResidualRad": null},
+    {"tdb": {"scale": "TDB", "secondsSinceJ2000": 1800}, "kind": "eclipse-out", "boundary": "umbra", "bodyId": "earth", "label": "本影离开（假事件）", "sourceReference": "UI mock; not detected from a trajectory", "bracketTdbSeconds": null, "timeUncertaintyS": null, "angularResidualRad": null},
+    {"tdb": {"scale": "TDB", "secondsSinceJ2000": 1802}, "kind": "eclipse-out", "boundary": "penumbra", "bodyId": "earth", "label": "半影离开（假事件）", "sourceReference": "UI mock; not detected from a trajectory", "bracketTdbSeconds": null, "timeUncertaintyS": null, "angularResidualRad": null}
+  ],
+  "contacts": [],
+  "provenance": {"basis": "fixture", "sourceReference": "Handwritten UI timeline only; no real mission or reference accuracy claim", "ephemerisRevision": "none", "interpolation": "none"},
+  "search": null
+}

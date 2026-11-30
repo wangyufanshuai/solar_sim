@@ -1,6 +1,5 @@
 import { CONSTELLATION_LINES } from "../data/constellationCatalog";
 import { NEBULAE } from "../data/nebulaCatalog";
-import { ORBIT_ATLAS_SKY, ORBIT_ATLAS_V9_SKY } from "./orbitAtlasPresentation";
 import type {
   AtlasGaiaStarfieldEnhancementAudit,
   AtlasGaiaStarfieldEnhancementBudget,
@@ -135,10 +134,6 @@ export function createAtlasGaiaStarfieldEnhancementSummary(
     certificationClaimMutation: "not-applied",
     trustedBoundary: V97_GAIA_STARFIELD_ENHANCEMENT_BOUNDARY,
   };
-}
-
-export function orbitAtlasV9SkyBoundaryPreserved(): boolean {
-  return ORBIT_ATLAS_SKY === ORBIT_ATLAS_V9_SKY;
 }
 
 function classifyGaiaStarfieldEnhancement(args: {

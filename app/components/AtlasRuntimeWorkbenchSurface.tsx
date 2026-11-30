@@ -31,11 +31,6 @@ import type { AtlasRuntimeWorkbenchDomains } from "./atlasRuntimeWorkbenchDomain
 import AtlasRuntimeEvidenceSurfaceV256 from "./AtlasRuntimeEvidenceSurfaceV256";
 import ObservingPlannerBoundaryV258 from "./ObservingPlannerBoundaryV258";
 import GaiaScienceAnalysisBoundaryV259 from "./GaiaScienceAnalysisBoundaryV259";
-import AtlasVisualABControlV261 from "./AtlasVisualABControlV261";
-import ScienceCinematicVisualSurfaceV261 from "./ScienceCinematicVisualSurfaceV261";
-import { ATLAS_VISUAL_PROFILE_CANDIDATE_V269 } from "../lib/atlasVisualProfileV269";
-import { ATLAS_VISUAL_PROFILE_CANDIDATE_V274, ATLAS_VISUAL_PROFILE_CANDIDATE_V285 } from "../lib/atlasVisualProfileV274";
-import { resolveAtlasVisualShellPropsV285R1 } from "../lib/atlasVisualShellV285R1";
 import type { AtlasLegacyRootAttributesV256 } from "../lib/atlasLegacyRootCompatibilityV256";
 import { useAtlasRuntimeEvidenceSurfaceStateV256 } from "../lib/useAtlasRuntimeEvidenceSurfaceStateV256";
 import {
@@ -91,6 +86,7 @@ import V596VisualCheckpointDomSurface from "./V596VisualCheckpointDomSurface";
 import V596FormalEvidenceDomSurface from "./V596FormalEvidenceDomSurface";
 import V594CdpSoakSurface from "./V594CdpSoakSurface";
 import { resolvePostV594CdpSoakAudit } from "../lib/v594CdpSoakSurface";
+import { sceneSkyDirection } from "../lib/skyFrame";
 const AtlasVisualDiagnosticsSurface = lazy(
   () => import("./AtlasVisualDiagnosticsSurface"),
 );
@@ -157,7 +153,7 @@ export type AtlasRuntimeWorkbenchSurfaceScope = {
   handleCanvasReady: () => void;
   setSkyReady: import("react").Dispatch<SetStateAction<boolean>>;
   handleCoreBodiesReady: () => void;
-  clearFocusLock: () => void;
+  clearFocusLock: (view?: unknown) => void;
   handleLocalLaunchHandoff: (heliocentric: import("../lib/useAtlasLaunchController").AtlasLaunchHandoffState) => void;
   handleLaunchAbort: () => void;
   launchRuntimeActive: boolean;
@@ -342,7 +338,7 @@ function AtlasRuntimeWorkbenchSurfaceNormal({
   const {
     selectedExoplanetSystemId, selectedCelestialCatalogId, selectedBodyIndex,
     searchFocusNonce, onBodyFocusFromList, onSelectBody, onNearbyStarFocus, celestialObjectPassport,
-    requestCatalogObjectFocus, clearFocusLock,
+    requestCatalogObjectFocus, clearFocusLock, openKerrLab,
   } = domains.navigationFocus;
   const {
     openAtlasMissionHub, openAtlasObservatoryDeck, openAtlasWorkflows,
@@ -451,13 +447,11 @@ function AtlasRuntimeWorkbenchSurfaceNormal({
   const runtimeStateV256 = useAtlasRuntimeEvidenceSurfaceStateV256({
     domains, experienceMode, scaleBand, visualProfile, selectedObjectId,
   });
-  const v4ShellProps = resolveAtlasVisualShellPropsV285R1(visualProfile);
   return (
     <MainlineAObservationJourneyProviderM4 onFocus={(catalogId) => requestCatalogObjectFocus(catalogId, "object-browser")}
       blocked={launchRuntimeActive || researchMode || viewSettings.showKerrBlackHole || exactAbActive || visualCheckpointActive}>
     <AtlasAppShell
-      {...v4ShellProps}
-      className={`relative h-[100dvh] w-screen overflow-hidden bg-[#030303] ${visualProfile !== "legacy-v9" ? "atlas-science-cinematic" : ""} ${visualProfile === ATLAS_VISUAL_PROFILE_CANDIDATE_V269 ? "atlas-science-cinematic-v2" : ""} ${visualProfile === ATLAS_VISUAL_PROFILE_CANDIDATE_V274 ? "atlas-science-cinematic-v3" : ""} ${visualProfile === ATLAS_VISUAL_PROFILE_CANDIDATE_V285 ? "atlas-science-cinematic-v4" : ""}`}
+      className="relative h-[100dvh] w-screen overflow-hidden bg-[#030303]"
       sceneMode={atlasShellSceneMode}
       qualityTier={atlasRuntimeQualityTier}
       selectedObjectId={selectedObjectId} data-atlas-visual-profile-v294={visualProfile}
@@ -469,16 +463,16 @@ function AtlasRuntimeWorkbenchSurfaceNormal({
         selectedCatalogId={selectedCelestialCatalogId}
         onFocus={onNearbyStarFocus}
         onOpenPerformance={() => setMainlinePerformanceOpen(true)}
+        onOpenKerrStudio={openKerrLab}
       />
-      <AtlasVisualABControlV261 />
-      <ScienceCinematicVisualSurfaceV261 />
-      {researchMode ? (
+      {/* The Kerr studio switches to research mode; the Gaia/observing pills belong to the star map, not the black hole. */}
+      {researchMode && !viewSettings.showKerrBlackHole ? (
         <ObservingPlannerBoundaryV258
           selectedObjectId={selectedObjectId}
           gaiaIndex={domains.navigationFocus.gaiaIndex}
         />
       ) : null}
-      {researchMode ? <GaiaScienceAnalysisBoundaryV259 /> : null}
+      {researchMode && !viewSettings.showKerrBlackHole ? <GaiaScienceAnalysisBoundaryV259 /> : null}
       {visualDiagnosticsEnabled && researchMode ? (
         <Suspense fallback={null}>
           <AtlasVisualDiagnosticsSurface />
@@ -649,10 +643,8 @@ function PostV594SameRealmLifecycleSurface({
 
   const focusStellarHero = useCallback((heroId: StellarHeroIdV592) => {
     const hero = STELLAR_HERO_BY_ID_V592[heroId];
-    const ra = hero.raDeg * Math.PI / 180;
-    const dec = hero.decDeg * Math.PI / 180;
     onNearbyStarFocus(
-      [Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra)],
+      sceneSkyDirection(hero.raDeg, hero.decDeg),
       `stellar-hero:${heroId}`,
     );
   }, [onNearbyStarFocus]);

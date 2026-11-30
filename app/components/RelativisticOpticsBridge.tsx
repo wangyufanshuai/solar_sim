@@ -1,92 +1,20 @@
 "use client";
 
-import { useFrame, useThree } from "@react-three/fiber";
-import * as THREE from "three";
-import { useRef, type MutableRefObject } from "react";
-import { AU_TO_SCENE } from "../data/planetsJ2000";
+import { useFrame } from "@react-three/fiber";
 import { useRelativisticOpticsStateRef } from "../context/RelativisticOpticsContext";
-import { effectiveLightSpeedScenePerRealSec, timeScaleVisualBoost } from "../lib/relativisticOptics";
 import type { SimulationViewSettings } from "../lib/simulationViewSettings";
 
-const tmpLook = new THREE.Vector3();
-const tmpAxis = new THREE.Vector3();
-const tmpVelN = new THREE.Vector3();
-
-type Props = {
-  daysPerSecond: number;
-  relativityEnabledRef: MutableRefObject<boolean>;
-  viewSettings: SimulationViewSettings;
-};
-
-/**
- * Tracks camera linear/angular motion and scaled c for Doppler / searchlight / aberration.
- */
-export default function RelativisticOpticsBridge({
-  daysPerSecond,
-  relativityEnabledRef,
-  viewSettings,
-}: Props) {
+/** Copies the A10 relativistic-camera and A8 exposure settings into the per-frame state read by the post pipeline. */
+export default function RelativisticOpticsBridge({ viewSettings }: { viewSettings: SimulationViewSettings }) {
   const stateRef = useRelativisticOpticsStateRef();
-  const { camera } = useThree();
-  const prevCamPos = useRef(new THREE.Vector3());
-  const initialized = useRef(false);
-
-  useFrame((_, dt) => {
+  useFrame(() => {
     if (!stateRef) return;
     const s = stateRef.current;
-    const dps = Number.isFinite(daysPerSecond) ? Math.max(0, daysPerSecond) : 0;
-    s.daysPerSecond = dps;
-    s.relativityPhysicsOn = relativityEnabledRef.current;
-    const show = viewSettings.showRelativisticOptics;
-    const dtSafe = Math.max(dt, 1e-7);
-
-    if (!initialized.current) {
-      prevCamPos.current.copy(camera.position);
-      initialized.current = true;
-      s.active = false;
-      s.aberrationQuat.identity();
-      return;
-    }
-
-    s.camVelScenePerReal.copy(camera.position).sub(prevCamPos.current);
-    s.camVelScenePerReal.multiplyScalar(1 / dtSafe);
-    prevCamPos.current.copy(camera.position);
-
-    s.cEffScenePerReal = effectiveLightSpeedScenePerRealSec(AU_TO_SCENE, Math.max(dps, 1e-6));
-
-    const vLen = s.camVelScenePerReal.length();
-    const betaLin = s.cEffScenePerReal > 1e-20 ? vLen / s.cEffScenePerReal : 0;
-    const betaRot = 0;
-    const dpsBoost = timeScaleVisualBoost(dps);
-
-    camera.getWorldDirection(tmpLook);
-    if (vLen > 1e-10) {
-      tmpVelN.copy(s.camVelScenePerReal).multiplyScalar(1 / vLen);
-      tmpAxis.crossVectors(tmpLook, tmpVelN);
-    } else {
-      tmpAxis.set(0, 1, 0);
-    }
-    if (tmpAxis.lengthSq() < 1e-12) tmpAxis.set(0, 1, 0);
-    else tmpAxis.normalize();
-
-    const aberrAngle = THREE.MathUtils.clamp(
-      betaLin * 1.65 + betaRot * 0.55 + dpsBoost * 0.38,
-      0,
-      0.42,
-    );
-
-    const wantOptics =
-      show &&
-      (dps > 0.05 || s.relativityPhysicsOn) &&
-      (betaLin + betaRot + dpsBoost > 0.004);
-    s.active = wantOptics;
-
-    if (!show || !wantOptics) {
-      s.aberrationQuat.identity();
-    } else {
-      s.aberrationQuat.setFromAxisAngle(tmpAxis, aberrAngle);
-    }
+    s.cameraBeta = Math.min(0.99, Math.max(0, viewSettings.relativisticCameraBeta ?? 0));
+    s.cameraDoppler = viewSettings.relativisticCameraDoppler ?? true;
+    s.exposureAuto = viewSettings.exposureAuto ?? false;
+    s.exposureEv100 = viewSettings.exposureEv100 ?? null;
+    s.exposureCompensation = viewSettings.exposureCompensation ?? 0;
   });
-
   return null;
 }

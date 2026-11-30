@@ -1,7 +1,7 @@
 import type { ThreeEvent } from "@react-three/fiber";
 import type * as THREE from "three";
+import type { EclipseUniforms } from "../lib/eclipseShadow";
 import type { MutableRefObject } from "react";
-import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
 import type { OrbitAtlasBodyVisualProfile } from "../lib/orbitAtlasPresentation";
 import type {
   AtlasCloseupCompositionProfile,
@@ -51,17 +51,18 @@ export type PlanetBodyProps = {
   onBodyPointerDown?: (e: ThreeEvent<PointerEvent>) => void;
   onBodyDoubleClick?: (e: ThreeEvent<PointerEvent>) => void;
   selected?: boolean;
-  /** When set with `opticsPhysicsRef`, applies Doppler / searchlight from sim velocity vs camera. */
-  opticsBodyIndex?: number;
-  opticsPhysicsRef?: MutableRefObject<SolarSystemPhysicsRef | null>;
   /** Show atmospheric scattering glow (Earth only). */
   showAtmosphere?: boolean;
   /** Atmosphere glow color (defaults to Earth blue). */
   atmosphereColor?: THREE.ColorRepresentation;
+  /** A11: eclipse / moon-shadow uniforms, updated each frame by SolarSystemBodies */
+  eclipseUniforms?: EclipseUniforms;
   /** Cloud layer texture (semi-transparent sphere slightly larger than planet). */
   clouds?: THREE.Texture | null;
   /** Optional local alpha mask for the cloud layer. */
   cloudAlphaMap?: THREE.Texture | null;
+  /** Cloud-layer opacity when the body is not selected (default 0.34). */
+  overviewCloudOpacity?: number;
   /** Optional night-light emissive texture, loaded for selected HD bodies. */
   nightMap?: THREE.Texture | null;
   /** Optional local mask to keep night lights constrained to city-light pixels. */

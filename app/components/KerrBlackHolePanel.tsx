@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import {
   kerrOuterHorizonRadiusMeters,
   kerrStaticLimitRadiusMeters,
@@ -47,10 +47,11 @@ import {
   studioModeForPreset,
   trackLabel,
 } from "./KerrBlackHolePanelSupport";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import KerrScienceBandHudV322 from "./KerrScienceBandHudV322";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
+import type { KerrObserver } from "../lib/kerr-v4/kerrCameraV4";
+import { DEFAULT_KERR_GEODESIC_VIEW, kerrGeodesicReadout, type GeodesicOrbitId, type KerrGeodesicView } from "../lib/kerr-v4/kerrGeodesicView";
 export type KerrBlackHoleUiState = {
   massSolar: number;
   aOverM: number;
@@ -63,6 +64,19 @@ export type KerrBlackHoleUiState = {
   studioMode?: KerrRelativityStudioMode;
   rayTraceQuality?: KerrRayTraceQualityV3;
   strongGravityRenderMode?: StrongGravityRenderModeV299;
+  /** Cinematic only: overlay the geodesic guide tracks on the ray-traced image (default off). */
+  showGuideTracks?: boolean;
+  /** Cinematic only: observer at rest (default), on the equatorial circular orbit, falling freely from rest at infinity, or on a general geodesic (roadmap S7). */
+  observer?: KerrObserver;
+  /** Cinematic, observer "geodesic": orbit preset, position along the worldline, camera orientation. */
+  geodesic?: KerrGeodesicView;
+};
+
+const GEODESIC_ORBIT_LABELS: Record<GeodesicOrbitId, string> = {
+  rain: "Rain: straight in (L 0, Q 0)",
+  spin: "With angular momentum (L 2, Q 3)",
+  polar: "Over the pole (L 0, Q 10)",
+  whirl: "Near-critical (L 3.4, Q 1)",
 };
 
 type KerrBlackHolePanelProps = {
@@ -85,8 +99,10 @@ export default function KerrBlackHolePanel({
   const studioMode = value.studioMode ?? "overview";
   const rayTraceQuality = value.rayTraceQuality ?? "interactive";
   const strongGravityRenderMode = value.strongGravityRenderMode ?? "cinematic";
-  const visualProfile = useAtlasRuntimeStore((snapshot) => snapshot.visualProfile);
-  const resolvedVisualProfile = useMemo(() => resolveAtlasVisualProfileV299(visualProfile), [visualProfile]);
+  const observer = value.observer ?? "static";
+  const geodesic = value.geodesic ?? DEFAULT_KERR_GEODESIC_VIEW;
+  const setGeodesic = (patch: Partial<KerrGeodesicView>) => onChange({ ...value, geodesic: { ...geodesic, ...patch } });
+  const geodesicReadout = useSyncExternalStore(kerrGeodesicReadout.subscribe, kerrGeodesicReadout.get, () => "");
 
   const mKg = value.massSolar * SUN_MASS_KG;
   const rgKm = useMemo(() => schwarzschildRadiusMeters(mKg) / 1000, [mKg]);
@@ -276,7 +292,95 @@ export default function KerrBlackHolePanel({
             onChange={(mode) => onChange({ ...value, strongGravityRenderMode: mode })}
           />
 
-          {strongGravityRenderMode === "science" ? <KerrScienceBandHudV322 profile={resolvedVisualProfile} mode="science" /> : null}
+          {strongGravityRenderMode === "science" ? <KerrScienceBandHudV322 profile={ATLAS_RENDER_STYLE} mode="science" /> : null}
+
+          {strongGravityRenderMode === "cinematic" ? (
+            <div data-kerr-observer={observer}>
+              <div className="mb-1 flex items-center justify-between text-ui-muted">
+                <span>Observer</span>
+                <span className="science-mono text-[10px] text-cyan-100/52">S7</span>
+              </div>
+              <div className="grid grid-cols-4 overflow-hidden rounded-md border border-white/10" role="group" aria-label="Observer motion">
+                {([["static", "At rest"], ["circular", "Orbiting"], ["infall", "Falling"], ["geodesic", "Geodesic"]] as const).map(([option, label]) => {
+                  const active = observer === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => onChange({ ...value, observer: option })}
+                      className={
+                        active
+                          ? "atlas-accessible-focus min-h-6 bg-cyan-300/16 px-2 py-1 text-[10px] text-cyan-100"
+                          : "atlas-accessible-focus min-h-6 bg-black/18 px-2 py-1 text-[10px] text-ui-muted hover:bg-white/7 hover:text-ui-primary"
+                      }
+                      aria-pressed={active}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-1 text-[10px] leading-snug text-ui-muted">
+                {observer === "circular"
+                  ? "The camera is moved onto the disk plane at the same distance (at least 30 M) and moves on the circular orbit there. Stars ahead look brighter and bluer, stars behind dimmer and redder; the hole stays centred."
+                  : observer === "infall"
+                    ? "The camera falls freely from rest far away, straight in (no angular momentum), and is passing where you placed it. Moving inwards, it sees the shadow shrink and the sky ahead blueshifted. It may go inside the ergosphere, down to 0.1 M above the horizon."
+                    : observer === "geodesic"
+                      ? "The camera falls freely on the chosen orbit (energy as from rest far away, angular momentum L, Carter constant Q), starting where you placed it and moving inwards. Gyroscope: its axes are parallel-transported, so the view turns only by geodetic precession and frame dragging. Toward hole: same motion, aimed at the hole."
+                      : "The camera is at rest relative to the hole."}
+              </p>
+              {observer === "geodesic" ? (
+                <div className="mt-2 space-y-2" data-kerr-geodesic={geodesic.orbit}>
+                  <label className="block">
+                    <span className="text-ui-muted">Orbit</span>
+                    <select
+                      value={geodesic.orbit}
+                      onChange={(e) => setGeodesic({ orbit: e.target.value as GeodesicOrbitId })}
+                      className="atlas-accessible-focus mt-1 min-h-6 w-full rounded border border-white/10 bg-black/40 px-1 text-[10px] text-ui-primary"
+                    >
+                      {(Object.keys(GEODESIC_ORBIT_LABELS) as GeodesicOrbitId[]).map((id) => (
+                        <option key={id} value={id}>{GEODESIC_ORBIT_LABELS[id]}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="text-ui-muted">Along the fall: {(geodesic.tauPermille / 10).toFixed(1)} % of its proper time</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1000}
+                      step={5}
+                      value={geodesic.tauPermille}
+                      onChange={(e) => setGeodesic({ tauPermille: Number(e.target.value) })}
+                      className="mt-1 min-h-6 w-full accent-sky-300"
+                      aria-label="Position along the geodesic, per mille of its proper time"
+                    />
+                  </label>
+                  <div className="grid grid-cols-2 overflow-hidden rounded-md border border-white/10" role="group" aria-label="Camera orientation">
+                    {([["gyroscope", "Gyroscope"], ["hole", "Toward hole"]] as const).map(([option, label]) => {
+                      const active = geodesic.look === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setGeodesic({ look: option })}
+                          className={
+                            active
+                              ? "atlas-accessible-focus min-h-6 bg-cyan-300/16 px-2 py-1 text-[10px] text-cyan-100"
+                              : "atlas-accessible-focus min-h-6 bg-black/18 px-2 py-1 text-[10px] text-ui-muted hover:bg-white/7 hover:text-ui-primary"
+                          }
+                          aria-pressed={active}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {geodesicReadout ? <p className="science-mono text-[10px] leading-snug text-cyan-100/70" data-kerr-geodesic-readout>{geodesicReadout}</p> : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
 
           <div>
             <div className="mb-1 flex items-center justify-between text-ui-muted">
@@ -480,6 +584,16 @@ export default function KerrBlackHolePanel({
           </label>
 
           <div>
+            <label className="mb-1 flex items-center justify-between text-ui-muted">
+              <span>在光追画面上显示测地线标注</span>
+              <input
+                type="checkbox"
+                checked={value.showGuideTracks ?? false}
+                onChange={(e) => onChange({ ...value, showGuideTracks: e.target.checked })}
+                className="accent-sky-300"
+                data-kerr-guide-tracks-toggle="true"
+              />
+            </label>
             <div className="mb-1 flex items-center justify-between text-ui-muted">
               <span>Track legend</span>
               <button

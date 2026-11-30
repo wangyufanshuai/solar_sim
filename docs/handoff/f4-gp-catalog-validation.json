@@ -1,0 +1,80 @@
+{
+  "browser": "157.0.4341.60",
+  "manifest": {
+    "sourceFormat": "TLE",
+    "sourceUrl": "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=TLE",
+    "retrievedAt": "2026-11-17T03:25:11.243836+00:00",
+    "revision": "tle-2026-11-17-013e3c562894",
+    "fileName": "starlink.json",
+    "byteLength": 4496877,
+    "sha256": "013e3c5628943c4d89db9543cf6f849c5829c324e3db78e513f5e339fb9b1e60",
+    "format": "GP-JSON",
+    "recordCount": 10605,
+    "catalogIdMin": "44714",
+    "catalogIdMax": "69998",
+    "epochStartTdbSeconds": 847713334.426761,
+    "epochEndTdbSeconds": 848144789.9971243
+  },
+  "tdb": {
+    "scale": "TDB",
+    "secondsSinceJ2000": 848157980.4257913
+  },
+  "retainedHeapDeltaMiB": 23.2928466796875,
+  "directTle": {
+    "compared": 10605,
+    "maxPositionErrorKm": 9.250945300753922e-7,
+    "maxVelocityErrorKmPerSec": 1.0844113832891982e-9
+  },
+  "passed": true,
+  "loadWithManifestAndWorkerMs": 359.8000000002794,
+  "measurements": [
+    {
+      "objects": 500,
+      "valid": 500,
+      "transferBytes": 27000,
+      "samples": 12,
+      "workerComputeMs": {
+        "median": 0.8500000000931323,
+        "max": 1.6000000000931323
+      },
+      "roundTripMs": {
+        "median": 1.1000000000931323,
+        "max": 2.3999999999068677
+      }
+    },
+    {
+      "objects": 2000,
+      "valid": 2000,
+      "transferBytes": 108000,
+      "samples": 12,
+      "workerComputeMs": {
+        "median": 1.7499999997671694,
+        "max": 2.400000000372529
+      },
+      "roundTripMs": {
+        "median": 1.9499999999534339,
+        "max": 3.2999999998137355
+      }
+    },
+    {
+      "objects": 10605,
+      "valid": 10605,
+      "transferBytes": 572670,
+      "samples": 12,
+      "workerComputeMs": {
+        "median": 6.649999999906868,
+        "max": 8.5
+      },
+      "roundTripMs": {
+        "median": 6.899999999906868,
+        "max": 8.600000000093132
+      }
+    }
+  ],
+  "maxNodePositionDifferenceKm": 4.97237948634059e-11,
+  "maxNodeVelocityDifferenceKmPerSec": 5.4500078196122016e-14,
+  "replayExactInBrowser": true,
+  "reorderedSelection": true,
+  "staleMasked": true,
+  "corruptSnapshotRejected": true
+}

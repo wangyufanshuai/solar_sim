@@ -1,7 +1,8 @@
 "use client";
 
 import { Database, ExternalLink, LogOut, MapPinned, Ruler, ShieldCheck, X } from "lucide-react";
-import { useEffect, useReducer, useRef, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { atlasSafeRectFromOccluder } from "../lib/atlasCameraFrameSolverV5";
 import { atlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import type { CelestialObjectPassport, CelestialObjectPassportMetric } from "../lib/simulationDiagnosticsTypes";
@@ -18,6 +19,10 @@ import { ObservationJourneyStartM4, ObservationJourneyReturnNoticeM4 } from "./M
 import { mainlineANebulaImageNoteM3 } from "../lib/mainlineANebulaImageNotesM3";
 import { initialPassportPresentationM1, reducePassportPresentationM1, type PassportSheetM1 } from "../lib/mainlineAPassportPresentationM1";
 import styles from "./CelestialObjectPassportPanel.module.css";
+
+const BlackHoleEhtView = dynamic(() => import("./BlackHoleEhtView"), { ssr: false });
+/** catalog ids that open the A12 230 GHz theory image */
+const EHT_SOURCE_BY_OBJECT_ID: Readonly<Record<string, "sgra" | "m87">> = { "black-hole:sgra": "sgra", "black-hole:m87": "m87", "galaxy:m87": "m87" };
 type Props = {
   passport: CelestialObjectPassport | null;
   onClose: () => void;
@@ -27,6 +32,8 @@ type Props = {
 };
 
 export default function CelestialObjectPassportPanel({ passport, onClose, onExitFocus, onOpenEvidenceLedger, onSelectRelatedObject }: Props) {
+  const [ehtOpen, setEhtOpen] = useState(false);
+  const ehtSource = passport ? EHT_SOURCE_BY_OBJECT_ID[passport.objectId] : undefined;
   const [presentation, dispatch] = useReducer(reducePassportPresentationM1, initialPassportPresentationM1(passport?.objectId ?? "", false));
   const current = presentation.objectId === (passport?.objectId ?? "") ? presentation
     : initialPassportPresentationM1(passport?.objectId ?? "", presentation.mobile);
@@ -169,6 +176,8 @@ export default function CelestialObjectPassportPanel({ passport, onClose, onExit
             </> : null}
             {!mainlineKnowledge ? <MainlineAObservationRoutesV607 objectId={passport.objectId} onSelectObject={onSelectRelatedObject} /> : null}
             {!mainlineKnowledge ? <div className="mt-3 grid grid-cols-2 gap-2"><SummaryBand icon={<MapPinned className="h-3.5 w-3.5" />} label="坐标系" value={passport.coordinateFrame} /><SummaryBand icon={<ShieldCheck className="h-3.5 w-3.5" />} label="证据" value={passport.relatedEvidenceClaimId} /></div> : null}
+            {ehtSource ? <button type="button" onClick={() => setEhtOpen(true)} data-black-hole-eht-open={ehtSource} className="mt-3 flex h-9 w-full items-center justify-between rounded-md border border-amber-200/20 bg-amber-200/[0.05] px-3 text-[11px] text-amber-50/80 hover:bg-amber-200/[0.09]"><span>{ehtSource === "sgra" ? "Sgr A*" : "M87*"} · 230 GHz 理论图像</span><span className="ui-instrument text-[9px] text-amber-50/45">Kerr · RIAF 薄盘</span></button> : null}
+            {ehtOpen && ehtSource ? <BlackHoleEhtView source={ehtSource} onClose={() => setEhtOpen(false)} /> : null}
             {!mainlineKnowledge && (passport.kind === "nearby-star" || passport.kind === "bright-star") ? <p className="mt-3 rounded-md border border-cyan-100/10 bg-cyan-100/[0.035] px-3 py-2 text-[10px] leading-4 text-cyan-50/54">恒星外观由目录参数派生，仅用于科学可视化，不代表已解析的真实表面。</p> : null}
           </>
         ) : null}

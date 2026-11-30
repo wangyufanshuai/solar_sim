@@ -4,6 +4,7 @@ import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import type { MainlineAChartStarV607 } from "../data/mainlineAConstellationFiguresV607";
 import type { mainlineAConstellationFrameStateV638 } from "./mainlineAConstellationSelectionV638";
+import { sceneSkyDirection } from "./skyFrame";
 
 export const MAINLINE_A_CONSTELLATION_STROKE_V638 = Object.freeze({
   desktop: { lineWidthCssPx: 1.65, anchorDiameterCssPx: 5.5, lineOpacity: 0.7 },
@@ -13,9 +14,8 @@ export const MAINLINE_A_CONSTELLATION_STROKE_V638 = Object.freeze({
 export function mainlineAConstellationAnchorPositionV638(
   raDeg: number, decDeg: number, radius = 9500,
 ): [number, number, number] {
-  const ra = raDeg * Math.PI / 180;
-  const dec = decDeg * Math.PI / 180;
-  return [Math.cos(dec) * Math.cos(ra) * radius, Math.sin(dec) * radius, Math.cos(dec) * Math.sin(ra) * radius];
+  const [x, y, z] = sceneSkyDirection(raDeg, decDeg);
+  return [x * radius, y * radius, z * radius];
 }
 
 /** Private resources: no atlas texture or background star material is mutated. */

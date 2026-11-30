@@ -19,6 +19,7 @@ import {
   selectGaiaLabelStars,
   type GaiaIndexedStar,
 } from "../lib/gaiaCatalogIndex";
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 const BRIGHT_STAR_RADIUS = 8000;
 
@@ -31,13 +32,7 @@ type PointerDownState = {
 };
 
 function brightStarPosition(star: BrightStarDef, target: THREE.Vector3): THREE.Vector3 {
-  const ra = (star.raHours / 24) * Math.PI * 2;
-  const dec = (star.decDeg / 180) * Math.PI;
-  return target.set(
-    BRIGHT_STAR_RADIUS * Math.cos(dec) * Math.cos(ra),
-    BRIGHT_STAR_RADIUS * Math.sin(dec),
-    -BRIGHT_STAR_RADIUS * Math.cos(dec) * Math.sin(ra),
-  );
+  return target.set(...sceneSkyDirection(star.raHours * 15, star.decDeg)).multiplyScalar(BRIGHT_STAR_RADIUS);
 }
 
 export default function StellarPickController({

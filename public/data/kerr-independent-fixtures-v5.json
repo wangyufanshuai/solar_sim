@@ -1,0 +1,122 @@
+{
+  "version": "v150-kerr-independent-fixtures-v5",
+  "generatedAt": "2026-07-13T06:12:50.134617+00:00",
+  "coordinateSystem": "Boyer-Lindquist",
+  "parameterization": "Mino parameter",
+  "units": "G=c=M=1",
+  "fixtures": [
+    {
+      "kind": "null",
+      "spinA": 0.72,
+      "energy": 1.0,
+      "axialAngularMomentum": 2.1,
+      "carterQ": 5.5,
+      "state": {
+        "r": 14.0,
+        "theta": 1.15
+      },
+      "radialPotential": 36779.718400000005,
+      "polarPotential": 4.703260587255222,
+      "radialTurningPointsM": [],
+      "polarTurningPointsRad": [
+        0.7173563871039472,
+        2.424236266485846
+      ],
+      "outerHorizonRadiusM": 1.693974062915899
+    },
+    {
+      "kind": "null",
+      "spinA": -0.45,
+      "energy": 1.0,
+      "axialAngularMomentum": -3.6,
+      "carterQ": 9.2,
+      "state": {
+        "r": 18.0,
+        "theta": 1.02
+      },
+      "radialPotential": 98548.31699999998,
+      "polarPotential": 4.3663930114592215,
+      "radialTurningPointsM": [
+        2.1642465186877526,
+        3.180964304843833
+      ],
+      "polarTurningPointsRad": [
+        0.8683941686372919,
+        2.273198484952501
+      ],
+      "outerHorizonRadiusM": 1.8930285549745876
+    },
+    {
+      "kind": "timelike",
+      "spinA": 0.6,
+      "energy": 0.96,
+      "axialAngularMomentum": 3.1,
+      "carterQ": 2.4,
+      "state": {
+        "r": 12.0,
+        "theta": 1.28
+      },
+      "radialPotential": 306.42316799999753,
+      "polarPotential": 1.5369250282643743,
+      "radialTurningPointsM": [
+        2.0874126605211996,
+        5.93290929278282,
+        17.438854697938012
+      ],
+      "polarTurningPointsRad": [
+        1.1078262747584826,
+        2.0337663788313107
+      ],
+      "outerHorizonRadiusM": 1.8
+    },
+    {
+      "kind": "timelike",
+      "spinA": 0.0,
+      "energy": 0.98,
+      "axialAngularMomentum": 3.7,
+      "carterQ": 1.5,
+      "state": {
+        "r": 10.0,
+        "theta": 1.4
+      },
+      "radialPotential": 388.7999999999993,
+      "polarPotential": 1.092746855144423,
+      "radialTurningPointsM": [
+        3.5065085615886455,
+        5.2391869816746635,
+        41.759354961787
+      ],
+      "polarTurningPointsRad": [
+        1.2511363104628952,
+        1.890456343126898
+      ],
+      "outerHorizonRadiusM": 2.0
+    }
+  ],
+  "analyticAnchors": {
+    "schwarzschildHorizonRadiusM": 2.0,
+    "schwarzschildPhotonSphereRadiusM": 3.0,
+    "schwarzschildIscoRadiusM": 6.0,
+    "weakField": [
+      {
+        "impactParameterM": 50.0,
+        "deflectionRad": 0.08
+      },
+      {
+        "impactParameterM": 100.0,
+        "deflectionRad": 0.04
+      },
+      {
+        "impactParameterM": 250.0,
+        "deflectionRad": 0.016
+      }
+    ]
+  },
+  "provenance": [
+    "Carter-separated radial and polar Kerr potentials",
+    "SciPy brentq independent turning-point roots",
+    "Schwarzschild analytic horizon, photon-sphere and ISCO anchors",
+    "weak-field null deflection 4M/b"
+  ],
+  "boundary": "build-time-reference-only-runtime-typescript-test-particle-kernel"
+}

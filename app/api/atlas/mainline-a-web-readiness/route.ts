@@ -10,7 +10,7 @@ const HEADERS = {
   "x-scientific-payload-writeback": "false",
 };
 
-export function createReadinessResponseV663(view: ReadinessViewV663): Response {
+function createReadinessResponseV663(view: ReadinessViewV663): Response {
   const valid = view.status === "valid-candidate-hold"
     && view.issues.length === 0
     && view.publicWebReleaseAllowed === false

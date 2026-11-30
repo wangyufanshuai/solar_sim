@@ -1,0 +1,143 @@
+{
+  "version": "v593-final-art-direction-product-rc-candidate-v1",
+  "generatedAt": "2026-08-22T00:00:00.000Z",
+  "status": "implemented-six-signature-bridges-current-source-revalidation-pending",
+  "route": "/local-shadow-v593",
+  "namespace": "final-art-direction-v593",
+  "formalProductPointer": "v263",
+  "baseline": {
+    "candidate": "v592-readonly",
+    "manifestSha256": "8e0b9c8db57ed8bcdfce10d7246083cc640a0639c1418e034647b2e5b1b4a6ba"
+  },
+  "governance": {
+    "additiveOnly": true,
+    "catalogExpansionAllowed": false,
+    "frozenEntryCount": 1445,
+    "frozenDriftCount": 0,
+    "freezeBeforeSha256": "93852eb24ac222112a1439106e53881ef7c7e7dbe5f2be6f8532142639d1d9ba",
+    "sourceManifestSha256": "b551589b4356192dffa331794137f1111402941810f65f586e5d72f34e2d96e5"
+  },
+  "contentDelivery": {
+    "status": "passed-p0-content-pack-projection-and-materialization",
+    "indexPath": "dist/content-packs/v593/index.json",
+    "indexSha256": "99d0cd739781ed9dca78e803de61f5f7005b267473aa5da465962fa4246a88fa",
+    "budget": {
+      "liteShell": {
+        "inheritedBytes": 85970228,
+        "externalizedBytes": 5163538,
+        "projectedBytes": 80806690,
+        "maximumBytes": 81788928,
+        "headroomBytes": 982238,
+        "status": "passed"
+      },
+      "observatoryDefault": {
+        "inheritedBytes": 783308519,
+        "externalizedBytes": 87384877,
+        "projectedBytes": 695923642,
+        "maximumBytes": 754974720,
+        "headroomBytes": 59051078,
+        "status": "passed"
+      }
+    },
+    "maximumResidentHighResolutionBodyPacks": 1
+  },
+  "artDirection": {
+    "signaturePasses": [
+      {
+        "id": "sun",
+        "status": "implemented-code-gates-pending"
+      },
+      {
+        "id": "earth",
+        "status": "implemented-code-gates-pending"
+      },
+      {
+        "id": "jupiter",
+        "status": "implemented-code-gates-pending"
+      },
+      {
+        "id": "saturn",
+        "status": "implemented-code-gates-pending"
+      },
+      {
+        "id": "stellar-archetypes",
+        "status": "implemented-code-gates-pending"
+      },
+      {
+        "id": "deep-sky",
+        "status": "implemented-code-gates-pending"
+      }
+    ],
+    "goldenFrameCount": 42,
+    "humanVisualSignoff": "not-requested",
+    "inheritedVisualBaselineSigned": false,
+    "p1BrowserCodeGate": {
+      "path": "docs/release/v593/p1-browser-code-gate-v593.json",
+      "receiptSha256": "d86e5305c2ed826677d977fdeaa5f3356dc80fe78f6fbb49f5c9ef42c38a72ac",
+      "status": "passed-current-dev-code-gates-sealed-build-and-human-signoff-pending",
+      "evidenceScope": "historical-pre-sun-current-dev-code-gates-only-not-current-source-not-sealed-build-not-human-signoff",
+      "signaturePassesCodeImplemented": 3,
+      "signaturePassesComplete": 0
+    },
+    "p2SunBrowserCodeGate": {
+      "path": "docs/release/v593/p2-sun-browser-code-gate-v593.json",
+      "receiptSha256": "3fcdfcddf1b1434a23c179f0911edce929f11dfc0de0720c5bb1be752a5a8c5e",
+      "status": "passed-current-dev-sun-code-gate-sealed-build-and-human-signoff-pending",
+      "evidenceScope": "current-dev-sun-code-gate-only-not-sealed-build-not-human-signoff",
+      "signaturePassesCodeImplemented": 4,
+      "signaturePassesComplete": 0
+    },
+    "p3EarthBrowserCodeGate": {
+      "path": "docs/release/v593/p3-earth-browser-code-gate-v593.json",
+      "receiptSha256": "30bd706ef3ecd2ad4119798a9b320c12f9b95549fbe93763e4d0ad7ffe3949f6",
+      "status": "passed-current-dev-earth-code-and-visual-gates-console-replay-blocked-sealed-build-and-human-signoff-pending",
+      "evidenceScope": "historical-pre-deep-sky-current-dev-earth-code-and-visual-gates-not-current-source-not-sealed-build-not-human-signoff",
+      "signaturePassesCodeImplemented": 5,
+      "signaturePassesComplete": 0
+    },
+    "p4DeepSkyBrowserCodeGate": {
+      "path": "docs/release/v593/p4-deep-sky-browser-code-gate-v593.json",
+      "receiptSha256": "1dcf120e15fcf747fe5b1e443ec71380bbaf6b107e6dcfec22c050a616854e95",
+      "status": "passed-current-dev-deep-sky-code-and-visual-gates-sealed-build-and-human-signoff-pending",
+      "evidenceScope": "historical-pre-saturn-corrective-current-dev-deep-sky-code-and-visual-gates-not-current-source-not-sealed-build-not-human-signoff",
+      "signaturePassesCodeImplemented": 6,
+      "signaturePassesComplete": 0
+    },
+    "p5SaturnCorrectiveBrowserCodeGate": {
+      "path": "docs/release/v593/p5-saturn-corrective-browser-code-gate-v593.json",
+      "receiptSha256": "b8893b74c0ae99cc75187d2e047e9709210adcba419b1753478e675b05f36815",
+      "status": "historical-receipt-verified-current-source-revalidation-pending",
+      "historicalReceiptStatus": "passed-current-dev-saturn-corrective-code-and-visual-gates-sealed-build-and-human-signoff-pending",
+      "evidenceScope": "historical-pre-shared-bridge-update-saturn-corrective-code-visual-mobile-resource-and-rotation-gates-not-current-source-not-sealed-build-not-human-signoff",
+      "currentSourceBound": false,
+      "currentSourceRevalidationEvidence": "docs/release/v593/final-sealed-browser-matrix-v593.json",
+      "signaturePassesCodeImplemented": 6,
+      "signaturePassesComplete": 0
+    }
+  },
+  "ui": {
+    "primaryContextSeparation": "implemented-sky-focus-overrides-retained-body-inspector",
+    "singleCanvas": true,
+    "cleanViewInherited": true,
+    "mobileBottomSheetInherited": true
+  },
+  "acceptedSourceBoundaries": [
+    "bennu-absolute-w0",
+    "kleopatra-absolute-w0",
+    "triton-global-visual-asset",
+    "miranda-global-visual-asset",
+    "titania-global-visual-asset",
+    "iau-constellation-boundaries"
+  ],
+  "authority": {
+    "scientificPayloadSha256": "784ddb4c94aa836b3dc6e517fa559178ae626f6aa5210b52b5ff8cd771785674",
+    "scientificPayloadWriteback": false,
+    "scientificAuthorityChanged": false,
+    "radiativeTransferGranted": false,
+    "measuredAuthorityGranted": false,
+    "gpuAuthorityGranted": false,
+    "productionReleaseAuthorized": false,
+    "gitMutationAllowed": false
+  },
+  "manifestSha256": "31c708473846a62951f6aaa4d6cba8c6c6d895ee70035b038baef203a4c67a8d"
+}

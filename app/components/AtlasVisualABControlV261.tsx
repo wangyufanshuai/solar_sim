@@ -1,5 +1,6 @@
 "use client";
 
+import { useAtlasDevMode } from "../lib/atlasDevMode";
 import { atlasRuntimeStore, useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import { ATLAS_VISUAL_PROFILE_CANDIDATE_V261, ATLAS_VISUAL_PROFILE_LEGACY_V261 } from "../lib/atlasVisualProfileV261";
 import { ATLAS_VISUAL_PROFILE_CANDIDATE_V269 } from "../lib/atlasVisualProfileV269";
@@ -36,6 +37,7 @@ const PROFILES = [
 export default function AtlasVisualABControlV261() {
   const profile = useAtlasRuntimeStore((snapshot) => snapshot.visualProfile);
   const researchOverlayOpen = useAtlasRuntimeStore((snapshot) => snapshot.researchOverlay !== "none");
+  const devMode = useAtlasDevMode();
   const deliveryProfile = process.env.NEXT_PUBLIC_ATLAS_DELIVERY_PROFILE ?? "standalone-full";
   const showV4 = deliveryProfile !== "vercel-lite" && (
     process.env.NODE_ENV !== "production" || deliveryProfile === "standalone-full" || deliveryProfile === "local-shadow"
@@ -53,6 +55,8 @@ export default function AtlasVisualABControlV261() {
     && (id !== ATLAS_VISUAL_PROFILE_CANDIDATE_V400 || localShadow)
     && (id !== ATLAS_VISUAL_PROFILE_CANDIDATE_V405 || localShadow)
   ));
+  // Visual-profile A/B switching is a developer tool; public visitors get the default profile.
+  if (!devMode) return null;
   return (
     <div
       inert={researchOverlayOpen || undefined}

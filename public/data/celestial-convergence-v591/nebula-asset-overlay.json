@@ -1,0 +1,690 @@
+{
+  "version": "v591-nebula-asset-overlay-v1",
+  "generatedAt": "2026-08-13T00:00:00Z",
+  "status": "6-of-6-runtime-admitted",
+  "policy": {
+    "science": "marker-only-no-image-payload",
+    "cinematic": "verified-nasa-presentation-impostor-only",
+    "maxConcurrentHighOrder": 3,
+    "fixedJ2000Directions": true,
+    "noSyntheticReplacement": true,
+    "presentationOnly": true
+  },
+  "assets": [
+    {
+      "id": "orion-nebula",
+      "target": "orion-nebula",
+      "nasaId": "PIA16684",
+      "instrument": "NASA WISE",
+      "raDeg": 83.8221,
+      "decDeg": -5.3911,
+      "angularSizeDeg": 1.1,
+      "admission": "admitted",
+      "source": {
+        "id": "PIA16684",
+        "target": "orion-nebula",
+        "instrument": "NASA WISE",
+        "sourceUrl": "https://images-assets.nasa.gov/image/PIA16684/PIA16684~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA16684/PIA16684~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "path": "source-cache/celestial-convergence-v591/nebulae/orion/PIA16684~orig.jpg",
+        "bytes": 1351396,
+        "sha256": "8f26d0ccb54c5d1590e7d0417da80a0dc91d6f83aa29da9d8009535a8317b152",
+        "width": 5401,
+        "height": 5400,
+        "colorSpace": "srgb",
+        "fieldCoverage": "wide-target-field",
+        "observationColorPolicy": "infrared-long-exposure-presentation-only",
+        "acquisitionReceiptSha256": "3d8df27d63baa8cf2b5e0eac4342c2160fb3dc649413b0c15c9aea535a239ff4"
+      },
+      "derivation": {
+        "tool": "toktx+ffmpeg",
+        "toktxVersion": "KTX-Software 4.4.2",
+        "ffmpegVersion": "ffmpeg-2026-02-09",
+        "parameters": {
+          "fullDesktop": "2048x2048 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "fullMobile": "1024x1024 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "lite": "320x320 WebP q=52 shared desktop/mobile"
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/orion-nebula.ktx2",
+          "bytes": 3555152,
+          "sha256": "13fa1384ce50f50546cd0fe8d1f52073ce52d11a019cea65335f5799a5a69209",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-desktop"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/orion-nebula.webp",
+          "bytes": 319216,
+          "sha256": "3dde260a0a3f9e049c7b0b64ba731556d5154b17ae557490a189bedf8f37b0d1",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q86",
+          "role": "full-desktop-fallback"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/orion-nebula.ktx2",
+          "bytes": 1055137,
+          "sha256": "e9c2886842c8231fd92254f9e78dbcc6541cb48e2e04d637f2a34890a2601259",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-mobile"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/orion-nebula.webp",
+          "bytes": 91742,
+          "sha256": "c5259c300ef91ba1d436b534c229198c84eb9a084749187c699b4cb3512fc4fa",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q82",
+          "role": "full-mobile-fallback"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/nebulae/lite/desktop/orion-nebula.webp",
+          "bytes": 5672,
+          "sha256": "e0490c2cc19e0087463f82747d52e86936d64a6c7fcbb07aef7da270dc99431d",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52",
+          "role": "lite-desktop"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/nebulae/lite/mobile/orion-nebula.webp",
+          "bytes": 5672,
+          "sha256": "e0490c2cc19e0087463f82747d52e86936d64a6c7fcbb07aef7da270dc99431d",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52-shared",
+          "role": "lite-mobile"
+        }
+      },
+      "presentationOnly": true,
+      "scientificAuthority": false
+    },
+    {
+      "id": "lagoon-nebula",
+      "target": "lagoon-nebula",
+      "nasaId": "PIA13453",
+      "instrument": "NASA WISE",
+      "raDeg": 270.925,
+      "decDeg": -24.375,
+      "angularSizeDeg": 1.5,
+      "admission": "admitted",
+      "source": {
+        "id": "PIA13453",
+        "target": "lagoon-nebula",
+        "instrument": "NASA WISE",
+        "sourceUrl": "https://images-assets.nasa.gov/image/PIA13453/PIA13453~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA13453/PIA13453~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "path": "source-cache/celestial-convergence-v591/nebulae/lagoon/PIA13453~orig.jpg",
+        "bytes": 1973196,
+        "sha256": "7f44cf0750b2f68b4d82099fc18d9f940cea1eeccbd5c8df1461f5666af11a51",
+        "width": 4095,
+        "height": 4095,
+        "colorSpace": "srgb",
+        "fieldCoverage": "wide-target-field",
+        "observationColorPolicy": "infrared-long-exposure-presentation-only",
+        "acquisitionReceiptSha256": "2ac94c7c36b63698bcb9708fc04731d02cf42e2648967cd3115d1c9842cedc4d"
+      },
+      "derivation": {
+        "tool": "toktx+ffmpeg",
+        "toktxVersion": "KTX-Software 4.4.2",
+        "ffmpegVersion": "ffmpeg-2026-02-09",
+        "parameters": {
+          "fullDesktop": "2048x2048 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "fullMobile": "1024x1024 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "lite": "320x320 WebP q=52 shared desktop/mobile"
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/lagoon-nebula.ktx2",
+          "bytes": 4264423,
+          "sha256": "781e7441deab3d48309ae6cbff4b60a6afc775e1d59c6b947118684f0cba2048",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-desktop"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/lagoon-nebula.webp",
+          "bytes": 898440,
+          "sha256": "fcaaddac1f6733d1704d152afa85e25e09ad03951bab3ee03b05d36d80634c93",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q86",
+          "role": "full-desktop-fallback"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/lagoon-nebula.ktx2",
+          "bytes": 1310519,
+          "sha256": "afc57d8a2fd6f32549a0db089f31d72b2361a20c3e9c5412ae7e263c9c1f237f",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-mobile"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/lagoon-nebula.webp",
+          "bytes": 321686,
+          "sha256": "c6e5732a82696d2d20eacf7078e34a272919b19a422d6d81b6c675ddc5e266f3",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q82",
+          "role": "full-mobile-fallback"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/nebulae/lite/desktop/lagoon-nebula.webp",
+          "bytes": 24250,
+          "sha256": "11913c522626242bbc390c94eeee73d0527a5df40289901c927c2742782138dc",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52",
+          "role": "lite-desktop"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/nebulae/lite/mobile/lagoon-nebula.webp",
+          "bytes": 24250,
+          "sha256": "11913c522626242bbc390c94eeee73d0527a5df40289901c927c2742782138dc",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52-shared",
+          "role": "lite-mobile"
+        }
+      },
+      "presentationOnly": true,
+      "scientificAuthority": false
+    },
+    {
+      "id": "eagle-nebula",
+      "target": "eagle-nebula",
+      "nasaId": "PIA25433",
+      "instrument": "NASA WISE",
+      "raDeg": 274.7,
+      "decDeg": -13.8067,
+      "angularSizeDeg": 0.6,
+      "admission": "admitted",
+      "source": {
+        "id": "PIA25433",
+        "target": "eagle-nebula",
+        "instrument": "NASA WISE",
+        "sourceUrl": "https://images-assets.nasa.gov/image/PIA25433/PIA25433~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA25433/PIA25433~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "path": "source-cache/celestial-convergence-v591/nebulae/eagle/PIA25433~orig.jpg",
+        "bytes": 1009737,
+        "sha256": "8f645467c687f1fa965ea28b24a0081669f2003d4317bbf01702f164857ca5dc",
+        "width": 3400,
+        "height": 3400,
+        "colorSpace": "srgb",
+        "fieldCoverage": "wide-target-field",
+        "observationColorPolicy": "infrared-long-exposure-presentation-only",
+        "acquisitionReceiptSha256": "e8ac586f0262d8986870a8b7fb4ce8e92f8d762552e04df1edfa06ff36c5856c"
+      },
+      "derivation": {
+        "tool": "toktx+ffmpeg",
+        "toktxVersion": "KTX-Software 4.4.2",
+        "ffmpegVersion": "ffmpeg-2026-02-09",
+        "parameters": {
+          "fullDesktop": "2048x2048 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "fullMobile": "1024x1024 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "lite": "320x320 WebP q=52 shared desktop/mobile"
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/eagle-nebula.ktx2",
+          "bytes": 3868568,
+          "sha256": "c94c3132e3cbe6eb05f516793360c175ec7b7332f20f3406a157f833f64e27d8",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-desktop"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/eagle-nebula.webp",
+          "bytes": 522586,
+          "sha256": "c1dbad5e5f3f26d92e932acfa63b47273ac6508fc2cee3f16a075e74025fb7c8",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q86",
+          "role": "full-desktop-fallback"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/eagle-nebula.ktx2",
+          "bytes": 1193505,
+          "sha256": "f4dc84c2d81b71871e4bb33f031845c4f0db5103381e64995efc9c91d989f33f",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-mobile"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/eagle-nebula.webp",
+          "bytes": 192578,
+          "sha256": "edcf3d914a95c01223b2522ca12479d3f3b58cae74e63f603dcd2960b20249fd",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q82",
+          "role": "full-mobile-fallback"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/nebulae/lite/desktop/eagle-nebula.webp",
+          "bytes": 14794,
+          "sha256": "36535b8b3b7a8386e6d839a6b15c8ef867abe113694cb46ced83b8842fe09a23",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52",
+          "role": "lite-desktop"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/nebulae/lite/mobile/eagle-nebula.webp",
+          "bytes": 14794,
+          "sha256": "36535b8b3b7a8386e6d839a6b15c8ef867abe113694cb46ced83b8842fe09a23",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52-shared",
+          "role": "lite-mobile"
+        }
+      },
+      "presentationOnly": true,
+      "scientificAuthority": false
+    },
+    {
+      "id": "helix-nebula",
+      "target": "helix-nebula",
+      "nasaId": "PIA15658",
+      "instrument": "NASA GALEX",
+      "raDeg": 337.4108,
+      "decDeg": -20.8372,
+      "angularSizeDeg": 0.47,
+      "admission": "admitted",
+      "source": {
+        "id": "PIA15658",
+        "target": "helix-nebula",
+        "instrument": "NASA GALEX",
+        "sourceUrl": "https://images-assets.nasa.gov/image/PIA15658/PIA15658~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA15658/PIA15658~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "path": "source-cache/celestial-convergence-v591/nebulae/helix/PIA15658~orig.jpg",
+        "bytes": 890013,
+        "sha256": "97a49cbbaea4e99a4aaae476b067514d4310d141bba589079d3492209dfe1747",
+        "width": 2920,
+        "height": 2920,
+        "colorSpace": "srgb",
+        "fieldCoverage": "wide-target-field",
+        "observationColorPolicy": "ultraviolet-long-exposure-presentation-only",
+        "acquisitionReceiptSha256": "ac5ade64f158fe91eea39511039868eddbcfeb7c2f00dad90935fb30f9653ab0"
+      },
+      "derivation": {
+        "tool": "toktx+ffmpeg",
+        "toktxVersion": "KTX-Software 4.4.2",
+        "ffmpegVersion": "ffmpeg-2026-02-09",
+        "parameters": {
+          "fullDesktop": "2048x2048 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "fullMobile": "1024x1024 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "lite": "320x320 WebP q=52 shared desktop/mobile"
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/helix-nebula.ktx2",
+          "bytes": 3424254,
+          "sha256": "696831a8e4ce9950264dc7caa900063b5229ef940f5aef2d467c5ddcfb08e4fe",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-desktop"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/helix-nebula.webp",
+          "bytes": 467734,
+          "sha256": "9483ffa6c07c9dc070e5f65ad7938ada9f2488a11a602ac3465a92ca341736db",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q86",
+          "role": "full-desktop-fallback"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/helix-nebula.ktx2",
+          "bytes": 891214,
+          "sha256": "5efb41ad86ef57bd7f94acd6b95de30907c74629e2f1675621c1ad18376eafa5",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-mobile"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/helix-nebula.webp",
+          "bytes": 93410,
+          "sha256": "c02aec62ed6fba237bf154a6a834211205f8b3333627cbb6a7a40281c046919a",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q82",
+          "role": "full-mobile-fallback"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/nebulae/lite/desktop/helix-nebula.webp",
+          "bytes": 5126,
+          "sha256": "1e81ca1f7a52478ae1e08783c8cab290db96384d88e0daad9a145f781c3c5d1c",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52",
+          "role": "lite-desktop"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/nebulae/lite/mobile/helix-nebula.webp",
+          "bytes": 5126,
+          "sha256": "1e81ca1f7a52478ae1e08783c8cab290db96384d88e0daad9a145f781c3c5d1c",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52-shared",
+          "role": "lite-mobile"
+        }
+      },
+      "presentationOnly": true,
+      "scientificAuthority": false
+    },
+    {
+      "id": "veil-nebula",
+      "target": "veil-nebula",
+      "nasaId": "PIA15415",
+      "instrument": "NASA GALEX",
+      "raDeg": 312.75,
+      "decDeg": 30.7,
+      "angularSizeDeg": 3,
+      "admission": "admitted",
+      "source": {
+        "id": "PIA15415",
+        "target": "veil-nebula",
+        "instrument": "NASA GALEX",
+        "sourceUrl": "https://images-assets.nasa.gov/image/PIA15415/PIA15415~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA15415/PIA15415~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "path": "source-cache/celestial-convergence-v591/nebulae/veil/PIA15415~orig.jpg",
+        "bytes": 5264574,
+        "sha256": "b9299dad940d128b4b3332742ed385bac8e3cc2218505248252051e546f22f7b",
+        "width": 6000,
+        "height": 6000,
+        "colorSpace": "srgb",
+        "fieldCoverage": "wide-same-remnant-field",
+        "observationColorPolicy": "observation-derived-presentation-only-not-naked-eye",
+        "acquisitionReceiptSha256": "6456112813683525a7761dfd6c610ba33e1f23ebbeb8a1bd87506317952d7d1a"
+      },
+      "derivation": {
+        "tool": "toktx+ffmpeg",
+        "toktxVersion": "KTX-Software 4.4.2",
+        "ffmpegVersion": "ffmpeg-2026-02-09",
+        "parameters": {
+          "fullDesktop": "2048x2048 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "fullMobile": "1024x1024 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "lite": "320x320 WebP q=52 shared desktop/mobile"
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/veil-nebula.ktx2",
+          "bytes": 4221349,
+          "sha256": "567dfe23c7fd240d3289e177c2723fa45447d92e6a0807da1fec87f385180990",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-desktop"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/veil-nebula.webp",
+          "bytes": 1252018,
+          "sha256": "b12f6379180be8a173d2e3b0d0bba3f31ae8effe81c675597e75efa061356a3e",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q86",
+          "role": "full-desktop-fallback"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/veil-nebula.ktx2",
+          "bytes": 1133197,
+          "sha256": "e7497e596bfe51dd24b381824f4aacae9bc56d0ce734333225ca3468aa6a3ba8",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-mobile"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/veil-nebula.webp",
+          "bytes": 293886,
+          "sha256": "d263cb8793c452e3c433c0ace5d30390e52f52913a2c5898900b63cf2e4956e1",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q82",
+          "role": "full-mobile-fallback"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/nebulae/lite/desktop/veil-nebula.webp",
+          "bytes": 14432,
+          "sha256": "3e322cc9715db850ac54e75b24e41f9765bd7b07520f42dd449a1864c867a46e",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52",
+          "role": "lite-desktop"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/nebulae/lite/mobile/veil-nebula.webp",
+          "bytes": 14432,
+          "sha256": "3e322cc9715db850ac54e75b24e41f9765bd7b07520f42dd449a1864c867a46e",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52-shared",
+          "role": "lite-mobile"
+        }
+      },
+      "presentationOnly": true,
+      "scientificAuthority": false
+    },
+    {
+      "id": "north-america-nebula",
+      "target": "north-america-nebula",
+      "nasaId": "PIA13843",
+      "instrument": "NASA Spitzer Space Telescope",
+      "raDeg": 314.7,
+      "decDeg": 44.3,
+      "angularSizeDeg": 2,
+      "admission": "admitted",
+      "source": {
+        "id": "PIA13843",
+        "target": "north-america-nebula",
+        "instrument": "NASA Spitzer Space Telescope",
+        "sourceUrl": "https://images-assets.nasa.gov/image/PIA13843/PIA13843~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA13843/PIA13843~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "path": "source-cache/celestial-convergence-v591/nebulae/north-america/PIA13843~orig.jpg",
+        "bytes": 8168092,
+        "sha256": "0f1f6b2de1221b587094ff05f24554bd3ca43c0a466402699b7b174fdab1fc2f",
+        "width": 6800,
+        "height": 6800,
+        "colorSpace": "srgb",
+        "fieldCoverage": "wide-target-field",
+        "observationColorPolicy": "infrared-long-exposure-presentation-only",
+        "acquisitionReceiptSha256": "237c06c0613af70462748b9ab1256cc2dada1a38c39b927fe45acee002fa044b"
+      },
+      "derivation": {
+        "tool": "toktx+ffmpeg",
+        "toktxVersion": "KTX-Software 4.4.2",
+        "ffmpegVersion": "ffmpeg-2026-02-09",
+        "parameters": {
+          "fullDesktop": "2048x2048 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "fullMobile": "1024x1024 UASTC quality=2 RDO=1.0 zstd=3 mipmaps srgb",
+          "lite": "320x320 WebP q=52 shared desktop/mobile"
+        }
+      },
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/north-america-nebula.ktx2",
+          "bytes": 5394800,
+          "sha256": "78a7f0bb8a2f92ff5077871421d884387af62f647664aa2a75ff747efa8bfc8c",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-desktop"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/desktop/north-america-nebula.webp",
+          "bytes": 1551458,
+          "sha256": "60e09213d5776895f4d9c8b8ad08a175361bf2580eafc2b53b4cc8685f29259d",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q86",
+          "role": "full-desktop-fallback"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/north-america-nebula.ktx2",
+          "bytes": 1348636,
+          "sha256": "d6ed72c7dac2c088f97c2dde0d1f9cfdc18bc46b85e5490e5122df021d9a7e54",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-rdo-zstd3-mipmap",
+          "role": "full-mobile"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/nebulae/full/mobile/north-america-nebula.webp",
+          "bytes": 338278,
+          "sha256": "821da8d26788ba6d0b2cdd62707248329aea591bf2eca7c83eabfb9293556231",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q82",
+          "role": "full-mobile-fallback"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/nebulae/lite/desktop/north-america-nebula.webp",
+          "bytes": 14224,
+          "sha256": "d01045200cadcc7561e2bb4a33d05bd4c804d5ed2084d40a38840ceafd338ce4",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52",
+          "role": "lite-desktop"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/nebulae/lite/mobile/north-america-nebula.webp",
+          "bytes": 14224,
+          "sha256": "d01045200cadcc7561e2bb4a33d05bd4c804d5ed2084d40a38840ceafd338ce4",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-q52-shared",
+          "role": "lite-mobile"
+        }
+      },
+      "presentationOnly": true,
+      "scientificAuthority": false
+    }
+  ],
+  "blocked": [],
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false,
+    "gpuAuthorityGranted": false
+  },
+  "receiptSha256": "b4195a1d98d1a618b96dae731c1c484b511b3ddbffb49ad877f0cc34cbd93781"
+}

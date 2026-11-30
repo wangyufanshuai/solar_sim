@@ -6,12 +6,11 @@ import * as THREE from "three";
 import { acquireAtlasResource } from "../lib/atlasResourceLifecycle";
 import { CATALOG_STREAM_BUDGET_V8 } from "../lib/catalogTileV8";
 import { getAtlasDeliveryProfile } from "../lib/atlasDeliveryProfile";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import type { AtlasGaiaStarfieldEnhancementQualityTier } from "../lib/simulationDiagnosticsTypes";
 import type { GaiaPresentationStreamRequestV272, GaiaPresentationStreamResponseV272 } from "../workers/gaiaPresentationStream.worker";
 import CatalogFaintStarFieldV8 from "./CatalogFaintStarFieldV8";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 const SKY_RADIUS = 10_000_000;
 type PointState = { positions: Float32Array; colors: Float32Array; sizes: Float32Array; recordCount: number };
 
@@ -39,10 +38,7 @@ export default function CatalogFaintStarFieldV272(props: {
   const directionRef = useRef(new THREE.Vector3());
   const [availability, setAvailability] = useState<"checking" | "ready" | "fallback">("checking");
   const [pointState, setPointState] = useState<PointState | null>(null);
-  const catalogOpacityMultiplier = useAtlasRuntimeStore((snapshot) => {
-    const profile = resolveAtlasVisualProfileV299(snapshot.visualProfile);
-    return profile.catalogOpacityMultiplier * profile.groups.catalog.faintStarOpacity;
-  });
+  const catalogOpacityMultiplier = ATLAS_RENDER_STYLE.catalogOpacityMultiplier * ATLAS_RENDER_STYLE.groups.catalog.faintStarOpacity;
   const standalone = getAtlasDeliveryProfile() !== "vercel-lite";
   const recordBudget = closeupSuppressed ? CATALOG_STREAM_BUDGET_V8.closeup.faint : CATALOG_STREAM_BUDGET_V8[qualityTier].faint;
 

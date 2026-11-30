@@ -34,16 +34,14 @@ import {
 import { clearKerrInteractiveValuesV317, releaseKerrDataTextureV317 } from "../lib/kerrTextureLifecycleV317";
 import type { KerrRayTraceQualityV3 } from "../lib/kerrRayTraceV3";
 import type { KerrScienceTransferPayloadV299, StrongGravityRenderModeV299 } from "../lib/strongGravityRenderingV299";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import {
   createKerrCinematicRgbaV305,
   resolveKerrStrongGravityVisualContractV305,
   type KerrCinematicVisualContractV305,
   type KerrScienceVisualContractV305,
 } from "../lib/kerrStrongGravityVisualV305";
-import { KerrRayTraceRendererV3 } from "./KerrRayTraceRendererV3";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 // Historical v317 contract remains immutable for evidence replay; the active
 // Science path intentionally upgrades its materialization to v321 below.
 // createKerrScienceRasterWithIntegrityV317
@@ -265,11 +263,9 @@ function CinematicComputeRenderer({ radiusScene, spinA, quality, contract }: { r
     };
   }, [contract, dimensions.height, dimensions.width, spinA]);
   if (!texture) {
-    return (
-      <group userData={{ atlasFallback: "legacy-visual-approximation-not-science-authority", atlasAuthoritative: false }}>
-        <KerrRayTraceRendererV3 radiusScene={radiusScene} spinA={spinA} quality={quality} />
-      </group>
-    );
+    // Nothing is drawn until the worker texture arrives; the V3 2D approximation was removed.
+    // KerrBlackHole uses KerrRendererV4 for cinematic mode, so this path is not on the default route.
+    return <group userData={{ atlasFallback: "pending-compute-no-approximation", atlasAuthoritative: false }} />;
   }
   return (
     <group userData={{ atlasCinematicRenderer: "v305-seeded-bloom", atlasScienceAuthority: false, atlasVisualContract: contract.version, atlasTokenSource: contract.tokenSource }}>
@@ -296,7 +292,7 @@ export function KerrStrongGravityRendererV299({
   spinA: number;
   quality: KerrRayTraceQualityV3;
 }) {
-  const profile = useAtlasRuntimeStore((snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile));
+  const profile = ATLAS_RENDER_STYLE;
   const contract = useMemo(() => resolveKerrStrongGravityVisualContractV305(profile, mode), [mode, profile]);
   return mode === "science"
     ? <ScienceSparseRenderer radiusScene={radiusScene} contract={contract as KerrScienceVisualContractV305} />

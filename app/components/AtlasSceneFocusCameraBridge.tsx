@@ -8,8 +8,10 @@ import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
 import type { FloatingOriginState } from "../lib/floatingOrigin";
 import { lodConfigForTier } from "../lib/galacticLod";
 import { EARTH_BODY_INDEX, MOON_BODY_INDEX, SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
-import { CAMERA_FOCUS_BODY_EVENT, CAMERA_FOCUS_DIRECTION_EVENT, CAMERA_FOCUS_EARTH_MOON_EVENT, CAMERA_FOCUS_ORIGIN_EVENT, CAMERA_ZOOM_EVENT, type CameraFocusBodyDetail, type CameraFocusDirectionDetail, type CameraZoomDetail } from "../lib/camera-bridge";
+import { bodyFocusViewDirection, bodyPoleEcliptic } from "../lib/bodyPoles";
+import { CAMERA_FOCUS_BODY_EVENT, CAMERA_FOCUS_DIRECTION_EVENT, CAMERA_FOCUS_EARTH_MOON_EVENT, CAMERA_FOCUS_ORIGIN_EVENT, CAMERA_ZOOM_EVENT, type CameraFocusBodyDetail, type CameraFocusDirectionDetail, type CameraFocusOriginDetail, type CameraZoomDetail } from "../lib/camera-bridge";
 import { smootherstep01, type CameraFocusMode } from "../lib/cameraFocusCommand";
+import { interpolateSkyCameraPose, skyTransitionTurnRad } from "../lib/skyCameraTransition";
 import { atlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import {
   atlasCameraPresentationCanWriteV273,
@@ -21,7 +23,7 @@ import {
 import { acquireAtlasResource } from "../lib/atlasResourceLifecycle";
 import { resolveAtlasUnderlyingCanvasModeV595 } from "../lib/atlasProductSceneFamilyContractV595";
 import { SKY_TARGET_CAMERA_HEIGHT_SCENE, SKY_TARGET_DISTANCE_SCENE, SKY_TARGET_ZOOM_MAX_DISTANCE_SCENE, SKY_TARGET_ZOOM_MIN_DISTANCE_SCENE, clampSkyTargetZoomDistance } from "../lib/skyTargetFocus";
-import { ORBIT_ATLAS_CAMERA_POSITION, ORBIT_ATLAS_CAMERA_TARGET, type OrbitAtlasScaleMode, type SolarPresentationMode } from "../lib/orbitAtlasPresentation";
+import { ORBIT_ATLAS_CAMERA_POSITION, ORBIT_ATLAS_CAMERA_TARGET, orbitAtlasOpeningView, type OrbitAtlasScaleMode, type SolarPresentationMode } from "../lib/orbitAtlasPresentation";
 import {
   ORIGIN_CAMERA_OFFSET,
   applyCameraFrameProjection,
@@ -56,7 +58,7 @@ type FocusMode = CameraFocusMode;
 type ActiveFocus =
   | { kind: "body"; index: number; mode: FocusMode; start: number; until: number }
   | { kind: "earthMoon"; start: number; until: number }
-  | { kind: "origin"; start: number; until: number }
+  | { kind: "origin"; start: number; until: number; cameraOffset: THREE.Vector3; targetOffset: THREE.Vector3; up: THREE.Vector3 }
   | {
       kind: "direction";
       direction: THREE.Vector3;
@@ -65,6 +67,19 @@ type ActiveFocus =
       until: number;
     };
 export type CameraBodyFocusRequest = { bodyIndex: number; mode: FocusMode; nonce: number };
+
+const SUN_BODY_INDEX = SOLAR_SYSTEM_BODIES.findIndex((b) => b.id === "sun");
+const FOCUS_PHASE_AZIMUTH_RAD = (40 * Math.PI) / 180;
+const FOCUS_ELEVATION_RAD = (20 * Math.PI) / 180;
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
+/** OrbitControls caches its up-basis at construction; re-derive it after camera.up changes so dragging orbits about the new up. */
+function syncOrbitControlsUp(controls: OrbitControlsImpl, up: THREE.Vector3) {
+  const c = controls as unknown as { _quat?: THREE.Quaternion; _quatInverse?: THREE.Quaternion };
+  if (!c._quat || !c._quatInverse) return;
+  c._quat.setFromUnitVectors(up, WORLD_UP);
+  c._quatInverse.copy(c._quat).invert();
+}
 
 export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoonView, cameraBodyFocusRequest, cameraOriginResetNonce = 0, controlsRef, presentationMode, atlasScaleMode }: { physicsRef: MutableRefObject<SolarSystemPhysicsRef | null>; floatingOriginRef: MutableRefObject<FloatingOriginState>; earthMoonView: boolean; cameraBodyFocusRequest?: CameraBodyFocusRequest | null; cameraOriginResetNonce?: number; controlsRef: MutableRefObject<OrbitControlsImpl | null>; presentationMode: SolarPresentationMode; atlasScaleMode: OrbitAtlasScaleMode }) {
   const camera = useThree((s) => s.camera as THREE.PerspectiveCamera);
@@ -103,6 +118,9 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       : "desktop"
     : "unknown";
   const focusRef = useRef<ActiveFocus | null>(null);
+  // the opening move plays once, from the initial top-down chart, when nothing else has moved the camera
+  const openingPlayedRef = useRef(false);
+  const onOriginRef = useRef<((view: "map" | "opening") => void) | null>(null);
   const lockBodyIndexRef = useRef<number | null>(null);
   const prevDampingRef = useRef(true);
   const userControllingRef = useRef(false);
@@ -111,6 +129,13 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
   const tmpMoon = useRef(new THREE.Vector3());
   const tmpDir = useRef(new THREE.Vector3());
   const tmpCam = useRef(new THREE.Vector3());
+  const tmpLift = useRef(new THREE.Vector3());
+  const tmpSun = useRef(new THREE.Vector3());
+  const tmpPole = useRef(new THREE.Vector3());
+  const tmpUp = useRef(new THREE.Vector3());
+  // camera.up blends from its value at focus start to the focused body's pole (or world +Y)
+  const focusStartUpRef = useRef(new THREE.Vector3(0, 1, 0));
+  const focusUpTargetRef = useRef(new THREE.Vector3(0, 1, 0));
   const tmpOffset = useRef(new THREE.Vector3());
   const tmpAnchorDelta = useRef(new THREE.Vector3());
   const lockTargetSmooth = useRef(new THREE.Vector3());
@@ -312,6 +337,8 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     const controls = controlsRef.current;
     const captureFocusStart = () => {
       focusStartCamera.current.copy(camera.position);
+      focusStartUpRef.current.copy(camera.up);
+      focusUpTargetRef.current.copy(WORLD_UP);
       if (!controls) return;
       focusStartTarget.current.copy(controls.target);
       focusViewDirRef.current.subVectors(camera.position, controls.target);
@@ -320,7 +347,7 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       }
       focusViewDirRef.current.normalize();
     };
-    const clearLock = (animateOrigin = false) => {
+    const clearLock = (animateOrigin = false, originView: "map" | "opening" = "map") => {
       focusRef.current = null;
       lockBodyIndexRef.current = null;
       lockInitializedRef.current = false;
@@ -337,9 +364,23 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
         ? ORBIT_ATLAS_CAMERA_POSITION.distanceTo(ORBIT_ATLAS_CAMERA_TARGET)
         : ORIGIN_CAMERA_OFFSET.length();
       const currentDistance = controls ? camera.position.distanceTo(controls.target) : targetDistance;
+      const view = { cameraOffset: new THREE.Vector3(), targetOffset: new THREE.Vector3(), up: WORLD_UP.clone() };
+      const physics = physicsRef.current;
+      if (presentationMode === "orbit-atlas" && originView === "opening" && physics && EARTH_BODY_INDEX < physics.n) {
+        const sun = presentationPosition(0, 0, 0, presentationMode, atlasScaleMode, floatingOriginRef.current, new THREE.Vector3());
+        const earth = presentationPosition(
+          physics.posAu[3 * EARTH_BODY_INDEX]!, physics.posAu[3 * EARTH_BODY_INDEX + 1]!, physics.posAu[3 * EARTH_BODY_INDEX + 2]!,
+          presentationMode, atlasScaleMode, floatingOriginRef.current, new THREE.Vector3(),
+        );
+        const opening = orbitAtlasOpeningView(earth.sub(sun), view.cameraOffset, view.targetOffset);
+        view.up.copy(opening.up);
+      } else {
+        view.cameraOffset.copy(presentationMode === "orbit-atlas" ? ORBIT_ATLAS_CAMERA_POSITION : ORIGIN_CAMERA_OFFSET);
+      }
       focusRef.current = {
         kind: "origin", start: now,
         until: now + runtimeFocusDurationMs(0, currentDistance / Math.max(targetDistance, 1e-4), focusViewport),
+        ...view,
       };
       captureFocusStart();
     };
@@ -395,14 +436,20 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       if (direction.lengthSq() < 1e-12) return;
       clearLock(); captureFocusStart(); direction.normalize();
       const now = performance.now();
+      // Duration from the actual turn (previously always the half-turn value).
+      const turn = controls ? skyTransitionTurnRad(camera.position, controls.target, direction) : Math.PI;
       focusRef.current = {
         kind: "direction", direction,
         constellation: resolveMainlineAConstellationCameraTargetV638(detail.constellationCatalogId),
-        start: now, until: now + runtimeFocusDurationMs(Math.PI, 1, focusViewport),
+        start: now, until: now + runtimeFocusDurationMs(turn, 1, focusViewport),
       };
       atlasRuntimeStore.setFocusTransition("transition");
     };
-    const onOrigin = () => clearLock(true);
+    const onOrigin = (event: Event) => {
+      const view = (event as CustomEvent<CameraFocusOriginDetail | undefined>).detail?.view;
+      clearLock(true, view === "opening" ? "opening" : "map");
+    };
+    onOriginRef.current = (view) => clearLock(true, view);
     const onZoomLocked = (event: Event) => {
       if (!controls) return;
       const delta = (event as CustomEvent<CameraZoomDetail>).detail?.delta ?? 0;
@@ -488,6 +535,17 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     if (!controls) return;
     const request = cameraBodyFocusRequest;
     const pendingRequest = Boolean(request && request.nonce !== lastRequestNonceRef.current);
+    // Opening move: once physics is up, glide from the initial top-down chart to the opening
+    // shot, unless something else already owns the camera (focus request, lock, user drag, a
+    // restored pose) or the page asked for ?opening=0 (test harnesses, chart screenshots).
+    if (!openingPlayedRef.current && presentationMode === "orbit-atlas" && physicsRef.current) {
+      openingPlayedRef.current = true;
+      const disabled = typeof window !== "undefined" && new URLSearchParams(window.location?.search ?? "").get("opening") === "0";
+      const untouched = camera.position.distanceTo(ORBIT_ATLAS_CAMERA_POSITION) < 1
+        && !pendingRequest && !focusRef.current && lockBodyIndexRef.current === null
+        && skyLockDirectionRef.current === null && !userControllingRef.current;
+      if (!disabled && untouched && atlasCameraPresentationCanWriteV273("focus-lock")) onOriginRef.current?.("opening");
+    }
     const focusActive = pendingRequest || focusRef.current !== null || lockBodyIndexRef.current !== null || skyLockDirectionRef.current !== null;
     // In the idle path OrbitControls has advanced the pose by this priority;
     // focus paths below sample again immediately after their own update.
@@ -559,6 +617,8 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
           runtimeFocusDurationMs(0, currentDistance / Math.max(idealDistance, 1e-4), focusViewport),
       };
       focusStartCamera.current.copy(camera.position);
+      focusStartUpRef.current.copy(camera.up);
+      focusUpTargetRef.current.copy(WORLD_UP);
       focusStartTarget.current.copy(controls.target);
       focusViewDirRef.current.subVectors(camera.position, controls.target);
       if (
@@ -575,6 +635,10 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     if (f) {
       const progress = THREE.MathUtils.clamp((now - f.start) / Math.max(1, f.until - f.start), 0, 1);
       writeFocusMarker("transition", progress, smootherstep01(progress), f.kind);
+      if (f.kind === "origin") focusUpTargetRef.current.copy(f.up);
+      else if (f.kind !== "body") focusUpTargetRef.current.copy(WORLD_UP);
+      tmpUp.current.lerpVectors(focusStartUpRef.current, focusUpTargetRef.current, smootherstep01(progress));
+      if (tmpUp.current.lengthSq() > 1e-6) camera.up.copy(tmpUp.current.normalize());
     } else if (lockBodyIndexRef.current !== null || skyLockDirectionRef.current !== null) {
       writeFocusMarker("locked", 1, 1, lockBodyIndexRef.current !== null ? "body" : "direction");
     } else {
@@ -584,16 +648,20 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       presentationPosition(0, 0, 0, presentationMode, atlasScaleMode, origin, tmpTarget.current);
       const u = THREE.MathUtils.clamp((now - f.start) / Math.max(1, f.until - f.start), 0, 1);
       const ease = smootherstep01(u);
-      tmpCam.current.copy(tmpTarget.current).add(
-        presentationMode === "orbit-atlas" ? ORBIT_ATLAS_CAMERA_POSITION : ORIGIN_CAMERA_OFFSET,
-      );
+      tmpCam.current.copy(tmpTarget.current).add(f.cameraOffset);
+      tmpTarget.current.add(f.targetOffset);
       controls.target.lerpVectors(focusStartTarget.current, tmpTarget.current, ease);
       camera.position.lerpVectors(focusStartCamera.current, tmpCam.current, ease);
       controls.minDistance = earthMoonView ? 0.32 : 0.05;
       controls.maxDistance = lodConfigForTier(floatingOriginRef.current.lodTier).maxDistance;
       controls.update();
       writeActualCameraState();
-      if (now >= f.until) { focusRef.current = null; atlasRuntimeStore.setFocusTransition("idle"); }
+      if (now >= f.until) {
+        camera.up.copy(f.up);
+        syncOrbitControlsUp(controls, f.up);
+        focusRef.current = null;
+        atlasRuntimeStore.setFocusTransition("idle");
+      }
       return;
     }
     if (f?.kind === "earthMoon") {
@@ -632,20 +700,18 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       tmpCam.current
         .copy(tmpTarget.current)
         .addScaledVector(f.direction, -frame.distance);
-      if (!f.constellation) tmpCam.current.addScaledVector(
-          THREE.Object3D.DEFAULT_UP,
+      if (!f.constellation) {
+        // Raise the camera perpendicular to the view direction (the part of DEFAULT_UP orthogonal
+        // to it), so the lift never shortens the framed distance; a raw +Y lift did for targets
+        // toward +Y, and the lock below then pulled the camera back out to frame.distance.
+        tmpLift.current.copy(THREE.Object3D.DEFAULT_UP).addScaledVector(f.direction, -f.direction.dot(THREE.Object3D.DEFAULT_UP));
+        if (tmpLift.current.lengthSq() > 1e-12) tmpCam.current.addScaledVector(
+          tmpLift.current.normalize(),
           Math.min(SKY_TARGET_CAMERA_HEIGHT_SCENE, frame.distance * 0.14),
         );
-      controls.target.lerpVectors(
-        focusStartTarget.current,
-        tmpTarget.current,
-        ease,
-      );
-      camera.position.lerpVectors(
-        focusStartCamera.current,
-        tmpCam.current,
-        ease,
-      );
+      }
+      interpolateSkyCameraPose(focusStartTarget.current, focusStartCamera.current,
+        tmpTarget.current, tmpCam.current, ease, controls.target, camera.position);
       controls.minDistance = SKY_TARGET_ZOOM_MIN_DISTANCE_SCENE;
       controls.maxDistance = f.constellation ? mainlineAConstellationMaxDistanceV638(frame) : SKY_TARGET_ZOOM_MAX_DISTANCE_SCENE;
       controls.update();
@@ -697,6 +763,20 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       const pitchBias = f.mode === "lock" || f.mode === "inspect" ? 0.18 : 0;
       tmpDir.current.y = THREE.MathUtils.clamp(tmpDir.current.y + pitchBias, -0.72, 0.82);
       tmpDir.current.normalize();
+      if (f.mode !== "orbit" && def.id !== "sun" && SUN_BODY_INDEX >= 0 && SUN_BODY_INDEX < p.n && bodyPoleEcliptic(def.id, tmpPole.current)) {
+        // Photographic pose fixed relative to the body: FOCUS_PHASE_AZIMUTH_RAD from the
+        // sub-solar meridian and FOCUS_ELEVATION_RAD above the equator, so the disc is
+        // mostly lit with the terminator in view, whatever the overview angle was.
+        presentationPosition(p.posAu[3 * SUN_BODY_INDEX]!, p.posAu[3 * SUN_BODY_INDEX + 1]!, p.posAu[3 * SUN_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpSun.current);
+        tmpSun.current.sub(tmpTarget.current);
+        if (tmpSun.current.lengthSq() > 1e-12) {
+          tmpSun.current.normalize();
+          // camera on the same side of the equator as the Sun (the lit face of Saturn's rings)
+          const elevation = tmpSun.current.dot(tmpPole.current) < 0 ? -FOCUS_ELEVATION_RAD : FOCUS_ELEVATION_RAD;
+          bodyFocusViewDirection(tmpPole.current, tmpSun.current, FOCUS_PHASE_AZIMUTH_RAD, elevation, tmpDir.current);
+          focusUpTargetRef.current.copy(tmpPole.current);
+        }
+      }
       tmpCam.current.copy(tmpTarget.current).addScaledVector(tmpDir.current, idealDist);
       controls.target.lerpVectors(focusStartTarget.current, tmpTarget.current, ease);
       camera.position.lerpVectors(focusStartCamera.current, tmpCam.current, ease);

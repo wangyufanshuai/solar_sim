@@ -1,7 +1,7 @@
 import { AU_TO_SCENE } from "../data/planetsJ2000";
 import {
   gaiaOverlayColorToRgb,
-  gaiaStarToGalacticPc,
+  gaiaStarToScenePc,
   rankGaiaStarsForOverlay,
   type GaiaStarRecord,
 } from "../data/gaiaStarCatalog";
@@ -11,6 +11,7 @@ import {
   celestialSearchAliasesZh,
 } from "./celestialCatalog";
 import type { CelestialCatalogEntry } from "./simulationDiagnosticsTypes";
+import { sceneSkyDirection } from "./skyFrame";
 
 const GAIA_LABEL_DESKTOP_BUDGET = 24;
 const GAIA_LABEL_MOBILE_BUDGET = 8;
@@ -190,7 +191,7 @@ export function selectGaiaLabelStars(
 export function gaiaStarToOverlayScenePosition(
   star: GaiaStarRecord,
 ): readonly [number, number, number] {
-  const [x, y, z] = gaiaStarToGalacticPc(star);
+  const [x, y, z] = gaiaStarToScenePc(star);
   return [
     x * GAIA_OVERLAY_SCENE_SCALE,
     y * GAIA_OVERLAY_SCENE_SCALE,
@@ -239,13 +240,7 @@ export function gaiaIndexedStarToCatalogEntry(
 export function gaiaIndexedStarToDirection(
   indexed: GaiaIndexedStar,
 ): [number, number, number] {
-  const ra = (indexed.star.raDeg * Math.PI) / 180;
-  const dec = (indexed.star.decDeg * Math.PI) / 180;
-  return [
-    Math.cos(dec) * Math.cos(ra),
-    Math.sin(dec),
-    Math.cos(dec) * Math.sin(ra),
-  ];
+  return sceneSkyDirection(indexed.star.raDeg, indexed.star.decDeg);
 }
 
 export function shortenGaiaSourceId(sourceId: string): string {

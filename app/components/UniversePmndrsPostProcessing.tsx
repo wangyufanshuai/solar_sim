@@ -17,11 +17,10 @@ import LightBender from "../effects/LightBender";
 import { readLensingEnv } from "../effects/lightBenderBridge";
 import SunLensFlare from "../effects/SunLensFlare";
 import { getAtlasRenderExposureV274 } from "../lib/atlasRenderExposureV274";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import { createAtlasVisualTokenSignatureV300, useAtlasVisualRuntimeConsumerV300 } from "../lib/atlasVisualRuntimeConsumptionV300";
 import type { UniversePostProcessingProps } from "./UniversePostProcessing";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 const LENSING_ENABLED = readLensingEnv().enabled;
 const SSAO_ENABLED = (() => {
   if (typeof process === "undefined") return false;
@@ -67,7 +66,7 @@ export default function UniversePmndrsPostProcessing({
   globalColorGradeProfile,
 }: UniversePostProcessingProps) {
   const { bloomTargets, sunLight } = useBloomScene();
-  const visualProfile = useAtlasRuntimeStore((snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile));
+  const visualProfile = ATLAS_RENDER_STYLE;
   useAtlasVisualRuntimeConsumerV300({
     profile: visualProfile.id,
     group: "postFx",

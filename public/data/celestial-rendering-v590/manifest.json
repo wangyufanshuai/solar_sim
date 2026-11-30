@@ -1,0 +1,2372 @@
+{
+  "version": "v590-celestial-rendering-candidate-v1",
+  "authorityNamespace": "candidate-v590-celestial-rendering",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "candidate-integration-partial",
+  "assets": [
+    {
+      "id": "milky-way-v588-readonly",
+      "body": "sky",
+      "role": "milky-way-background-readonly-dependency",
+      "sourceUrl": "local-admitted-v588://milky-way",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4851/"
+      },
+      "sourceBytes": 4747337,
+      "sourceSha256": "f647d4b67c3d6a235a05a258f58b7acb47d3952d50f6a6048b352806b14eb258",
+      "derivation": {
+        "tool": "none",
+        "version": "v588-frozen-readonly",
+        "parameters": "visual baseline dependency; no byte copy; no identity rewrite; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/sky/milky-way-desktop.ktx2",
+          "bytes": 4747337,
+          "sha256": "f647d4b67c3d6a235a05a258f58b7acb47d3952d50f6a6048b352806b14eb258",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "etc1s-mipmapped",
+          "inheritedFrom": "v588"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v588/sky/milky-way-desktop.jpg",
+          "bytes": 14122321,
+          "sha256": "9d52abb4774cdca473606f514158b72a5af5950fa283e53d703b983a83ff1df2",
+          "width": 8192,
+          "height": 4096,
+          "format": "jpeg",
+          "colorSpace": "srgb",
+          "compression": "frozen-v9-jpeg",
+          "inheritedFrom": "v588"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v588/sky/milky-way-mobile.jpg",
+          "bytes": 2594446,
+          "sha256": "eea88c57a8fd769c0ca70bcd53006a0314b9e8fab40dba1ad4a8b2317c24a0dc",
+          "width": 4096,
+          "height": 2048,
+          "format": "jpeg",
+          "colorSpace": "srgb",
+          "compression": "frozen-v9-jpeg",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "gaia-lite-46000",
+      "body": "stars",
+      "role": "catalog",
+      "sourceUrl": "local-existing-gaia://gaia-dr3-nearby-46000-v255",
+      "sourceHost": "local-existing-gaia",
+      "license": {
+        "id": "Gaia-existing-admission",
+        "url": "https://www.cosmos.esa.int/web/gaia-users/license"
+      },
+      "sourceBytes": 6344592,
+      "sourceSha256": "b5ceb648a3449d9c2af8765e2526eb2b510c73a4d86b135adbf45b765dc3b596",
+      "derivation": {
+        "tool": "node-buffer",
+        "version": "v24.14.0",
+        "parameters": "24-byte Gaia v9-compatible record; deterministic order; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/data/celestial-art-v589/gaia-lite-46000-v589.bin",
+          "bytes": 1104000,
+          "sha256": "a312297456bac7190c7a347d281cea12681ad2bbc6c2458434fb882cf61aa802",
+          "width": 46000,
+          "height": 1,
+          "format": "bin",
+          "colorSpace": "not-applicable",
+          "compression": "packed-24-byte-record",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/data/celestial-art-v589/gaia-lite-46000-v589.bin",
+          "bytes": 1104000,
+          "sha256": "a312297456bac7190c7a347d281cea12681ad2bbc6c2458434fb882cf61aa802",
+          "width": 46000,
+          "height": 1,
+          "format": "bin",
+          "colorSpace": "not-applicable",
+          "compression": "packed-24-byte-record",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "gaia-full-10m-range-manifest",
+      "body": "stars",
+      "role": "standalone-range-catalog-manifest",
+      "sourceUrl": "local-existing-gaia://gaia-dr3-presentation-10000000-v9",
+      "sourceHost": "local-existing-gaia",
+      "license": {
+        "id": "Gaia-existing-admission",
+        "url": "https://www.cosmos.esa.int/web/gaia-users/license"
+      },
+      "sourceBytes": 3459,
+      "sourceSha256": "c5b8ed92ae72e404ab8c1a9a6be71a214869d8a2de6ee948dfcc276d7199b371",
+      "derivation": {
+        "tool": "gaiaPresentationStream.worker.ts",
+        "version": "v589-range-adapter",
+        "parameters": "HEALPix NESTED order-6/8 indexes, HTTP Range, CRC32 archive segments, CPU presentation-only; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "fullDesktop": {
+          "url": "/data/gaia-dr3-presentation-10000000-v9/manifest.json",
+          "bytes": 3459,
+          "sha256": "c5b8ed92ae72e404ab8c1a9a6be71a214869d8a2de6ee948dfcc276d7199b371",
+          "width": 1,
+          "height": 1,
+          "format": "json",
+          "colorSpace": "not-applicable",
+          "compression": "manifest-plus-range-indexes",
+          "inheritedFrom": "v9"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "constellation-gaia-bindings",
+      "body": "constellations",
+      "role": "gaia-source-id-binding",
+      "sourceUrl": "local-existing-gaia://constellation-catalog-and-gaia-46000",
+      "sourceHost": "local-existing-gaia",
+      "license": {
+        "id": "Gaia-existing-admission",
+        "url": "https://www.cosmos.esa.int/web/gaia-users/license"
+      },
+      "sourceBytes": 145613,
+      "sourceSha256": "6c5aefed75d78f566fa598a2fe15bad5482af41f7a600d055c1554544012f5f5",
+      "derivation": {
+        "tool": "deterministic-nearest-neighbor",
+        "version": "v589",
+        "parameters": "484 waypoints; maximum separation 1.5deg; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/data/celestial-art-v589/constellation-gaia-bindings-v589.json",
+          "bytes": 145613,
+          "sha256": "6c5aefed75d78f566fa598a2fe15bad5482af41f7a600d055c1554544012f5f5",
+          "width": 484,
+          "height": 1,
+          "format": "bin",
+          "colorSpace": "not-applicable",
+          "compression": "json-canonical-receipt",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "bennu-model",
+      "body": "bennu",
+      "role": "model-glb-screen-space-lod",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a005000/a005069/g_00880mm_alt_ptm_0000n00000_v020.glb",
+      "sourceHost": "svs.gsfc.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/5069/"
+      },
+      "sourceBytes": 60591548,
+      "sourceSha256": "bd580d0d01ee7e93b25e0262b5c986cacb21ff240a8600158fa570c7d085b95f",
+      "derivation": {
+        "tool": "trimesh+glTF-Transform",
+        "version": "trimesh-4.12.2;gltf-transform-4.4.2",
+        "parameters": "LOD0/1/2; meshopt+quantized; normals=true; pivot=bounds-midpoint; receipt=1329e20befa500150b8eadbb81577c69d4b2c7c42a3f849ecad1fe9e65375195; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "fullDesktop": {
+          "url": "/models/candidate-v589/bennu/bennu-lod0.glb",
+          "bytes": 875748,
+          "sha256": "b18127153437a6ea8ed9c29fe0af7341bb464efe08870f12b63778a0763f2083",
+          "width": 1,
+          "height": 1,
+          "format": "glb",
+          "colorSpace": "not-applicable",
+          "compression": "meshopt+quantized",
+          "lod": 0,
+          "inheritedFrom": "v589"
+        },
+        "fullMobile": {
+          "url": "/models/candidate-v589/bennu/bennu-lod1.glb",
+          "bytes": 230012,
+          "sha256": "b9991bd5bac057a79d8f860b70d9120444261a4f454f859635b2b98c101c1ebb",
+          "width": 1,
+          "height": 1,
+          "format": "glb",
+          "colorSpace": "not-applicable",
+          "compression": "meshopt+quantized",
+          "lod": 1,
+          "inheritedFrom": "v589"
+        },
+        "liteDesktop": {
+          "url": "/models/candidate-v589/bennu/bennu-lod1.glb",
+          "bytes": 230012,
+          "sha256": "b9991bd5bac057a79d8f860b70d9120444261a4f454f859635b2b98c101c1ebb",
+          "width": 1,
+          "height": 1,
+          "format": "glb",
+          "colorSpace": "not-applicable",
+          "compression": "meshopt+quantized",
+          "lod": 1,
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/models/candidate-v589/bennu/bennu-lod2.glb",
+          "bytes": 48904,
+          "sha256": "5b494905c23d3fd905025679035b22597b7f4442c6bcc7bc7ad4f19cdae2714c",
+          "width": 1,
+          "height": 1,
+          "format": "glb",
+          "colorSpace": "not-applicable",
+          "compression": "meshopt+quantized",
+          "lod": 2,
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 1,
+          "height": 1
+        },
+        "mobile": {
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    {
+      "id": "earth-albedo",
+      "body": "earth",
+      "role": "albedo",
+      "sourceUrl": "local-admitted-v588://earth-albedo",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 2594380,
+      "sourceSha256": "7eca85286ddb871a5f3be9ad2ac6a74dbdab1f2b5b8ff851255c2842f9978777",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-albedo.webp",
+          "bytes": 73120,
+          "sha256": "dd51f5f813714055fc4d18b96f6c69815634c14a85348e1e56d7a9ef5cafb981",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-albedo.webp",
+          "bytes": 22362,
+          "sha256": "c62ecd1d3397d30ba7b12134280162d6744f50c485b53b8db00797ace61e3e65",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/earth-albedo.ktx2",
+          "bytes": 2594380,
+          "sha256": "7eca85286ddb871a5f3be9ad2ac6a74dbdab1f2b5b8ff851255c2842f9978777",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-albedo.webp",
+          "bytes": 350408,
+          "sha256": "028a521b35db14e7cab4930f239c6af997cbb087733084c2faf9f6e521a5b5a6",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "earth-roughness",
+      "body": "earth",
+      "role": "roughness",
+      "sourceUrl": "local-admitted-v588://earth-roughness",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 10297415,
+      "sourceSha256": "08bc2afa115fe6727321d1c649b1ce9b335cbec2a354fd40f473fb0072e7e2b5",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-roughness.webp",
+          "bytes": 129054,
+          "sha256": "88a486b88c6bf73831ad6fccca874543f83d9fb89e43b35d0a229cf49c1a32b8",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-roughness.webp",
+          "bytes": 37078,
+          "sha256": "69068dd8b5ddf1ec23e02e5f1509211324396ec25b63d9bf51edadc3ea003708",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/earth-roughness.ktx2",
+          "bytes": 10297415,
+          "sha256": "08bc2afa115fe6727321d1c649b1ce9b335cbec2a354fd40f473fb0072e7e2b5",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-roughness.webp",
+          "bytes": 464478,
+          "sha256": "aee87ce17259fb2dbc7c2124007a6bf6c3cea0765610b2d0cca7bdb0780a34ae",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "earth-clouds",
+      "body": "earth",
+      "role": "cloud-color",
+      "sourceUrl": "local-admitted-v588://earth-clouds",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 5445903,
+      "sourceSha256": "ddc91c0c17fa911b4568156a09000390f02176e30994c47c506e518274977ec0",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-clouds.webp",
+          "bytes": 171606,
+          "sha256": "7ac35cecc74d5f1b12d8402b3440314a967c1c8291c35eb61e6a1db0dc9c6598",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-clouds.webp",
+          "bytes": 47238,
+          "sha256": "37ea6d6714050f5f67929bc83d577d3c764a52a1ce248d6c669b190993cc344c",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/earth-clouds.ktx2",
+          "bytes": 5445903,
+          "sha256": "ddc91c0c17fa911b4568156a09000390f02176e30994c47c506e518274977ec0",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-clouds.webp",
+          "bytes": 828380,
+          "sha256": "adc68e4563863cad90dd49e16d26117926125ea9684af9866e6cafed0d05b8b0",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "earth-cloud-alpha",
+      "body": "earth",
+      "role": "cloud-alpha",
+      "sourceUrl": "local-admitted-v588://earth-cloud-alpha",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 24236844,
+      "sourceSha256": "08b0980926edb08f60fba48654c6a5f2c5dc614084918e8b8045ee53410f676a",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-cloud-alpha.webp",
+          "bytes": 350080,
+          "sha256": "d37a94be16b5d85586a18184f0ff2767b7522942b499ac8a1cf2ae0e4a6c909e",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-cloud-alpha.webp",
+          "bytes": 103024,
+          "sha256": "fde0b2ac99bd7bda113a0486ebd732623c93725e2f1a7482aeb5da025889c041",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/earth-cloud-alpha.ktx2",
+          "bytes": 24236844,
+          "sha256": "08b0980926edb08f60fba48654c6a5f2c5dc614084918e8b8045ee53410f676a",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-cloud-alpha.webp",
+          "bytes": 1316200,
+          "sha256": "66e4c5a583c2c41a9d9e4f42f4c3fd32b9ad5e21480b33a29f08e9fa5db22029",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "earth-night",
+      "body": "earth",
+      "role": "night-emission",
+      "sourceUrl": "local-admitted-v588://earth-night",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 1348019,
+      "sourceSha256": "d8e93c08fa6437acd79a58d5bc55ec10a1b49eb5f4f89d929739a50a1366c3e9",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-night.webp",
+          "bytes": 40430,
+          "sha256": "c9b31057c19df6399fd38c7023a4e5c17068db22196796ad736a9d0fc08c5457",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-night.webp",
+          "bytes": 8658,
+          "sha256": "400580552b8e733438555d20373016c420f7039c28434527c99b4e29927c025d",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/earth-night.ktx2",
+          "bytes": 1348019,
+          "sha256": "d8e93c08fa6437acd79a58d5bc55ec10a1b49eb5f4f89d929739a50a1366c3e9",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-night.webp",
+          "bytes": 221210,
+          "sha256": "dededa17c18fc8a543009bd80fc4ac5873f38d5854960bcee9cc951de5ff1ee4",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "earth-night-mask",
+      "body": "earth",
+      "role": "night-mask",
+      "sourceUrl": "local-admitted-v588://earth-night-mask",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 5978777,
+      "sourceSha256": "390868ff5a2d5e6db9884086c1b4fa8e0664044627c13b3b120cb58e84d01dec",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-night-mask.webp",
+          "bytes": 97170,
+          "sha256": "28d93c8477ab53d43031d57b791db4bea720475f68133836c9ee7dfd0b4c2883",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-night-mask.webp",
+          "bytes": 29166,
+          "sha256": "95638abfcc7b3759ed5e7cb8675eedfd8f014855af4dc3578954672892ba2c95",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/earth-night-mask.ktx2",
+          "bytes": 5978777,
+          "sha256": "390868ff5a2d5e6db9884086c1b4fa8e0664044627c13b3b120cb58e84d01dec",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-night-mask.webp",
+          "bytes": 343398,
+          "sha256": "66eeb51fd9c99b826c8c5dcc5c8693991466b97bdbf7c96b92e1ed08789059ca",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "mars-albedo",
+      "body": "mars",
+      "role": "albedo",
+      "sourceUrl": "local-admitted-v588://mars-albedo",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 5719476,
+      "sourceSha256": "a6e64c0ce12e18ffe9f08bc48578db2ed302c36fb44283d264d5b1b3d3e5bfc1",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/mars-albedo.webp",
+          "bytes": 129324,
+          "sha256": "48d4e45989f793ebfce142377f37e516ba6912f4b5689556a711b9e3f1641a30",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/mars-albedo.webp",
+          "bytes": 33848,
+          "sha256": "ff6142765359cddcf524da7ca9624ae0fe8b84852fba0a64f5070742d1f1c8d8",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/mars-albedo.ktx2",
+          "bytes": 5719476,
+          "sha256": "a6e64c0ce12e18ffe9f08bc48578db2ed302c36fb44283d264d5b1b3d3e5bfc1",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/mars-albedo.webp",
+          "bytes": 691916,
+          "sha256": "d6c72b2a2fff9b1a22696ab786e0a7ccc9ad7d3f2054422165e2e4d4bf4ffdd3",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "mars-roughness",
+      "body": "mars",
+      "role": "roughness",
+      "sourceUrl": "local-admitted-v588://mars-roughness",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 28214077,
+      "sourceSha256": "ee008ca125af8f68bde323135c6b9e9d8e6589f9554448e460ce57fc32d13568",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/mars-roughness.webp",
+          "bytes": 272076,
+          "sha256": "e72d016f1dfa4c39e6da7c4a2f7d714cc8ddbe5e14a3cbe9cc9affd00ff5e621",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/mars-roughness.webp",
+          "bytes": 71682,
+          "sha256": "65bed4eab77d68fbb80ecd688637a3125192ea0fbbe124d94b61cca1214fff98",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/mars-roughness.ktx2",
+          "bytes": 28214077,
+          "sha256": "ee008ca125af8f68bde323135c6b9e9d8e6589f9554448e460ce57fc32d13568",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/mars-roughness.webp",
+          "bytes": 1026334,
+          "sha256": "db12655a8850f5364edc8da32699c1364bc2190f3e06c5f7c138c1ead77add11",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "jupiter-albedo",
+      "body": "jupiter",
+      "role": "albedo",
+      "sourceUrl": "local-admitted-v588://jupiter-albedo",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 1434084,
+      "sourceSha256": "e83daffd7831f31254f2a87dfed8df0a9dcb60dabe574cdc7c3f9b86b260935d",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/jupiter-albedo.webp",
+          "bytes": 92706,
+          "sha256": "5cdf09312ff1b3ec3c257bc6be0d9b5113f38ca0f81dfbadc9f81918100f6508",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/jupiter-albedo.webp",
+          "bytes": 24286,
+          "sha256": "93a20254451ec534bc43ebb0ae16076180e6998c27ca50f34a7aedf3e8fcd93c",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/jupiter-albedo.ktx2",
+          "bytes": 1434084,
+          "sha256": "e83daffd7831f31254f2a87dfed8df0a9dcb60dabe574cdc7c3f9b86b260935d",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/jupiter-albedo.webp",
+          "bytes": 501064,
+          "sha256": "5caa627aa6865c4d82bce9b0939ccf06d397c5778ba4b870a442ab3dbeeba9fd",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "jupiter-band-mask",
+      "body": "jupiter",
+      "role": "band-mask",
+      "sourceUrl": "local-admitted-v588://jupiter-band-mask",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 2213625,
+      "sourceSha256": "64aed92b7792c1904aa6307128f1dd85e0acd4eedf449af5d6ec6a9bf1198d65",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/jupiter-band-mask.webp",
+          "bytes": 341396,
+          "sha256": "629adfcca9b1e409a1771ce2293f9fdaca6e419dcda44663e7e523fa92a08361",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/jupiter-band-mask.webp",
+          "bytes": 89678,
+          "sha256": "a1dee21249618d3f08c3c4d15f84bf286878eb6f841caf02599020b7b9e61a3d",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/jupiter-band-mask.ktx2",
+          "bytes": 2213625,
+          "sha256": "64aed92b7792c1904aa6307128f1dd85e0acd4eedf449af5d6ec6a9bf1198d65",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/jupiter-band-mask.webp",
+          "bytes": 1240028,
+          "sha256": "1ef32dd3842c28fd20f18ccca8eafa99a4212c4e479a9f9653d5de4dd82af6f3",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "jupiter-roughness",
+      "body": "jupiter",
+      "role": "roughness",
+      "sourceUrl": "local-admitted-v588://jupiter-roughness",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 1072546,
+      "sourceSha256": "32c4b4fc2ab07228785987df525ad571f455db9cce11f09fa0de7d9cadda0dfe",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/jupiter-roughness.webp",
+          "bytes": 287670,
+          "sha256": "fd92ee0ddfeac5ebd62bfd3f1748f7d3728d4e4af1726951e8dcbc67ade3a145",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/jupiter-roughness.webp",
+          "bytes": 76076,
+          "sha256": "190ce81e78bdfe550d4919ed3b87ff95afb9b6723300d1030ec382e6f2608680",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/jupiter-roughness.ktx2",
+          "bytes": 555617,
+          "sha256": "041d9c3f06ed06a9088f373ca7cfae289764c721dddf214638d1e41797421a2a",
+          "width": 1024,
+          "height": 512,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-zstd-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "saturn-albedo",
+      "body": "saturn",
+      "role": "albedo",
+      "sourceUrl": "local-admitted-v588://saturn-albedo",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 605613,
+      "sourceSha256": "866cc878ec35500cfea382b56cc6d507582a686951b68ceb32c0a3e6131a13ea",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/saturn-albedo.webp",
+          "bytes": 27734,
+          "sha256": "e60bffcf5b53ea2c527cc8110b624a193788f0bcc326b58e5c215c669804051c",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/saturn-albedo.webp",
+          "bytes": 7104,
+          "sha256": "d7aa2f48aa08078202dcfe987b6f44b56c41cb9cb156d8410643473091f4b49b",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/saturn-albedo.ktx2",
+          "bytes": 605613,
+          "sha256": "866cc878ec35500cfea382b56cc6d507582a686951b68ceb32c0a3e6131a13ea",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-albedo.webp",
+          "bytes": 189400,
+          "sha256": "368ee391db9438453f8bcbbc7495cc15dbe9163c414de38ab13bee2310c12881",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "saturn-band-mask",
+      "body": "saturn",
+      "role": "band-mask",
+      "sourceUrl": "local-admitted-v588://saturn-band-mask",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 2107077,
+      "sourceSha256": "2d4dcf5be977b1f10a73e9f97fba564a1e4588c4b24af8cbad9bcfd7f5b94c8c",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/saturn-band-mask.webp",
+          "bytes": 312022,
+          "sha256": "f55707ad5a18b0816d1ca63a001220bb5316e29a355f552722f905b769153f6c",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/saturn-band-mask.webp",
+          "bytes": 78428,
+          "sha256": "4eae198af0a48a10f5cc837f2ff06a99738362cf8e28b7edc3ae607182150c75",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/saturn-band-mask.ktx2",
+          "bytes": 2107077,
+          "sha256": "2d4dcf5be977b1f10a73e9f97fba564a1e4588c4b24af8cbad9bcfd7f5b94c8c",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-band-mask.webp",
+          "bytes": 1245568,
+          "sha256": "39d65947f5f7cec2e2c9684b8b78a1467a946d15886eb257ee08a566e9b16411",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "saturn-ring-color",
+      "body": "saturn",
+      "role": "ring-color",
+      "sourceUrl": "local-admitted-v588://saturn-ring-color",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 223764,
+      "sourceSha256": "dcd035ee51c8bfbb7067e6f263ef9f4649901ce23145e084e6567db297cbc8d4",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP q88; ETC1S q164; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/saturn-ring-color.webp",
+          "bytes": 42078,
+          "sha256": "7c3b0860ab315d0a14445675ee4e1cadeb77e9c8a0a90cb3352694f3d0447f68",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/saturn-ring-color.webp",
+          "bytes": 12216,
+          "sha256": "7658ba0a4a126a9c0d600add402d5f3de60bc284ec2f0f270ace8b21a6fccbe3",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/saturn-ring-color.ktx2",
+          "bytes": 223764,
+          "sha256": "dcd035ee51c8bfbb7067e6f263ef9f4649901ce23145e084e6567db297cbc8d4",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-ring-color.webp",
+          "bytes": 170486,
+          "sha256": "84e1bd502764d9d2c645b74602ef07a25843a271721a3cd16872fbeda52834bd",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "id": "saturn-ring-alpha",
+      "body": "saturn",
+      "role": "ring-alpha",
+      "sourceUrl": "local-admitted-v588://saturn-ring-alpha",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 1539581,
+      "sourceSha256": "6d561f87ce69390e0cd0696cc7ec7e5771b379169dcbffabadac930d57d2b95e",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved; v588 byte-locked Full KTX2 + verified 2K mobile raster"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/saturn-ring-alpha.webp",
+          "bytes": 181104,
+          "sha256": "82b6c5c7951a2862621dd89574324ed5bd5cc335b3b3c697f85d7d39a081d33e",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/saturn-ring-alpha.webp",
+          "bytes": 60832,
+          "sha256": "4571e60aaef1074f5851f824f968dab8ce75f96e93c8c2326e95e7553c2fff8e",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v588/ktx2/saturn-ring-alpha.ktx2",
+          "bytes": 1539581,
+          "sha256": "6d561f87ce69390e0cd0696cc7ec7e5771b379169dcbffabadac930d57d2b95e",
+          "width": 2048,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "byte-copy-from-admitted-v49-ktx2",
+          "inheritedFrom": "v588"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-ring-alpha.webp",
+          "bytes": 654028,
+          "sha256": "7d5986aa916f66923179873320e04201284ec6a0e9e41dd7a676b58a656268de",
+          "width": 2048,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v588"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "id": "saturn-roughness",
+      "body": "saturn",
+      "role": "roughness",
+      "sourceUrl": "local-admitted-v588://saturn-roughness",
+      "sourceHost": "local-admitted-v588",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 593668,
+      "sourceSha256": "09cf4fc662f606757ae28faf79e163b09763fc51516d4ad3c9fe2a0ba8ef1e0e",
+      "derivation": {
+        "tool": "sharp+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "1024/512 WebP lossless; UASTC q2 zstd10; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/saturn-roughness.webp",
+          "bytes": 157086,
+          "sha256": "5d0e55dc9181d091a80bac081fb551967206d57a7053c2726ed02c0de487fdb2",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/saturn-roughness.webp",
+          "bytes": 41132,
+          "sha256": "16677ea24c4c3f3b7b8f484a71e687e72a6d77a736c7aa2075f0d505cfdff4cd",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/saturn-roughness.ktx2",
+          "bytes": 413371,
+          "sha256": "a956900a55e26a54b5f4ea1ff788e5692903f4bfdb4806685af98cc34e699b3f",
+          "width": 1024,
+          "height": 512,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-zstd-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "sun-albedo",
+      "body": "sun",
+      "role": "albedo",
+      "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia03/pia03149/PIA03149.jpg",
+      "sourceHost": "assets.science.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 409054,
+      "sourceSha256": "f38007188b2e62b8ffd29ed2665cbd3582c91494c0d1b32f8eb2fca3cc5806d8",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/sun-albedo.webp",
+          "bytes": 152162,
+          "sha256": "f0c760d5ff92915f5a52c6c9fd72eb051b53271cc07721e1596354420a950f3a",
+          "width": 1024,
+          "height": 992,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/sun-albedo.webp",
+          "bytes": 50986,
+          "sha256": "4ebe7c11f497663df31c1072e86efcdf0744b136846e0b516c279eb5dd9d4b48",
+          "width": 512,
+          "height": 496,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/sun-albedo.ktx2",
+          "bytes": 169020,
+          "sha256": "d053303cc339ca3fb77b4c43322344adb292d69e121a782d0003635459fe5c21",
+          "width": 1024,
+          "height": 992,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "etc1s-q164-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "mercury-albedo",
+      "body": "mercury",
+      "role": "albedo",
+      "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia15/pia15063/PIA15063.jpg",
+      "sourceHost": "assets.science.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 3091704,
+      "sourceSha256": "f633fe2fc51656a9c5198cd34eaaf1fa5e5ae77c05461e012e19f4e14faa9f1f",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/mercury-albedo.webp",
+          "bytes": 110974,
+          "sha256": "347820f016600efefeb962c5dfc9f6aa0eae394c69620747dfbb54eef2899ca9",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/mercury-albedo.webp",
+          "bytes": 24932,
+          "sha256": "fec04a7d9972fd76c7511d694248dcf72064a4595539e4cc43cd98810822e698",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/mercury-albedo.ktx2",
+          "bytes": 95853,
+          "sha256": "fbe35ec7904c8678483a91634d2232beef34281b3be2ad724b27a5448ae546cd",
+          "width": 1024,
+          "height": 512,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "etc1s-q164-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "moon-albedo",
+      "body": "moon",
+      "role": "albedo",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif",
+      "sourceHost": "svs.gsfc.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4720/"
+      },
+      "sourceBytes": 13095388,
+      "sourceSha256": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/moon-albedo.webp",
+          "bytes": 109172,
+          "sha256": "132e90444273fc7d8555e9b8f0c5571779d69adaef09ebaf10952877514297f3",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/moon-albedo.webp",
+          "bytes": 27950,
+          "sha256": "75561c4830c78a3d69bccae8a7d01f51a00f77cb70d9110f3e13dbcc49dbe687",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/moon-albedo.ktx2",
+          "bytes": 100185,
+          "sha256": "c3faab98e3c2b3802357e05fef692ddb8b59e635ab3d1c3f6b98cf624215e213",
+          "width": 1024,
+          "height": 512,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "etc1s-q164-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "ceres-albedo",
+      "body": "ceres",
+      "role": "albedo",
+      "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia21/pia21090/PIA21090.jpg",
+      "sourceHost": "assets.science.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourceBytes": 19044,
+      "sourceSha256": "bce667c678fa80419f4b87111eb87577d6c2f5a56c07f55efe7a3f3e45dd19b5",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/ceres-albedo.webp",
+          "bytes": 18664,
+          "sha256": "ed727364d8b531c90d1ea5176874fac0bbc4b06375465efbe216a18cd616d70c",
+          "width": 559,
+          "height": 558,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/ceres-albedo.webp",
+          "bytes": 17494,
+          "sha256": "e668f6be99463b4e471a80a89df5fa288fba562c4339e57bec55d1790c464795",
+          "width": 512,
+          "height": 511,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-90",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/ceres-albedo.ktx2",
+          "bytes": 44150,
+          "sha256": "537a47352062f30225188d2b5cf5f8d2dcc5fa6044387578bf2847f743088979",
+          "width": 559,
+          "height": 558,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "etc1s-q164-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "regolith-cc0",
+      "body": "bennu",
+      "role": "regolith-diffuse",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_ground_rock/aerial_ground_rock_diff_1k.jpg",
+      "sourceHost": "dl.polyhaven.org",
+      "license": {
+        "id": "Poly-Haven-CC0",
+        "url": "https://polyhaven.com/a/aerial_ground_rock"
+      },
+      "sourceBytes": 599629,
+      "sourceSha256": "c14761998b32630dd193b0fbfd31c8c6f5a144a701b84f87f9d7c33596cc554f",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/regolith-cc0.webp",
+          "bytes": 426302,
+          "sha256": "d991386da503c9b99179d51d3df8a0834b9526bad848cd3e800bb3a5b34b795e",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/regolith-cc0.webp",
+          "bytes": 111460,
+          "sha256": "24cca840d8b37dca9839899c0a910d8fc77e87dd4f2162d3e2aed98499ff3f8a",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-92",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/regolith-cc0.ktx2",
+          "bytes": 209749,
+          "sha256": "ece92b6d2ed956926a9eb2c34fcdcad59c6e0b41162dc5c3ddc041769311c252",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "etc1s-q164-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "id": "regolith-normal-cc0",
+      "body": "bennu",
+      "role": "regolith-normal",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_ground_rock/aerial_ground_rock_nor_gl_1k.jpg",
+      "sourceHost": "dl.polyhaven.org",
+      "license": {
+        "id": "Poly-Haven-CC0",
+        "url": "https://polyhaven.com/a/aerial_ground_rock"
+      },
+      "sourceBytes": 613846,
+      "sourceSha256": "f2eb54b43510bb96391c690e40a7fb78f5c5d9dbbb0f00fd26e4cd9aff2aa4d9",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/regolith-normal-cc0.webp",
+          "bytes": 1510222,
+          "sha256": "7e90c6a956bb9e72688685ab4ae1c66afbb65204fb476368aa9f0e3751f0f564",
+          "width": 992,
+          "height": 992,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/regolith-normal-cc0.webp",
+          "bytes": 413766,
+          "sha256": "399436f4923239c05e0a18ac89066b9d892cfd84a8ad7155c4eebc1df2b5e220",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/regolith-normal-cc0.ktx2",
+          "bytes": 1264073,
+          "sha256": "2ebcce9532e67be43d3bc136352267268566cf47721605ea3b5605dc22bfaca4",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-zstd10-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "id": "regolith-roughness-cc0",
+      "body": "bennu",
+      "role": "regolith-roughness",
+      "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_ground_rock/aerial_ground_rock_rough_1k.jpg",
+      "sourceHost": "dl.polyhaven.org",
+      "license": {
+        "id": "Poly-Haven-CC0",
+        "url": "https://polyhaven.com/a/aerial_ground_rock"
+      },
+      "sourceBytes": 376876,
+      "sourceSha256": "411d1fda581c4d824c8510c6a31eaad7c35dd3b6ea94f0227fe2c03dc0cc39cb",
+      "derivation": {
+        "tool": "sharp",
+        "version": "0.35.3",
+        "parameters": "1024/512 deterministic WebP variants; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/regolith-roughness-cc0.webp",
+          "bytes": 577232,
+          "sha256": "d90ad2f36d2673197ef4fa48cd7971f20cd76bb9337860212bb953117e6f4232",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/regolith-roughness-cc0.webp",
+          "bytes": 147464,
+          "sha256": "ddfd6acf7f47827535c22eb0707f6833b5bc62c3409ee717ab35963ab758718c",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/regolith-roughness-cc0.ktx2",
+          "bytes": 984015,
+          "sha256": "3cc1ac2f3a798186411aeaec16e793b3b989aab31aad463ae7bdcabb278ba8f9",
+          "width": 1024,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-zstd10-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "id": "moon-normal",
+      "body": "moon",
+      "role": "normal",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_4.tif",
+      "sourceHost": "svs.gsfc.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4720/"
+      },
+      "sourceBytes": 4153352,
+      "sourceSha256": "330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65",
+      "derivation": {
+        "tool": "sharp+v589-sobel-normal+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "central-gradient strength=3.2; 1024x512; UASTC q2; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/moon-normal.webp",
+          "bytes": 122752,
+          "sha256": "ef0a272d67111c41e73f6ae4b5270cbefe3caf0d117cf5565fbd3066e7957c61",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/moon-normal.webp",
+          "bytes": 115900,
+          "sha256": "cf3df0123ee52a7f793e23f82d00ca2b824b9720931ccdf397c812b197722b2e",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/moon-normal.ktx2",
+          "bytes": 247213,
+          "sha256": "7300f33818fdfd0578822ea6370431bc692a4e432f749a967358188c5bb3b496",
+          "width": 1024,
+          "height": 512,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-zstd10-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "moon-roughness",
+      "body": "moon",
+      "role": "roughness",
+      "sourceUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_4.tif",
+      "sourceHost": "svs.gsfc.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4720/"
+      },
+      "sourceBytes": 4153352,
+      "sourceSha256": "330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65",
+      "derivation": {
+        "tool": "sharp+v589-sobel-normal+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "DEM gradient roughness 196..248; 1024x512; UASTC q2; v590 read-only dependency; source identity preserved"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/moon-roughness.webp",
+          "bytes": 70844,
+          "sha256": "d21d3c680f889fd723e8f25761451a54efa1f5ea5d506ef2e9846b9777587c57",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/moon-roughness.webp",
+          "bytes": 33494,
+          "sha256": "2f553a0482954f9175111de6874818dc6d0a358a0c33e95ed2d83551b7eaa7cc",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v589/lite/ktx2/moon-roughness.ktx2",
+          "bytes": 175125,
+          "sha256": "08f4a2570d1d4d0bfa1295251c86ae4c4d1b39ea4e8ea9b3ced9a62a3de66c11",
+          "width": 1024,
+          "height": 512,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-zstd10-mipmapped",
+          "inheritedFrom": "v589"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "earth-normal",
+      "body": "earth",
+      "role": "normal",
+      "sourceUrl": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73934/gebco_08_rev_elev_21600x10800.png",
+      "sourceHost": "eoimages.gsfc.nasa.gov",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://visibleearth.nasa.gov/images/73934/topography"
+      },
+      "sourceBytes": 18414843,
+      "sourceSha256": "4a70590d40dd7b9c69b9ab359d1dc4475ce97c1d2d13625223b248364112c699",
+      "derivation": {
+        "tool": "sharp+v590-geodetic-gradient+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "4096x2048 geodetic central gradient; longitude cos(latitude) compensation; strength=1.35; UASTC q2 zstd10 mipmapped; 2048x1024 lossless WebP mobile"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/candidate-v589/lite/desktop/earth-normal.webp",
+          "bytes": 243330,
+          "sha256": "770ba987d0c2ff992316399ca9f2e19ae471640fa590e9ade8a2f57a5f69aaa3",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v589/lite/mobile/earth-normal.webp",
+          "bytes": 70710,
+          "sha256": "fc64390e4da30639ce83d5f592b6b0902cf70bde96b5b6e02801f36e7ea2912c",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v589"
+        },
+        "fullDesktop": {
+          "url": "/textures/candidate-v590/full/ktx2/earth-normal.ktx2",
+          "bytes": 2231483,
+          "sha256": "fecc5409b303844730032b9e6000d718b14aae6afc692b9ae0451b2949f5e144",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-zstd10-mipmapped",
+          "inheritedFrom": "v590"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v590/full/mobile/earth-normal.webp",
+          "bytes": 471908,
+          "sha256": "50ddd54a0978240c2e6bb27c24edd0c93d4c41ff87d3021425e03c675a259a02",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless",
+          "inheritedFrom": "v590"
+        }
+      },
+      "presentationOnly": true,
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "milky-way-v9-stars-readonly",
+      "body": "sky",
+      "role": "milky-way-catalog-stars-readonly-dependency",
+      "sourceUrl": "local-admitted-v9://milky-way-stars",
+      "sourceHost": "local-admitted-v9",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4851/"
+      },
+      "sourceBytes": 381732,
+      "sourceSha256": "4c22311b7b87d2b003312a548aca2c904bbade5d9edfaf8cca8b085928cd873c",
+      "derivation": {
+        "tool": "none",
+        "version": "v9-frozen-readonly",
+        "parameters": "4K/2K catalog-star overlay; no byte or identity rewrite"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/sky/orbit-atlas-v9-stars-4k.jpg",
+          "bytes": 381732,
+          "sha256": "4c22311b7b87d2b003312a548aca2c904bbade5d9edfaf8cca8b085928cd873c",
+          "width": 4096,
+          "height": 2048,
+          "format": "jpeg",
+          "colorSpace": "srgb",
+          "compression": "frozen-v9-jpeg",
+          "inheritedFrom": "v9"
+        },
+        "liteMobile": {
+          "url": "/textures/sky/orbit-atlas-v9-stars-2k.jpg",
+          "bytes": 122612,
+          "sha256": "613625b6d2b71dd943cf62c90b33a9d12522e38f99df50ebc7e9ec60c5f17d65",
+          "width": 2048,
+          "height": 1024,
+          "format": "jpeg",
+          "colorSpace": "srgb",
+          "compression": "frozen-v9-jpeg",
+          "inheritedFrom": "v9"
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "milky-way-v9-dust-readonly",
+      "body": "sky",
+      "role": "milky-way-dust-mask-readonly-dependency",
+      "sourceUrl": "local-admitted-v9://milky-way-dust",
+      "sourceHost": "local-admitted-v9",
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4851/"
+      },
+      "sourceBytes": 700773,
+      "sourceSha256": "8011f424415f9e8b3841f6a36ce2a63dcdbc5b5161395dc484104e352d9169ce",
+      "derivation": {
+        "tool": "none",
+        "version": "v9-frozen-readonly",
+        "parameters": "2K dust mask; linear sampling; no byte or identity rewrite"
+      },
+      "variants": {
+        "liteDesktop": {
+          "url": "/textures/sky/orbit-atlas-v9-dust-2k.jpg",
+          "bytes": 700773,
+          "sha256": "8011f424415f9e8b3841f6a36ce2a63dcdbc5b5161395dc484104e352d9169ce",
+          "width": 2048,
+          "height": 1024,
+          "format": "jpeg",
+          "colorSpace": "linear",
+          "compression": "frozen-v9-jpeg",
+          "inheritedFrom": "v9"
+        },
+        "liteMobile": {
+          "url": "/textures/sky/orbit-atlas-v9-dust-2k.jpg",
+          "bytes": 700773,
+          "sha256": "8011f424415f9e8b3841f6a36ce2a63dcdbc5b5161395dc484104e352d9169ce",
+          "width": 2048,
+          "height": 1024,
+          "format": "jpeg",
+          "colorSpace": "linear",
+          "compression": "frozen-v9-jpeg",
+          "inheritedFrom": "v9"
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "heroBodies": {
+    "sun": "asset-blocked",
+    "mercury": "asset-blocked",
+    "venus": "asset-blocked",
+    "earth": "admitted",
+    "moon": "asset-blocked",
+    "mars": "asset-blocked",
+    "jupiter": "asset-blocked",
+    "saturn": "asset-blocked",
+    "uranus": "admitted",
+    "neptune": "admitted",
+    "ceres": "asset-blocked",
+    "vesta": "asset-blocked",
+    "bennu": "asset-blocked",
+    "eros": "asset-blocked",
+    "kleopatra": "asset-blocked",
+    "tempel-1": "asset-blocked"
+  },
+  "deepSpaceLayers": [
+    {
+      "id": "milky-way",
+      "kind": "fixed-celestial-sphere",
+      "rightAscensionDeg": 266.4051,
+      "declinationDeg": -28.9362,
+      "angularSizeDeg": 360,
+      "cinematicDepthSlices": 1,
+      "mobileDepthSlices": 1,
+      "sciencePolicy": "linear-image",
+      "admission": "admitted-readonly-dependency",
+      "presentationOnly": true
+    },
+    {
+      "id": "milky-way-stars",
+      "kind": "fixed-celestial-sphere",
+      "rightAscensionDeg": 266.4051,
+      "declinationDeg": -28.9362,
+      "angularSizeDeg": 360,
+      "cinematicDepthSlices": 1,
+      "mobileDepthSlices": 1,
+      "sciencePolicy": "linear-image",
+      "admission": "admitted-readonly-dependency",
+      "presentationOnly": true
+    },
+    {
+      "id": "milky-way-dust",
+      "kind": "dust-sphere",
+      "rightAscensionDeg": 266.4051,
+      "declinationDeg": -28.9362,
+      "angularSizeDeg": 360,
+      "cinematicDepthSlices": 2,
+      "mobileDepthSlices": 1,
+      "sciencePolicy": "linear-image",
+      "admission": "admitted-readonly-dependency",
+      "presentationOnly": true
+    },
+    {
+      "id": "orion-nebula",
+      "kind": "catalog-nebula",
+      "rightAscensionDeg": 83.8221,
+      "declinationDeg": -5.3911,
+      "angularSizeDeg": 1.1,
+      "cinematicDepthSlices": 8,
+      "mobileDepthSlices": 2,
+      "sciencePolicy": "catalog-outline-only",
+      "admission": "asset-blocked",
+      "presentationOnly": true
+    },
+    {
+      "id": "lagoon-nebula",
+      "kind": "catalog-nebula",
+      "rightAscensionDeg": 270.925,
+      "declinationDeg": -24.375,
+      "angularSizeDeg": 1.5,
+      "cinematicDepthSlices": 6,
+      "mobileDepthSlices": 2,
+      "sciencePolicy": "catalog-outline-only",
+      "admission": "asset-blocked",
+      "presentationOnly": true
+    },
+    {
+      "id": "eagle-nebula",
+      "kind": "catalog-nebula",
+      "rightAscensionDeg": 274.7,
+      "declinationDeg": -13.8067,
+      "angularSizeDeg": 0.6,
+      "cinematicDepthSlices": 6,
+      "mobileDepthSlices": 2,
+      "sciencePolicy": "catalog-outline-only",
+      "admission": "asset-blocked",
+      "presentationOnly": true
+    },
+    {
+      "id": "helix-nebula",
+      "kind": "catalog-nebula",
+      "rightAscensionDeg": 337.4108,
+      "declinationDeg": -20.8372,
+      "angularSizeDeg": 0.47,
+      "cinematicDepthSlices": 6,
+      "mobileDepthSlices": 1,
+      "sciencePolicy": "catalog-outline-only",
+      "admission": "asset-blocked",
+      "presentationOnly": true
+    },
+    {
+      "id": "veil-nebula",
+      "kind": "catalog-nebula",
+      "rightAscensionDeg": 312.75,
+      "declinationDeg": 30.7,
+      "angularSizeDeg": 3,
+      "cinematicDepthSlices": 6,
+      "mobileDepthSlices": 1,
+      "sciencePolicy": "catalog-outline-only",
+      "admission": "asset-blocked",
+      "presentationOnly": true
+    },
+    {
+      "id": "north-america-nebula",
+      "kind": "catalog-nebula",
+      "rightAscensionDeg": 314.7,
+      "declinationDeg": 44.3,
+      "angularSizeDeg": 2,
+      "cinematicDepthSlices": 6,
+      "mobileDepthSlices": 1,
+      "sciencePolicy": "catalog-outline-only",
+      "admission": "asset-blocked",
+      "presentationOnly": true
+    }
+  ],
+  "runtime": {
+    "ktx2SentinelAssetId": "mercury-albedo",
+    "basisTranscoderPath": "/basis-v590/",
+    "basisRuntimeReceiptSha256": "31acf05e7441bd75308d7eba3871ac6c82e53c63d117f9fd8aa14736af20184e",
+    "basisTranscoderJsSha256": "ffe9afd5f33623d11cc04ffe1cc2fa6a96769c95948256c2bc9a55d25f5d2fdf",
+    "basisTranscoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "unsafeEvalRequired": false,
+    "coldStartTimeoutMs": 15000,
+    "warmAssetTimeoutMs": 6000,
+    "workerLimit": 1,
+    "assetFailureIsolation": true
+  },
+  "inheritedDependencies": [
+    {
+      "candidate": "v589",
+      "path": "public/data/celestial-art-v589/manifest.json",
+      "sha256": "a1e642fba6fa02bf9c0256d66d1471c85581e59468e4338fb3a73ff63c5e4492",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v589",
+      "path": "docs/release/v589/freeze-after-v589.json",
+      "sha256": "e1d6c4474b7a55fe3147fd41ab200d69b192d148960365d92c193279d008c77a",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v589",
+      "path": "docs/release/v589/source-manifest-v589.json",
+      "sha256": "dedcda155a17a1f7eaf22674f75737a3ba6728b68207591107288960dc2f2200",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v588",
+      "path": "docs/release/v588/freeze-after-v588.json",
+      "sha256": "04bb6e5941cd1da9be34e8fa7cae292f05b42b4af1da59ca0ec8ea163cec2a4c",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v588",
+      "path": "public/data/visual-restoration-v588/manifest.json",
+      "sha256": "ab60cee06d7b7b6eebb1de88e32a21bd17c2334eb4b39d0301134e64310808a5",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v588",
+      "path": "public/textures/candidate-v588/sky/milky-way-desktop.jpg",
+      "sha256": "9d52abb4774cdca473606f514158b72a5af5950fa283e53d703b983a83ff1df2",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v590",
+      "path": "public/data/celestial-rendering-v590/full-asset-overlay.json",
+      "sha256": "d67b8d82c0f13704a13d221947fbd4a80f3ccf2d6bcfbc409a119e834e31a86c",
+      "mode": "derived-additive"
+    },
+    {
+      "candidate": "v590",
+      "path": "public/data/celestial-rendering-v590/basis-runtime-receipt.json",
+      "sha256": "e8bde30b52530908db4a1e6fd19c2d387ccba6eb8e78aaad8081c0dc0c439d09",
+      "mode": "derived-additive"
+    },
+    {
+      "candidate": "v590",
+      "path": "public/basis-v590/basis_transcoder.js",
+      "sha256": "ffe9afd5f33623d11cc04ffe1cc2fa6a96769c95948256c2bc9a55d25f5d2fdf",
+      "mode": "derived-additive"
+    },
+    {
+      "candidate": "v590",
+      "path": "public/basis-v590/basis_transcoder.wasm",
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "mode": "derived-additive"
+    },
+    {
+      "candidate": "runtime-codecs",
+      "path": "public/basis/basis_transcoder.js",
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "runtime-codecs",
+      "path": "public/basis/basis_transcoder.wasm",
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v9",
+      "path": "public/textures/sky/orbit-atlas-v9-stars-4k.jpg",
+      "sha256": "4c22311b7b87d2b003312a548aca2c904bbade5d9edfaf8cca8b085928cd873c",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v9",
+      "path": "public/textures/sky/orbit-atlas-v9-stars-2k.jpg",
+      "sha256": "613625b6d2b71dd943cf62c90b33a9d12522e38f99df50ebc7e9ec60c5f17d65",
+      "mode": "read-only"
+    },
+    {
+      "candidate": "v9",
+      "path": "public/textures/sky/orbit-atlas-v9-dust-2k.jpg",
+      "sha256": "8011f424415f9e8b3841f6a36ce2a63dcdbc5b5161395dc484104e352d9169ce",
+      "mode": "read-only"
+    }
+  ],
+  "boundaries": {
+    "formalProductPointer": "v263",
+    "frozenCandidatesRewritten": false,
+    "historicalEvidenceRewritten": false,
+    "scientificPayloadWriteback": false,
+    "scientificPayloadSha256": "784ddb4c94aa836b3dc6e517fa559178ae626f6aa5210b52b5ff8cd771785674",
+    "singleCanvasRequired": true,
+    "productionPromotionAllowed": false,
+    "scientificAuthorityChanged": false
+  },
+  "budgets": {
+    "sourceCacheBytesMaximum": 2147483648,
+    "fullCompressedBytesMaximum": 786432000,
+    "liteIncrementBytesMaximum": 9437184,
+    "liteTotalBytesMaximum": 85983232
+  },
+  "manifestSha256": "c090d15cfb853de04865f5fe98faf8534a0400dddba2c9f866f710fac6038355"
+}

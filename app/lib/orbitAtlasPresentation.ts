@@ -102,177 +102,43 @@ export const ORBIT_ATLAS_BODY_BASE_RADIUS: Readonly<Record<string, number>> = {
 export const ORBIT_ATLAS_CAMERA_POSITION = new THREE.Vector3(-190, 330, 780);
 export const ORBIT_ATLAS_CAMERA_TARGET = new THREE.Vector3(28, -34, 0);
 export const ORBIT_ATLAS_CAMERA_FOV = 52;
+
+/**
+ * Opening shot (A5/A6): a low view across the ecliptic with the Sun in front and a nearly
+ * fully lit Earth beyond it. Scene axes are J2000 ecliptic with +Z = ecliptic north.
+ *
+ * Geometry: in the Sun–Earth–camera triangle the phase angle at Earth is
+ * 180° − (angle at camera) − (angle at Sun). With both bodies in a 52° frame the angle at the
+ * camera is small, so Earth is near full phase only when the camera is on the far side of the
+ * Sun from Earth (large angle at the Sun). The camera therefore sits `distance` scene units
+ * from the Sun, opposite Earth's ecliptic longitude, swung `azimuthOffsetDeg` sideways so
+ * Earth is not hidden behind the Sun, `elevationDeg` above the ecliptic; it looks at a point
+ * `targetShift` units from the Sun towards Earth so both are framed. Values chosen by eye
+ * from same-camera screenshots (scripts/a5-opening-shots.mts), not derived.
+ */
+export const ORBIT_ATLAS_OPENING = {
+  distance: 300,
+  elevationDeg: 14,
+  azimuthOffsetDeg: 28,
+  targetShift: 70,
+} as const;
+
+/** Camera and target offsets from the Sun for the opening shot, given Earth's position relative to the Sun (scene units). */
+export function orbitAtlasOpeningView(
+  earthFromSun: THREE.Vector3,
+  cameraOffset = new THREE.Vector3(),
+  targetOffset = new THREE.Vector3(),
+): { cameraOffset: THREE.Vector3; targetOffset: THREE.Vector3; up: THREE.Vector3 } {
+  const { distance, elevationDeg, azimuthOffsetDeg, targetShift } = ORBIT_ATLAS_OPENING;
+  let lon = Math.atan2(earthFromSun.y, earthFromSun.x);
+  if (!Number.isFinite(lon) || Math.hypot(earthFromSun.x, earthFromSun.y) < 1e-6) lon = 0;
+  const camLon = lon + Math.PI + THREE.MathUtils.degToRad(azimuthOffsetDeg);
+  const el = THREE.MathUtils.degToRad(elevationDeg);
+  cameraOffset.set(Math.cos(camLon) * Math.cos(el) * distance, Math.sin(camLon) * Math.cos(el) * distance, Math.sin(el) * distance);
+  targetOffset.set(Math.cos(lon) * targetShift, Math.sin(lon) * targetShift, 0);
+  return { cameraOffset, targetOffset, up: new THREE.Vector3(0, 0, 1) };
+}
 export const SANDBOX_CAMERA_POSITION = new THREE.Vector3(0, 460, 300);
-
-export const ORBIT_ATLAS_V7_SKY = {
-  rotation: [-0.3, 1.42, -0.58] as const,
-  uvOffset: [0.022, -0.01] as const,
-  exposure: 0.27,
-  contrast: 1.1,
-  saturation: 0.46,
-  dustLaneStrength: 0.5,
-  centerProtection: 0.58,
-} as const;
-
-export const ORBIT_ATLAS_V8_SKY = {
-  rotation: [-0.34, 1.36, -0.62] as const,
-  uvOffset: [0.018, -0.016] as const,
-  exposure: 0.48,
-  contrast: 1.32,
-  saturation: 0.38,
-  dustLaneStrength: 0.46,
-  centerProtection: 0.36,
-  milkyWayBandMask: 0.16,
-  coreSuppression: 0.18,
-} as const;
-
-export const ORBIT_ATLAS_V9_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v9-base-8k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v9-base-4k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v9-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v9-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v9-dust-2k.jpg",
-  rotation: [-0.34, 4.24, -0.86],
-};
-
-export const ORBIT_ATLAS_V48_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v48-base-8k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v48-base-4k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v48-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v48-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v48-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v48-negative-space-2k.jpg",
-  rotation: [-0.34, 4.24, -0.86],
-};
-
-export const ORBIT_ATLAS_V56_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v56-base-8k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v56-base-4k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v56-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v56-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v56-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v56-negative-space-2k.jpg",
-  nebulaHazeMask: "/textures/sky/orbit-atlas-v56-nebula-haze-2k.jpg",
-  rotation: [-0.34, 4.24, -0.86],
-};
-
-export const ORBIT_ATLAS_V57_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v57-base-8k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v57-base-4k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v57-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v57-primary-stars-2k.jpg",
-  desktopDistantStars: "/textures/sky/orbit-atlas-v57-distant-stars-4k.jpg",
-  mobileDistantStars: "/textures/sky/orbit-atlas-v57-distant-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v57-dust-4k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v57-negative-space-4k.jpg",
-  nebulaHazeMask: "/textures/sky/orbit-atlas-v57-nebula-haze-4k.jpg",
-  rotation: [-0.34, 4.24, -0.86],
-};
-
-export const ORBIT_ATLAS_V59_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v59-base-8k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v59-base-4k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v59-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v59-primary-stars-2k.jpg",
-  desktopDistantStars: "/textures/sky/orbit-atlas-v59-distant-stars-4k.jpg",
-  mobileDistantStars: "/textures/sky/orbit-atlas-v59-distant-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v59-dust-4k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v59-negative-space-4k.jpg",
-  nebulaHazeMask: "/textures/sky/orbit-atlas-v59-nebula-haze-4k.jpg",
-  rotation: [-0.34, 4.24, -0.86],
-};
-
-export const ORBIT_ATLAS_V60_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v60-base-4k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v60-base-2k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v60-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v60-primary-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v60-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v60-negative-space-2k.jpg",
-  rotation: [-0.34, 4.24, -0.86],
-};
-
-export const ORBIT_ATLAS_V61_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v61-reset-base-4k.jpg?v=61d",
-  mobileBase: "/textures/sky/orbit-atlas-v61-reset-base-2k.jpg?v=61d",
-  desktopStars: "/textures/sky/orbit-atlas-v61-reset-primary-stars-4k.jpg?v=61d",
-  mobileStars: "/textures/sky/orbit-atlas-v61-reset-primary-stars-2k.jpg?v=61d",
-  dustMask: "/textures/sky/orbit-atlas-v61-reset-dust-2k.jpg?v=61d",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v61-reset-negative-space-2k.jpg?v=61d",
-  rotation: [-0.28, 5.18, -0.7],
-};
-
-export const ORBIT_ATLAS_V62_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v61-reset-base-4k.jpg?v=62a",
-  mobileBase: "/textures/sky/orbit-atlas-v61-reset-base-2k.jpg?v=62a",
-  desktopStars: "/textures/sky/orbit-atlas-v61-reset-primary-stars-4k.jpg?v=62a",
-  mobileStars: "/textures/sky/orbit-atlas-v61-reset-primary-stars-2k.jpg?v=62a",
-  dustMask: "/textures/sky/orbit-atlas-v61-reset-dust-2k.jpg?v=62a",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v61-reset-negative-space-2k.jpg?v=62a",
-  rotation: [-0.28, 5.18, -0.7],
-};
-
-export const ORBIT_ATLAS_V63_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v63-final-base-4k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v63-final-base-2k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v63-final-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v63-final-primary-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v63-final-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v63-final-negative-space-2k.jpg",
-  rotation: [-0.28, 5.18, -0.7],
-};
-
-export const ORBIT_ATLAS_V64_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v64-cinematic-base-4k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v64-cinematic-base-2k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v64-cinematic-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v64-cinematic-primary-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v64-cinematic-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v64-cinematic-negative-space-2k.jpg",
-  rotation: [-0.28, 5.18, -0.7],
-};
-
-export const ORBIT_ATLAS_V65_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v65-lock-cinematic-base-4k.jpg",
-  mobileBase: "/textures/sky/orbit-atlas-v65-lock-cinematic-base-2k.jpg",
-  desktopStars: "/textures/sky/orbit-atlas-v65-lock-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v65-lock-primary-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v65-lock-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v65-lock-negative-space-2k.jpg",
-  rotation: [-0.28, 5.18, -0.7],
-};
-
-export const ORBIT_ATLAS_V66_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v66-milky-way-depth-base-4k.jpg?v=66d",
-  mobileBase: "/textures/sky/orbit-atlas-v66-milky-way-depth-base-2k.jpg?v=66d",
-  desktopStars: "/textures/sky/orbit-atlas-v65-lock-primary-stars-4k.jpg",
-  mobileStars: "/textures/sky/orbit-atlas-v65-lock-primary-stars-2k.jpg",
-  dustMask: "/textures/sky/orbit-atlas-v65-lock-dust-2k.jpg",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v65-lock-negative-space-2k.jpg",
-  rotation: [0.12, 5.9, -0.52],
-};
-
-export const ORBIT_ATLAS_V67_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v67-galactic-depth-base-4k.jpg?v=67d",
-  mobileBase: "/textures/sky/orbit-atlas-v67-galactic-depth-base-2k.jpg?v=67d",
-  desktopStars: "/textures/sky/orbit-atlas-v67-primary-stars-4k.jpg?v=67d",
-  mobileStars: "/textures/sky/orbit-atlas-v67-primary-stars-2k.jpg?v=67d",
-  dustMask: "/textures/sky/orbit-atlas-v67-dust-2k.jpg?v=67d",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v67-negative-space-2k.jpg?v=67d",
-  rotation: [-0.36, 0, -0.55],
-};
-
-export const ORBIT_ATLAS_V68_SKY: OrbitAtlasSkyLayerManifest = {
-  desktopBase: "/textures/sky/orbit-atlas-v68-reference-backdrop-base-4k.jpg?v=68f",
-  mobileBase: "/textures/sky/orbit-atlas-v68-reference-backdrop-base-2k.jpg?v=68f",
-  desktopStars: "/textures/sky/orbit-atlas-v68-reference-primary-stars-4k.jpg?v=68f",
-  mobileStars: "/textures/sky/orbit-atlas-v68-reference-primary-stars-2k.jpg?v=68f",
-  dustMask: "/textures/sky/orbit-atlas-v68-reference-dust-2k.jpg?v=68f",
-  negativeSpaceMask: "/textures/sky/orbit-atlas-v68-reference-negative-space-2k.jpg?v=68f",
-  rotation: [1.57, -0.65, -0.55],
-};
-
-export const ORBIT_ATLAS_SKY = ORBIT_ATLAS_V9_SKY;
 
 export const ORBIT_ATLAS_V12_ORBIT_STYLES: Readonly<Record<OrbitAtlasOrbitLayerStyle, OrbitAtlasOrbitStyleToken>> = {
   major: {

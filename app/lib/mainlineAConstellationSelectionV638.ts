@@ -1,3 +1,4 @@
+import { sceneSkyDirection } from "./skyFrame";
 export type MainlineAConstellationFigureV638 = Readonly<{
   iauCode: string;
   name: string;
@@ -80,13 +81,7 @@ export function selectMainlineAConstellationFigureV638(
       || ra < 0 || ra > 360 || dec < -90 || dec > 90) {
       return { ...empty, label: figure.name, issues: [`figure:coordinate-invalid:${index}`] };
     }
-    const longitude = ra * Math.PI / 180;
-    const latitude = dec * Math.PI / 180;
-    directions.push([
-      Math.cos(latitude) * Math.cos(longitude),
-      Math.sin(latitude),
-      Math.cos(latitude) * Math.sin(longitude),
-    ]);
+    directions.push(sceneSkyDirection(ra, dec));
   }
   const positions: number[] = [];
   for (let index = 1; index < directions.length; index += figure.coordinateSegments ? 2 : 1) {

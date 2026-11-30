@@ -1,0 +1,41 @@
+{
+  "version": "v140-windows-scientific-cinematic-atlas-1.0",
+  "product": "Windows scientific-cinematic atlas",
+  "status": "development-gates-active",
+  "catalog": {
+    "version": "v135-million-star-sqlite-atlas",
+    "rowCount": 1224219,
+    "bytes": 280305664,
+    "sha256": "d7e8c2bd6621f117d91f12353662c372b4f69417882cbc99524ad07e8728122f",
+    "runtimePolicy": "desktop-sqlite-fts5-web-worker-shard-fallback"
+  },
+  "contentPacks": {
+    "coreMiB": 292.7,
+    "planetHdMiB": 321.7,
+    "deepSkyMiB": 68.7,
+    "spacecraftMiB": 68.9,
+    "scienceFixturesMiB": 0.1
+  },
+  "science": {
+    "defaultKernel": "legacy-eih-1pn",
+    "shadowKernel": "relativity-force-model-v2",
+    "promotionDecision": "blocked-shadow-retained",
+    "tenYearPositionRmsKm": 20.64520763976463,
+    "tenYearVelocityRmsMS": 0.05001448075551245,
+    "ephemerisGate": "pass",
+    "kerrInvariantGate": "pass",
+    "performanceGate": "pending-hardware-run",
+    "regressionGate": "pass-web-unit-build-desktop-mobile-browser",
+    "nativeDesktopGate": "blocked-rust-toolchain-and-installer-e2e",
+    "positionRmsKmExclusive": 10000,
+    "velocityRmsMSExclusive": 1
+  },
+  "desktop": {
+    "shell": "tauri-webview2-next-standalone",
+    "webview2": "available",
+    "msvc": "available",
+    "rust": "environment-blocked-no-system-drive-space",
+    "installer": "not-built"
+  },
+  "boundary": "Catalog, desktop, presentation and isolated laboratory layers do not mutate frozen scientific gates, fixtures, live or worker physics, RK4/DP, legacy EIH 1PN, V9 sky, v75, v97 or v99 budgets."
+}

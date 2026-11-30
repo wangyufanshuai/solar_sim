@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { MutableRefObject } from "react";
 import type { FloatingOriginState } from "../lib/floatingOrigin";
 import { BRIGHT_STARS_TIER1 } from "../data/brightStarCatalog";
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 const SPHERE_RADIUS = 8400;
 const FEATURED_STAR_IDS = new Set([
@@ -71,13 +72,8 @@ void main() {
 `;
 
 function raDecToXYZ(raHours: number, decDeg: number, radius: number): [number, number, number] {
-  const ra = (raHours / 24) * Math.PI * 2;
-  const dec = (decDeg / 180) * Math.PI;
-  return [
-    radius * Math.cos(dec) * Math.cos(ra),
-    radius * Math.sin(dec),
-    -radius * Math.cos(dec) * Math.sin(ra),
-  ];
+  const [x, y, z] = sceneSkyDirection(raHours * 15, decDeg);
+  return [x * radius, y * radius, z * radius];
 }
 
 export default function MajorStarBeacons({

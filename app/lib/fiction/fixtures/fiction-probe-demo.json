@@ -1,0 +1,664 @@
+{
+  "counterfactual": true,
+  "probeFleet": [
+    {
+      "id": "fiction:probe/pulse",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "nuclear-pulse",
+      "loadedMassKg": 10000000000,
+      "dryMassKg": 100,
+      "effectiveExhaustVelocityMPerSec": 89937737.39999999,
+      "maxRapidityDelta": 6
+    },
+    {
+      "id": "fiction:probe/sail",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "light-sail",
+      "loadedMassKg": 100,
+      "maxRapidityDelta": 6,
+      "launchBeam": {
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 10000000000000
+      },
+      "brakeReservation": {
+        "siteId": "fiction:civ/source-b",
+        "launchAtJulianYears": 20,
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 10000000000000
+      }
+    },
+    {
+      "id": "fiction:probe/low-fuel",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "nuclear-pulse",
+      "loadedMassKg": 500,
+      "dryMassKg": 100,
+      "effectiveExhaustVelocityMPerSec": 89937737.39999999,
+      "maxRapidityDelta": 6
+    },
+    {
+      "id": "fiction:probe/low-rapidity",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "nuclear-pulse",
+      "loadedMassKg": 10000000000,
+      "dryMassKg": 100,
+      "effectiveExhaustVelocityMPerSec": 89937737.39999999,
+      "maxRapidityDelta": 1
+    },
+    {
+      "id": "fiction:probe/low-output",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "light-sail",
+      "loadedMassKg": 100,
+      "maxRapidityDelta": 6,
+      "launchBeam": {
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 1
+      },
+      "brakeReservation": {
+        "siteId": "fiction:civ/source-b",
+        "launchAtJulianYears": 22,
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 10000000000000
+      }
+    },
+    {
+      "id": "fiction:probe/low-braking-energy",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "light-sail",
+      "loadedMassKg": 100,
+      "maxRapidityDelta": 6,
+      "launchBeam": {
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 10000000000000
+      },
+      "brakeReservation": {
+        "siteId": "fiction:civ/source-b",
+        "launchAtJulianYears": 24,
+        "availableEnergyJ": 1,
+        "maxEmittedPowerW": 10000000000000
+      }
+    },
+    {
+      "id": "fiction:probe/wrong-slot",
+      "ownerId": "fiction:civ/receiver",
+      "propulsion": "light-sail",
+      "loadedMassKg": 100,
+      "maxRapidityDelta": 6,
+      "launchBeam": {
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 10000000000000
+      },
+      "brakeReservation": {
+        "siteId": "fiction:civ/source-b",
+        "launchAtJulianYears": 30,
+        "availableEnergyJ": 1e+21,
+        "maxEmittedPowerW": 10000000000000
+      }
+    }
+  ],
+  "log": {
+    "counterfactual": true,
+    "seed": 20261119,
+    "policy": "x3-scripted",
+    "entries": [
+      {
+        "tick": 1,
+        "timeJulianYears": 2,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/pulse\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "unsupported-observation",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 1,
+        "timeJulianYears": 2,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 1,
+        "timeJulianYears": 2,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 2,
+        "timeJulianYears": 4,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"go-silent\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 2,
+        "timeJulianYears": 4,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/pulse\",\"destinationId\":\"fiction:civ/receiver\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "craft-unavailable",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 2,
+        "timeJulianYears": 4,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 3,
+        "timeJulianYears": 6,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/pulse\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[\"fiction:signal/a\"]}",
+        "outcome": "rejected",
+        "rejection": "unsupported-observation",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 3,
+        "timeJulianYears": 6,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 3,
+        "timeJulianYears": 6,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 4,
+        "timeJulianYears": 8,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 4,
+        "timeJulianYears": 8,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 4,
+        "timeJulianYears": 8,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 5,
+        "timeJulianYears": 10,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/absent\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "craft-unavailable",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 5,
+        "timeJulianYears": 10,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 5,
+        "timeJulianYears": 10,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 6,
+        "timeJulianYears": 12,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/low-fuel\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "insufficient-fuel",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 6,
+        "timeJulianYears": 12,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 6,
+        "timeJulianYears": 12,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 7,
+        "timeJulianYears": 14,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/low-rapidity\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "delta-v-limit",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 7,
+        "timeJulianYears": 14,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"go-silent\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 7,
+        "timeJulianYears": 14,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 8,
+        "timeJulianYears": 16,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/pulse\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "go-silent",
+        "replies": [],
+        "launchedProbe": {
+          "counterfactual": true,
+          "frame": "FICTION_INTERSTELLAR",
+          "probeId": "fiction:probe/pulse",
+          "origin": {
+            "id": "fiction:civ/receiver",
+            "positionLy": [
+              11.3,
+              0,
+              0
+            ]
+          },
+          "destination": {
+            "id": "fiction:civ/source-a",
+            "positionLy": [
+              0,
+              0,
+              0
+            ]
+          },
+          "distanceLy": 11.3,
+          "launchAtJulianYears": 16,
+          "flipAtJulianYears": 22.547440751863807,
+          "arrivalAtJulianYears": 29.094881503727613,
+          "peakBeta": 0.9892313950892883,
+          "coordinateDurationS": 413243032.5420345,
+          "properDurationS": 159542500.6499701,
+          "properAccelerationMPerSec2": 9.80665,
+          "deltaRapidity": 5.2188686614625555,
+          "deltaVRapidityMPerSec": 1564577463.9990294,
+          "loadedMassKg": 10000000000,
+          "propulsion": "nuclear-pulse",
+          "effectiveExhaustVelocityMPerSec": 89937737.39999999,
+          "logMassRatio": 17.396228871541854,
+          "arrivalMassKg": 278.55681952557404,
+          "fuelConsumedKg": 9999999721.44318
+        }
+      },
+      {
+        "tick": 8,
+        "timeJulianYears": 16,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 8,
+        "timeJulianYears": 16,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 9,
+        "timeJulianYears": 18,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/pulse\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "craft-unavailable",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 9,
+        "timeJulianYears": 18,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 9,
+        "timeJulianYears": 18,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 10,
+        "timeJulianYears": 20,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/sail\",\"destinationId\":\"fiction:civ/source-b\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "go-silent",
+        "replies": [],
+        "launchedProbe": {
+          "counterfactual": true,
+          "frame": "FICTION_INTERSTELLAR",
+          "probeId": "fiction:probe/sail",
+          "origin": {
+            "id": "fiction:civ/receiver",
+            "positionLy": [
+              11.3,
+              0,
+              0
+            ]
+          },
+          "destination": {
+            "id": "fiction:civ/source-b",
+            "positionLy": [
+              11.3,
+              3,
+              0
+            ]
+          },
+          "distanceLy": 3,
+          "launchAtJulianYears": 20,
+          "flipAtJulianYears": 22.270714697780605,
+          "arrivalAtJulianYears": 24.54142939556121,
+          "peakBeta": 0.919796179222923,
+          "coordinateDurationS": 143316612.29336247,
+          "properDurationS": 97073099.88574244,
+          "properAccelerationMPerSec2": 9.80665,
+          "deltaRapidity": 3.175403148382459,
+          "deltaVRapidityMPerSec": 951961914.9945161,
+          "loadedMassKg": 100,
+          "propulsion": "light-sail",
+          "arrivalMassKg": 100,
+          "fuelConsumedKg": 0,
+          "launchBeamEnergyJ": 17491982078288984000,
+          "launchBeamPeakPowerW": 3518612555034.644,
+          "brakeBeamEnergyJ": 3575271204948813000,
+          "brakeBeamPeakPowerW": 146997985412.285,
+          "firstBrakeEmissionJulianYears": 20.770714697780605
+        }
+      },
+      {
+        "tick": 10,
+        "timeJulianYears": 20,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 10,
+        "timeJulianYears": 20,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 11,
+        "timeJulianYears": 22,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/low-output\",\"destinationId\":\"fiction:civ/source-b\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "insufficient-energy",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 11,
+        "timeJulianYears": 22,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 11,
+        "timeJulianYears": 22,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 12,
+        "timeJulianYears": 24,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/low-braking-energy\",\"destinationId\":\"fiction:civ/source-b\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "insufficient-energy",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 12,
+        "timeJulianYears": 24,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 12,
+        "timeJulianYears": 24,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"go-silent\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 13,
+        "timeJulianYears": 26,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/low-fuel\",\"destinationId\":\"fiction:civ/source-a\",\"beta\":1.5},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "invalid-json-or-schema",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 13,
+        "timeJulianYears": 26,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 13,
+        "timeJulianYears": 26,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 14,
+        "timeJulianYears": 28,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/wrong-slot\",\"destinationId\":\"fiction:civ/source-b\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "craft-unavailable",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 14,
+        "timeJulianYears": 28,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 14,
+        "timeJulianYears": 28,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 15,
+        "timeJulianYears": 30,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/wrong-slot\",\"destinationId\":\"fiction:civ/source-a\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "craft-unavailable",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 15,
+        "timeJulianYears": 30,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 15,
+        "timeJulianYears": 30,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 16,
+        "timeJulianYears": 32,
+        "civilizationId": "fiction:civ/receiver",
+        "proposalJson": "{\"action\":{\"kind\":\"launch-probe\",\"probeId\":\"fiction:probe/low-fuel\",\"destinationId\":\"fiction:civ/receiver\"},\"citedSignalIds\":[]}",
+        "outcome": "rejected",
+        "rejection": "unsupported-observation",
+        "civilizationAction": "go-silent",
+        "replies": []
+      },
+      {
+        "tick": 16,
+        "timeJulianYears": 32,
+        "civilizationId": "fiction:civ/source-a",
+        "proposalJson": "{\"action\":{\"kind\":\"research\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "research",
+        "replies": []
+      },
+      {
+        "tick": 16,
+        "timeJulianYears": 32,
+        "civilizationId": "fiction:civ/source-b",
+        "proposalJson": "{\"action\":{\"kind\":\"go-silent\"},\"citedSignalIds\":[]}",
+        "outcome": "accepted",
+        "rejection": null,
+        "civilizationAction": "go-silent",
+        "replies": []
+      }
+    ]
+  }
+}

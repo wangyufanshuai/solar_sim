@@ -7,27 +7,24 @@ import {
   type MutableRefObject,
   type ReactNode,
 } from "react";
-import * as THREE from "three";
 
 export type RelativisticOpticsFrameState = {
-  active: boolean;
-  cEffScenePerReal: number;
-  camVelScenePerReal: THREE.Vector3;
-  daysPerSecond: number;
-  relativityPhysicsOn: boolean;
-  /** World-space rotation applied to distant backdrop (aberration). */
-  aberrationQuat: THREE.Quaternion;
+  /** A10 relativistic camera: β along the view direction (0 = off) and Doppler on/off. */
+  cameraBeta: number;
+  cameraDoppler: boolean;
+  /**
+   * Unit velocity direction of the observer in world (scene) axes; null = along the view direction.
+   * Set by F6 hypothetical flight, where the camera may look away from the direction of travel.
+   */
+  cameraVelocityDirection: readonly [number, number, number] | null;
+  /** A8 exposure: auto (metered) or manual EV100; null = the scene's default exposure */
+  exposureAuto: boolean;
+  exposureEv100: number | null;
+  exposureCompensation: number;
 };
 
 function createState(): RelativisticOpticsFrameState {
-  return {
-    active: false,
-    cEffScenePerReal: 1,
-    camVelScenePerReal: new THREE.Vector3(),
-    daysPerSecond: 1,
-    relativityPhysicsOn: false,
-    aberrationQuat: new THREE.Quaternion(),
-  };
+  return { cameraBeta: 0, cameraDoppler: true, cameraVelocityDirection: null, exposureAuto: false, exposureEv100: null, exposureCompensation: 0 };
 }
 
 const RelativisticOpticsContext =

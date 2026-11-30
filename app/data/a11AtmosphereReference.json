@@ -1,0 +1,6962 @@
+{
+  "schema": "a11-atmosphere-reference-v1",
+  "method": "Spherical scalar radiative transfer, clear-air single scattering. Earth also integrates two-scatter paths.",
+  "wavelengthsNm": {
+    "red": 680,
+    "green": 550,
+    "blue": 440
+  },
+  "radianceUnits": "spectral radiance per unit incident spectral irradiance",
+  "earthBoundary": "Black ground and no incoming radiation from space except a collimated Sun. Rayleigh and Mie, omitting ozone.",
+  "sources": {
+    "bruneton2017": {
+      "citation": "Eric Bruneton 2017, A Qualitative and Quantitative Evaluation of 8 Clear Sky Models",
+      "url": "https://arxiv.org/abs/1612.04336"
+    },
+    "brunetonNeyret2008": {
+      "citation": "Bruneton and Neyret 2008, Precomputed Atmospheric Scattering",
+      "url": "https://doi.org/10.1111/j.1467-8659.2008.01245.x"
+    },
+    "marsDust": {
+      "citation": "Lemmon et al. 2015, Dust aerosol, clouds, and the atmospheric optical depth record over 5 Mars years",
+      "url": "https://doi.org/10.1016/j.icarus.2014.03.029"
+    },
+    "venusClouds": {
+      "citation": "Hansen and Hovenier 1974, Interpretation of the Polarization of Venus",
+      "url": "https://www.giss.nasa.gov/pubs/abs/ha08500r.html"
+    },
+    "titanAerosols": {
+      "citation": "Tomasko et al. 2008, A model of Titan's aerosols based on measurements made inside the atmosphere",
+      "url": "https://doi.org/10.1016/j.pss.2007.11.019"
+    },
+    "nasaPlanetaryFactSheet": {
+      "citation": "NASA Planetary Fact Sheet, physical radii used for the reference shell geometry",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  },
+  "convergence": [
+    {
+      "profile": "earth",
+      "limbRows": 42,
+      "maxSingle": 0.00011990783302850179
+    },
+    {
+      "profile": "mars",
+      "limbRows": 42,
+      "maxSingle": 0.00009745607725388208
+    },
+    {
+      "profile": "venus-cloud-top",
+      "limbRows": 35,
+      "maxSingle": 0.0026864251298073364
+    },
+    {
+      "profile": "titan",
+      "limbRows": 42,
+      "maxSingle": 0.005565828140008563
+    }
+  ],
+  "maxEarthTotalChange": 0.0035964793453926135,
+  "maxEarthSecondOrderChange": 0.006447912823782372,
+  "earthMultipleVsSingle": {
+    "coarseResolution": {
+      "outer": 12,
+      "polar": 10,
+      "azimuth": 28,
+      "inner": 10,
+      "columnGrid": 88,
+      "columnPath": 48
+    },
+    "fineResolution": {
+      "outer": 24,
+      "polar": 20,
+      "azimuth": 56,
+      "inner": 20,
+      "columnGrid": 176,
+      "columnPath": 96
+    },
+    "refinedResolution": {
+      "outer": 48,
+      "polar": 40,
+      "azimuth": 112,
+      "inner": 40,
+      "columnGrid": 352,
+      "columnPath": 192
+    },
+    "limb": [
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 0,
+        "singleScattering": [
+          0.05048417392564894,
+          0.0557242979030196,
+          0.05601228593176627
+        ],
+        "secondOrder": [
+          0.006354347923361082,
+          0.011588631108869912,
+          0.01954915352722525
+        ],
+        "multipleScatteringEstimate": [
+          0.05683852184901002,
+          0.06731292901188951,
+          0.07556143945899152
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.12586811725828198,
+          0.20796369887043376,
+          0.34901545619901814
+        ],
+        "maxRelativeChange": 0.00037812635628104596,
+        "maxSecondOrderRelativeChange": 0.0033822735900492546
+      },
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 45,
+        "singleScattering": [
+          0.07429059863262362,
+          0.08209493276078907,
+          0.08227122885664119
+        ],
+        "secondOrder": [
+          0.0076298112455692926,
+          0.013184070452772935,
+          0.021185750420035645
+        ],
+        "multipleScatteringEstimate": [
+          0.0819204098781929,
+          0.095279003213562,
+          0.10345697927667684
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.10270224477931146,
+          0.16059542299875093,
+          0.25751104869178654
+        ],
+        "maxRelativeChange": 0.0003577807958080099,
+        "maxSecondOrderRelativeChange": 0.003841451445625023
+      },
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 90,
+        "singleScattering": [
+          0.05599193790829605,
+          0.05935442147631958,
+          0.05967609264192198
+        ],
+        "secondOrder": [
+          0.005684363548307693,
+          0.007626920245260309,
+          0.009318619990539267
+        ],
+        "multipleScatteringEstimate": [
+          0.061676301456603744,
+          0.06698134172157989,
+          0.06899471263246125
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.10152110751404211,
+          0.12849792914422045,
+          0.15615331999791507
+        ],
+        "maxRelativeChange": 0.000418640971703332,
+        "maxSecondOrderRelativeChange": 0.004542325020809719
+      },
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 100,
+        "singleScattering": [
+          0.0010874406609592262,
+          0.00151741117145844,
+          0.002028278123431187
+        ],
+        "secondOrder": [
+          0.00004159134628969861,
+          0.00006675752471019685,
+          0.00009932547686774343
+        ],
+        "multipleScatteringEstimate": [
+          0.0011290320072489249,
+          0.001584168696168637,
+          0.0021276036002989304
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.038247003062227856,
+          0.043994354309408255,
+          0.04897034372175598
+        ],
+        "maxRelativeChange": 0.00023421300183249424,
+        "maxSecondOrderRelativeChange": 0.005016964847791065
+      },
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 120,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          8.93156546086012e-15,
+          2.9378972959421783e-16,
+          2.3395617270510256e-20
+        ],
+        "multipleScatteringEstimate": [
+          8.93156546086012e-15,
+          2.9378972959421783e-16,
+          2.3395617270510256e-20
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0.0035964793453926135,
+        "maxSecondOrderRelativeChange": 0.0035964793453926135
+      },
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 150,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 0.5,
+        "sunAngleDeg": 180,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 0,
+        "singleScattering": [
+          0.05190986130230912,
+          0.05647509031939472,
+          0.05620864753695326
+        ],
+        "secondOrder": [
+          0.006006018363538524,
+          0.01160608201077818,
+          0.019529960689626896
+        ],
+        "multipleScatteringEstimate": [
+          0.057915879665847644,
+          0.0680811723301729,
+          0.07573860822658016
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.11570091333053431,
+          0.20550798493884678,
+          0.3474547341988136
+        ],
+        "maxRelativeChange": 0.0002697686136664573,
+        "maxSecondOrderRelativeChange": 0.0026013717609621274
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 45,
+        "singleScattering": [
+          0.07687745525026775,
+          0.08334964491594976,
+          0.0826199083487889
+        ],
+        "secondOrder": [
+          0.007141614019216637,
+          0.013192042412674894,
+          0.02117500875744416
+        ],
+        "multipleScatteringEstimate": [
+          0.08401906926948438,
+          0.09654168732862466,
+          0.10379491710623306
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.09289607721753725,
+          0.15827352865123567,
+          0.2562942658814334
+        ],
+        "maxRelativeChange": 0.00024895139014521894,
+        "maxSecondOrderRelativeChange": 0.0029288427009729937
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 90,
+        "singleScattering": [
+          0.0575216704723124,
+          0.059485010761306675,
+          0.05967822539938656
+        ],
+        "secondOrder": [
+          0.00519299502872572,
+          0.007388542995606413,
+          0.009117877633059544
+        ],
+        "multipleScatteringEstimate": [
+          0.06271466550103812,
+          0.06687355375691309,
+          0.0687961030324461
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.09027893289756471,
+          0.12420848380198078,
+          0.15278399402863724
+        ],
+        "maxRelativeChange": 0.000333728661171667,
+        "maxSecondOrderRelativeChange": 0.004030368070395066
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 100,
+        "singleScattering": [
+          0.0010068720371463264,
+          0.0014108921984375168,
+          0.0018933492910366144
+        ],
+        "secondOrder": [
+          0.000037754430995476977,
+          0.00006058454107170037,
+          0.00009031859377658882
+        ],
+        "multipleScatteringEstimate": [
+          0.0010446264681418034,
+          0.001471476739509217,
+          0.0019836678848132033
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.037496751923392836,
+          0.042940588330415544,
+          0.04770308056953354
+        ],
+        "maxRelativeChange": 0.00023646087105179918,
+        "maxSecondOrderRelativeChange": 0.005193391707142688
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 120,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          5.62045496849686e-15,
+          1.5040897817205452e-16,
+          6.494817868012602e-21
+        ],
+        "multipleScatteringEstimate": [
+          5.62045496849686e-15,
+          1.5040897817205452e-16,
+          6.494817868012602e-21
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0.002467429027412291,
+        "maxSecondOrderRelativeChange": 0.002467429027412291
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 150,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 2,
+        "sunAngleDeg": 180,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 0,
+        "singleScattering": [
+          0.04838087812635967,
+          0.05666143131691437,
+          0.056608847780290086
+        ],
+        "secondOrder": [
+          0.005166299371679885,
+          0.01139089304303332,
+          0.01944448538299755
+        ],
+        "multipleScatteringEstimate": [
+          0.053547177498039555,
+          0.0680523243599477,
+          0.07605333316328763
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.10678391074644626,
+          0.20103433284843533,
+          0.343488450046985
+        ],
+        "maxRelativeChange": 0.0003299441311131203,
+        "maxSecondOrderRelativeChange": 0.001888313487521526
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 45,
+        "singleScattering": [
+          0.07205171630783107,
+          0.08390141718588892,
+          0.0833492546746874
+        ],
+        "secondOrder": [
+          0.006068561736959397,
+          0.012939300687969689,
+          0.02110452930805067
+        ],
+        "multipleScatteringEstimate": [
+          0.07812027804479046,
+          0.09684071787385862,
+          0.10445378398273807
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.08422508231493474,
+          0.15422028759421127,
+          0.2532059751514487
+        ],
+        "maxRelativeChange": 0.00026762667185282205,
+        "maxSecondOrderRelativeChange": 0.002047892720772681
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 90,
+        "singleScattering": [
+          0.05762477098762955,
+          0.05961236937378323,
+          0.059681040492561135
+        ],
+        "secondOrder": [
+          0.004268520591725009,
+          0.0068155921613525005,
+          0.008672266128373433
+        ],
+        "multipleScatteringEstimate": [
+          0.06189329157935456,
+          0.06642796153513573,
+          0.06835330662093457
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.07407440443696241,
+          0.11433184476559176,
+          0.14531023683232158
+        ],
+        "maxRelativeChange": 0.00023813278747357317,
+        "maxSecondOrderRelativeChange": 0.0034529110807805428
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 100,
+        "singleScattering": [
+          0.0008594204752349931,
+          0.0012141064267009475,
+          0.001641337860368094
+        ],
+        "secondOrder": [
+          0.00003079537472354892,
+          0.00004970857777339046,
+          0.00007444696521820446
+        ],
+        "multipleScatteringEstimate": [
+          0.0008902158499585421,
+          0.001263815004474338,
+          0.0017157848255862985
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.035832721712999074,
+          0.04094252091924262,
+          0.0453574897745359
+        ],
+        "maxRelativeChange": 0.00022713090429070924,
+        "maxSecondOrderRelativeChange": 0.005234703091808976
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 120,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          1.8987505022274654e-15,
+          3.1418463551463986e-17,
+          2.991663375377688e-22
+        ],
+        "multipleScatteringEstimate": [
+          1.8987505022274654e-15,
+          3.1418463551463986e-17,
+          2.991663375377688e-22
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0.0011647943261854045,
+        "maxSecondOrderRelativeChange": 0.0011647943261854045
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 150,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 5,
+        "sunAngleDeg": 180,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 0,
+        "singleScattering": [
+          0.03604766944617687,
+          0.051979505476220315,
+          0.057097280890021126
+        ],
+        "secondOrder": [
+          0.0036063791097728694,
+          0.009945864279232948,
+          0.01902277998267754
+        ],
+        "multipleScatteringEstimate": [
+          0.03965404855594974,
+          0.06192536975545326,
+          0.07612006087269867
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.10004472314521164,
+          0.19134203352094223,
+          0.33316437641432667
+        ],
+        "maxRelativeChange": 0.0002781873512482883,
+        "maxSecondOrderRelativeChange": 0.0016910611760737305
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 45,
+        "singleScattering": [
+          0.05386817925671866,
+          0.07734039644400961,
+          0.08438985886652987
+        ],
+        "secondOrder": [
+          0.004214276280266165,
+          0.011296731066333705,
+          0.020680399113864364
+        ],
+        "multipleScatteringEstimate": [
+          0.05808245553698483,
+          0.08863712751034332,
+          0.10507025798039424
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.0782331301784354,
+          0.14606507835154356,
+          0.24505787059760664
+        ],
+        "maxRelativeChange": 0.00022813010141287113,
+        "maxSecondOrderRelativeChange": 0.0018271449946034336
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 90,
+        "singleScattering": [
+          0.05058191900297484,
+          0.058944480239892544,
+          0.05968155253507303
+        ],
+        "secondOrder": [
+          0.002862826515435179,
+          0.0054941553446497815,
+          0.007752047553699453
+        ],
+        "multipleScatteringEstimate": [
+          0.05344474551841002,
+          0.06443863558454233,
+          0.06743360008877249
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.056597823330245926,
+          0.0932089878863914,
+          0.129890179199742
+        ],
+        "maxRelativeChange": 0.00019946618322571482,
+        "maxSecondOrderRelativeChange": 0.0030936040864420764
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 100,
+        "singleScattering": [
+          0.0006511701116127459,
+          0.000931462455807251,
+          0.001272205713157497
+        ],
+        "secondOrder": [
+          0.000021338355552277292,
+          0.000035278908336773666,
+          0.00005345646207360786
+        ],
+        "multipleScatteringEstimate": [
+          0.0006725084671650232,
+          0.0009667413641440246,
+          0.0013256621752311048
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.03276924903606036,
+          0.03787475073936205,
+          0.042018725054247606
+        ],
+        "maxRelativeChange": 0.00022545965163433437,
+        "maxSecondOrderRelativeChange": 0.005591154382812958
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 120,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          1.8875362480110203e-16,
+          1.320177333060086e-18,
+          1.298320557115947e-24
+        ],
+        "multipleScatteringEstimate": [
+          1.8875362480110203e-16,
+          1.320177333060086e-18,
+          1.298320557115947e-24
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0.00014252054853375272,
+        "maxSecondOrderRelativeChange": 0.00014252054853375272
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 150,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 10,
+        "sunAngleDeg": 180,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 0,
+        "singleScattering": [
+          0.014057637114628147,
+          0.02770941780773173,
+          0.04616432540100679
+        ],
+        "secondOrder": [
+          0.0012441716797195056,
+          0.00469326794349966,
+          0.013771855917285232
+        ],
+        "multipleScatteringEstimate": [
+          0.015301808794347652,
+          0.03240268575123139,
+          0.05993618131829202
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.0885050360579333,
+          0.16937446957799676,
+          0.2983224773167569
+        ],
+        "maxRelativeChange": 0.0004264047707369922,
+        "maxSecondOrderRelativeChange": 0.0018796929456066538
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 45,
+        "singleScattering": [
+          0.021063327085870536,
+          0.04145899223923107,
+          0.0688392902393305
+        ],
+        "secondOrder": [
+          0.0014386983631739553,
+          0.005287521630157821,
+          0.014907052568634026
+        ],
+        "multipleScatteringEstimate": [
+          0.02250202544904449,
+          0.04674651386938889,
+          0.08374634280796453
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.06830347158873333,
+          0.12753618321562674,
+          0.2165486093306212
+        ],
+        "maxRelativeChange": 0.00034579125225235336,
+        "maxSecondOrderRelativeChange": 0.0020610550338237186
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 90,
+        "singleScattering": [
+          0.024861577126488153,
+          0.042738325688615894,
+          0.0569233583019407
+        ],
+        "secondOrder": [
+          0.0009369364222354055,
+          0.002362452838611021,
+          0.004760869109963588
+        ],
+        "multipleScatteringEstimate": [
+          0.025798513548723558,
+          0.045100778527226916,
+          0.06168422741190429
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.03768612173992653,
+          0.055277149971279804,
+          0.0836364763426348
+        ],
+        "maxRelativeChange": 0.0002012414872003426,
+        "maxSecondOrderRelativeChange": 0.0033008824136515056
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 100,
+        "singleScattering": [
+          0.00035293909752929554,
+          0.0005137812871426564,
+          0.0007063411048232303
+        ],
+        "secondOrder": [
+          0.000009222010431020066,
+          0.000016413635075474085,
+          0.00002630129411595362
+        ],
+        "multipleScatteringEstimate": [
+          0.0003621611079603156,
+          0.0005301949222181304,
+          0.0007326423989391839
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.02612918346416579,
+          0.03194673587034843,
+          0.03723596706514172
+        ],
+        "maxRelativeChange": 0.00023147507140989783,
+        "maxSecondOrderRelativeChange": 0.006447912823782372
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 120,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 150,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 20,
+        "sunAngleDeg": 180,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 0,
+        "singleScattering": [
+          0.0012762391654506334,
+          0.0029389711372203933,
+          0.0069175233315657576
+        ],
+        "secondOrder": [
+          0.00009694796435132768,
+          0.0004288820380590218,
+          0.00176710853200266
+        ],
+        "multipleScatteringEstimate": [
+          0.0013731871298019612,
+          0.003367853175279415,
+          0.008684631863568418
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.07596379031127434,
+          0.14592931268615583,
+          0.25545393160281266
+        ],
+        "maxRelativeChange": 0.00015348318124684365,
+        "maxSecondOrderRelativeChange": 0.0015789931388579801
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 45,
+        "singleScattering": [
+          0.0019141997248985074,
+          0.004407601542003962,
+          0.010371379860603058
+        ],
+        "secondOrder": [
+          0.00011000080879458463,
+          0.0004739307575764388,
+          0.0018728355780212812
+        ],
+        "multipleScatteringEstimate": [
+          0.002024200533693092,
+          0.004881532299580401,
+          0.01224421543862434
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.057465690420792935,
+          0.10752577179673126,
+          0.1805772812483201
+        ],
+        "maxRelativeChange": 0.00013389652469468152,
+        "maxSecondOrderRelativeChange": 0.0018164787091226114
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 90,
+        "singleScattering": [
+          0.0025256894119083453,
+          0.005735841588085781,
+          0.013047292004801906
+        ],
+        "secondOrder": [
+          0.00006729469978651691,
+          0.0001896902052400562,
+          0.0004987568288780548
+        ],
+        "multipleScatteringEstimate": [
+          0.002592984111694862,
+          0.005925531793325837,
+          0.01354604883367996
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.02664409149804005,
+          0.033071032790388026,
+          0.03822684651301535
+        ],
+        "maxRelativeChange": 0.00012192171722897833,
+        "maxSecondOrderRelativeChange": 0.004697859959970022
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 100,
+        "singleScattering": [
+          0.00006828983104813264,
+          0.0000901286815345513,
+          0.0000961517483491725
+        ],
+        "secondOrder": [
+          0.0000011812378885957174,
+          0.0000023131637969014054,
+          0.0000042592810741422
+        ],
+        "multipleScatteringEstimate": [
+          0.00006947106893672835,
+          0.00009244184533145271,
+          0.00010041102942331471
+        ],
+        "refined": true,
+        "relativeIncrease": [
+          0.01729741998868246,
+          0.02566512410385857,
+          0.04429748961687867
+        ],
+        "maxRelativeChange": 0.0000764856163798028,
+        "maxSecondOrderRelativeChange": 0.0018031210767931326
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 120,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 150,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      },
+      {
+        "tangentAltitudeKm": 40,
+        "sunAngleDeg": 180,
+        "singleScattering": [
+          0,
+          0,
+          0
+        ],
+        "secondOrder": [
+          0,
+          0,
+          0
+        ],
+        "multipleScatteringEstimate": [
+          0,
+          0,
+          0
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          null,
+          null,
+          null
+        ],
+        "maxRelativeChange": 0,
+        "maxSecondOrderRelativeChange": 0
+      }
+    ],
+    "horizon": [
+      {
+        "sunElevationDeg": 2.864788975654116,
+        "viewElevationDeg": 1.1457628381751035,
+        "singleScattering": [
+          0.3261836604268805,
+          0.1304318490524692,
+          0.011513543247535785
+        ],
+        "secondOrder": [
+          0.009930561576201471,
+          0.009104091281143837,
+          0.004549905770662784
+        ],
+        "multipleScatteringEstimate": [
+          0.336114222003082,
+          0.13953594033361305,
+          0.016063449018198568
+        ],
+        "refined": true,
+        "relativeIncrease": [
+          0.03044469353003527,
+          0.06979960299022907,
+          0.3951785886274922
+        ],
+        "maxRelativeChange": 0.000027319859815892476,
+        "maxSecondOrderRelativeChange": 0.0006950492740673874
+      },
+      {
+        "sunElevationDeg": 45,
+        "viewElevationDeg": 1.1457628381751035,
+        "singleScattering": [
+          0.05917384430026927,
+          0.07225409382876521,
+          0.06278038722599927
+        ],
+        "secondOrder": [
+          0.006439840138728771,
+          0.013181082260258289,
+          0.019376156626675158
+        ],
+        "multipleScatteringEstimate": [
+          0.06561368443899804,
+          0.0854351760890235,
+          0.08215654385267443
+        ],
+        "refined": false,
+        "relativeIncrease": [
+          0.10882916624532145,
+          0.1824267880446484,
+          0.30863391391525064
+        ],
+        "maxRelativeChange": 0.00045805359060963676,
+        "maxSecondOrderRelativeChange": 0.004666976680007273
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "profile": {
+        "id": "earth",
+        "displayName": "Earth",
+        "groundRadiusKm": 6360,
+        "topRadiusKm": 6420,
+        "rayleighBaseAltitudeKm": 0,
+        "rayleighScattering": [
+          0.005802,
+          0.013558,
+          0.0331
+        ],
+        "rayleighScaleHeightKm": 8,
+        "mieBaseAltitudeKm": 0,
+        "mieScattering": 0.003996,
+        "mieExtinction": 0.00444,
+        "mieScaleHeightKm": 1.2,
+        "mieG": 0.8,
+        "sourceIds": [
+          "bruneton2017",
+          "brunetonNeyret2008"
+        ],
+        "parameterNotes": {
+          "groundRadiusKm": "Bruneton 2017 Earth reference, retained from app/lib/earthAtmosphere.ts",
+          "topRadiusKm": "Bruneton 2017 Earth reference, 60 km shell",
+          "rayleighBaseAltitudeKm": "Sea-level reference of the local Earth model",
+          "rayleighScattering": "Local Earth model using the approximate Bruneton RGB sea-level coefficients",
+          "rayleighScaleHeightKm": "Local Earth model, 8 km exponential molecular scale height",
+          "mieBaseAltitudeKm": "Sea-level reference of the local Earth model",
+          "mieScattering": "Local Earth model using the Bruneton aerosol scattering coefficient",
+          "mieExtinction": "Local Earth model using the Bruneton aerosol extinction",
+          "mieScaleHeightKm": "Local Earth model, 1.2 km exponential aerosol scale height",
+          "mieG": "Local Earth model, Cornette–Shanks aerosol phase parameter"
+        }
+      },
+      "radianceRows": [
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.05048417392564894,
+            0.0557242979030196,
+            0.05601228593176627
+          ],
+          "normalizedLimbColor": [
+            0.9013053669537495,
+            0.994858484635005,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.07429059863262362,
+            0.08209493276078907,
+            0.08227122885664119
+          ],
+          "normalizedLimbColor": [
+            0.9029960979685385,
+            0.9978571354980084,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.05599193790829605,
+            0.05935442147631958,
+            0.05967609264192198
+          ],
+          "normalizedLimbColor": [
+            0.9382641427994928,
+            0.994609714688719,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0010874406609592262,
+            0.00151741117145844,
+            0.002028278123431187
+          ],
+          "normalizedLimbColor": [
+            0.5361398165255711,
+            0.7481277611432666,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.05190986130230912,
+            0.05647509031939472,
+            0.05620864753695326
+          ],
+          "normalizedLimbColor": [
+            0.9191638474366848,
+            1,
+            0.9952821185245638
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.07687745525026775,
+            0.08334964491594976,
+            0.0826199083487889
+          ],
+          "normalizedLimbColor": [
+            0.9223489233552392,
+            1,
+            0.9912448749134237
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0575216704723124,
+            0.059485010761306675,
+            0.05967822539938656
+          ],
+          "normalizedLimbColor": [
+            0.9638636217373795,
+            0.996762393037212,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0010068720371463264,
+            0.0014108921984375168,
+            0.0018933492910366144
+          ],
+          "normalizedLimbColor": [
+            0.5317941290141245,
+            0.7451832607521928,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.04838087812635967,
+            0.05666143131691437,
+            0.056608847780290086
+          ],
+          "normalizedLimbColor": [
+            0.8538590890117027,
+            1,
+            0.9990719694966727
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.07205171630783107,
+            0.08390141718588892,
+            0.0833492546746874
+          ],
+          "normalizedLimbColor": [
+            0.8587663799312938,
+            1,
+            0.9934189131754692
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.05762477098762955,
+            0.05961236937378323,
+            0.059681040492561135
+          ],
+          "normalizedLimbColor": [
+            0.965545682716643,
+            0.998849364585283,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0008594204752349931,
+            0.0012141064267009475,
+            0.001641337860368094
+          ],
+          "normalizedLimbColor": [
+            0.5236097308096308,
+            0.7397053684173632,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.03604766944617687,
+            0.051979505476220315,
+            0.057097280890021126
+          ],
+          "normalizedLimbColor": [
+            0.6313377604725291,
+            0.9103674407252685,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.05386817925671866,
+            0.07734039644400961,
+            0.08438985886652987
+          ],
+          "normalizedLimbColor": [
+            0.6383252677542217,
+            0.9164655265786187,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.05058191900297484,
+            0.058944480239892544,
+            0.05968155253507303
+          ],
+          "normalizedLimbColor": [
+            0.8475302141855204,
+            0.9876499141883527,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0006511701116127459,
+            0.000931462455807251,
+            0.001272205713157497
+          ],
+          "normalizedLimbColor": [
+            0.5118434109186649,
+            0.7321633963547037,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.014057637114628147,
+            0.02770941780773173,
+            0.04616432540100679
+          ],
+          "normalizedLimbColor": [
+            0.3045129976993353,
+            0.6002344357257178,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.021063327085870536,
+            0.04145899223923107,
+            0.0688392902393305
+          ],
+          "normalizedLimbColor": [
+            0.3059782721849776,
+            0.6022576946260259,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.024861577126488153,
+            0.042738325688615894,
+            0.0569233583019407
+          ],
+          "normalizedLimbColor": [
+            0.43675527706243117,
+            0.7508047129250068,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.00035293909752929554,
+            0.0005137812871426564,
+            0.0007063411048232303
+          ],
+          "normalizedLimbColor": [
+            0.49967231854306776,
+            0.7273840976184387,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.0012762391654506334,
+            0.0029389711372203933,
+            0.0069175233315657576
+          ],
+          "normalizedLimbColor": [
+            0.18449365535594964,
+            0.42485886875283835,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.0019141997248985074,
+            0.004407601542003962,
+            0.010371379860603058
+          ],
+          "normalizedLimbColor": [
+            0.18456557860442727,
+            0.4249773512535946,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0025256894119083453,
+            0.005735841588085781,
+            0.013047292004801906
+          ],
+          "normalizedLimbColor": [
+            0.19357958808454614,
+            0.43961931609829613,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.00006828983104813264,
+            0.0000901286815345513,
+            0.0000961517483491725
+          ],
+          "normalizedLimbColor": [
+            0.7102297381025245,
+            0.9373587384729751,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "convergenceRows": [
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.05048619312225948,
+            0.055726922494846814,
+            0.056015560956202914
+          ],
+          "doubledSamples": [
+            0.05048417392564894,
+            0.0557242979030196,
+            0.05601228593176627
+          ],
+          "maxRelativeChange": 0.000058466332939249425
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.07429347283000738,
+            0.08209866451905005,
+            0.08227586630295378
+          ],
+          "doubledSamples": [
+            0.07429059863262362,
+            0.08209493276078907,
+            0.08227122885664119
+          ],
+          "maxRelativeChange": 0.000056364600228091464
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.055992280074578446,
+            0.05935498410158202,
+            0.05967698945819129
+          ],
+          "doubledSamples": [
+            0.05599193790829605,
+            0.05935442147631958,
+            0.05967609264192198
+          ],
+          "maxRelativeChange": 0.00001502784033597429
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.001087425672406112,
+            0.0015173885745642976,
+            0.002028251722044526
+          ],
+          "doubledSamples": [
+            0.0010874406609592262,
+            0.00151741117145844,
+            0.002028278123431187
+          ],
+          "maxRelativeChange": 0.00001489174099121308
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 0.5,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.05191161939459216,
+            0.0564775481475101,
+            0.05621173724743583
+          ],
+          "doubledSamples": [
+            0.05190986130230912,
+            0.05647509031939472,
+            0.05620864753695326
+          ],
+          "maxRelativeChange": 0.00005496557540950718
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.07687999450109925,
+            0.08335315731621029,
+            0.08262428995238129
+          ],
+          "doubledSamples": [
+            0.07687745525026775,
+            0.08334964491594976,
+            0.0826199083487889
+          ],
+          "maxRelativeChange": 0.000053030453815789484
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.057522026709010084,
+            0.05948549944635652,
+            0.05967903466910273
+          ],
+          "doubledSamples": [
+            0.0575216704723124,
+            0.059485010761306675,
+            0.05967822539938656
+          ],
+          "maxRelativeChange": 0.000013560368740170592
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.001006858440450682,
+            0.0014108716591282866,
+            0.0018933253054954405
+          ],
+          "doubledSamples": [
+            0.0010068720371463264,
+            0.0014108921984375168,
+            0.0018933492910366144
+          ],
+          "maxRelativeChange": 0.000014557674394210243
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 2,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.04838212298230647,
+            0.05666352806540028,
+            0.05661156804347556
+          ],
+          "doubledSamples": [
+            0.04838087812635967,
+            0.05666143131691437,
+            0.056608847780290086
+          ],
+          "maxRelativeChange": 0.00004805136616922674
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.07205353524278062,
+            0.08390443891872815,
+            0.08335312557406468
+          ],
+          "doubledSamples": [
+            0.07205171630783107,
+            0.08390141718588892,
+            0.0833492546746874
+          ],
+          "maxRelativeChange": 0.000046439762763838704
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.05762513700585595,
+            0.059612750380979455,
+            0.059681677713607044
+          ],
+          "doubledSamples": [
+            0.05762477098762955,
+            0.05961236937378323,
+            0.059681040492561135
+          ],
+          "maxRelativeChange": 0.00001067699619582306
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.000859409367542789,
+            0.0012140895990194467,
+            0.0016413182710853839
+          ],
+          "doubledSamples": [
+            0.0008594204752349931,
+            0.0012141064267009475,
+            0.001641337860368094
+          ],
+          "maxRelativeChange": 0.000013860137077579901
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.03604830021152237,
+            0.051980900482016056,
+            0.05709943162982472
+          ],
+          "doubledSamples": [
+            0.03604766944617687,
+            0.051979505476220315,
+            0.057097280890021126
+          ],
+          "maxRelativeChange": 0.00003766657114095275
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.05386910902435602,
+            0.07734243078164256,
+            0.08439294616254475
+          ],
+          "doubledSamples": [
+            0.05386817925671866,
+            0.07734039644400961,
+            0.08438985886652987
+          ],
+          "maxRelativeChange": 0.00003658239408933348
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0505822452089402,
+            0.058944802388828786,
+            0.05968193597341773
+          ],
+          "doubledSamples": [
+            0.05058191900297484,
+            0.058944480239892544,
+            0.05968155253507303
+          ],
+          "maxRelativeChange": 0.000006449021074830529
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.000651162348709527,
+            0.0009314506776184228,
+            0.0012721921532133553
+          ],
+          "doubledSamples": [
+            0.0006511701116127459,
+            0.000931462455807251,
+            0.001272205713157497
+          ],
+          "maxRelativeChange": 0.000012644834748613115
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.014057772893689103,
+            0.027709775549262017,
+            0.04616522244509144
+          ],
+          "doubledSamples": [
+            0.014057637114628147,
+            0.02770941780773173,
+            0.04616432540100679
+          ],
+          "maxRelativeChange": 0.00001943116565114001
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.021063529330158606,
+            0.04145952200686784,
+            0.06884060615615817
+          ],
+          "doubledSamples": [
+            0.021063327085870536,
+            0.04145899223923107,
+            0.0688392902393305
+          ],
+          "maxRelativeChange": 0.00001911541604799415
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.024861734774913626,
+            0.04273856434249931,
+            0.05692358969051444
+          ],
+          "doubledSamples": [
+            0.024861577126488153,
+            0.042738325688615894,
+            0.0569233583019407
+          ],
+          "maxRelativeChange": 0.0000063410066474017494
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0003529355704244369,
+            0.0005137759535960147,
+            0.0007063350444454059
+          ],
+          "doubledSamples": [
+            0.00035293909752929554,
+            0.0005137812871426564,
+            0.0007063411048232303
+          ],
+          "maxRelativeChange": 0.000010380967106310308
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0012762491414470508,
+            0.0029389942983823747,
+            0.006917578917073587
+          ],
+          "doubledSamples": [
+            0.0012762391654506334,
+            0.0029389711372203933,
+            0.0069175233315657576
+          ],
+          "maxRelativeChange": 0.0000080353991614321
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0019142146824439345,
+            0.0044076362490074236,
+            0.010371463038784721
+          ],
+          "doubledSamples": [
+            0.0019141997248985074,
+            0.004407601542003962,
+            0.010371379860603058
+          ],
+          "maxRelativeChange": 0.000008019908218589664
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.002525708409034066,
+            0.005735882864587555,
+            0.013047375463842055
+          ],
+          "doubledSamples": [
+            0.0025256894119083453,
+            0.005735841588085781,
+            0.013047292004801906
+          ],
+          "maxRelativeChange": 0.000007521503928422853
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00006828900398839267,
+            0.00009012708394902446,
+            0.00009614836970976838
+          ],
+          "doubledSamples": [
+            0.00006828983104813264,
+            0.0000901286815345513,
+            0.0000961517483491725
+          ],
+          "maxRelativeChange": 0.00003513861642802234
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 40,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        }
+      ],
+      "horizonRedness": {
+        "viewElevationDeg": 1.1457628381751035,
+        "observerAltitudeKm": 0.01,
+        "sunset": {
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.3261845284555924,
+            0.1304277836307102,
+            0.011512162683514493
+          ],
+          "doubledSamples": [
+            0.3261836604268805,
+            0.1304318490524692,
+            0.011513543247535785
+          ],
+          "maxRelativeChange": 0.00011990783302850179,
+          "sunElevationDeg": 2.864788975654116,
+          "singleScattering": [
+            0.3261836604268805,
+            0.1304318490524692,
+            0.011513543247535785
+          ],
+          "redToBlue": 28.330432553566236
+        },
+        "daytime": {
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.059175428799551566,
+            0.07225639013665804,
+            0.06278323578298284
+          ],
+          "doubledSamples": [
+            0.05917384430026927,
+            0.07225409382876521,
+            0.06278038722599927
+          ],
+          "maxRelativeChange": 0.00004537129932927425,
+          "sunElevationDeg": 45,
+          "singleScattering": [
+            0.05917384430026927,
+            0.07225409382876521,
+            0.06278038722599927
+          ],
+          "redToBlue": 0.942553031526438
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "mars",
+        "displayName": "Mars",
+        "groundRadiusKm": 3389.5,
+        "topRadiusKm": 3460,
+        "rayleighBaseAltitudeKm": 0,
+        "rayleighScattering": [
+          0.000085,
+          0.000199,
+          0.000486
+        ],
+        "rayleighScaleHeightKm": 10.7,
+        "mieBaseAltitudeKm": 0,
+        "mieScattering": 0.0315,
+        "mieExtinction": 0.035,
+        "mieScaleHeightKm": 12,
+        "mieG": 0.65,
+        "sourceIds": [
+          "nasaPlanetaryFactSheet",
+          "marsDust"
+        ],
+        "parameterNotes": {
+          "groundRadiusKm": "NASA planetary fact-sheet radius",
+          "topRadiusKm": "70.5 km truncation chosen for the reference CO2 and dust profiles",
+          "rayleighBaseAltitudeKm": "Surface pressure normalization",
+          "mieBaseAltitudeKm": "Exponentially distributed well-mixed dust starts at the surface",
+          "mieScaleHeightKm": "12 km reference choice for conversion of column optical depth into extinction",
+          "mieG": "0.65 approximate forward scattering, held fixed in this sweep",
+          "rayleighScattering": "Earth sea-level coefficients scaled by the Mars surface-pressure ratio, with CO2 RGB spectral slope retained",
+          "rayleighScaleHeightKm": "Representative clear-atmosphere CO2 scale height",
+          "mieScattering": "Clear-season dust optical-depth proxy from Lemmon et al. converted to a 12 km exponential layer",
+          "mieExtinction": "Dust extinction proxy, single-scattering albedo approximately 0.90"
+        }
+      },
+      "radianceRows": [
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.013724333282680919,
+            0.013828612990039497,
+            0.014088435083190024
+          ],
+          "normalizedLimbColor": [
+            0.9741559798260672,
+            0.9815577747552288,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.009544857929568848,
+            0.009724181886932392,
+            0.010170988523730067
+          ],
+          "normalizedLimbColor": [
+            0.9384395535694111,
+            0.9560704806858031,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.005800723985235016,
+            0.005933650669492375,
+            0.006265118456416769
+          ],
+          "normalizedLimbColor": [
+            0.9258761866336114,
+            0.9470931333173912,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0015282397177362737,
+            0.0015588144292489486,
+            0.001635236876037357
+          ],
+          "normalizedLimbColor": [
+            0.9345677926733356,
+            0.9532652131881947,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.013852034790431367,
+            0.013956342468624622,
+            0.014216261548003808
+          ],
+          "normalizedLimbColor": [
+            0.9743795683314799,
+            0.9817167770512999,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.009645902882538644,
+            0.009825629331213852,
+            0.010273479500124978
+          ],
+          "normalizedLimbColor": [
+            0.9389129439953913,
+            0.95640715797353,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0058000171639929175,
+            0.00593201235255629,
+            0.006261187649777167
+          ],
+          "normalizedLimbColor": [
+            0.9263445672642215,
+            0.9474260610552709,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.001417812731826351,
+            0.0014458650047608362,
+            0.0015159953160085572
+          ],
+          "normalizedLimbColor": [
+            0.935235562309843,
+            0.9537397573019116,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.014027990085610495,
+            0.014132232683582137,
+            0.014392037816952424
+          ],
+          "normalizedLimbColor": [
+            0.9747049211534786,
+            0.981947995365586,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.009790792545681819,
+            0.009970894730962354,
+            0.01041976143115095
+          ],
+          "normalizedLimbColor": [
+            0.939636920708303,
+            0.9569215952635286,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.005799003465328982,
+            0.005929663255430076,
+            0.006255553171357597
+          ],
+          "normalizedLimbColor": [
+            0.9270168930672626,
+            0.9479039012217692,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0012787340502833343,
+            0.0013036611948103547,
+            0.0013659934688952104
+          ],
+          "normalizedLimbColor": [
+            0.9361201787571869,
+            0.9543685416481026,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.01396177903882012,
+            0.014064905462075849,
+            0.014322332047846388
+          ],
+          "normalizedLimbColor": [
+            0.9748258169254996,
+            0.9820262101932452,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.009820692439335903,
+            0.009996206751865763,
+            0.010434373200933844
+          ],
+          "normalizedLimbColor": [
+            0.9411866194758092,
+            0.958007401055114,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.005789074352713267,
+            0.0059160093719075255,
+            0.006232764641037948
+          ],
+          "normalizedLimbColor": [
+            0.9288132451844366,
+            0.9491790100584203,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.001002898722269789,
+            0.00102180908122556,
+            0.0010691191441982812
+          ],
+          "normalizedLimbColor": [
+            0.9380607649878442,
+            0.9557485587743371,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.009166908695268582,
+            0.009236570245199905,
+            0.009411372038547021
+          ],
+          "normalizedLimbColor": [
+            0.9740246860630769,
+            0.9814265345550931,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.00651692958545069,
+            0.006627091058747238,
+            0.006903523489319802
+          ],
+          "normalizedLimbColor": [
+            0.9440004941726935,
+            0.9599577764890316,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.004923027030343548,
+            0.005024936606698574,
+            0.005280169723699838
+          ],
+          "normalizedLimbColor": [
+            0.9323615125943264,
+            0.9516619483166118,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0006201727144491747,
+            0.0006311905309601179,
+            0.0006587743418346893
+          ],
+          "normalizedLimbColor": [
+            0.9414038693765624,
+            0.9581285895292303,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.003447046902575778,
+            0.0034717199240630386,
+            0.003533782375049725
+          ],
+          "normalizedLimbColor": [
+            0.9754553440850396,
+            0.9824373873657647,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.0024592727390496476,
+            0.0024968653359083537,
+            0.002591425183071597
+          ],
+          "normalizedLimbColor": [
+            0.9490039516150298,
+            0.963510485357265,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0023361933911513234,
+            0.0023804773792069143,
+            0.0024917883248151153
+          ],
+          "normalizedLimbColor": [
+            0.9375569216236148,
+            0.9553288919047889,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0003080603382968163,
+            0.00031314528724487434,
+            0.0003258802389878307
+          ],
+          "normalizedLimbColor": [
+            0.9453176395526094,
+            0.9609213747279967,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "convergenceRows": [
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.01372489876226345,
+            0.013829183460480472,
+            0.014089018012558985
+          ],
+          "doubledSamples": [
+            0.013724333282680919,
+            0.013828612990039497,
+            0.014088435083190024
+          ],
+          "maxRelativeChange": 0.0000413747337423619
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009545229526756707,
+            0.009724561172989057,
+            0.01017138700496337
+          ],
+          "doubledSamples": [
+            0.009544857929568848,
+            0.009724181886932392,
+            0.010170988523730067
+          ],
+          "maxRelativeChange": 0.00003917668584522152
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.005800775401812258,
+            0.005933703204583883,
+            0.006265173797453121
+          ],
+          "doubledSamples": [
+            0.005800723985235016,
+            0.005933650669492375,
+            0.006265118456416769
+          ],
+          "maxRelativeChange": 0.000008863742117355588
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0015282247583887595,
+            0.0015587991016425284,
+            0.0016352206311321532
+          ],
+          "doubledSamples": [
+            0.0015282397177362737,
+            0.0015588144292489486,
+            0.001635236876037357
+          ],
+          "maxRelativeChange": 0.000009934282575107246
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 1,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.013852540717601893,
+            0.013956852835165928,
+            0.01421678300289111
+          ],
+          "doubledSamples": [
+            0.013852034790431367,
+            0.013956342468624622,
+            0.014216261548003808
+          ],
+          "maxRelativeChange": 0.00003667882440037595
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00964623595432952,
+            0.009825969225008143,
+            0.010273836432844487
+          ],
+          "doubledSamples": [
+            0.009645902882538644,
+            0.009825629331213852,
+            0.010273479500124978
+          ],
+          "maxRelativeChange": 0.00003474191183034158
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.005800055454286484,
+            0.005932051445187403,
+            0.0062612287600168435
+          ],
+          "doubledSamples": [
+            0.0058000171639929175,
+            0.00593201235255629,
+            0.006261187649777167
+          ],
+          "maxRelativeChange": 0.000006601711633247356
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0014177991282969702,
+            0.0014458510708661293,
+            0.0015159805593511827
+          ],
+          "doubledSamples": [
+            0.001417812731826351,
+            0.0014458650047608362,
+            0.0015159953160085572
+          ],
+          "maxRelativeChange": 0.000009733972934307311
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 5,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.014028424399665205,
+            0.0141326707287421,
+            0.01439248518533843
+          ],
+          "doubledSamples": [
+            0.014027990085610495,
+            0.014132232683582137,
+            0.014392037816952424
+          ],
+          "maxRelativeChange": 0.00003108347031422355
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009791079660286627,
+            0.009971187599666758,
+            0.010420068675881331
+          ],
+          "doubledSamples": [
+            0.009790792545681819,
+            0.009970894730962354,
+            0.01041976143115095
+          ],
+          "maxRelativeChange": 0.000029485864243168668
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.005799025747731939,
+            0.00592968595698555,
+            0.006255576933737793
+          ],
+          "doubledSamples": [
+            0.005799003465328982,
+            0.005929663255430076,
+            0.006255553171357597
+          ],
+          "maxRelativeChange": 0.000003842439045248278
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0012787218151864954,
+            0.0013036486694687455,
+            0.0013659802206495578
+          ],
+          "doubledSamples": [
+            0.0012787340502833343,
+            0.0013036611948103547,
+            0.0013659934688952104
+          ],
+          "maxRelativeChange": 0.000009698615662753608
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 10,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.013962076017009325,
+            0.014065204954401892,
+            0.014322637835329761
+          ],
+          "doubledSamples": [
+            0.01396177903882012,
+            0.014064905462075849,
+            0.014322332047846388
+          ],
+          "maxRelativeChange": 0.000021349941741766063
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009820892699732901,
+            0.009996410838332524,
+            0.01043458686800467
+          ],
+          "doubledSamples": [
+            0.009820692439335903,
+            0.009996206751865763,
+            0.010434373200933844
+          ],
+          "maxRelativeChange": 0.000020476811734776603
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.005789074349529405,
+            0.005916009246826037,
+            0.006232764212573971
+          ],
+          "doubledSamples": [
+            0.005789074352713267,
+            0.0059160093719075255,
+            0.006232764641037948
+          ],
+          "maxRelativeChange": 6.874380832831664e-8
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.001002889013553676,
+            0.0010217991554400615,
+            0.0010691086773296026
+          ],
+          "doubledSamples": [
+            0.001002898722269789,
+            0.00102180908122556,
+            0.0010691191441982812
+          ],
+          "maxRelativeChange": 0.000009790179827421433
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 20,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009167003902420569,
+            0.009236666227209629,
+            0.009411469969433088
+          ],
+          "doubledSamples": [
+            0.009166908695268582,
+            0.009236570245199905,
+            0.009411372038547021
+          ],
+          "maxRelativeChange": 0.000010405482500097845
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006516995832349668,
+            0.0066271584485356845,
+            0.006903593753538459
+          ],
+          "doubledSamples": [
+            0.00651692958545069,
+            0.006627091058747238,
+            0.006903523489319802
+          ],
+          "maxRelativeChange": 0.000010177919090465013
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.004923029818374486,
+            0.005024939371635574,
+            0.005280172422306989
+          ],
+          "doubledSamples": [
+            0.004923027030343548,
+            0.005024936606698574,
+            0.005280169723699838
+          ],
+          "maxRelativeChange": 5.663242029644673e-7
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0006201682383220257,
+            0.000631185963814299,
+            0.0006587695480733774
+          ],
+          "doubledSamples": [
+            0.0006201727144491747,
+            0.0006311905309601179,
+            0.0006587743418346893
+          ],
+          "maxRelativeChange": 0.000007276788131425702
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 35,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.003447072831493347,
+            0.0034717460382242445,
+            0.003533808955080799
+          ],
+          "doubledSamples": [
+            0.003447046902575778,
+            0.0034717199240630386,
+            0.003533782375049725
+          ],
+          "maxRelativeChange": 0.000007522010365468771
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.002459291139689381,
+            0.00249688401813185,
+            0.00259144457342776
+          ],
+          "doubledSamples": [
+            0.0024592727390496476,
+            0.0024968653359083537,
+            0.002591425183071597
+          ],
+          "maxRelativeChange": 0.0000074824506616855635
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.002336203476595106,
+            0.0023804876430610854,
+            0.00249179903471765
+          ],
+          "doubledSamples": [
+            0.0023361933911513234,
+            0.0023804773792069143,
+            0.0024917883248151153
+          ],
+          "maxRelativeChange": 0.000004317022846542087
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0003080582097094855,
+            0.0003131431250523168,
+            0.00032587799284213123
+          ],
+          "doubledSamples": [
+            0.0003080603382968163,
+            0.00031314528724487434,
+            0.0003258802389878307
+          ],
+          "maxRelativeChange": 0.000006909644203401173
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 50,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        }
+      ],
+      "horizonRedness": {
+        "viewElevationDeg": 1.1457628381751035,
+        "observerAltitudeKm": 0.01,
+        "sunset": {
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.021350060762523364,
+            0.020985514363585516,
+            0.02009532344168244
+          ],
+          "doubledSamples": [
+            0.021352108610801102,
+            0.02098753646211477,
+            0.020097282043953908
+          ],
+          "maxRelativeChange": 0.00009745607725388208,
+          "sunElevationDeg": 2.864788975654116,
+          "singleScattering": [
+            0.021352108610801102,
+            0.02098753646211477,
+            0.020097282043953908
+          ],
+          "redToBlue": 1.0624376253516679
+        },
+        "daytime": {
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.06673317591906566,
+            0.0665724939255021,
+            0.06617069693337696
+          ],
+          "doubledSamples": [
+            0.06673150837157171,
+            0.06657082760952646,
+            0.06616903369261383
+          ],
+          "maxRelativeChange": 0.000025135608966084115,
+          "sunElevationDeg": 45,
+          "singleScattering": [
+            0.06673150837157171,
+            0.06657082760952646,
+            0.06616903369261383
+          ],
+          "redToBlue": 1.0085005726632013
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "venus-cloud-top",
+        "displayName": "Venus cloud top",
+        "groundRadiusKm": 6051.8,
+        "topRadiusKm": 6131.8,
+        "rayleighBaseAltitudeKm": 0,
+        "rayleighScattering": [
+          0.00045,
+          0.00105,
+          0.00255
+        ],
+        "rayleighScaleHeightKm": 15.9,
+        "mieBaseAltitudeKm": 48,
+        "mieScattering": 1.188,
+        "mieExtinction": 1.2,
+        "mieScaleHeightKm": 7.5,
+        "mieG": 0.75,
+        "sourceIds": [
+          "nasaPlanetaryFactSheet",
+          "venusClouds"
+        ],
+        "parameterNotes": {
+          "groundRadiusKm": "NASA planetary fact-sheet radius",
+          "topRadiusKm": "80 km truncation for the cloud-top reference",
+          "rayleighBaseAltitudeKm": "Extrapolated reference gas profile starts at the radius in the model",
+          "mieBaseAltitudeKm": "48 km lower cloud boundary in this simplified model",
+          "mieScaleHeightKm": "7.5 km exponential cloud profile used as a spherical approximation",
+          "mieG": "0.75 gray phase proxy for the H2SO4 droplets identified by polarimetry",
+          "rayleighScattering": "CO2-dominated gas proxy at the cloud-top reference pressure",
+          "rayleighScaleHeightKm": "Representative Venus CO2 scale height",
+          "mieScattering": "Sulfuric-acid cloud optical-depth proxy, used only for cloud-top reference data",
+          "mieExtinction": "Cloud extinction proxy with single-scattering albedo approximately 0.99"
+        }
+      },
+      "radianceRows": [
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.009421303413569842,
+            0.009429597101417112,
+            0.009450319717745856
+          ],
+          "normalizedLimbColor": [
+            0.9969295955012477,
+            0.9978072047351128,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.00633786630452841,
+            0.006351423321374752,
+            0.006385296785528413
+          ],
+          "normalizedLimbColor": [
+            0.9925719222468251,
+            0.994695083832214,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0037696512279705567,
+            0.003780830606761954,
+            0.0038087614567446438
+          ],
+          "normalizedLimbColor": [
+            0.9897315100411894,
+            0.9926666843539835,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            3.775212462202661e-37,
+            3.761640682586813e-37,
+            3.7277143203599163e-37
+          ],
+          "normalizedLimbColor": [
+            3.775212462202661e-7,
+            3.7616406825868126e-7,
+            3.727714320359916e-7
+          ]
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.009480955175607143,
+            0.009489387344522753,
+            0.009510455787162243
+          ],
+          "normalizedLimbColor": [
+            0.9968980864623836,
+            0.99778470736724,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.006384225534119817,
+            0.006398018158151023,
+            0.006432480014156962
+          ],
+          "normalizedLimbColor": [
+            0.9924983085946721,
+            0.9946425242006048,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0037701632023959698,
+            0.0037814325700847367,
+            0.0038095880335781607
+          ],
+          "normalizedLimbColor": [
+            0.989651156283909,
+            0.9926093154311547,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            2.0696269443500145e-54,
+            2.0583483987821036e-54,
+            2.0303055768783395e-54
+          ],
+          "normalizedLimbColor": [
+            2.0696269443500143e-24,
+            2.0583483987821034e-24,
+            2.0303055768783395e-24
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.009617221483480747,
+            0.009625990013795526,
+            0.00964789839850611
+          ],
+          "normalizedLimbColor": [
+            0.9968203526034112,
+            0.9977292065270944,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.006492750870600526,
+            0.006507120270188496,
+            0.006543022459885496
+          ],
+          "normalizedLimbColor": [
+            0.9923167634540185,
+            0.994512904408152,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.003771188554372222,
+            0.003782671341898074,
+            0.0038113594733728516
+          ],
+          "normalizedLimbColor": [
+            0.9894602124829017,
+            0.9924729924649721,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            2.1111071864244358e-67,
+            1.3834854564702198e-67,
+            4.838896349380918e-68
+          ],
+          "normalizedLimbColor": [
+            2.1111071864244357e-37,
+            1.3834854564702197e-37,
+            4.838896349380918e-38
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.0097901242916259,
+            0.009799368016609557,
+            0.009822462903721947
+          ],
+          "normalizedLimbColor": [
+            0.9967076880398507,
+            0.9976487682021544,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.00663602168123391,
+            0.006651215897385427,
+            0.00668917763497349
+          ],
+          "normalizedLimbColor": [
+            0.9920534396542767,
+            0.9943249021539531,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0037722359100665387,
+            0.0037840073469134106,
+            0.0038134158365402365
+          ],
+          "normalizedLimbColor": [
+            0.989201301867184,
+            0.9922881503388555,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            2.613647887328417e-64,
+            1.688669895969243e-64,
+            5.68351689420346e-65
+          ],
+          "normalizedLimbColor": [
+            2.6136478873284167e-34,
+            1.6886698959692427e-34,
+            5.68351689420346e-35
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.01001013558296725,
+            0.010020092715611075,
+            0.010044968551235222
+          ],
+          "normalizedLimbColor": [
+            0.9965322969315132,
+            0.9975235526624832,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.006828183137863346,
+            0.006844634512281522,
+            0.006885734786485672
+          ],
+          "normalizedLimbColor": [
+            0.9916419016405802,
+            0.994031098280925,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.003773232244628072,
+            0.003785406109468446,
+            0.003815818749832173
+          ],
+          "normalizedLimbColor": [
+            0.9888394842637708,
+            0.9920298519511535,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            8.10337628672331e-63,
+            5.222790624309978e-63,
+            1.7458885833578276e-63
+          ],
+          "normalizedLimbColor": [
+            8.10337628672331e-33,
+            5.2227906243099777e-33,
+            1.7458885833578275e-33
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "convergenceRows": [
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009407206262697297,
+            0.009415480485364771,
+            0.009436154426263893
+          ],
+          "doubledSamples": [
+            0.009421303413569842,
+            0.009429597101417112,
+            0.009450319717745856
+          ],
+          "maxRelativeChange": 0.0014989219312193135
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006328221752763329,
+            0.006341750093596698,
+            0.006375551849025105
+          ],
+          "doubledSamples": [
+            0.00633786630452841,
+            0.006351423321374752,
+            0.006385296785528413
+          ],
+          "maxRelativeChange": 0.0015261524766388007
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.003759567785539842,
+            0.0037707047477430135,
+            0.0037985295042538034
+          ],
+          "doubledSamples": [
+            0.0037696512279705567,
+            0.003780830606761954,
+            0.0038087614567446438
+          ],
+          "maxRelativeChange": 0.0026864251298073364
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            8.984755191788719e-38,
+            8.951234594705387e-38,
+            8.867487536008263e-38
+          ],
+          "doubledSamples": [
+            3.775212462202661e-37,
+            3.761640682586813e-37,
+            3.7277143203599163e-37
+          ],
+          "maxRelativeChange": 2.876736943023789e-25
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 48,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009469091910074322,
+            0.009477507522231868,
+            0.00949853456204166
+          ],
+          "doubledSamples": [
+            0.009480955175607143,
+            0.009489387344522753,
+            0.009510455787162243
+          ],
+          "maxRelativeChange": 0.0012534862037501286
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006376097230239195,
+            0.006389865483814614,
+            0.006424266397305145
+          ],
+          "doubledSamples": [
+            0.006384225534119817,
+            0.006398018158151023,
+            0.006432480014156962
+          ],
+          "maxRelativeChange": 0.001276897376088228
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0037614475538153736,
+            0.0037726802799875345,
+            0.0038007440938469996
+          ],
+          "doubledSamples": [
+            0.0037701632023959698,
+            0.0037814325700847367,
+            0.0038095880335781607
+          ],
+          "maxRelativeChange": 0.0023214950417760507
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            1.99973664706734e-55,
+            1.9885353110805807e-55,
+            1.9606965979342146e-55
+          ],
+          "doubledSamples": [
+            2.0696269443500145e-54,
+            2.0583483987821036e-54,
+            2.0303055768783395e-54
+          ],
+          "maxRelativeChange": 1.8696532796432806e-42
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 52,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009609493537612573,
+            0.009618251015939569,
+            0.009640131762822378
+          ],
+          "doubledSamples": [
+            0.009617221483480747,
+            0.009625990013795526,
+            0.00964789839850611
+          ],
+          "maxRelativeChange": 0.0008050080300322197
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00648743764780225,
+            0.006501790818281546,
+            0.0065376524234438925
+          ],
+          "doubledSamples": [
+            0.006492750870600526,
+            0.006507120270188496,
+            0.006543022459885496
+          ],
+          "maxRelativeChange": 0.0008207271906105278
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.003765119279296332,
+            0.003776576631763909,
+            0.00380520114227574
+          ],
+          "doubledSamples": [
+            0.003771188554372222,
+            0.003782671341898074,
+            0.0038113594733728516
+          ],
+          "maxRelativeChange": 0.0016157833287925914
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            2.1006716880205298e-67,
+            1.3766204843596128e-67,
+            4.81465531255259e-68
+          ],
+          "doubledSamples": [
+            2.1111071864244358e-67,
+            1.3834854564702198e-67,
+            4.838896349380918e-68
+          ],
+          "maxRelativeChange": 1.0435498403906045e-57
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 60,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009786024433727936,
+            0.009795262114614641,
+            0.009818341886691949
+          ],
+          "doubledSamples": [
+            0.0097901242916259,
+            0.009799368016609557,
+            0.009822462903721947
+          ],
+          "maxRelativeChange": 0.0004195502767881859
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006633190945847827,
+            0.00664837632419308,
+            0.006686315960098288
+          ],
+          "doubledSamples": [
+            0.00663602168123391,
+            0.006651215897385427,
+            0.00668917763497349
+          ],
+          "maxRelativeChange": 0.0004278066798883727
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0037686887021772665,
+            0.0037804453902926674,
+            0.0038098169876441047
+          ],
+          "doubledSamples": [
+            0.0037722359100665387,
+            0.0037840073469134106,
+            0.0038134158365402365
+          ],
+          "maxRelativeChange": 0.0009437336630449737
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            2.599654575934085e-64,
+            1.6795998587039614e-64,
+            5.652745836755872e-65
+          ],
+          "doubledSamples": [
+            2.613647887328417e-64,
+            1.688669895969243e-64,
+            5.68351689420346e-65
+          ],
+          "maxRelativeChange": 1.3993311394332022e-54
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 68,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.010008681556404709,
+            0.010018636471141281,
+            0.010043506759919532
+          ],
+          "doubledSamples": [
+            0.01001013558296725,
+            0.010020092715611075,
+            0.010044968551235222
+          ],
+          "maxRelativeChange": 0.00014552472795047015
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006827175017153866,
+            0.006843623175786691,
+            0.0068847154074229144
+          ],
+          "doubledSamples": [
+            0.006828183137863346,
+            0.006844634512281522,
+            0.006885734786485672
+          ],
+          "maxRelativeChange": 0.0001480421617106294
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.003771780718270978,
+            0.0037839486500476117,
+            0.0038143464489904
+          ],
+          "doubledSamples": [
+            0.003773232244628072,
+            0.003785406109468446,
+            0.003815818749832173
+          ],
+          "maxRelativeChange": 0.00038584139821563776
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            8.057541276471957e-63,
+            5.193166053829164e-63,
+            1.7359162110096183e-63
+          ],
+          "doubledSamples": [
+            8.10337628672331e-63,
+            5.222790624309978e-63,
+            1.7458885833578276e-63
+          ],
+          "maxRelativeChange": 4.583501025135327e-53
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 75,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        }
+      ],
+      "horizonRedness": {
+        "viewElevationDeg": 1.1457628381751035,
+        "observerAltitudeKm": 70,
+        "sunset": {
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.01612684291155362,
+            0.01611083328224726,
+            0.016070879511083883
+          ],
+          "doubledSamples": [
+            0.016128382783523926,
+            0.016112371845477206,
+            0.016072414807267746
+          ],
+          "maxRelativeChange": 0.00009552367844366122,
+          "sunElevationDeg": 2.864788975654116,
+          "singleScattering": [
+            0.016128382783523926,
+            0.016112371845477206,
+            0.016072414807267746
+          ],
+          "redToBlue": 1.0034822381656596
+        },
+        "daytime": {
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.05778976008564881,
+            0.057785194138398166,
+            0.057773780934616256
+          ],
+          "doubledSamples": [
+            0.05778820806426991,
+            0.05778364207043783,
+            0.05777222875025371
+          ],
+          "maxRelativeChange": 0.00002686658787841125,
+          "sunElevationDeg": 45,
+          "singleScattering": [
+            0.05778820806426991,
+            0.05778364207043783,
+            0.05777222875025371
+          ],
+          "redToBlue": 1.0002765916143772
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "titan",
+        "displayName": "Titan",
+        "groundRadiusKm": 2574.7,
+        "topRadiusKm": 3074.7,
+        "rayleighBaseAltitudeKm": 0,
+        "rayleighScattering": [
+          0.00024,
+          0.00056,
+          0.00136
+        ],
+        "rayleighScaleHeightKm": 40,
+        "mieBaseAltitudeKm": 80,
+        "mieScattering": 0.0108,
+        "mieExtinction": 0.012,
+        "mieScaleHeightKm": 70,
+        "mieG": 0.72,
+        "sourceIds": [
+          "nasaPlanetaryFactSheet",
+          "titanAerosols"
+        ],
+        "parameterNotes": {
+          "groundRadiusKm": "NASA planetary fact-sheet radius",
+          "topRadiusKm": "500 km truncation of the engineering haze shell",
+          "rayleighBaseAltitudeKm": "Surface pressure normalization",
+          "mieBaseAltitudeKm": "80 km reference aerosol profile base, a model choice",
+          "mieScaleHeightKm": "70 km single exponential proxy for the measured vertical haze profile",
+          "mieG": "0.72 gray approximation for measured forward scattering from haze",
+          "rayleighScattering": "Nitrogen-rich gas proxy scaled to Titan's surface column",
+          "rayleighScaleHeightKm": "Representative Titan nitrogen scale height",
+          "mieScattering": "Organic haze optical-depth proxy based on the Tomasko et al. aerosol model",
+          "mieExtinction": "Haze extinction proxy with single-scattering albedo approximately 0.90"
+        }
+      },
+      "radianceRows": [
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.008604328358513238,
+            0.008652131004014511,
+            0.008770625867040601
+          ],
+          "normalizedLimbColor": [
+            0.9810392654927514,
+            0.986489577275051,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.005808039979827716,
+            0.005884423776969496,
+            0.0060738216315267745
+          ],
+          "normalizedLimbColor": [
+            0.9562414460247741,
+            0.968817349924438,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.004077447479530435,
+            0.004130683258089778,
+            0.004262942964296971
+          ],
+          "normalizedLimbColor": [
+            0.9564865196836789,
+            0.9689745541249566,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0029808505925775354,
+            0.00301191162545389,
+            0.0030891761742279054
+          ],
+          "normalizedLimbColor": [
+            0.9649338284575355,
+            0.9749886233687121,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0.0007545369330651747,
+            0.0007563907385252298,
+            0.0007615105352330826
+          ],
+          "normalizedLimbColor": [
+            0.9908424088108335,
+            0.9932767880797791,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            5.458245867696261e-8,
+            4.620696025821278e-8,
+            3.0892716806352906e-8
+          ],
+          "normalizedLimbColor": [
+            1,
+            0.8465532952936611,
+            0.5659825071125216
+          ]
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.008984845505649024,
+            0.009029481039617315,
+            0.00914030205466058
+          ],
+          "normalizedLimbColor": [
+            0.9829921869012754,
+            0.9878755631509183,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.006028108855336356,
+            0.006099304303859827,
+            0.006276095452557072
+          ],
+          "normalizedLimbColor": [
+            0.9604871214761913,
+            0.9718310293344542,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.004073612014911614,
+            0.004121778759306597,
+            0.004241552306066854
+          ],
+          "normalizedLimbColor": [
+            0.9604059365447343,
+            0.9717618602536292,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.002853863778384109,
+            0.002880365024816701,
+            0.002946343576613476
+          ],
+          "normalizedLimbColor": [
+            0.9686120115239027,
+            0.9776066334148951,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0.0006374600887837031,
+            0.0006387876080276308,
+            0.0006424567005882801
+          ],
+          "normalizedLimbColor": [
+            0.9922226481566746,
+            0.9942889652216411,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            3.736087455153566e-8,
+            3.1498828717346096e-8,
+            2.0811100343975976e-8
+          ],
+          "normalizedLimbColor": [
+            1,
+            0.8430966645038395,
+            0.5570292610594301
+          ]
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.009342734632653673,
+            0.00937716462114223,
+            0.009462945314114483
+          ],
+          "normalizedLimbColor": [
+            0.9872966949009512,
+            0.9909350957735847,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.006287301771748623,
+            0.006341984156621181,
+            0.0064782258466317
+          ],
+          "normalizedLimbColor": [
+            0.9705283391775625,
+            0.9789692898586798,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.004059296807237504,
+            0.004097627068134136,
+            0.00419311289853024
+          ],
+          "normalizedLimbColor": [
+            0.9680866948896985,
+            0.9772279371658288,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.00259593743097464,
+            0.0026150313878244916,
+            0.002662637035787482
+          ],
+          "normalizedLimbColor": [
+            0.9749497945396394,
+            0.9821208646454093,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0.0004750978124511659,
+            0.0004758120753817339,
+            0.0004778129174196902
+          ],
+          "normalizedLimbColor": [
+            0.9943176400856081,
+            0.9958124990660332,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.007251784586451996,
+            0.0072672418785921095,
+            0.00730585251054664
+          ],
+          "normalizedLimbColor": [
+            0.9925993682439397,
+            0.9947151093046577,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.0049587726123868185,
+            0.004982705306343356,
+            0.00504248614183269
+          ],
+          "normalizedLimbColor": [
+            0.9833983620200003,
+            0.9881445711881308,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0036726158851377653,
+            0.0036940250365658906,
+            0.0037474802931267382
+          ],
+          "normalizedLimbColor": [
+            0.9800227347088971,
+            0.9857356804093433,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.0021331342038896093,
+            0.002143677651925452,
+            0.002169997931631717
+          ],
+          "normalizedLimbColor": [
+            0.9830120908390045,
+            0.987870827283935,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0.0003123229799828685,
+            0.0003126117188433917,
+            0.0003134471993916553
+          ],
+          "normalizedLimbColor": [
+            0.9964133691066032,
+            0.9973345413521475,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.0026415323158297506,
+            0.0026437072117149766,
+            0.002649144025089354
+          ],
+          "normalizedLimbColor": [
+            0.997126728789558,
+            0.9979477094024006,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.0018284213259345979,
+            0.0018317132391369147,
+            0.0018399423639025511
+          ],
+          "normalizedLimbColor": [
+            0.9937383701826851,
+            0.9955275094877525,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0017270865748524235,
+            0.0017309800822431773,
+            0.0017407124841109765
+          ],
+          "normalizedLimbColor": [
+            0.9921722229357641,
+            0.9944089549787024,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.001181807425227545,
+            0.0011843498510689281,
+            0.001190702944789268
+          ],
+          "normalizedLimbColor": [
+            0.992529186561055,
+            0.9946644175626321,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0.00013834881893808634,
+            0.00013839354681466644,
+            0.00013854286346350807
+          ],
+          "normalizedLimbColor": [
+            0.9985993899608345,
+            0.9989222350028808,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 0,
+          "singleScattering": [
+            0.0005765481018706335,
+            0.000576734234316649,
+            0.0005771995626893949
+          ],
+          "normalizedLimbColor": [
+            0.9988713421477211,
+            0.999193817177238,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 45,
+          "singleScattering": [
+            0.0004003848988647139,
+            0.0004006646819769881,
+            0.0004013641355571892
+          ],
+          "normalizedLimbColor": [
+            0.9975602287157125,
+            0.9982573092156575,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 90,
+          "singleScattering": [
+            0.0004136319913816862,
+            0.0004139955955523912,
+            0.0004149045958793153
+          ],
+          "normalizedLimbColor": [
+            0.9969327780162761,
+            0.997809134109499,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 100,
+          "singleScattering": [
+            0.00036780246439241924,
+            0.00036811721505463697,
+            0.00036890403976236926
+          ],
+          "normalizedLimbColor": [
+            0.9970139243510058,
+            0.9978671290554608,
+            1
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 120,
+          "singleScattering": [
+            0.00002686392138711787,
+            0.000026850582961303276,
+            0.000026827159121867364
+          ],
+          "normalizedLimbColor": [
+            1,
+            0.9995034818028841,
+            0.9986315376403634
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 150,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 180,
+          "singleScattering": [
+            0,
+            0,
+            0
+          ],
+          "normalizedLimbColor": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "convergenceRows": [
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00860456487085026,
+            0.008652369713290883,
+            0.00877087003756345
+          ],
+          "doubledSamples": [
+            0.008604328358513238,
+            0.008652131004014511,
+            0.008770625867040601
+          ],
+          "maxRelativeChange": 0.00002783880296977727
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.005808184650468788,
+            0.005884571343004936,
+            0.0060739763992628025
+          ],
+          "doubledSamples": [
+            0.005808039979827716,
+            0.005884423776969496,
+            0.0060738216315267745
+          ],
+          "maxRelativeChange": 0.000025480463843551757
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.004077471988646514,
+            0.004130708067513937,
+            0.004262968528871532
+          ],
+          "doubledSamples": [
+            0.004077447479530435,
+            0.004130683258089778,
+            0.004262942964296971
+          ],
+          "maxRelativeChange": 0.00000601086068694296
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0029808513913365544,
+            0.0030119122487183908,
+            0.0030891763645064844
+          ],
+          "doubledSamples": [
+            0.0029808505925775354,
+            0.00301191162545389,
+            0.0030891761742279054
+          ],
+          "maxRelativeChange": 2.6796338164264645e-7
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0007545287320684818,
+            0.0007563825243214532,
+            0.0007615022845386888
+          ],
+          "doubledSamples": [
+            0.0007545369330651747,
+            0.0007563907385252298,
+            0.0007615105352330826
+          ],
+          "maxRelativeChange": 0.000010868913546252457
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            5.456859040876694e-8,
+            4.619489607477503e-8,
+            3.088414283443038e-8
+          ],
+          "doubledSamples": [
+            5.458245867696261e-8,
+            4.620696025821278e-8,
+            3.0892716806352906e-8
+          ],
+          "maxRelativeChange": 0.0002775402363045761
+        },
+        {
+          "tangentAltitudeKm": 80,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.008985059015527161,
+            0.009029696193127476,
+            0.009140521299704949
+          ],
+          "doubledSamples": [
+            0.008984845505649024,
+            0.009029481039617315,
+            0.00914030205466058
+          ],
+          "maxRelativeChange": 0.00002398605475340982
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006028236175418098,
+            0.006099433764204276,
+            0.00627623024203663
+          ],
+          "doubledSamples": [
+            0.006028108855336356,
+            0.006099304303859827,
+            0.006276095452557072
+          ],
+          "maxRelativeChange": 0.000021476184645849137
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.004073624919532578,
+            0.00412179172873127,
+            0.004241565442665127
+          ],
+          "doubledSamples": [
+            0.004073612014911614,
+            0.004121778759306597,
+            0.004241552306066854
+          ],
+          "maxRelativeChange": 0.000003167847118656857
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0028538591506200492,
+            0.0028803601928631,
+            0.002946338238044777
+          ],
+          "doubledSamples": [
+            0.002853863778384109,
+            0.002880365024816701,
+            0.002946343576613476
+          ],
+          "maxRelativeChange": 0.0000018119301296119886
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0006374534837643063,
+            0.0006387810064040997,
+            0.0006424500957260807
+          ],
+          "doubledSamples": [
+            0.0006374600887837031,
+            0.0006387876080276308,
+            0.0006424567005882801
+          ],
+          "maxRelativeChange": 0.000010361463428035153
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            3.7351273420107324e-8,
+            3.149053128188048e-8,
+            2.080530290787065e-8
+          ],
+          "doubledSamples": [
+            3.736087455153566e-8,
+            3.1498828717346096e-8,
+            2.0811100343975976e-8
+          ],
+          "maxRelativeChange": 0.00027857422286684766
+        },
+        {
+          "tangentAltitudeKm": 120,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.009342907910544386,
+            0.009377338760687172,
+            0.009463121605112926
+          ],
+          "doubledSamples": [
+            0.009342734632653673,
+            0.00937716462114223,
+            0.009462945314114483
+          ],
+          "maxRelativeChange": 0.000018629264824003
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.006287406612693771,
+            0.006342090122850997,
+            0.006478334622800573
+          ],
+          "doubledSamples": [
+            0.006287301771748623,
+            0.006341984156621181,
+            0.0064782258466317
+          ],
+          "maxRelativeChange": 0.00001679076108384246
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.004059298759892005,
+            0.004097628958825213,
+            0.004193114635388588
+          ],
+          "doubledSamples": [
+            0.004059296807237504,
+            0.004097627068134136,
+            0.00419311289853024
+          ],
+          "maxRelativeChange": 4.810324679865502e-7
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.002595927138382733,
+            0.0026150209049700156,
+            0.002662626073923801
+          ],
+          "doubledSamples": [
+            0.00259593743097464,
+            0.0026150313878244916,
+            0.002662637035787482
+          ],
+          "maxRelativeChange": 0.00000411692000590318
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0004750935345143737,
+            0.0004758078149375943,
+            0.0004778086865945817
+          ],
+          "doubledSamples": [
+            0.0004750978124511659,
+            0.0004758120753817339,
+            0.0004778129174196902
+          ],
+          "maxRelativeChange": 0.000009004328540624536
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 180,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00725186773222532,
+            0.007267325232566051,
+            0.00730593638517955
+          ],
+          "doubledSamples": [
+            0.007251784586451996,
+            0.0072672418785921095,
+            0.00730585251054664
+          ],
+          "maxRelativeChange": 0.000011480339888987383
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.004958825834718823,
+            0.004982758803999159,
+            0.005042540328033529
+          ],
+          "doubledSamples": [
+            0.0049587726123868185,
+            0.004982705306343356,
+            0.00504248614183269
+          ],
+          "maxRelativeChange": 0.000010745814076599163
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0036726198539704952,
+            0.0036940290087329676,
+            0.0037474842735768523
+          ],
+          "doubledSamples": [
+            0.0036726158851377653,
+            0.0036940250365658906,
+            0.0037474802931267382
+          ],
+          "maxRelativeChange": 0.0000010806543796300147
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0021331236370661618,
+            0.002143666980921652,
+            0.002169986996968482
+          ],
+          "doubledSamples": [
+            0.0021331342038896093,
+            0.002143677651925452,
+            0.002169997931631717
+          ],
+          "maxRelativeChange": 0.000005039020118580284
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0003123209800877187,
+            0.0003126097365854255,
+            0.0003134452509894776
+          ],
+          "doubledSamples": [
+            0.0003123229799828685,
+            0.0003126117188433917,
+            0.0003134471993916553
+          ],
+          "maxRelativeChange": 0.000006403291713841977
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 250,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0026415527107738726,
+            0.0026437276224115526,
+            0.0026491644751686426
+          ],
+          "doubledSamples": [
+            0.0026415323158297506,
+            0.0026437072117149766,
+            0.002649144025089354
+          ],
+          "maxRelativeChange": 0.000007720816638944687
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0018284352015271457,
+            0.0018317271375382813,
+            0.001839956319327764
+          ],
+          "doubledSamples": [
+            0.0018284213259345979,
+            0.0018317132391369147,
+            0.0018399423639025511
+          ],
+          "maxRelativeChange": 0.000007588780032342684
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0017270942477415707,
+            0.0017309877689620987,
+            0.0017407202053918234
+          ],
+          "doubledSamples": [
+            0.0017270865748524235,
+            0.0017309800822431773,
+            0.0017407124841109765
+          ],
+          "maxRelativeChange": 0.000004442658040934878
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.0011818045507604813,
+            0.0011843469667016662,
+            0.0011907000356675792
+          ],
+          "doubledSamples": [
+            0.001181807425227545,
+            0.0011843498510689281,
+            0.001190702944789268
+          ],
+          "maxRelativeChange": 0.000002443196854009535
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00013834828196224053,
+            0.00013839301921518958,
+            0.00013854235504869483
+          ],
+          "doubledSamples": [
+            0.00013834881893808634,
+            0.00013839354681466644,
+            0.00013854286346350807
+          ],
+          "maxRelativeChange": 0.000003881318611433904
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 350,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 0,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.000576551301957535,
+            0.0005767374357437574,
+            0.0005772027674669855
+          ],
+          "doubledSamples": [
+            0.0005765481018706335,
+            0.000576734234316649,
+            0.0005771995626893949
+          ],
+          "maxRelativeChange": 0.000005552256107018417
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 45,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00040038711654981254,
+            0.0004006669016769853,
+            0.0004013663602943758
+          ],
+          "doubledSamples": [
+            0.0004003848988647139,
+            0.0004006646819769881,
+            0.0004013641355571892
+          ],
+          "maxRelativeChange": 0.000005542908939709253
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 90,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.00041363408835542326,
+            0.00041399769495917705,
+            0.0004149067013685033
+          ],
+          "doubledSamples": [
+            0.0004136319913816862,
+            0.0004139955955523912,
+            0.0004149045958793153
+          ],
+          "maxRelativeChange": 0.000005074608776034372
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 100,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.000367803178706707,
+            0.00036811793037573094,
+            0.00036890475759919456
+          ],
+          "doubledSamples": [
+            0.00036780246439241924,
+            0.00036811721505463697,
+            0.00036890403976236926
+          ],
+          "maxRelativeChange": 0.0000019458594949330437
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 120,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0.000026862713311066563,
+            0.000026849378371696056,
+            0.00002682596085408506
+          ],
+          "doubledSamples": [
+            0.00002686392138711787,
+            0.000026850582961303276,
+            0.000026827159121867364
+          ],
+          "maxRelativeChange": 0.00004497020497862419
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 150,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        },
+        {
+          "tangentAltitudeKm": 450,
+          "sunAngleDeg": 180,
+          "sampleCounts": {
+            "view": 160,
+            "light": 80
+          },
+          "reference": [
+            0,
+            0,
+            0
+          ],
+          "doubledSamples": [
+            0,
+            0,
+            0
+          ],
+          "maxRelativeChange": 0
+        }
+      ],
+      "horizonRedness": {
+        "viewElevationDeg": 1.1457628381751035,
+        "observerAltitudeKm": 0.01,
+        "sunset": {
+          "sampleCounts": {
+            "view": 320,
+            "light": 160
+          },
+          "reference": [
+            0.33282948844548665,
+            0.2977167989003899,
+            0.22533042621152288
+          ],
+          "doubledSamples": [
+            0.33469232842528107,
+            0.2993786375351367,
+            0.22657960098969632
+          ],
+          "maxRelativeChange": 0.005565828140008563,
+          "sunElevationDeg": 2.864788975654116,
+          "singleScattering": [
+            0.33469232842528107,
+            0.2993786375351367,
+            0.22657960098969632
+          ],
+          "redToBlue": 1.4771511952680205
+        },
+        "daytime": {
+          "sampleCounts": {
+            "view": 320,
+            "light": 160
+          },
+          "reference": [
+            0.042530531824407226,
+            0.041221031214903364,
+            0.03821193186713107
+          ],
+          "doubledSamples": [
+            0.04275517741965722,
+            0.04142234233951523,
+            0.038364979492094706
+          ],
+          "maxRelativeChange": 0.0052542313892190076,
+          "sunElevationDeg": 45,
+          "singleScattering": [
+            0.04275517741965722,
+            0.04142234233951523,
+            0.038364979492094706
+          ],
+          "redToBlue": 1.1144324325383033
+        }
+      }
+    }
+  ]
+}

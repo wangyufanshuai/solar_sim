@@ -9,9 +9,9 @@ import { createAtlasScaleResourceSnapshotV273 } from "../lib/atlasScaleResourceS
 import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import type { AtlasScaleJourneyV268 } from "../lib/atlasScaleJourneyV268";
 import type { AtlasScaleBand } from "../lib/atlasRuntimeStateV256";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import type { CosmicScaleWorkerRequestV260, CosmicScaleWorkerResponseV260 } from "../workers/cosmicScale.worker";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 type CosmicBand = "local-group" | "near-universe";
 type PointState = { positions: Float32Array; colors: Float32Array; sizes: Float32Array; count: number; blocked: boolean; provenance: string };
 
@@ -108,7 +108,7 @@ export default function CosmicScaleDataLayerV260() {
 }
 
 function CosmicBandPointsV273({ band, points, current, journey }: { band: CosmicBand; points: PointState | null; current: AtlasScaleBand; journey: AtlasScaleJourneyV268 }) {
-  const visualOpacity = useAtlasRuntimeStore((snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile).groups.catalog.cosmicPointOpacity);
+  const visualOpacity = ATLAS_RENDER_STYLE.groups.catalog.cosmicPointOpacity;
   const geometry = useMemo(() => {
     if (!points) return null;
     const next = new THREE.BufferGeometry();

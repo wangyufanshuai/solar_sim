@@ -1,5 +1,7 @@
 "use client";
 
+import RelativisticCameraControl from "./RelativisticCameraControl";
+import ExposureControl from "./ExposureControl";
 import {
   CircleDot,
   ChevronDown,
@@ -13,6 +15,7 @@ import {
   Plus,
   Minus,
   RotateCcw,
+  Orbit,
   Rocket,
   Search,
   ShieldAlert,
@@ -43,6 +46,8 @@ type OrbitAtlasHudProps = {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onResetView: () => void;
+  /** Top-down orbit chart (the former default view). */
+  onMapView?: () => void;
   onOpenSandbox: () => void;
   onOpenLaunch: () => void;
   analysisAvailable: boolean;
@@ -89,6 +94,7 @@ export default function OrbitAtlasHud({
   onZoomIn,
   onZoomOut,
   onResetView,
+  onMapView,
   onOpenSandbox,
   onOpenLaunch,
   analysisAvailable,
@@ -142,7 +148,8 @@ export default function OrbitAtlasHud({
 
   return (
     <>
-      <div data-mainline-a-observation-topline="true"
+      {/* The orbit-atlas topline describes the solar-system map; it does not apply inside the Kerr studio. */}
+      {viewSettings.showKerrBlackHole ? null : <div data-mainline-a-observation-topline="true"
         data-mainline-a-topline-placement={sidePanelRect ? "side-panel-safe" : "viewport-centered"}
         className="pointer-events-none fixed z-[90] -translate-x-1/2 translate-y-14 text-center sm:translate-y-0"
         style={{ top: toplineTop, left: sidePanelRect ? (sidePanelRect.left + sidePanelRect.right) / 2 : "50%" }}>
@@ -160,12 +167,14 @@ export default function OrbitAtlasHud({
         <div className="mt-1 hidden text-[9px] uppercase tracking-[0.12em] text-white/[0.30] sm:block">
           轨道图层仅用于可视化呈现
         </div>
-      </div>
+      </div>}
 
       {/* The open menu clears the passport's stacking layers; navigation surfaces still take priority. */}
       <footer className={`pointer-events-auto fixed inset-x-0 bottom-0 pb-[max(0px,env(safe-area-inset-bottom))] ${layersVisible ? "z-[121] sm:z-[104]" : "z-[100]"}`}>
-        <div className="atlas-cinematic-dock flex h-[58px] items-center justify-between px-3 sm:px-5" data-atlas-cinematic-hud="bottom-dock">
-          <div className="flex w-[78px] min-w-0 shrink-0 items-center gap-1 sm:w-auto sm:gap-3" data-atlas-cinematic-control-cluster="transport">
+        {/* Below 640 px the dock holds play, the clock and five 40 px tools edge to edge (gap 0); the
+            orbit-map and reset-view buttons move into the layers menu there, so the date fits at 360 px. */}
+        <div className="atlas-cinematic-dock flex h-[58px] items-center justify-between gap-1 px-2 sm:gap-0 sm:px-5" data-atlas-cinematic-hud="bottom-dock">
+          <div className="flex min-w-0 flex-1 items-center gap-1 sm:flex-none sm:shrink-0 sm:gap-3" data-atlas-cinematic-control-cluster="transport">
             <button
               type="button"
               onClick={onPlayPause}
@@ -176,9 +185,9 @@ export default function OrbitAtlasHud({
             >
               {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>
-            <div className="min-w-0 border-l border-white/10 pl-2 sm:pl-3">
-              <div className="max-w-[42px] truncate text-[9px] leading-tight text-white/[0.72] sm:max-w-none sm:text-[11px]">{simulationTimeSlot}</div>
-              <div className="ui-instrument whitespace-nowrap text-[9px] leading-tight text-white/[0.42]">
+            <div className="min-w-0 border-l border-white/10 pl-1.5 sm:pl-3">
+              <div className="truncate text-[9px] leading-tight text-white/[0.72] sm:text-[11px]" data-atlas-dock-readout="time">{simulationTimeSlot}</div>
+              <div className="ui-instrument truncate whitespace-nowrap text-[9px] leading-tight text-white/[0.42]" data-atlas-dock-readout="rate">
                 {daysPerSecond.toFixed(1)} 天/秒
               </div>
             </div>
@@ -205,7 +214,7 @@ export default function OrbitAtlasHud({
             </button>
           </div>
 
-          <div className="flex items-center gap-1" ref={layersRef} data-atlas-cinematic-control-cluster="camera-tools">
+          <div className="flex shrink-0 items-center gap-0 sm:gap-1" ref={layersRef} data-atlas-cinematic-control-cluster="camera-tools">
             <button
               type="button"
               onClick={onOpenLaunch}
@@ -227,7 +236,7 @@ export default function OrbitAtlasHud({
               >
                 <Layers3 className="h-4 w-4" />
                 <span className="hidden text-[10px] sm:inline">图层</span>
-                <ChevronDown className="h-3 w-3 opacity-50" />
+                <ChevronDown className="hidden h-3 w-3 opacity-50 sm:block" />
               </button>
               {layersVisible ? (
                 <div
@@ -235,6 +244,27 @@ export default function OrbitAtlasHud({
                   data-atlas-layer-menu="true"
                   data-atlas-instrument-ui-version={ATLAS_INSTRUMENT_UI_VERSION}
                 >
+                  <div className="sm:hidden" data-atlas-layer-menu-camera="phone">
+                    {onMapView ? (
+                      <button
+                        type="button"
+                        onClick={() => { setLayersOpen(false); onMapView(); }}
+                        className={layerActionClass()}
+                        data-atlas-layer-menu-camera-view="map"
+                      >
+                        <span className="flex items-center gap-2"><Orbit className="h-3.5 w-3.5" />轨道俯视图</span>
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => { setLayersOpen(false); onResetView(); }}
+                      className={layerActionClass()}
+                      data-atlas-layer-menu-camera-view="opening"
+                    >
+                      <span className="flex items-center gap-2"><RotateCcw className="h-3.5 w-3.5" />重置视图</span>
+                    </button>
+                    <div className="my-2 h-px bg-white/8" />
+                  </div>
                   <div className="px-2 pb-2 pt-1 text-[9px] uppercase tracking-[0.12em] text-white/[0.35]">
                     图谱图层
                   </div>
@@ -254,9 +284,14 @@ export default function OrbitAtlasHud({
                     onChange={(checked) => patchView({ showOrbitTrails: checked })}
                   />
                   <LayerToggle
-                    label="星座"
+                    label="星座连线"
                     checked={viewSettings.showConstellationLines}
                     onChange={(checked) => patchView({ showConstellationLines: checked })}
+                  />
+                  <LayerToggle
+                    label="星座边界"
+                    checked={viewSettings.showConstellationBoundaries !== false}
+                    onChange={(checked) => patchView({ showConstellationBoundaries: checked })}
                   />
                   <LayerToggle
                     label="深空天体"
@@ -268,6 +303,19 @@ export default function OrbitAtlasHud({
                     checked={viewSettings.showCatalogLabels}
                     onChange={(checked) => patchView({ showCatalogLabels: checked })}
                   />
+                  <div className="px-2">
+                    <ExposureControl
+                      auto={viewSettings.exposureAuto ?? false}
+                      ev100={viewSettings.exposureEv100 ?? null}
+                      compensation={viewSettings.exposureCompensation ?? 0}
+                      onChange={(next) => patchView(next)}
+                    />
+                    <RelativisticCameraControl
+                      beta={viewSettings.relativisticCameraBeta ?? 0}
+                      doppler={viewSettings.relativisticCameraDoppler ?? true}
+                      onChange={(next) => patchView(next)}
+                    />
+                  </div>
                   <div className="my-2 h-px bg-white/8" />
                   <button
                     type="button"
@@ -375,7 +423,12 @@ export default function OrbitAtlasHud({
             <button type="button" onClick={onZoomOut} className={iconButton} aria-label="缩小" title="缩小" data-atlas-camera-zoom="out">
               <Minus className="h-4 w-4" />
             </button>
-            <button type="button" onClick={onResetView} className={iconButton} aria-label="重置视图" title="重置视图">
+            {onMapView ? (
+              <button type="button" onClick={onMapView} className={`${iconButton} max-sm:!hidden`} aria-label="轨道俯视图" title="轨道俯视图" data-atlas-camera-view="map">
+                <Orbit className="h-4 w-4" />
+              </button>
+            ) : null}
+            <button type="button" onClick={onResetView} className={`${iconButton} max-sm:!hidden`} aria-label="重置视图" title="重置视图（开场视角）" data-atlas-camera-view="opening">
               <RotateCcw className="h-4 w-4" />
             </button>
             <button type="button" onClick={() => { setLayersOpen(false); onSearch(); }} className={iconButton} aria-label="搜索" title="搜索天体" data-atlas-accessibility-return-target="search">

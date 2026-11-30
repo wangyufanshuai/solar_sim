@@ -1,5 +1,6 @@
 import { atlasPublicAssetUrl } from "./atlasDeliveryProfile";
 import { gaiaColorToRgb } from "../data/gaiaStarCatalog";
+import { sceneSkyDirection } from "./skyFrame";
 
 export const CATALOG_TILE_MANIFEST_V8_VERSION =
   "v257-healpix-stream-catalog-v8" as const;
@@ -270,14 +271,11 @@ export function createCatalogStreamPointArraysV8(
   const colors = new Float32Array(records.length * 3);
   const sizes = new Float32Array(records.length);
   records.forEach((record, index) => {
-    const ra = (record.raDeg * Math.PI) / 180;
-    const dec = (record.decDeg * Math.PI) / 180;
-    const x = Math.cos(dec) * Math.cos(ra);
-    const y = Math.cos(dec) * Math.sin(ra);
-    const z = Math.sin(dec);
-    positions[index * 3] = -0.0548755604 * x - 0.8734370902 * y - 0.4838350155 * z;
-    positions[index * 3 + 1] = 0.4941094279 * x - 0.44482963 * y + 0.7469822445 * z;
-    positions[index * 3 + 2] = -0.867666149 * x - 0.1980763734 * y + 0.4559837762 * z;
+    // unit scene direction (J2000 ecliptic, app/lib/skyFrame.ts)
+    const [x, y, z] = sceneSkyDirection(record.raDeg, record.decDeg);
+    positions[index * 3] = x;
+    positions[index * 3 + 1] = y;
+    positions[index * 3 + 2] = z;
     const [r, g, b] = gaiaColorToRgb(record.colorBpRp ?? 0.82);
     const intensity = Math.max(0.16, Math.min(0.72, 0.64 - (record.magG - 6) * 0.025));
     colors[index * 3] = r * intensity;

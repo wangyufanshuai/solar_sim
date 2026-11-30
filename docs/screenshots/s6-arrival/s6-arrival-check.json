@@ -1,0 +1,58 @@
+{
+  "generated": "scripts/flight/s6-arrival-check.mts",
+  "acceptanceMag": 0.05,
+  "reference": {
+    "source": "docs/handoff/s6-proxima-worldline.json",
+    "vAt001pc": 0.5569942274370767,
+    "layerVExpectedMinusReference": 1.6971597460724297e-9
+  },
+  "worldline": {
+    "tauEnd": 111779569.94067615,
+    "tauTurn": 55889784.97033808,
+    "tau001": 103868797.99578276,
+    "tau005au": 111740512.58628914
+  },
+  "photometry": [
+    {
+      "case": "0.01 pc",
+      "tau": 103868797.99578276,
+      "distancePc": 0.010000000007815693,
+      "angularRadiusDeg": 0.000019919501418886504,
+      "drawnAs": "point",
+      "vExpected": 0.5569942291342365,
+      "vMeasured": 0.5759381965921959,
+      "deltaMag": 0.018943967457959454,
+      "windowPx": 48,
+      "backgroundY": 0,
+      "float": true
+    },
+    {
+      "case": "0.05 AU",
+      "tau": 111740512.58628914,
+      "distancePc": 2.4240738166894844e-7,
+      "angularRadiusDeg": 0.8217647600056752,
+      "drawnAs": "disc",
+      "vExpected": -22.520276569487713,
+      "vMeasured": -22.52094982083912,
+      "deltaMag": -0.0006732513514080551,
+      "windowPx": 192,
+      "backgroundY": 0,
+      "float": true
+    },
+    {
+      "case": "0.05 AU, full sky",
+      "tau": 111740512.58628914,
+      "distancePc": 2.4240738166894844e-7,
+      "angularRadiusDeg": 0.8217647600056752,
+      "drawnAs": "disc",
+      "vExpected": -22.520276569487713,
+      "vMeasured": -22.52094982012097,
+      "deltaMag": -0.0006732506332554067,
+      "windowPx": 192,
+      "backgroundY": 7.128900451220942e-8,
+      "float": true
+    }
+  ],
+  "pass": true,
+  "consoleErrors": []
+}

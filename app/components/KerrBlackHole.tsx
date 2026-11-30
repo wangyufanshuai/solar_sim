@@ -17,16 +17,17 @@ import type {
   KerrOrbitPresetId,
   KerrGeodesicTrack,
 } from "../lib/simulationDiagnosticsTypes";
-import { KerrRayTraceRendererV3 } from "./KerrRayTraceRendererV3";
+import { KerrRendererV4 } from "./KerrRendererV4";
 import { KerrStrongGravityRendererV299 } from "./KerrStrongGravityRendererV299";
 import type { KerrRayTraceQualityV3 } from "../lib/kerrRayTraceV3";
 import type { StrongGravityRenderModeV299 } from "../lib/strongGravityRenderingV299";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import { createAtlasVisualTokenSignatureV300, useAtlasVisualRuntimeConsumerV300 } from "../lib/atlasVisualRuntimeConsumptionV300";
 import { acquireAtlasTextureResourceV289 } from "../lib/atlasResourceLifecycle";
 import { createKerrFlowNoiseTextureV299 } from "../lib/kerrCinematicNoiseV299";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
+import type { KerrObserver } from "../lib/kerr-v4/kerrCameraV4";
+import type { KerrGeodesicView } from "../lib/kerr-v4/kerrGeodesicView";
 /** Fixed demo offset (AU) so the BH does not disturb the solar N-body ephemeris. */
 export const KERR_BLACK_HOLE_OFFSET_AU: readonly [number, number, number] = [
   0, 0, 0,
@@ -380,6 +381,12 @@ export type KerrBlackHoleRuntimeProps = {
   daysPerSecond: number;
   rayTraceQuality?: KerrRayTraceQualityV3;
   strongGravityRenderMode?: StrongGravityRenderModeV299;
+  /** Cinematic: overlay geodesic tracks and teaching particles on the ray-traced image. Science always shows them. */
+  showGuideTracks?: boolean;
+  /** Cinematic: observer at rest, on the equatorial circular orbit, or falling freely from rest at infinity (roadmap S7) */
+  observer?: KerrObserver;
+  /** Cinematic, observer "geodesic": orbit preset, position along the worldline, camera orientation (S7) */
+  geodesic?: KerrGeodesicView;
 };
 
 export default function KerrBlackHole({
@@ -394,12 +401,13 @@ export default function KerrBlackHole({
   daysPerSecond,
   rayTraceQuality = "interactive",
   strongGravityRenderMode = "cinematic",
+  showGuideTracks = false,
+  observer = "static",
+  geodesic,
 }: KerrBlackHoleRuntimeProps) {
   const groupRef = useRef<THREE.Group>(null);
   const ergoMatRef = useRef<THREE.ShaderMaterial>(null);
-  const visualRendererProfile = useAtlasRuntimeStore(
-    (snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile),
-  );
+  const visualRendererProfile = ATLAS_RENDER_STYLE;
   useAtlasVisualRuntimeConsumerV300({
     profile: visualRendererProfile.id,
     group: "strongGravity",
@@ -442,8 +450,11 @@ export default function KerrBlackHole({
       ),
     [aOverM, horizonScene],
   );
-  const showGeodesicTracks = renderMode !== "teaching-particles";
-  const showTeachingParticles = renderMode !== "geodesic-tracks";
+  // Over the cinematic ray-traced image the guides (geodesic tracks, teaching particles) are an
+  // opt-in annotation: drawn as default they read as a UI ring around the shadow (A8 review).
+  const guidesVisible = strongGravityRenderMode === "science" || showGuideTracks;
+  const showGeodesicTracks = guidesVisible && renderMode !== "teaching-particles";
+  const showTeachingParticles = guidesVisible && renderMode !== "geodesic-tracks";
 
   const flowNoiseTex = useMemo(() => createKerrFlowNoiseTextureV299(), []);
 
@@ -545,37 +556,57 @@ export default function KerrBlackHole({
 
   return (
     <group ref={groupRef} position={worldPos}>
-      {visualRendererProfile.v5TokensApplied || strongGravityRenderMode === "science" ? (
+      {strongGravityRenderMode === "science" ? (
         <KerrStrongGravityRendererV299 mode={strongGravityRenderMode} radiusScene={horizonScene} spinA={aOverM} quality={rayTraceQuality} />
       ) : (
-        <KerrRayTraceRendererV3 radiusScene={horizonScene} spinA={aOverM} quality={rayTraceQuality} />
-      )}
-      <mesh renderOrder={-18}>
-        <sphereGeometry args={[horizonScene * 1.002, 48, 48]} />
-        <meshBasicMaterial color="#030308" depthWrite />
-      </mesh>
-      <mesh renderOrder={-17}>
-        <sphereGeometry args={[1, 96, 96]} />
-        <shaderMaterial
-          ref={ergoMatRef}
-          uniforms={ergoUniforms}
-          vertexShader={ergosphereVert}
-          fragmentShader={ergosphereFrag}
-          transparent
-          depthWrite={false}
-          side={THREE.DoubleSide}
-          blending={THREE.NormalBlending}
+        // Per-pixel Kerr null geodesics (app/lib/kerr-v4). Spin along scene +Z, the same axis
+        // as the geodesic tracks and teaching particles below. The hole is
+        // drawn at the exaggerated display radius horizonScene, so one M maps to
+        // horizonScene / r+ scene units; this is a display scale, not the physical size.
+        <KerrRendererV4
+          spin={aOverM}
+          center={[worldPos.x, worldPos.y, worldPos.z]}
+          sceneUnitsPerM={horizonScene / kerrOuterHorizonRadiusM(aOverM)}
+          spinAxis="z"
+          output="linear-hdr"
+          observer={observer}
+          geodesic={geodesic}
+          resolutionScale={rayTraceQuality === "science-still" ? 1 : rayTraceQuality === "mobile-safe" ? 0.35 : 0.5}
         />
-      </mesh>
+      )}
+      {strongGravityRenderMode === "science" ? (
+        // The v4 tracer draws the shadow itself; these proxy meshes only accompany V299.
+        <>
+          <mesh renderOrder={-18}>
+            <sphereGeometry args={[horizonScene * 1.002, 48, 48]} />
+            <meshBasicMaterial color="#030308" depthWrite />
+          </mesh>
+          <mesh renderOrder={-17}>
+            <sphereGeometry args={[1, 96, 96]} />
+            <shaderMaterial
+              ref={ergoMatRef}
+              uniforms={ergoUniforms}
+              vertexShader={ergosphereVert}
+              fragmentShader={ergosphereFrag}
+              transparent
+              depthWrite={false}
+              side={THREE.DoubleSide}
+              blending={THREE.NormalBlending}
+            />
+          </mesh>
+        </>
+      ) : null}
       {showGeodesicTracks
         ? trackSet.tracks.map((track) => {
             const highlighted = highlightTrackKind == null || track.kind === highlightTrackKind;
+            // over the ray-traced image the guide tracks are kept faint so they annotate, not cover, it
+            const overImage = strongGravityRenderMode === "science" ? 1 : 0.45;
             return (
               <KerrGeodesicTrackVisual
                 key={track.id}
                 track={track}
                 scaleMToScene={scaleMToScene}
-                opacityScale={highlighted ? 1.12 : 0.34}
+                opacityScale={(highlighted ? 1.12 : 0.34) * overImage}
                 pointScale={highlighted ? 1.22 : 0.82}
               />
             );

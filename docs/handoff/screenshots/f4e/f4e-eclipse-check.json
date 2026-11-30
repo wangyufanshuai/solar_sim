@@ -1,0 +1,412 @@
+{
+  "generatedAt": "2026-11-18T14:52:50.998Z",
+  "base": "http://127.0.0.1:3002",
+  "fixtureEvents": 28,
+  "checks": {
+    "issOem.initialPhase": true,
+    "issOem.initialNote": true,
+    "issOem.count": true,
+    "issOem.names": true,
+    "issOem.instants": true,
+    "issOem.phases": true,
+    "issOem.bands": true,
+    "issOem.shadowAxis": true,
+    "issTle.initialPhase": true,
+    "issTle.initialNote": true,
+    "issTle.count": true,
+    "issTle.names": true,
+    "issTle.instants": true,
+    "issTle.phases": true,
+    "issTle.bands": true,
+    "issTle.shadowAxis": true,
+    "starlinkTle.initialPhase": true,
+    "starlinkTle.initialNote": true,
+    "starlinkTle.count": true,
+    "starlinkTle.names": true,
+    "starlinkTle.instants": true,
+    "starlinkTle.phases": true,
+    "starlinkTle.bands": true,
+    "starlinkTle.shadowAxis": true
+  },
+  "report": {
+    "issOem": {
+      "checks": {
+        "initialPhase": true,
+        "initialNote": true,
+        "count": true,
+        "names": true,
+        "instants": true,
+        "phases": true,
+        "bands": true,
+        "shadowAxis": true
+      },
+      "initialPhase": "sunlit",
+      "initialNote": null,
+      "rows": [
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848103263.0967889,
+          "fixtureTdb": 848103263.0967889,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848103271.6597428,
+          "fixtureTdb": 848103271.6597428,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        },
+        {
+          "name": "离开本影",
+          "expectedName": "离开本影",
+          "tdb": 848105409.066747,
+          "fixtureTdb": 848105409.066747,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "离开半影",
+          "expectedName": "离开半影",
+          "tdb": 848105417.6661701,
+          "fixtureTdb": 848105417.6661701,
+          "dtS": 0,
+          "phase": "sunlit",
+          "expectedPhase": "sunlit"
+        },
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848108839.5527191,
+          "fixtureTdb": 848108839.5527191,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848108848.1102028,
+          "fixtureTdb": 848108848.1102028,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        }
+      ],
+      "bands": [
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra"
+      ],
+      "expectedBands": [
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra"
+      ],
+      "axisErrorRad": 0,
+      "cones": {
+        "umbraLengthKm": 1368931.848719768,
+        "penumbraApexKm": 1344059.304156262,
+        "umbraHalfAngle": 0.004659223965396193,
+        "penumbraHalfAngle": 0.004745446066870275
+      }
+    },
+    "issTle": {
+      "checks": {
+        "initialPhase": true,
+        "initialNote": true,
+        "count": true,
+        "names": true,
+        "instants": true,
+        "phases": true,
+        "bands": true,
+        "shadowAxis": true
+      },
+      "initialPhase": "sunlit",
+      "initialNote": null,
+      "rows": [
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848103263.1733742,
+          "fixtureTdb": 848103263.1733742,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848103271.7381516,
+          "fixtureTdb": 848103271.7381516,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        },
+        {
+          "name": "离开本影",
+          "expectedName": "离开本影",
+          "tdb": 848105409.0758643,
+          "fixtureTdb": 848105409.0758643,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "离开半影",
+          "expectedName": "离开半影",
+          "tdb": 848105417.669817,
+          "fixtureTdb": 848105417.669817,
+          "dtS": 0,
+          "phase": "sunlit",
+          "expectedPhase": "sunlit"
+        },
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848108839.6238341,
+          "fixtureTdb": 848108839.6238341,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848108848.1794941,
+          "fixtureTdb": 848108848.1794941,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        }
+      ],
+      "bands": [
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra"
+      ],
+      "expectedBands": [
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra"
+      ],
+      "axisErrorRad": 2.1073424255447017e-8,
+      "cones": {
+        "umbraLengthKm": 1368931.848719768,
+        "penumbraApexKm": 1344059.304156262,
+        "umbraHalfAngle": 0.004659223965396193,
+        "penumbraHalfAngle": 0.004745446066870275
+      }
+    },
+    "starlinkTle": {
+      "checks": {
+        "initialPhase": true,
+        "initialNote": true,
+        "count": true,
+        "names": true,
+        "instants": true,
+        "phases": true,
+        "bands": true,
+        "shadowAxis": true
+      },
+      "initialPhase": "umbra",
+      "initialNote": "回放开始时已在本影中（起点状态，不是进入事件）",
+      "rows": [
+        {
+          "name": "离开本影",
+          "expectedName": "离开本影",
+          "tdb": 848105332.4617244,
+          "fixtureTdb": 848105332.4617244,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "离开半影",
+          "expectedName": "离开半影",
+          "tdb": 848105340.7522118,
+          "fixtureTdb": 848105340.7522118,
+          "dtS": 0,
+          "phase": "sunlit",
+          "expectedPhase": "sunlit"
+        },
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848108661.092411,
+          "fixtureTdb": 848108661.092411,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848108669.3993552,
+          "fixtureTdb": 848108669.3993552,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        },
+        {
+          "name": "离开本影",
+          "expectedName": "离开本影",
+          "tdb": 848110834.3118441,
+          "fixtureTdb": 848110834.3118441,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "离开半影",
+          "expectedName": "离开半影",
+          "tdb": 848110842.5986745,
+          "fixtureTdb": 848110842.5986745,
+          "dtS": 0,
+          "phase": "sunlit",
+          "expectedPhase": "sunlit"
+        },
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848114162.4707739,
+          "fixtureTdb": 848114162.4707739,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848114170.7722324,
+          "fixtureTdb": 848114170.7722324,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        },
+        {
+          "name": "离开本影",
+          "expectedName": "离开本影",
+          "tdb": 848116336.0595671,
+          "fixtureTdb": 848116336.0595671,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "离开半影",
+          "expectedName": "离开半影",
+          "tdb": 848116344.340912,
+          "fixtureTdb": 848116344.340912,
+          "dtS": 0,
+          "phase": "sunlit",
+          "expectedPhase": "sunlit"
+        },
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848119663.7613683,
+          "fixtureTdb": 848119663.7613683,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848119672.0573411,
+          "fixtureTdb": 848119672.0573411,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        },
+        {
+          "name": "离开本影",
+          "expectedName": "离开本影",
+          "tdb": 848121837.7048934,
+          "fixtureTdb": 848121837.7048934,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "离开半影",
+          "expectedName": "离开半影",
+          "tdb": 848121845.9789243,
+          "fixtureTdb": 848121845.9789243,
+          "dtS": 0,
+          "phase": "sunlit",
+          "expectedPhase": "sunlit"
+        },
+        {
+          "name": "进入半影",
+          "expectedName": "进入半影",
+          "tdb": 848125164.9623652,
+          "fixtureTdb": 848125164.9623652,
+          "dtS": 0,
+          "phase": "penumbra",
+          "expectedPhase": "penumbra"
+        },
+        {
+          "name": "进入本影",
+          "expectedName": "进入本影",
+          "tdb": 848125173.2528526,
+          "fixtureTdb": 848125173.2528526,
+          "dtS": 0,
+          "phase": "umbra",
+          "expectedPhase": "umbra"
+        }
+      ],
+      "bands": [
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra"
+      ],
+      "expectedBands": [
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra",
+        "penumbra",
+        "penumbra",
+        "umbra"
+      ],
+      "axisErrorRad": 0,
+      "cones": {
+        "umbraLengthKm": 1368926.4563364116,
+        "penumbraApexKm": 1344054.0097487802,
+        "umbraHalfAngle": 0.004659242318831803,
+        "penumbraHalfAngle": 0.004745464759953719
+      }
+    }
+  }
+}

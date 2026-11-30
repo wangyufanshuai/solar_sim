@@ -8,7 +8,7 @@ import type { FloatingOriginState } from "../lib/floatingOrigin";
 import {
   gaiaOverlayColorToRgb,
   rankGaiaStarsForOverlay,
-  gaiaStarToGalacticPc,
+  gaiaStarToScenePc,
   gaiaOverlayVisualBrightness,
   type GaiaStarCatalogData,
 } from "../data/gaiaStarCatalog";
@@ -19,11 +19,10 @@ import {
 import { buildGaiaStarfieldSectorIndex, selectGaiaStarfieldSectorIndices } from "../lib/gaiaStarfieldSector";
 import { AU_TO_SCENE } from "../data/planetsJ2000";
 import { stellarMaterialProfile } from "../lib/stellarMaterialProfile";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import { createAtlasVisualTokenSignatureV300, useAtlasVisualRuntimeConsumerV300 } from "../lib/atlasVisualRuntimeConsumptionV300";
 import { acquireAtlasResource } from "../lib/atlasResourceLifecycle";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 /** 1 parsec in scene units. */
 const PC_TO_SCENE = 206265 * AU_TO_SCENE;
 const GALACTIC_SCALE = 1.5;
@@ -67,9 +66,7 @@ export default function GaiaStarField({
   const catalogSnapshot = useGaiaCatalogSnapshot();
   const camera = useThree((state) => state.camera);
   const [active, setActive] = useState(false);
-  const visualRendererProfile = useAtlasRuntimeStore(
-    (snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile),
-  );
+  const visualRendererProfile = ATLAS_RENDER_STYLE;
   const catalogOpacityMultiplier = visualRendererProfile.catalogOpacityMultiplier
     * visualRendererProfile.groups.catalog.brightStarOpacity;
   useAtlasVisualRuntimeConsumerV300({
@@ -108,7 +105,7 @@ export default function GaiaStarField({
       const unitScale = GALACTIC_SCALE * PC_TO_SCENE / 206265;
       for (let i = 0; i < count; i += 1) {
         const star = sectorIndex.stars[i]!;
-        const [gx, gy, gz] = gaiaStarToGalacticPc(star);
+        const [gx, gy, gz] = gaiaStarToScenePc(star);
         positions[i * 3] = gx * unitScale;
         positions[i * 3 + 1] = gy * unitScale;
         positions[i * 3 + 2] = gz * unitScale;

@@ -1,3 +1,4 @@
+import { sceneSkyDirection } from "../lib/skyFrame";
 /**
  * Gaia DR3 star catalog data interface.
  *
@@ -126,6 +127,16 @@ function finiteNumber(value: unknown): value is number {
 }
 
 // ── Coordinate conversion ────────────────────────────────────────────
+
+/**
+ * Star position in the scene frame (J2000 ecliptic, app/lib/skyFrame.ts), in parsecs;
+ * distance = 1000 / parallax (no bias correction; an approximation for small parallax errors).
+ */
+export function gaiaStarToScenePc(star: GaiaStarRecord): [number, number, number] {
+  const distPc = 1000 / Math.max(star.parallaxMas, 0.001);
+  const [x, y, z] = sceneSkyDirection(star.raDeg, star.decDeg);
+  return [x * distPc, y * distPc, z * distPc];
+}
 
 /**
  * Convert ICRS (RA, Dec, parallax) to galactic XYZ in parsecs.

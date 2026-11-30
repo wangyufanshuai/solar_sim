@@ -2,6 +2,7 @@
 
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import DisplayOverlay from "../effects/DisplayOverlay";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import {
   type ReferenceKeplerOrbitDef,
@@ -325,16 +326,18 @@ export default function AtlasMinorOrbitBatch({
   useEffect(() => () => material.dispose(), [material]);
 
   return (
-    <mesh
-      geometry={batch.geometry}
-      material={material}
-      frustumCulled={false}
-      renderOrder={style === "major" ? -38 : -39}
-      userData={{
-        atlasOrbitRenderer: ORBIT_ATLAS_ORBIT_RENDERER,
-        orbitLayerStyle: style,
-        orbitCount: batch.orbitCount,
-      }}
-    />
+    <DisplayOverlay>
+      <mesh
+        geometry={batch.geometry}
+        material={material}
+        frustumCulled={false}
+        renderOrder={style === "major" ? -38 : -39}
+        userData={{
+          atlasOrbitRenderer: ORBIT_ATLAS_ORBIT_RENDERER,
+          orbitLayerStyle: style,
+          orbitCount: batch.orbitCount,
+        }}
+      />
+    </DisplayOverlay>
   );
 }

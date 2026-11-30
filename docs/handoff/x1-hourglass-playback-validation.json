@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "checks": {
+    "referenceConvergence": true,
+    "nodePositionsBelowOneKm": true,
+    "playbackMidpointsBelowTwoKm": true,
+    "lightAngleAndIrradiance": true,
+    "climateAnalyticMode": true,
+    "climateAngularQuadrature": true,
+    "climateStepAndGridHalving": true,
+    "realDe440BytesIdentical": true,
+    "replayEnergyDiagnosticsMatch": true,
+    "oldFixtureLoadsWithoutDiagnostics": true
+  },
+  "epochs": 2049,
+  "orbitalNodes": 1025,
+  "reference": {
+    "scipyVersion": "1.17.1",
+    "method": "direct Cartesian DOP853",
+    "referenceTolerances": [
+      4e-13,
+      5e-14
+    ],
+    "functionEvaluations": [
+      11048,
+      13370
+    ],
+    "referencePositionDifferenceAu": 6.198847573277105e-11,
+    "referenceVelocityDifferenceAuPerJulianYear": 4.895224505045294e-9,
+    "terminalBindingEnergyAu2PerYear2": [
+      -23.462871061102227,
+      -0.01937009785300422
+    ],
+    "terminalBindingConvergenceAu2PerYear2": [
+      4.660307695303345e-10,
+      1.1949663480947947e-11
+    ]
+  },
+  "maxNodePositionKm": 0.0077992926304978685,
+  "maxMidpointPositionKm": 0.845430545524113,
+  "maxNodeVelocityMPerS": 0.000019864786584662132,
+  "maxMidpointVelocityMPerS": 0.0006639851235420311,
+  "maxLightAngleDeg": 4.543935404928603e-15,
+  "maxIrradianceRelativeError": 8.881784197001252e-16,
+  "climate": {
+    "minTemperatureK": 208.29559454866117,
+    "maxTemperatureK": 322.7232338030301,
+    "meanTemperatureK": 288.238015163754,
+    "maxClimateStepHalvingK": 0.0013937920791704528,
+    "maxClimateGridHalvingK": 0.3729348959466279,
+    "maxAnalyticDiffusionErrorK": 6.934897101018578e-12,
+    "maxDailyInsolationFractionError": 1.2191336828948351e-10,
+    "latitudeCells": 32,
+    "constants": {
+      "albedo": 0.35,
+      "heatCapacityJm2K": 8000000,
+      "diffusionWm2K": 0.45,
+      "olrAtReferenceWm2": 280,
+      "olrSlopeWm2K": 2.1,
+      "referenceTemperatureK": 288
+    }
+  },
+  "ephemeris": {
+    "bytes": 2000,
+    "sha256": "621b6789638fb2ea4302cc612ff70874271257cb3e33451e9269c2e55146394f"
+  },
+  "demonstrations": {
+    "burrau": 807,
+    "figureEight": 56
+  },
+  "replayEnergyDiagnostics": [
+    {
+      "scenarioId": "fiction:system/hourglass",
+      "elapsedJulianYears": [
+        0,
+        2
+      ],
+      "knots": 1025,
+      "publishedMaxRelativeEnergyError": 8.765932995176456e-14,
+      "decimalMaxRelativeEnergyError": 8.672426173942504e-14,
+      "absoluteDifference": 9.350682123395184e-16
+    },
+    {
+      "scenarioId": "fiction:benchmark/burrau",
+      "elapsedJulianYears": [
+        0,
+        12.732395447351628
+      ],
+      "knots": 807,
+      "publishedMaxRelativeEnergyError": 2.025544392745196e-9,
+      "decimalMaxRelativeEnergyError": 2.0254668863878876e-9,
+      "absoluteDifference": 7.750635730848125e-14
+    },
+    {
+      "scenarioId": "fiction:benchmark/figure-eight",
+      "elapsedJulianYears": [
+        0,
+        2.0136009589822503
+      ],
+      "knots": 56,
+      "publishedMaxRelativeEnergyError": 3.2161170328386127e-15,
+      "decimalMaxRelativeEnergyError": 2.7057566161411767e-15,
+      "absoluteDifference": 5.10360416697436e-16
+    }
+  ]
+}

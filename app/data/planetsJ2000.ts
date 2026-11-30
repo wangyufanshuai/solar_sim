@@ -1,5 +1,6 @@
 /**
- * Solar system layout for next-web: masses from NASA Planetary Fact Sheet scale,
+ * Solar system layout for next-web: solar mass from IAU 2015 nominal GM / G,
+ * other masses from NASA Planetary Fact Sheet scale,
  * state vectors from `ephemerisGenerated.ts` (Horizons export or J2000.0 default).
  *
  * Refresh ephemeris: `python solar_sim/export_ephemeris_nextweb.py`
@@ -7,6 +8,7 @@
 
 import { EPHEMERIS_EPOCH_JD_TDB, EPHEMERIS_ROWS } from "./ephemerisGenerated";
 import { NASA_MASS_KG } from "./nasaMasses";
+import { SOLAR_DYNAMICAL_MASS_KG } from "../lib/physicalConstants";
 import { planetDiffuseUrlForBody } from "./planetTextureManifest";
 import { orbitDisplayColorForBodyId } from "../lib/universeSandboxOrbitPalette";
 
@@ -955,7 +957,7 @@ function buildBodies(): SolarSystemBodyDef[] {
   return BODY_STATICS.map((b) => {
     const e = _ephem[b.id];
     if (!e) throw new Error(`Missing ephemeris for ${b.id}`);
-    const m = NASA_MASS_KG[b.id];
+    const m = b.id === "sun" ? SOLAR_DYNAMICAL_MASS_KG : NASA_MASS_KG[b.id];
     if (m === undefined) throw new Error(`Missing NASA mass for ${b.id}`);
     const parentId = OSCULATING_PARENT_ID_BY_SATELLITE[b.id];
     let osculatingCentralBodyIndex: number | null = null;

@@ -5,23 +5,18 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   useCallback,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import BodyLabel from "./BodyLabel";
+import AtmosphereShell from "./AtmosphereShell";
+import { A11_ATMOSPHERE_PROFILES } from "../lib/a11AtmosphereReference";
+import { eclipseOnBeforeCompile, eclipseOverlayOnBeforeCompile } from "../lib/eclipseShadow";
+import { photometricOnBeforeCompile, photometricTables } from "../lib/planetPhotometry";
 import EarthAtmosphereGlow from "./EarthAtmosphereGlow";
-import { useRelativisticOpticsStateRef } from "../context/RelativisticOpticsContext";
-import { AU_TO_SCENE } from "../data/planetsJ2000";
-import {
-  applyDopplerTint,
-  bodyVelScenePerRealSec,
-  dopplerFrequencyRatio,
-  lineOfSightBeta,
-  opticsEffectStrength,
-  searchlightBrightnessFactor,
-} from "../lib/relativisticOptics";
 import { useOptionalBloomSceneActions } from "../context/BloomSceneContext";
 import { useOptionalLabelOcclusion } from "../context/LabelOcclusionContext";
 import {
@@ -33,15 +28,43 @@ import {
 } from "../lib/celestialTextures";
 import { V76_CLOSEUP_VISUAL_BUDGETS } from "../lib/atlasCloseupVisualFidelity";
 import { SCIENTIFIC_VISUAL_FIDELITY_V152_BUDGETS } from "../lib/scientificVisualFidelityV152";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import { createAtlasVisualTokenSignatureV300, useAtlasVisualRuntimeConsumerV300 } from "../lib/atlasVisualRuntimeConsumptionV300";
 import { usePlanetPresentationMaterials } from "./usePlanetPresentationMaterials";
 
 const _nightLayerWorldPos = new THREE.Vector3();
+// A real albedo map already carries the body's colour, so a textured surface is lit with a white
+// base colour; the placeholder body colour (baseColorStore) tints only the procedural map and the
+// LOD sprite. Before A5/A6 the body colour multiplied every textured planet (Earth #6b93c8,
+// luminance ≈ 0.28), which made the overview planets about 2.5× too dark and tinted.
+const TEXTURED_SURFACE_BASE = new THREE.Color(1, 1, 1);
+const SMOOTH_SURFACE_BODY_IDS = new Set(["earth", "venus", "jupiter", "saturn", "uranus", "neptune"]);
 
 import type { PlanetBodyProps } from "./PlanetBodyProps";
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 export type { PlanetBodyProps } from "./PlanetBodyProps";
+
+// Close-up A11 shells. Venus is left out: its "venus-cloud-top" profile is the optically thick
+// cloud itself, drawn additively with single scattering only. Over the calibrated opaque deck it
+// would count the cloud twice, and on its own it leaves out the multiple scattering that makes the
+// deck bright at small phase angles. The Venus close-up uses the deck instead (see below); the
+// profile stays as A11 reference data.
+const CLOSEUP_ATMOSPHERES = new Map<string, (typeof A11_ATMOSPHERE_PROFILES)[number]>(A11_ATMOSPHERE_PROFILES
+  .filter(profile => profile.id !== "earth" && profile.id !== "venus-cloud-top")
+  .map(profile => [profile.id, profile]));
+
+// Bodies whose visible disc is an opaque uniform layer (cloud or haze) over a surface map that the eye
+// cannot see; SolarSystemBodies.tsx passes the layer's 1×1 colour map as `clouds`. Radius factors:
+// - Venus: 1.008 R, as the overview deck has always been drawn.
+// - Titan: the base of the A11 haze profile (80 km), so the close-up shell's aerosol starts where
+//   the layer ends. The layer stands in for the optically thick haze below that base; the shell
+//   draws the haze above it.
+const TITAN_PROFILE = A11_ATMOSPHERE_PROFILES.find(profile => profile.id === "titan")!;
+const OPAQUE_DECK_RADIUS: Record<string, number> = {
+  venus: 1.008,
+  titan: 1 + (TITAN_PROFILE.mieBaseAltitudeKm ?? 0) / TITAN_PROFILE.groundRadiusKm,
+};
+
+const NO_SHADER_PATCH = () => {};
 
 export default function Planet({
   bodyId = "body",
@@ -69,12 +92,12 @@ export default function Planet({
   onBodyPointerDown,
   onBodyDoubleClick,
   selected = false,
-  opticsBodyIndex,
-  opticsPhysicsRef,
   showAtmosphere = false,
   atmosphereColor = "#4488ff",
+  eclipseUniforms,
   clouds = null,
   cloudAlphaMap = null,
+  overviewCloudOpacity = 0.34,
   nightMap = null,
   nightMaskMap = null,
   bandMask = null,
@@ -104,23 +127,16 @@ export default function Planet({
   const bloomActions = useOptionalBloomSceneActions();
   const labelOcclusion = useOptionalLabelOcclusion();
   const { camera, size } = useThree();
-  const visualRendererProfile = useAtlasRuntimeStore(
-    (snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile),
-  );
+  const visualRendererProfile = ATLAS_RENDER_STYLE;
   useAtlasVisualRuntimeConsumerV300({
     profile: visualRendererProfile.id,
     group: "solar",
     consumer: "Planet",
     tokenSignature: createAtlasVisualTokenSignatureV300(visualRendererProfile.groups.solar),
   });
-  const opticsStateRef = useRelativisticOpticsStateRef();
   const worldPos = useMemo(() => new THREE.Vector3(), []);
   const baseColorStore = useRef(new THREE.Color());
   const baseEmissiveStore = useRef(0);
-  const tmpBodyVel = useRef(new THREE.Vector3());
-  const tmpRel = useRef(new THREE.Vector3());
-  const tmpN = useRef(new THREE.Vector3());
-  const shiftedColor = useRef(new THREE.Color());
   const spriteLodRef = useRef(false);
   const [spriteTex, setSpriteTex] = useState<THREE.CanvasTexture | null>(null);
   const closeQualityRef = useRef(false);
@@ -159,8 +175,9 @@ export default function Planet({
   useFrame((_, dt) => {
     const mesh = visualRef.current;
     if (!mesh) return;
-    const gasCloseupTiltX = selected && v55GasArt ? (v55SaturnGasArt ? -0.24 : -0.42) : 0;
-    const gasCloseupTiltZ = selected && v55GasArt ? (v55SaturnGasArt ? 0.03 : 0.02) : 0;
+    // the body group carries the physical pole orientation; no extra presentation tilt
+    const gasCloseupTiltX = 0;
+    const gasCloseupTiltZ = 0;
     const spinY = spinAngleRef ? spinAngleRef.current : mesh.rotation.y;
     if (spinAngleRef) {
       mesh.rotation.y = spinY;
@@ -250,72 +267,13 @@ export default function Planet({
         ? v55EarthCloudNight ? V76_CLOSEUP_VISUAL_BUDGETS.earth.nightLayerOpacity : cinematicEarth ? referenceCloseupMaterial ? 0.52 : 0.64 : 0.68
         : 0.42) * visualRendererProfile.groups.solar.nightSideExposure;
     }
-    const st = opticsStateRef?.current;
+    const surfaceBase = map ? TEXTURED_SURFACE_BASE : baseColorStore.current;
     const spMat = spriteRef.current?.material as THREE.SpriteMaterial | undefined;
-    if (
-      opticsBodyIndex === undefined ||
-      !opticsPhysicsRef ||
-      !mat ||
-      !st
-    ) {
-      if (mat) mat.color.copy(baseColorStore.current);
-      if (mat) mat.emissiveIntensity = Math.max(baseEmissiveStore.current, textureFill);
-      if (spMat) spMat.color.copy(baseColorStore.current);
-      return;
-    }
-    if (!st.active) {
-      mat.color.copy(baseColorStore.current);
+    if (mat) {
+      mat.color.copy(surfaceBase);
       mat.emissiveIntensity = Math.max(baseEmissiveStore.current, textureFill);
-      if (spMat) spMat.color.copy(baseColorStore.current);
-      return;
     }
-    const p = opticsPhysicsRef.current;
-    if (!p || opticsBodyIndex < 0 || opticsBodyIndex >= p.n) {
-      mat.color.copy(baseColorStore.current);
-      mat.emissiveIntensity = Math.max(baseEmissiveStore.current, textureFill);
-      if (spMat) spMat.color.copy(baseColorStore.current);
-      return;
-    }
-    const k = 3 * opticsBodyIndex;
-    tmpBodyVel.current.set(
-      p.velM[k]!,
-      p.velM[k + 1]!,
-      p.velM[k + 2]!,
-    );
-    bodyVelScenePerRealSec(
-      tmpBodyVel.current,
-      AU_TO_SCENE,
-      st.daysPerSecond,
-      tmpBodyVel.current,
-    );
-    const betaLos = lineOfSightBeta(
-      worldPos,
-      tmpBodyVel.current,
-      camera.position,
-      st.camVelScenePerReal,
-      st.cEffScenePerReal,
-      tmpRel.current,
-      tmpN.current,
-    );
-    const strength = opticsEffectStrength(
-      betaLos,
-      st.daysPerSecond,
-      st.relativityPhysicsOn,
-    );
-    const ratio = dopplerFrequencyRatio(betaLos);
-    applyDopplerTint(baseColorStore.current, ratio, strength, shiftedColor.current);
-    const g = searchlightBrightnessFactor(betaLos, strength);
-
-    const bright = THREE.MathUtils.clamp(Math.sqrt(g), 0.62, 1.5);
-    mat.color.copy(shiftedColor.current).multiplyScalar(bright);
-    mat.emissiveIntensity = THREE.MathUtils.clamp(
-      Math.max(baseEmissiveStore.current * g, textureFill * 0.78),
-      0,
-      3,
-    );
-    if (spMat) {
-      spMat.color.copy(shiftedColor.current).multiplyScalar(bright);
-    }
+    if (spMat) spMat.color.copy(baseColorStore.current);
   });
 
   const pickRadius = useMemo(
@@ -343,8 +301,8 @@ export default function Planet({
     selectedSurfaceFillColor, selectedSurfaceFillOpacity, surfaceMap,
     textureEmissiveColor, v152EarthInspect, v152JupiterInspect,
     v49AtmosphereDepth, v49EarthMaterial, v49GasMaterial,
-    v50GasPortrait, v51EarthKeyBalance, v51GasKeyFill,
-    v51SaturnKeyFill, v52EarthDepth, v52GasDepth,
+    v50GasPortrait, v51GasKeyFill,
+    v51SaturnKeyFill, v52GasDepth,
     v52SaturnDepth, v53EarthColor, v55EarthCloudNight,
     v55GasArt, v55GlobalColor, v55SaturnGasArt,
   } = usePlanetPresentationMaterials({
@@ -384,8 +342,63 @@ export default function Planet({
     selectedBodyDepthLightingProfile !== "overview-no-depth-lighting" &&
     !colorGradeLayerActive;
 
+  // A11: umbra/penumbra from moons and parent planet on the sunlit surface and clouds
+  const eclipsePatch = useMemo(() => (eclipseUniforms ? eclipseOnBeforeCompile(eclipseUniforms) : NO_SHADER_PATCH), [eclipseUniforms]);
+  // ...and on the presentation overlays that add or replace light over the lit surface
+  const eclipseOverlayPatch = useMemo(() => (eclipseUniforms ? eclipseOverlayOnBeforeCompile(eclipseUniforms) : NO_SHADER_PATCH), [eclipseUniforms]);
+  useEffect(() => {
+    for (const m of [keyLightFillMaterial, depthLightingMaterial, colorGradeMaterial, limbMaterial]) {
+      if (m.onBeforeCompile === eclipseOverlayPatch) continue;
+      m.onBeforeCompile = eclipseOverlayPatch;
+      m.needsUpdate = true;
+    }
+  }, [eclipseOverlayPatch, keyLightFillMaterial, depthLightingMaterial, colorGradeMaterial, limbMaterial]);
+
+  // 美 9: disc-integrated brightness follows the measured V-band phase curve (planetPhotometry.ts).
+  // Bodies with a reference and a real map get gain(α) on the Sun's direct diffuse light; in the
+  // overview their surface is then a plain diffuse reflector (no emissive fill, clearcoat, sheen,
+  // metalness, specular, environment light, Sun-independent rim or atmosphere halo), because the
+  // measured curve already contains everything the disc reflects. Selected close-ups keep their
+  // presentation layers.
+  // Venus and Earth are calibrated only with their overview cloud layers (SolarSystemBodies.tsx):
+  // Venus' opaque uniform deck carries the gain; Earth's surface and white cloud layer share it, and
+  // its single-scattering shell stays as drawn (its share is taken out of the gain table).
+  // The Venus close-up keeps the same calibrated deck (SolarSystemBodies.tsx passes the deck map
+  // when Venus is selected too): in visible light the clouds hide the surface completely, so the
+  // radar surface map under it is covered. Titan gets the same kind of opaque layer (its haze),
+  // Lambert-lit with no measured phase curve.
+  const overviewLayerBody = bodyId === "venus" || bodyId === "earth";
+  const deckRadius = clouds ? OPAQUE_DECK_RADIUS[bodyId] : undefined;
+  const opaqueDeck = deckRadius !== undefined;
+  const overviewLayerCalibrated = overviewLayerBody && hasRealTexture && Boolean(clouds) &&
+    (bodyId === "venus" || (!selected && Boolean(cloudAlphaMap)));
+  const photometry = useMemo(
+    () => (overviewLayerBody ? (overviewLayerCalibrated ? photometricTables(bodyId) : null) : hasRealTexture ? photometricTables(bodyId) : null),
+    [bodyId, hasRealTexture, overviewLayerBody, overviewLayerCalibrated],
+  );
+  const surfacePhotometry = bodyId === "venus" ? null : photometry;
+  const cloudPhotometry = overviewLayerBody ? photometry : null;
+  const surfacePatch = useMemo(
+    () => (surfacePhotometry ? photometricOnBeforeCompile(surfacePhotometry, eclipseUniforms ? eclipsePatch : undefined) : eclipsePatch),
+    [surfacePhotometry, eclipsePatch, eclipseUniforms],
+  );
+  const surfaceProgramKey = useMemo(
+    () => () => `planet-surface:${surfacePhotometry ? "photometric" : "plain"}:${eclipseUniforms ? "eclipse" : "none"}`,
+    [surfacePhotometry, eclipseUniforms],
+  );
+  const cloudPatch = useMemo(
+    () => (cloudPhotometry ? photometricOnBeforeCompile(cloudPhotometry, eclipseUniforms ? eclipsePatch : undefined) : eclipsePatch),
+    [cloudPhotometry, eclipsePatch, eclipseUniforms],
+  );
+  const cloudProgramKey = useMemo(
+    () => () => `planet-clouds:${cloudPhotometry ? "photometric" : "plain"}:${eclipseUniforms ? "eclipse" : "none"}`,
+    [cloudPhotometry, eclipseUniforms],
+  );
+  const plainReflector = Boolean(photometry) && !selected;
+  const closeupAtmosphere = selected ? CLOSEUP_ATMOSPHERES.get(bodyId) : undefined;
+
   return (
-    <group position={position} frustumCulled={false}>
+    <group position={position} frustumCulled={false} name={`atlas-body:${bodyId}`} userData={{ displayRadius: radius, eclipse: eclipseUniforms }}>
       <mesh renderOrder={3} onPointerDown={handlePickPointerDown}>
         <sphereGeometry args={[pickRadius, Math.max(20, wSeg / 6), Math.max(20, hSeg / 6)]} />
         <meshBasicMaterial
@@ -411,33 +424,38 @@ export default function Planet({
           map={surfaceMap}
           normalMap={normalMap ?? undefined}
           normalScale={normalMap ? normalScale : undefined}
-          bumpMap={!normalMap ? surfaceMap : undefined}
-          bumpScale={!normalMap ? atlasBumpScale ?? radius * (hasRealTexture ? 0.026 : 0.011) : 0}
+          // albedo-as-height only for solid surfaces; on gas giants and Earth (oceans,
+          // clouds) it turns bright bands and clouds into fake relief
+          bumpMap={!normalMap && !SMOOTH_SURFACE_BODY_IDS.has(bodyId) ? surfaceMap : undefined}
+          bumpScale={!normalMap && !SMOOTH_SURFACE_BODY_IDS.has(bodyId) ? atlasBumpScale ?? radius * (hasRealTexture ? 0.026 : 0.011) : 0}
           roughnessMap={roughnessMap ?? undefined}
           roughness={Math.max(
             visualRendererProfile.planetRoughnessMinimum,
             materialRoughness * visualRendererProfile.planetRoughnessMultiplier,
           )}
-          metalness={metalness}
+          metalness={plainReflector ? 0 : metalness}
+          specularIntensity={plainReflector ? 0 : 1}
           emissive={textureEmissiveColor}
           emissiveMap={hasRealTexture && selected ? surfaceMap : undefined}
           emissiveIntensity={
-            atlasSurface
+            plainReflector ? 0 : atlasSurface
               ? Math.max(atlasTextureFillRuntime ?? (v55GasArt ? 0.036 : 0.055), v152EarthInspect ? SCIENTIFIC_VISUAL_FIDELITY_V152_BUDGETS.earth.minimumTextureEmissive : v55GasArt ? Math.min(atlasEmissiveIntensity ?? 0, 0.045) : atlasEmissiveIntensity ?? 0)
               : Math.max(
                   emissiveIntensity * (selected ? (v55GasArt || v55EarthCloudNight ? 0.13 : 0.22) : 0.28),
                   selected ? (hasRealTexture ? (v55GasArt ? 0.058 : v55EarthCloudNight ? 0.048 : 0.105) : 0.08) : 0,
                 )
           }
-          envMapIntensity={Math.min(
+          envMapIntensity={plainReflector ? 0 : Math.min(
             visualRendererProfile.planetEnvironmentMaximum,
             materialEnvMapIntensity + visualRendererProfile.planetEnvironmentOffset,
           )}
-          clearcoat={atlasSurface ? (atlasTerrestrial ? (v55EarthCloudNight ? 0.035 : v49EarthMaterial ? 0.045 : 0.08) : v55GasArt ? 0.018 : 0.035) : selected ? (v55GasArt ? 0.04 : v55EarthCloudNight ? 0.085 : v49EarthMaterial ? 0.11 : 0.18) : showAtmosphere ? 0.14 : 0.035}
+          clearcoat={plainReflector ? 0 : atlasSurface ? (atlasTerrestrial ? (v55EarthCloudNight ? 0.035 : v49EarthMaterial ? 0.045 : 0.08) : v55GasArt ? 0.018 : 0.035) : selected ? (v55GasArt ? 0.04 : v55EarthCloudNight ? 0.085 : v49EarthMaterial ? 0.11 : 0.18) : showAtmosphere ? 0.14 : 0.035}
           clearcoatRoughness={showAtmosphere ? (cinematicCloseup ? (v55EarthCloudNight ? 0.68 : v49EarthMaterial ? 0.62 : 0.5) : 0.42) : v55GasArt ? 0.96 : 0.82}
-          sheen={showAtmosphere ? (cinematicCloseup ? (v55EarthCloudNight ? 0.055 : v49AtmosphereDepth ? 0.075 : 0.1) : 0.13) : v55GasArt ? 0.014 : 0.026}
+          sheen={plainReflector ? 0 : showAtmosphere ? (cinematicCloseup ? (v55EarthCloudNight ? 0.055 : v49AtmosphereDepth ? 0.075 : 0.1) : 0.13) : v55GasArt ? 0.014 : 0.026}
           sheenRoughness={0.72}
           wireframe={false}
+          onBeforeCompile={surfacePatch}
+          customProgramCacheKey={surfaceProgramKey}
         />
       </mesh>
       {selected && hasRealTexture && selectedSurfaceFillOpacity > 0 ? (
@@ -452,6 +470,7 @@ export default function Planet({
             depthTest
             toneMapped={false}
             blending={v152EarthInspect ? THREE.AdditiveBlending : THREE.NormalBlending}
+            onBeforeCompile={eclipseOverlayPatch}
           />
         </mesh>
       ) : null}
@@ -473,7 +492,7 @@ export default function Planet({
           <primitive object={colorGradeMaterial} attach="material" />
         </mesh>
       ) : null}
-      {!showAtmosphere ? (
+      {!showAtmosphere && !plainReflector && !closeupAtmosphere && !opaqueDeck ? (
         <mesh renderOrder={3} frustumCulled={false}>
           <sphereGeometry args={[radius * 1.01, wSeg, hSeg]} />
           <primitive object={limbMaterial} attach="material" />
@@ -493,32 +512,42 @@ export default function Planet({
           />
         </sprite>
       ) : null}
-      {showAtmosphere ? (
+      {showAtmosphere && bodyId === "earth" ? (
+        // single-scattering shell at the scene's sun irradiance (美 5, app/lib/earthAtmosphere.ts)
+        <AtmosphereShell radius={radius} />
+      ) : closeupAtmosphere ? (
+        <AtmosphereShell radius={radius} profile={closeupAtmosphere} name={bodyId + "-atmosphere"}
+          sunDirection={eclipseUniforms?.uEclSun.value} />
+      ) : showAtmosphere && !plainReflector && !opaqueDeck ? (
         <EarthAtmosphereGlow
           radius={radius}
           atmosphereColor={atmosphereColor}
           atmospherePower={selected ? 3.85 : 3.25}
           atmosphereIntensity={
-            bodyId === "earth"
-              ? selected ? (v55EarthCloudNight ? V76_CLOSEUP_VISUAL_BUDGETS.earth.atmosphereIntensity : v52EarthDepth ? 0.22 : v51EarthKeyBalance ? 0.29 : v49EarthMaterial ? 0.27 : cinematicEarth ? 0.34 : 0.42) : 0.32
-              : v49GasMaterial || cinematicGasGiant || atlasGasGiant || v55GasArt
+            v49GasMaterial || cinematicGasGiant || atlasGasGiant || v55GasArt
                 ? selected ? v55GasArt ? 0.115 : v52GasDepth ? 0.155 : v51GasKeyFill ? 0.205 : v50GasPortrait ? 0.17 : v49GasMaterial ? 0.13 : referenceGasGiantMaterial ? 0.16 : 0.2 : 0.12
                 : selected ? (v49AtmosphereDepth ? 0.14 : 0.26) : 0.18
           }
         />
       ) : null}
       {clouds ? (
-        <mesh ref={cloudsRef} renderOrder={4} frustumCulled={false}>
-          <sphereGeometry args={[radius * (v55EarthCloudNight ? 1.006 : 1.008), wSeg, hSeg]} />
+        <mesh ref={cloudsRef} name={opaqueDeck ? bodyId + "-opaque-deck" : ""} renderOrder={4} frustumCulled={false}>
+          <sphereGeometry args={[radius * (deckRadius ?? (v55EarthCloudNight ? 1.006 : 1.008)), wSeg, hSeg]} />
           <meshStandardMaterial
+            // a new material when the patch changes: the cloud map is often a constant 1×1 texture,
+            // so nothing else makes three.js recompile when the photometry tables arrive
+            key={cloudPhotometry ? "photometric" : "plain"}
+            // an opaque deck stays opaque under every renderer profile (the profiles thin real cloud cover)
             map={clouds}
             alphaMap={cloudAlphaMap ?? undefined}
             transparent
-            opacity={(selected ? (v55EarthCloudNight ? V76_CLOSEUP_VISUAL_BUDGETS.earth.cloudOpacity : v53EarthColor ? 0.36 : v49EarthMaterial ? 0.38 : cinematicEarth ? referenceCloseupMaterial ? 0.5 : 0.44 : 0.54) : 0.34) * visualRendererProfile.groups.solar.cloudOpacity}
+            opacity={opaqueDeck ? 1 : (selected ? (v55EarthCloudNight ? V76_CLOSEUP_VISUAL_BUDGETS.earth.cloudOpacity : v53EarthColor ? 0.36 : v49EarthMaterial ? 0.38 : cinematicEarth ? referenceCloseupMaterial ? 0.5 : 0.44 : 0.54) : overviewCloudOpacity) * visualRendererProfile.groups.solar.cloudOpacity}
             depthWrite={false}
             depthTest
             metalness={0}
             roughness={1}
+            onBeforeCompile={cloudPatch}
+            customProgramCacheKey={cloudProgramKey}
             blending={THREE.NormalBlending}
           />
         </mesh>
@@ -532,6 +561,7 @@ export default function Planet({
           transparent
             opacity={v152JupiterInspect ? SCIENTIFIC_VISUAL_FIDELITY_V152_BUDGETS.jupiter.bandMaskOpacity : v55GasArt ? (v55SaturnGasArt ? 0.2 : V76_CLOSEUP_VISUAL_BUDGETS.jupiter.bandMaskOpacity) : v52GasDepth ? (v52SaturnDepth ? 0.12 : 0.14) : v51GasKeyFill ? (v51SaturnKeyFill ? 0.085 : 0.105) : v50GasPortrait ? 0.18 : 0.105}
             blending={v55GasArt ? THREE.AdditiveBlending : v51GasKeyFill ? THREE.AdditiveBlending : THREE.MultiplyBlending}
+            onBeforeCompile={v55GasArt || v51GasKeyFill ? eclipseOverlayPatch : NO_SHADER_PATCH}
             depthWrite={false}
             depthTest
             toneMapped={false}
@@ -539,7 +569,7 @@ export default function Planet({
         </mesh>
       ) : null}
       {nightMap ? (
-        <mesh ref={nightLayerRef} renderOrder={4} frustumCulled={false}>
+        <mesh ref={nightLayerRef} name={bodyId + "-night-lights"} renderOrder={4} frustumCulled={false}>
           <sphereGeometry args={[radius * 1.004, wSeg, hSeg]} />
           <primitive object={nightSideMaterial} attach="material" />
         </mesh>

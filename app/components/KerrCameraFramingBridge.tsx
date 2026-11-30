@@ -10,8 +10,15 @@ import { atlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import { acquireAtlasResource } from "../lib/atlasResourceLifecycle";
 import { releaseAtlasCameraPresentationLeaseV273, requestAtlasCameraPresentationLeaseV273 } from "../lib/atlasCameraPresentationLeaseV273";
 
-const DESKTOP_KERR_DISTANCE = 350;
-const MOBILE_KERR_DISTANCE = 155;
+// The hole is drawn with r+ = 14 scene units for the default 12 M☉, a = 0.88 (KerrBlackHole
+// clamps the display radius), so 1 M ≈ 9.5 scene units. 455 ≈ 48 M frames the 28 M disk
+// and its lensed far side in the 52° atlas FOV; portrait screens need ≈ 85 M.
+const DESKTOP_KERR_DISTANCE = 455;
+const MOBILE_KERR_DISTANCE = 800;
+// Observer inclination from the spin axis (scene +Z). Near edge-on shows the lensed far side
+// of the disk arching over the shadow; 80° keeps a visible lower arc as well.
+const KERR_INCLINATION_RAD = (80 * Math.PI) / 180;
+const SPIN_AXIS_UP = new THREE.Vector3(0, 0, 1);
 
 export default function KerrCameraFramingBridge({
   controlsRef,
@@ -22,6 +29,7 @@ export default function KerrCameraFramingBridge({
   const viewportWidth = useThree((state) => state.size.width);
   const startCameraRef = useRef(new THREE.Vector3());
   const startTargetRef = useRef(new THREE.Vector3());
+  const startUpRef = useRef(new THREE.Vector3(0, 1, 0));
   const targetRef = useRef(new THREE.Vector3());
   const destinationRef = useRef(new THREE.Vector3());
   const startedAtRef = useRef(0);
@@ -34,9 +42,12 @@ export default function KerrCameraFramingBridge({
     const mobile = viewportWidth > 0 && viewportWidth < 700;
     startCameraRef.current.copy(camera.position);
     startTargetRef.current.copy(controls.target);
+    startUpRef.current.copy(camera.up);
+    const previousUp = camera.up.clone();
+    // camera on the −Y side looking along +Y with +Z (spin) up: the disk lies horizontal and,
+    // for prograde spin, its approaching (Doppler-brightened) side is on the left
     destinationRef.current
-      .set(0.22, 0.28, 0.93)
-      .normalize()
+      .set(0, -Math.sin(KERR_INCLINATION_RAD), Math.cos(KERR_INCLINATION_RAD))
       .multiplyScalar(mobile ? MOBILE_KERR_DISTANCE : DESKTOP_KERR_DISTANCE);
     startedAtRef.current = performance.now();
     durationMsRef.current = mobile ? 1200 : 1000;
@@ -47,6 +58,7 @@ export default function KerrCameraFramingBridge({
     const releaseResource = acquireAtlasResource("camera-lock", "atlas", "kerr-scene-handoff-v273", { owner: "camera-presentation" });
     return () => {
       transitioningRef.current = false;
+      camera.up.copy(previousUp);
       releaseAtlasCameraPresentationLeaseV273(lease);
       releaseResource();
       dispatchCameraFocusOrigin();
@@ -65,8 +77,11 @@ export default function KerrCameraFramingBridge({
     const eased = smootherstep01(u);
     controls.target.lerpVectors(startTargetRef.current, targetRef.current, eased);
     camera.position.lerpVectors(startCameraRef.current, destinationRef.current, eased);
+    // orbit around the spin axis while in the Kerr view (restored on exit)
+    const up = new THREE.Vector3().lerpVectors(startUpRef.current, SPIN_AXIS_UP, eased);
+    if (up.lengthSq() > 1e-6) camera.up.copy(up.normalize());
     controls.minDistance = 70;
-    controls.maxDistance = 1800;
+    controls.maxDistance = 2400;
     controls.update();
     if (u >= 1) {
       transitioningRef.current = false;

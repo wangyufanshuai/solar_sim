@@ -1,0 +1,1548 @@
+{
+  "reference": {
+    "frame": "ICRF",
+    "timeScale": "TDB",
+    "cspice": "CSPICE_N0067",
+    "source": {
+      "de440": {
+        "name": "de440s.bsp",
+        "bytes": 32726016,
+        "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+      },
+      "cruise": {
+        "name": "m2020_cruise_od138_v1.bsp",
+        "bytes": 523264,
+        "sha256": "f425717d997524ad703e94ce7ccc3328a20c3bddf142b1fba989d1653f78ab88"
+      },
+      "edl": {
+        "name": "m2020_edl_v01.bsp",
+        "bytes": 10821632,
+        "sha256": "4082f5d2fc2c2c9e71db08ce0882e0ece07895b0f99c8429537505f57517f013"
+      },
+      "marsSatellites": null
+    },
+    "cruise": {
+      "targetNaifId": -168,
+      "centerNaifId": 10,
+      "coverageTdbSeconds": [
+        [
+          649385563.6433017,
+          666952140
+        ]
+      ],
+      "maneuvers": [
+        {
+          "id": "TCM-1",
+          "bracket": [
+            {
+              "side": "before",
+              "reference": {
+                "tdb": {
+                  "scale": "TDB",
+                  "secondsSinceJ2000": 650721300.0000192
+                },
+                "posKm": [
+                  124667609.94781269,
+                  -84221437.70709565,
+                  -34769685.04193041
+                ],
+                "velKmPerSec": [
+                  21.175753961163476,
+                  21.96523139457633,
+                  10.766399691908232
+                ]
+              },
+              "positionDifferenceKm": 0.1318981351867096,
+              "velocityDifferenceMPerSec": 0.00032307455641904074
+            },
+            {
+              "side": "after",
+              "reference": {
+                "tdb": {
+                  "scale": "TDB",
+                  "secondsSinceJ2000": 650728499.9999903
+                },
+                "posKm": [
+                  124819959.60944307,
+                  -84063203.36228889,
+                  -34692134.03148364
+                ],
+                "velKmPerSec": [
+                  21.1442717475898,
+                  21.98854531418661,
+                  10.77600407519068
+                ]
+              },
+              "positionDifferenceKm": 0.12914050661930157,
+              "velocityDifferenceMPerSec": 0.006350407259510111
+            }
+          ]
+        },
+        {
+          "id": "TCM-2",
+          "bracket": [
+            {
+              "side": "before",
+              "reference": {
+                "tdb": {
+                  "scale": "TDB",
+                  "secondsSinceJ2000": 654774899.9999616
+                },
+                "posKm": [
+                  171086787.85174924,
+                  19195955.182423905,
+                  14222875.116178302
+                ],
+                "velKmPerSec": [
+                  1.8426719706101815,
+                  26.63220551435554,
+                  12.296235801539279
+                ]
+              },
+              "positionDifferenceKm": 3.5378446652385374,
+              "velocityDifferenceMPerSec": 0.1895077422850584
+            },
+            {
+              "side": "after",
+              "reference": {
+                "tdb": {
+                  "scale": "TDB",
+                  "secondsSinceJ2000": 654778499.9999903
+                },
+                "posKm": [
+                  171093392.9279441,
+                  19291827.915414713,
+                  14267139.189168004
+                ],
+                "velKmPerSec": [
+                  1.8268156314612696,
+                  26.6304221270693,
+                  12.294915059579473
+                ]
+              },
+              "positionDifferenceKm": 0.2503721163302431,
+              "velocityDifferenceMPerSec": 0.0010592508754048503
+            }
+          ]
+        },
+        {
+          "id": "TCM-3",
+          "bracket": [
+            {
+              "side": "before",
+              "reference": {
+                "tdb": {
+                  "scale": "TDB",
+                  "secondsSinceJ2000": 661589699.9999616
+                },
+                "posKm": [
+                  105213423.29943445,
+                  167050820.82815373,
+                  80083770.4711265
+                ],
+                "velKmPerSec": [
+                  -17.72248172328858,
+                  14.832316484071729,
+                  6.255755785737285
+                ]
+              },
+              "positionDifferenceKm": 0.3636088680283282,
+              "velocityDifferenceMPerSec": 0.00037471521538319177
+            },
+            {
+              "side": "after",
+              "reference": {
+                "tdb": {
+                  "scale": "TDB",
+                  "secondsSinceJ2000": 661593299.9999903
+                },
+                "posKm": [
+                  105149613.02252875,
+                  167104202.4150741,
+                  80106284.08557245
+                ],
+                "velKmPerSec": [
+                  -17.72768162219547,
+                  14.824171620220094,
+                  6.251812511727645
+                ]
+              },
+              "positionDifferenceKm": 0.3634638190803692,
+              "velocityDifferenceMPerSec": 0.0006249056433316431
+            }
+          ]
+        }
+      ],
+      "tcm2EarlierBracket": {
+        "before": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 654767699.9999616
+          },
+          "posKm": [
+            171073406.55525014,
+            19004190.97890436,
+            14134332.904103346
+          ],
+          "velKmPerSec": [
+            1.8743302012357468,
+            26.6355880777041,
+            12.298793157813536
+          ]
+        },
+        "after": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 654771299.9999616
+          },
+          "posKm": [
+            171080125.6835394,
+            19100076.044835616,
+            14178606.295391735
+          ],
+          "velKmPerSec": [
+            1.8585334461837797,
+            26.633980661047108,
+            12.297552920368489
+          ]
+        },
+        "pointMassProbe": {
+          "stepS": 300,
+          "sunGmKm3PerSec2": 132712440041.28,
+          "samples": [
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654764099.9999616
+              },
+              "residualMPerSec": 0.0002324459036970877
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654764399.9999616
+              },
+              "residualMPerSec": 0.0002324096028700466
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654764699.9999616
+              },
+              "residualMPerSec": 0.0002323733070683677
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654764999.9999616
+              },
+              "residualMPerSec": 0.00023233701781246352
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654765299.9999616
+              },
+              "residualMPerSec": 0.00023230073592043988
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654765599.9999616
+              },
+              "residualMPerSec": 0.00023226445820559482
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654765899.9999616
+              },
+              "residualMPerSec": 0.00023222818802775245
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654766199.9999616
+              },
+              "residualMPerSec": 0.0002321919238154914
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654766499.9999616
+              },
+              "residualMPerSec": 0.0002321556655353826
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654766799.9999616
+              },
+              "residualMPerSec": 0.00023211941339416653
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654767099.9999616
+              },
+              "residualMPerSec": 0.00023208316772241048
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654767399.9999616
+              },
+              "residualMPerSec": 0.00023204692808564568
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654767699.9999616
+              },
+              "residualMPerSec": 0.00023201069435404507
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654767999.9999616
+              },
+              "residualMPerSec": 0.02304510087023958
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654768299.9999616
+              },
+              "residualMPerSec": 0.0002319381513009829
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654768599.9999616
+              },
+              "residualMPerSec": 0.00023190193592726016
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654768899.9999616
+              },
+              "residualMPerSec": 0.00023186572688903894
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654769199.9999616
+              },
+              "residualMPerSec": 0.00023182952421460577
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654769499.9999616
+              },
+              "residualMPerSec": 0.00023179332803552802
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654769799.9999616
+              },
+              "residualMPerSec": 0.00023175734903421846
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654770099.9999616
+              },
+              "residualMPerSec": 0.0732109537047969
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654770399.9999616
+              },
+              "residualMPerSec": 0.10942448226803123
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654770699.9999616
+              },
+              "residualMPerSec": 0.00023164777562664925
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654770999.9999616
+              },
+              "residualMPerSec": 0.00023161183684642335
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654771299.9999616
+              },
+              "residualMPerSec": 0.0002315753282231648
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654771599.9999616
+              },
+              "residualMPerSec": 0.00023153948314731703
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654771899.9999616
+              },
+              "residualMPerSec": 0.0002315033349358374
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654772199.9999616
+              },
+              "residualMPerSec": 0.00023146719375408795
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654772499.9999616
+              },
+              "residualMPerSec": 0.00023143126141980913
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654772799.9999616
+              },
+              "residualMPerSec": 0.00023139492922755352
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654773099.9999616
+              },
+              "residualMPerSec": 0.00023135880578084692
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654773399.9999616
+              },
+              "residualMPerSec": 0.00023132268979920916
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654773699.9999616
+              },
+              "residualMPerSec": 0.00023128657883686265
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654773999.9999616
+              },
+              "residualMPerSec": 0.000231250474014765
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654774299.9999616
+              },
+              "residualMPerSec": 0.0002312143760008136
+            },
+            {
+              "startTdb": {
+                "scale": "TDB",
+                "secondsSinceJ2000": 654774599.9999616
+              },
+              "residualMPerSec": 0.00023117828378769713
+            }
+          ]
+        }
+      }
+    },
+    "entry": {
+      "targetNaifId": -168031,
+      "centerNaifId": 499,
+      "coverageTdbSeconds": [
+        [
+          666952139.2418762,
+          666953098.8283285
+        ]
+      ],
+      "sphereResidualKm": 4.830349098483566e-7,
+      "inwardRoot": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 666952679.2627239
+        },
+        "posKm": [
+          2292.5006101723598,
+          -2487.8058968524983,
+          -980.3854422358513
+        ],
+        "velKmPerSec": [
+          2.639363811650933,
+          4.828413524953409,
+          -0.7542897782296233
+        ]
+      },
+      "publishedEpochDifferenceS": 0.0775216817855835,
+      "forecastMinusSpiceS": 0.6375460624694824,
+      "forecastMinusSpiceSpeedMPerSec": -1.9476052017557421,
+      "forecastMinusSpiceFlightPathAngleDeg": 0.033958287277087607
+    }
+  },
+  "forecasts": [
+    {
+      "id": "TCM-1",
+      "before": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 650721300.0000192
+        },
+        "posKm": [
+          124667609.94781269,
+          -84221437.70709565,
+          -34769685.04193041
+        ],
+        "velKmPerSec": [
+          21.175753961163476,
+          21.96523139457633,
+          10.766399691908232
+        ]
+      },
+      "after": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 650728499.9999903
+        },
+        "posKm": [
+          124819959.60944307,
+          -84063203.36228889,
+          -34692134.03148364
+        ],
+        "velKmPerSec": [
+          21.1442717475898,
+          21.98854531418661,
+          10.77600407519068
+        ]
+      },
+      "coastAcross": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 650728499.9999903
+        },
+        "posKm": [
+          124819958.51551346,
+          -84063209.46937452,
+          -34692134.66290694
+        ],
+        "velKmPerSec": [
+          21.143288408067324,
+          21.98704884979544,
+          10.775368501076747
+        ]
+      },
+      "effectiveImpulse": {
+        "deltaPositionKm": [
+          1.0939296036958694,
+          6.107085630297661,
+          0.63142329454422
+        ],
+        "deltaVelocityKmPerSec": [
+          0.0009833395224774222,
+          0.001496464391170349,
+          0.000635574113934112
+        ],
+        "deltaVMPerSec": 1.9000833520690874,
+        "positionGapKm": 6.236334841116491,
+        "transversePositionGapKm": 2.7704858557385244,
+        "leadBeforePostStateS": 2940.4779261816507,
+        "fitsInsideSourceBracket": true
+      },
+      "noCorrection": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 38212.91671412416,
+          "bDotRKm": 28432.5979712082,
+          "bVectorKm": [
+            2032.19075180237,
+            -26910.114022460035,
+            -39247.36418206237
+          ],
+          "tHat": [
+            0.3685794218097683,
+            -0.8528878951018625,
+            -0.36977215715503947
+          ],
+          "rHat": [
+            -0.42389035319807566,
+            0.19981361130998632,
+            -0.8833976959449643
+          ],
+          "sHat": [
+            0.8273247115153681,
+            0.4823450622987406,
+            -0.2878837657667353
+          ],
+          "vInfinityKmPerSec": 2.5452065270780597,
+          "twoBodyPeriapsisRadiusKm": 41475.606543653026
+        },
+        "entry": null,
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666978050.355242
+          },
+          "radiusKm": 41490.01609342914
+        }
+      },
+      "withCorrection": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 10263.714318500517,
+          "bDotRKm": 354.7870298435191,
+          "bVectorKm": [
+            3658.281544432163,
+            -8673.873747280619,
+            -4104.947722717162
+          ],
+          "tHat": [
+            0.3710318243058731,
+            -0.851992331269919,
+            -0.36938388271485856
+          ],
+          "rHat": [
+            -0.4224593649364853,
+            0.19936507391006003,
+            -0.8841841732819569
+          ],
+          "sHat": [
+            0.8269603801450931,
+            0.48411014734467694,
+            -0.28596135212332074
+          ],
+          "vInfinityKmPerSec": 2.550504981833688,
+          "twoBodyPeriapsisRadiusKm": 5615.203292025092
+        },
+        "entry": null,
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666954663.5384437
+          },
+          "radiusKm": 5621.387369919455
+        }
+      },
+      "bPlaneShiftInPreBurnBasisKm": {
+        "t": -27948.812120524744,
+        "r": -28090.164904443714
+      },
+      "vacuumClosestShiftS": -23386.816798329353,
+      "entryShiftS": null,
+      "reconstructedImpulse": {
+        "epoch": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 650725559.4518889
+        },
+        "boundary": "interior",
+        "post": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 650728499.9999903
+          },
+          "posKm": [
+            124819961.4070709,
+            -84063205.06894864,
+            -34692132.79397053
+          ],
+          "velKmPerSec": [
+            21.1442717475898,
+            21.98854531418661,
+            10.77600407519068
+          ]
+        },
+        "deltaVelocityKmPerSec": [
+          0.0009833397038647718,
+          0.0014964645946946575,
+          0.0006355741839580986
+        ],
+        "deltaVMPerSec": 1.9000836296556807,
+        "deltaPositionKm": [
+          -1.7976278364658356,
+          1.7066597491502762,
+          -1.2375131100416183
+        ],
+        "positionErrorKm": 2.77048588434076,
+        "velocityErrorMPerSec": 0,
+        "forecast": {
+          "bPlane": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666866279.1852022
+            },
+            "bDotTKm": 10260.924101883315,
+            "bDotRKm": 348.6264752848965,
+            "bVectorKm": [
+              3659.855141525868,
+              -8672.72249506233,
+              -4098.46906912398
+            ],
+            "tHat": [
+              0.3710324270217915,
+              -0.8519921103251566,
+              -0.3693837869235806
+            ],
+            "rHat": [
+              -0.42245911289995,
+              0.19936490575106133,
+              -0.8841843316201992
+            ],
+            "sHat": [
+              0.8269602384795213,
+              0.48411060543904294,
+              -0.28596098628193495
+            ],
+            "vInfinityKmPerSec": 2.550506170822266,
+            "twoBodyPeriapsisRadiusKm": 5612.681001566503
+          },
+          "entry": null,
+          "vacuumClosest": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666954657.2405121
+            },
+            "radiusKm": 5618.86253450046
+          }
+        },
+        "bPlaneShiftInPreBurnBasisKm": {
+          "t": -27951.609639813585,
+          "r": -28096.325128865326
+        },
+        "remainingBPlaneShiftInPreBurnBasisKm": {
+          "t": 2.7975192888398777,
+          "r": 6.160224421619239
+        },
+        "vacuumClosestShiftS": -23393.114729881287,
+        "remainingVacuumClosestShiftS": 6.297931551933289,
+        "entryShiftS": null,
+        "remainingEntryShiftS": null
+      }
+    },
+    {
+      "id": "TCM-2",
+      "before": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 654774899.9999616
+        },
+        "posKm": [
+          171086787.85174924,
+          19195955.182423905,
+          14222875.116178302
+        ],
+        "velKmPerSec": [
+          1.8426719706101815,
+          26.63220551435554,
+          12.296235801539279
+        ]
+      },
+      "after": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 654778499.9999903
+        },
+        "posKm": [
+          171093392.9279441,
+          19291827.915414713,
+          14267139.189168004
+        ],
+        "velKmPerSec": [
+          1.8268156314612696,
+          26.6304221270693,
+          12.294915059579473
+        ]
+      },
+      "coastAcross": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 654778499.9999903
+        },
+        "posKm": [
+          171093392.9279483,
+          19291827.915419415,
+          14267139.189152585
+        ],
+        "velKmPerSec": [
+          1.8268156338016892,
+          26.630422129683975,
+          12.29491505101637
+        ]
+      },
+      "effectiveImpulse": {
+        "deltaPositionKm": [
+          -0.000004202127456665039,
+          -0.0000047013163566589355,
+          0.000015418976545333862
+        ],
+        "deltaVelocityKmPerSec": [
+          -2.3404196358711715e-9,
+          -2.6146764753320895e-9,
+          8.563104003656008e-9
+        ],
+        "deltaVMPerSec": 0.000009254234021249729,
+        "positionGapKm": 0.000016658483975230242,
+        "transversePositionGapKm": 1.293385277629791e-8,
+        "leadBeforePostStateS": 1800.092683627457,
+        "fitsInsideSourceBracket": true
+      },
+      "noCorrection": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 7783.301644122512,
+          "bDotRKm": -1240.3000397254827,
+          "bVectorKm": [
+            3413.1043030185015,
+            -6878.0278274022085,
+            -1778.0834890804983
+          ],
+          "tHat": [
+            0.3712109630199136,
+            -0.8519266439318114,
+            -0.36935540376838816
+          ],
+          "rHat": [
+            -0.4223634503351732,
+            0.19932739748253658,
+            -0.8842384884372579
+          ],
+          "sHat": [
+            0.8269289792689553,
+            0.48424124356762466,
+            -0.28583016158775887
+          ],
+          "vInfinityKmPerSec": 2.5508513222258498,
+          "twoBodyPeriapsisRadiusKm": 3686.420954785925
+        },
+        "entry": null,
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666953173.7765912
+          },
+          "radiusKm": 3691.432462053122
+        }
+      },
+      "withCorrection": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 7783.28907223145,
+          "bDotRKm": -1240.353968621019,
+          "bVectorKm": [
+            3413.122414158314,
+            -6878.027866478106,
+            -1778.0311592635692
+          ],
+          "tHat": [
+            0.3712109631287803,
+            -0.8519266438918804,
+            -0.36935540375107606
+          ],
+          "rHat": [
+            -0.4223634499496933,
+            0.19932739765124358,
+            -0.8842384885833549
+          ],
+          "sHat": [
+            0.8269289794169727,
+            0.4842412435684305,
+            -0.28583016115816695
+          ],
+          "vInfinityKmPerSec": 2.5508513206333565,
+          "twoBodyPeriapsisRadiusKm": 3686.417936656876
+        },
+        "entry": null,
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666953173.7962528
+          },
+          "radiusKm": 3691.429431075062
+        }
+      },
+      "bPlaneShiftInPreBurnBasisKm": {
+        "t": -0.012571957211375964,
+        "r": -0.05392931061931546
+      },
+      "vacuumClosestShiftS": 0.019661664962768555,
+      "entryShiftS": null,
+      "reconstructedImpulse": {
+        "epoch": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 654776695.9501315
+        },
+        "boundary": "interior",
+        "post": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 654778499.9999903
+          },
+          "posKm": [
+            171093392.9279441,
+            19291827.91541471,
+            14267139.189168034
+          ],
+          "velKmPerSec": [
+            1.8268156314612694,
+            26.63042212706929,
+            12.294915059579472
+          ]
+        },
+        "deltaVelocityKmPerSec": [
+          -2.3404196358711715e-9,
+          -2.6146764753320895e-9,
+          8.563104003656008e-9
+        ],
+        "deltaVMPerSec": 0.00000925423402124973,
+        "deltaPositionKm": [
+          0,
+          3.725290298461914e-9,
+          -2.9802322387695312e-8
+        ],
+        "positionErrorKm": 3.003425057343598e-8,
+        "velocityErrorMPerSec": 7.327471962526033e-12,
+        "forecast": {
+          "bPlane": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666866279.1852022
+            },
+            "bDotTKm": 7783.289073278761,
+            "bDotRKm": -1240.353968901099,
+            "bVectorKm": [
+              3413.1224146652125,
+              -6878.027867426242,
+              -1778.0311594027846
+            ],
+            "tHat": [
+              0.3712109631287551,
+              -0.8519266438918897,
+              -0.36935540375107995
+            ],
+            "rHat": [
+              -0.422363449949713,
+              0.1993273976512452,
+              -0.8842384885833452
+            ],
+            "sHat": [
+              0.8269289794169741,
+              0.4842412435684137,
+              -0.28583016115819204
+            ],
+            "vInfinityKmPerSec": 2.5508513206346652,
+            "twoBodyPeriapsisRadiusKm": 3686.4179374869736
+          },
+          "entry": null,
+          "vacuumClosest": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666953173.7962536
+            },
+            "radiusKm": 3691.429431905884
+          }
+        },
+        "bPlaneShiftInPreBurnBasisKm": {
+          "t": -0.012570909883160529,
+          "r": -0.05392959060451989
+        },
+        "remainingBPlaneShiftInPreBurnBasisKm": {
+          "t": -0.0000010473282154323928,
+          "r": 2.799852044323714e-7
+        },
+        "vacuumClosestShiftS": 0.01966238021850586,
+        "remainingVacuumClosestShiftS": -7.152557373046875e-7,
+        "entryShiftS": null,
+        "remainingEntryShiftS": null
+      }
+    },
+    {
+      "id": "TCM-3",
+      "before": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 661589699.9999616
+        },
+        "posKm": [
+          105213423.29943445,
+          167050820.82815373,
+          80083770.4711265
+        ],
+        "velKmPerSec": [
+          -17.72248172328858,
+          14.832316484071729,
+          6.255755785737285
+        ]
+      },
+      "after": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 661593299.9999903
+        },
+        "posKm": [
+          105149613.02252875,
+          167104202.4150741,
+          80106284.08557245
+        ],
+        "velKmPerSec": [
+          -17.72768162219547,
+          14.824171620220094,
+          6.251812511727645
+        ]
+      },
+      "coastAcross": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 661593299.9999903
+        },
+        "posKm": [
+          105149613.0113601,
+          167104202.31244665,
+          80106284.06977825
+        ],
+        "velKmPerSec": [
+          -17.727677280040755,
+          14.824063367111531,
+          6.251798910367741
+        ]
+      },
+      "effectiveImpulse": {
+        "deltaPositionKm": [
+          0.01116865873336792,
+          0.1026274561882019,
+          0.01579420268535614
+        ],
+        "deltaVelocityKmPerSec": [
+          -0.000004342154714009894,
+          0.00010825310856255044,
+          0.000013601359904136245
+        ],
+        "deltaVMPerSec": 0.10919059855251996,
+        "positionGapKm": 0.10443462328188793,
+        "transversePositionGapKm": 0.01555581726733595,
+        "leadBeforePostStateS": 945.773591315021,
+        "fitsInsideSourceBracket": true
+      },
+      "noCorrection": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 7824.647521217904,
+          "bDotRKm": -1329.9097818667597,
+          "bVectorKm": [
+            3466.2870109469386,
+            -6931.11947287217,
+            -1714.1196194312479
+          ],
+          "tHat": [
+            0.37120956068507155,
+            -0.8519271582886637,
+            -0.3693556267693756
+          ],
+          "rHat": [
+            -0.4223617644887596,
+            0.19932911925684577,
+            -0.8842389055646848
+          ],
+          "sHat": [
+            0.8269304698424998,
+            0.4842396299214804,
+            -0.2858285829996189
+          ],
+          "vInfinityKmPerSec": 2.5508553993872938,
+          "twoBodyPeriapsisRadiusKm": 3728.9777219862317
+        },
+        "entry": null,
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666953168.9513268
+          },
+          "radiusKm": 3733.981733539406
+        }
+      },
+      "withCorrection": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 7249.186588475899,
+          "bDotRKm": -1297.8904997035202,
+          "bVectorKm": [
+            3239.503243737153,
+            -6434.32371025391,
+            -1529.8114489179109
+          ],
+          "tHat": [
+            0.37126055366438243,
+            -0.851908453326377,
+            -0.36934751717573033
+          ],
+          "rHat": [
+            -0.4223516678859995,
+            0.19930832057880288,
+            -0.8842484164430107
+          ],
+          "sHat": [
+            0.8269127341665086,
+            0.4842810965742081,
+            -0.28580963870057285
+          ],
+          "vInfinityKmPerSec": 2.5509148455065422,
+          "twoBodyPeriapsisRadiusKm": 3295.2348015656507
+        },
+        "entry": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666952671.9406712
+          },
+          "posKm": [
+            2260.7216220490254,
+            -2520.010728688865,
+            -971.8932631122874
+          ],
+          "velKmPerSec": [
+            2.661435342295464,
+            4.813296872798454,
+            -0.7586778919603989
+          ],
+          "radiusKm": 3522.1999999985824,
+          "radialSpeedKmPerSec": -1.526160185037046,
+          "inertialSpeedKmPerSec": 5.552175880739029,
+          "inertialFlightPathAngleDeg": -15.95462779844042,
+          "marsFixedSpeedKmPerSec": 5.33160694460225,
+          "marsFixedFlightPathAngleDeg": -16.63344359885962
+        },
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666952951.8923057
+          },
+          "radiusKm": 3300.0179727121845
+        }
+      },
+      "bPlaneShiftInPreBurnBasisKm": {
+        "t": -575.493364732345,
+        "r": 31.838198908021695
+      },
+      "vacuumClosestShiftS": -217.05902111530304,
+      "entryShiftS": null,
+      "reconstructedImpulse": {
+        "epoch": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 661592354.3919754
+        },
+        "boundary": "interior",
+        "post": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 661593299.9999903
+          },
+          "posKm": [
+            105149613.0072542,
+            167104202.41481152,
+            80106284.08263986
+          ],
+          "velKmPerSec": [
+            -17.72768162219464,
+            14.8241716202207,
+            6.251812511728174
+          ]
+        },
+        "deltaVelocityKmPerSec": [
+          -0.000004342154714009894,
+          0.00010825310856255044,
+          0.000013601359904136245
+        ],
+        "deltaVMPerSec": 0.10919059855251997,
+        "deltaPositionKm": [
+          0.01527455449104309,
+          0.0002625882625579834,
+          0.0029325932264328003
+        ],
+        "positionErrorKm": 0.015555740757906627,
+        "velocityErrorMPerSec": 1.1538709358448988e-9,
+        "forecast": {
+          "bPlane": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666866279.1852022
+            },
+            "bDotTKm": 7249.1855963185035,
+            "bDotRKm": -1297.8818698536545,
+            "bVectorKm": [
+              3239.4992273211114,
+              -6434.321146513229,
+              -1529.8187139936133
+            ],
+            "tHat": [
+              0.37126055321476226,
+              -0.8519084534913174,
+              -0.3693475172472408
+            ],
+            "rHat": [
+              -0.4223516679042809,
+              0.19930832080362518,
+              -0.8842484163836041
+            ],
+            "sHat": [
+              0.826912734359038,
+              0.4842810961915315,
+              -0.28580963879195515
+            ],
+            "vInfinityKmPerSec": 2.550914845629652,
+            "twoBodyPeriapsisRadiusKm": 3295.232939575056
+          },
+          "entry": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666952671.9437752
+            },
+            "posKm": [
+              2260.7159018768884,
+              -2520.0150228733737,
+              -971.895434386589
+            ],
+            "velKmPerSec": [
+              2.6614393318464575,
+              4.813294963825764,
+              -0.7586760082781507
+            ],
+            "radiusKm": 3522.1999999841037,
+            "radialSpeedKmPerSec": -1.5261665011571954,
+            "inertialSpeedKmPerSec": 5.55217588080805,
+            "inertialFlightPathAngleDeg": -15.954695588882053,
+            "marsFixedSpeedKmPerSec": 5.331606916748731,
+            "marsFixedFlightPathAngleDeg": -16.63351452834053
+          },
+          "vacuumClosest": {
+            "tdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 666952951.8965002
+            },
+            "radiusKm": 3300.016112996204
+          }
+        },
+        "bPlaneShiftInPreBurnBasisKm": {
+          "t": -575.4943563881023,
+          "r": 31.846830379347722
+        },
+        "remainingBPlaneShiftInPreBurnBasisKm": {
+          "t": 0.0009916557573279735,
+          "r": -0.008631471326011251
+        },
+        "vacuumClosestShiftS": -217.0548266172409,
+        "remainingVacuumClosestShiftS": -0.004194498062133789,
+        "entryShiftS": null,
+        "remainingEntryShiftS": -0.003103971481323242
+      }
+    }
+  ],
+  "horizonsComparison": [
+    {
+      "id": "TCM-1",
+      "differenceInManeuverBShiftKm": {
+        "t": -21.37547207838989,
+        "r": -0.29559103163034983
+      },
+      "differenceInFittedDeltaVMPerSec": 0.0010005186454946635,
+      "differenceInUnexplainedPositionKm": -0.007850964567638563
+    },
+    {
+      "id": "TCM-2",
+      "differenceInManeuverBShiftKm": {
+        "t": 2458.7491564794864,
+        "r": 1460.2098657704314
+      },
+      "differenceInFittedDeltaVMPerSec": -0.19037673748712577,
+      "differenceInUnexplainedPositionKm": -3.456628097823666
+    },
+    {
+      "id": "TCM-3",
+      "differenceInManeuverBShiftKm": {
+        "t": 0.5655180723284746,
+        "r": 4.3483462005795985
+      },
+      "differenceInFittedDeltaVMPerSec": 0.00020366122537324172,
+      "differenceInUnexplainedPositionKm": -0.0004979254255654732
+    }
+  ],
+  "tcm2Earlier": {
+    "id": "TCM-2",
+    "before": {
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 654767699.9999616
+      },
+      "posKm": [
+        171073406.55525014,
+        19004190.97890436,
+        14134332.904103346
+      ],
+      "velKmPerSec": [
+        1.8743302012357468,
+        26.6355880777041,
+        12.298793157813536
+      ]
+    },
+    "after": {
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 654771299.9999616
+      },
+      "posKm": [
+        171080125.6835394,
+        19100076.044835616,
+        14178606.295391735
+      ],
+      "velKmPerSec": [
+        1.8585334461837797,
+        26.633980661047108,
+        12.297552920368489
+      ]
+    },
+    "coastAcross": {
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 654771299.9999616
+      },
+      "posKm": [
+        171080125.58254564,
+        19100075.918045357,
+        14178606.19625808
+      ],
+      "velKmPerSec": [
+        1.8584635956910243,
+        26.633821181047686,
+        12.297479656811616
+      ]
+    },
+    "effectiveImpulse": {
+      "deltaPositionKm": [
+        0.10099375247955322,
+        0.12679025903344154,
+        0.09913365542888641
+      ],
+      "deltaVelocityKmPerSec": [
+        0.00006985049275542998,
+        0.00015947999942156343,
+        0.0000732635568727602
+      ],
+      "deltaVMPerSec": 0.1888928540716308,
+      "positionGapKm": 0.19000786684861667,
+      "transversePositionGapKm": 0.05168356436840577,
+      "leadBeforePostStateS": 967.9754495282874,
+      "fitsInsideSourceBracket": true
+    },
+    "noCorrection": {
+      "bPlane": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 666866279.1852022
+        },
+        "bDotTKm": 10223.085119280026,
+        "bDotRKm": 234.25863585488878,
+        "bVectorKm": [
+          3694.1672872478016,
+          -8663.2720886381,
+          -3983.36431130389
+        ],
+        "tHat": [
+          0.37103589789205316,
+          -0.8519908379587505,
+          -0.3693832352852312
+        ],
+        "rHat": [
+          -0.4224573358843067,
+          0.19936412798821304,
+          -0.8841853560362974
+        ],
+        "sHat": [
+          0.8269595889963259,
+          0.4841131649788569,
+          -0.28595853136631877
+        ],
+        "vInfinityKmPerSec": 2.550513859371941,
+        "twoBodyPeriapsisRadiusKm": 5578.142139420703
+      },
+      "entry": null,
+      "vacuumClosest": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 666954639.2088233
+        },
+        "radiusKm": 5584.297945923632
+      }
+    },
+    "withCorrection": {
+      "bPlane": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 666866279.1852022
+        },
+        "bDotTKm": 7783.314315140013,
+        "bDotRKm": -1240.2460384358328,
+        "bVectorKm": [
+          3413.0861980530644,
+          -6878.027858364828,
+          -1778.1359195337748
+        ],
+        "tHat": [
+          0.37121096290475475,
+          -0.8519266439740503,
+          -0.36935540378670095
+        ],
+        "rHat": [
+          -0.42236345072323433,
+          0.19932739731561389,
+          -0.8842384882895257
+        ],
+        "sHat": [
+          0.8269289791224436,
+          0.48424124356202397,
+          -0.28583016202111644
+        ],
+        "vInfinityKmPerSec": 2.5508513238052473,
+        "twoBodyPeriapsisRadiusKm": 3686.424039580553
+      },
+      "entry": null,
+      "vacuumClosest": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 666953173.7569765
+        },
+        "radiusKm": 3691.4355597516587
+      }
+    },
+    "bPlaneShiftInPreBurnBasisKm": {
+      "t": -2439.8772999162875,
+      "r": -1475.1722233955238
+    },
+    "vacuumClosestShiftS": -1465.4518468379974,
+    "entryShiftS": null,
+    "reconstructedImpulse": {
+      "epoch": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 654770332.2132945
+      },
+      "boundary": "interior",
+      "post": {
+        "tdb": {
+          "scale": "TDB",
+          "secondsSinceJ2000": 654771299.9999616
+        },
+        "posKm": [
+          171080125.650146,
+          19100076.072387982,
+          14178606.267161561
+        ],
+        "velKmPerSec": [
+          1.8585334461862673,
+          26.633980661045552,
+          12.297552920367881
+        ]
+      },
+      "deltaVelocityKmPerSec": [
+        0.00006985049275542998,
+        0.00015947999942156343,
+        0.0000732635568727602
+      ],
+      "deltaVMPerSec": 0.18889285407163084,
+      "deltaPositionKm": [
+        0.03339338302612305,
+        -0.027552366256713867,
+        0.028230173513293266
+      ],
+      "positionErrorKm": 0.0516835913309448,
+      "velocityErrorMPerSec": 2.9964092124009897e-9,
+      "forecast": {
+        "bPlane": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666866279.1852022
+          },
+          "bDotTKm": 7783.347035892222,
+          "bDotRKm": -1240.2052594884706,
+          "bVectorKm": [
+            3413.0810846932686,
+            -6878.047621835076,
+            -1778.1840703012156
+          ],
+          "tHat": [
+            0.3712109581550501,
+            -0.8519266457161793,
+            -0.3693554045420063
+          ],
+          "rHat": [
+            -0.42236345140360015,
+            0.1993273994051671,
+            -0.884238487493511
+          ],
+          "sHat": [
+            0.8269289809070961,
+            0.4842412396369733,
+            -0.28583016350763113
+          ],
+          "vInfinityKmPerSec": 2.5508513156534596,
+          "twoBodyPeriapsisRadiusKm": 3686.4439009558123
+        },
+        "entry": null,
+        "vacuumClosest": {
+          "tdb": {
+            "scale": "TDB",
+            "secondsSinceJ2000": 666953173.7934324
+          },
+          "radiusKm": 3691.4554465158985
+        }
+      },
+      "bPlaneShiftInPreBurnBasisKm": {
+        "t": -2439.8445727744943,
+        "r": -1475.1314291427263
+      },
+      "remainingBPlaneShiftInPreBurnBasisKm": {
+        "t": -0.03272714179332378,
+        "r": -0.0407942527977891
+      },
+      "vacuumClosestShiftS": -1465.4153909683228,
+      "remainingVacuumClosestShiftS": -0.03645586967468262,
+      "entryShiftS": null,
+      "remainingEntryShiftS": null
+    }
+  },
+  "entryMarsFixedComparison": {
+    "pdsSpeedKmPerSec": 5.3331392725740585,
+    "pdsFlightPathAngleDeg": -16.140427754085724,
+    "forecastMinusPdsSpeedMPerSec": -1.9845920890837476,
+    "forecastMinusPdsFlightPathAngleDeg": 0.03512545639519615
+  }
+}

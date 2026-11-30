@@ -1,0 +1,615 @@
+{
+  "version": "v591-celestial-convergence-candidate-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "p2-sixteen-heroes-runtime-admission-browser-gates-pending",
+  "authorityNamespace": "candidate-v591-celestial-convergence",
+  "route": "/local-shadow-v591",
+  "baseline": {
+    "candidate": "v590-readonly",
+    "manifestPath": "public/data/celestial-rendering-v590/manifest.json",
+    "manifestSha256": "c090d15cfb853de04865f5fe98faf8534a0400dddba2c9f866f710fac6038355",
+    "sourceManifestSha256": "0629d7c08b570c8d26ee90f1117863eda31301ebbf5aa7d2afd8f7d4eb69710d",
+    "freezeAfterSha256": "49b426796f010d68fcc3c0a0ce5040b9a5f750c288b2e481e02f3e60053f7191",
+    "capabilityReportSha256": "6183ea87d3f2df4611dec267f27e5e2cce1dfad564d86024e5b345331ba887ba"
+  },
+  "boundaries": {
+    "formalProductPointer": "v263",
+    "frozenCandidatesRewritten": false,
+    "historicalEvidenceRewritten": false,
+    "scientificPayloadWriteback": false,
+    "scientificPayloadSha256": "784ddb4c94aa836b3dc6e517fa559178ae626f6aa5210b52b5ff8cd771785674",
+    "scientificAuthorityChanged": false,
+    "measuredAuthorityGranted": false,
+    "gpuAuthorityGranted": false,
+    "singleCanvasRequired": true,
+    "productionPromotionAllowed": false,
+    "gitMutationAllowed": false
+  },
+  "priorities": {
+    "p0": "governance",
+    "p1": [
+      "sun",
+      "earth",
+      "moon",
+      "mars",
+      "jupiter",
+      "saturn"
+    ],
+    "p2": [
+      "mercury",
+      "venus",
+      "uranus",
+      "neptune",
+      "ceres",
+      "vesta",
+      "bennu",
+      "eros",
+      "kleopatra",
+      "tempel-1"
+    ],
+    "p3": "gaia-star-optics",
+    "p4": "milky-way-and-nebulae",
+    "p5": "constellations",
+    "p6": "instrument-ui"
+  },
+  "heroBodies": {
+    "sun": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "mercury": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "venus": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "earth": {
+      "baselineStatus": "admitted",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "moon": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "mars": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "jupiter": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "saturn": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "uranus": {
+      "baselineStatus": "admitted",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "neptune": {
+      "baselineStatus": "admitted",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "ceres": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "vesta": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "bennu": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "eros": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "kleopatra": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    },
+    "tempel-1": {
+      "baselineStatus": "asset-blocked",
+      "v591OverrideStatus": "admitted",
+      "effectiveStatus": "admitted"
+    }
+  },
+  "heroAssetOverlays": [
+    {
+      "body": "sun",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "876c8e394d5161f25b236407eae112d0fd716bd52211b9fcd04e6e127489ff4d",
+      "overlayPath": "public/data/celestial-convergence-v591/sun-asset-overlay.json",
+      "overlaySha256": "d420c232741444a9802141b0ac11bf8bf15bd044a3f077a2b80cd1251f7148a7",
+      "assetIds": [
+        "sun-chromosphere",
+        "sun-photosphere"
+      ],
+      "mirroredHemisphereDisclosure": true,
+      "presentationOnly": true
+    },
+    {
+      "body": "earth",
+      "status": "admitted-inherited-exact-bytes",
+      "inheritedManifestSha256": "c090d15cfb853de04865f5fe98faf8534a0400dddba2c9f866f710fac6038355",
+      "overlayPath": "public/data/celestial-convergence-v591/earth-asset-overlay.json",
+      "overlaySha256": "598ead89be4b853cd3e1018086ea902fc9d70e281ce83013baade569f0012238",
+      "assetIds": [
+        "earth-albedo",
+        "earth-normal",
+        "earth-roughness",
+        "earth-clouds",
+        "earth-cloud-alpha",
+        "earth-night",
+        "earth-night-mask"
+      ],
+      "noAssetBytesCopied": true,
+      "presentationOnly": true
+    },
+    {
+      "body": "mercury",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "feb59a465bc38bd1288215f40161195b502ea83659affac8a5bdea1ce90fc40e",
+      "metadataReceiptSha256": "1db99d85d855fc6ee4d4f8483842d105af64cd464191400743203ea6020a413f",
+      "inheritedV589ManifestSha256": "55b7d584969502b83444523726fa983cd11695b5d6abe6245e9faa42f2212671",
+      "overlayPath": "public/data/celestial-convergence-v591/mercury-asset-overlay.json",
+      "overlaySha256": "98475a0b86460da379f741115ded14d912d8771817b835513593b7b945a76bc6",
+      "assetIds": [
+        "mercury-albedo",
+        "mercury-normal",
+        "mercury-roughness",
+        "mercury-height"
+      ],
+      "source": "NASA-PIA15063-albedo+USGS-MESSENGER-DEM-665m",
+      "albedoDetailCeiling": "6132x3066",
+      "topographicDetail": "MESSENGER-USGS-23040x11520",
+      "exactByteV589AlbedoSourceReuse": true,
+      "finiteRelief": true,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "venus",
+      "status": "admitted-multiview-assets-runtime-browser-pending",
+      "acquisitionReceiptSha256": "92e260e672b80628a78a89ad5539ceea540af648d639484ebac7ac209faa133c",
+      "sourceReceiptSha256s": [
+        "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+        "34dbad98e79dc32eda90220f15012ce176b9c4e68e15b397368bbc85a58f5831",
+        "966f8c03afe6762166eef798a9b1d5a4cbab257856a730dc618eb94109114150"
+      ],
+      "metadataReceiptSha256": "911d9d3877c961f56e4630dafb3e32d0ab24dbdc5e4c7e8f4b65138f0b732dc8",
+      "usgsAliasBlockedReceiptSha256": "02e2601dcf3908eb6f16a0e1f5e957c7e86acd97b91a440432f32310b5ad60d1",
+      "overlayPath": "public/data/celestial-convergence-v591/venus-asset-overlay.json",
+      "overlaySha256": "38db2523d5f9859d267eff471394275026173075c6906bd54927e100066eb425",
+      "assetIds": [
+        "venus-surface",
+        "venus-normal",
+        "venus-roughness",
+        "venus-height"
+      ],
+      "source": "NASA-JPL-Magellan-clean-global-views-0E-90E-270E-derived-equirectangular",
+      "sourcePolicy": "three-observed-global-views-grid-contaminated-180E-excluded",
+      "cloudModel": "deterministic-physical-inspired-primary-not-observation-texture",
+      "measuredTopographyClaim": false,
+      "opticalColorClaim": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "moon",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "96a3c0f619d4ea443e492b6295ac5bfa2f3890e62a284bf6f4e9c81c1f815cb0",
+      "overlayPath": "public/data/celestial-convergence-v591/moon-asset-overlay.json",
+      "overlaySha256": "25cf9a06057886066d8a927ffefa6b7bc52bb2ca3ab64183d2cbfd2a950a482a",
+      "assetIds": [
+        "moon-albedo",
+        "moon-normal",
+        "moon-roughness",
+        "moon-height"
+      ],
+      "source": "NASA-SVS-LRO-LROC-LOLA",
+      "finiteRelief": true,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "mars",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "716141e3e6c98e582a7ffc0350c08649b47577a7480a6bd07fcb176cb06e24b0",
+      "overlayPath": "public/data/celestial-convergence-v591/mars-asset-overlay.json",
+      "overlaySha256": "0995c65fdc6290be0d4e4a6719d63d99f43b21d4c5d5d48e611eb946f9b1ae3e",
+      "assetIds": [
+        "mars-albedo",
+        "mars-normal",
+        "mars-roughness",
+        "mars-height"
+      ],
+      "albedoIdentityAuditReceiptSha256": "f7acac6bd69edb339b003a9b8facd1b4d1b81c496b56f15f69b63111684288d8",
+      "fullAlbedoBlockedReceiptSha256": "e9c7c217b14c36ed93d0879f9049c1ed18b4af2a5148336b595b870a92b2ca74",
+      "albedoResampleAuditReceiptSha256": "b97619365064d0102b4abe176d2c3458625a02423792ff5ec1c5db4a5bb8b856",
+      "compositeRejectionReceiptSha256": "7e4ecd303c0cd229da38cbbffc81b78d3f966fb77df50b2fd15161fca4db3dff",
+      "source": "USGS-Viking-1024-color-ceiling+NASA-PDS-MOLA-terrain",
+      "albedoDetailCeiling": "1024x512",
+      "desktopDeliveryContainer": "8192x4096",
+      "topographicDetail": "MOLA-5760x2880",
+      "blockers": [],
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "jupiter",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "f69fe164189ffd29d5dd8d805cace552b5281a1446c60ebec344c7e72379660d",
+      "overlayPath": "public/data/celestial-convergence-v591/jupiter-asset-overlay.json",
+      "overlaySha256": "08b66eb0e8437c92d240676d2b04260f4acb3e32fbf6291425c5a47ad7d34113",
+      "assetIds": [
+        "jupiter-albedo",
+        "jupiter-band-mask",
+        "jupiter-storm-mask"
+      ],
+      "source": "NASA-JPL-Cassini-PIA07782",
+      "deterministicZonalFlow": "cinematic-only-fixed-epoch-source-mask-bounded",
+      "specularLobe": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "saturn",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "9eba7e8c9a194ea4b321c9ef368cf40028a6c8d2e6c12ea7a608f4c51435a15b",
+      "atmosphereSupplementReceiptSha256": "3d4fc5ffeb67c23f90bc1927934a04df46f7f92483976026e1e76b1422eaafbf",
+      "overlayPath": "public/data/celestial-convergence-v591/saturn-asset-overlay.json",
+      "overlaySha256": "061d5394d765806999cbcef88560814cb5e0a004a79a4f2cdc3cb4325bb787f1",
+      "assetIds": [
+        "saturn-atmosphere-albedo",
+        "saturn-band-mask",
+        "saturn-polar-detail",
+        "saturn-ring-color",
+        "saturn-ring-optical-depth"
+      ],
+      "sources": "NASA-Cassini-PIA06193-PIA21617-PIA21628",
+      "radialUv": true,
+      "mutualShadows": true,
+      "premultipliedAlpha": true,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "vesta",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "bb421873ae120da26e666ee60a989f61e07d5cc799e0d26bab78488722ddecd0",
+      "overlayPath": "public/data/celestial-convergence-v591/vesta-asset-overlay.json",
+      "overlaySha256": "ee546b357512641c99cdd19ab224df435f60d2e26b02d0b282e8a87d73f957af",
+      "assetIds": [
+        "vesta-regolith-albedo",
+        "vesta-regolith-normal",
+        "vesta-regolith-roughness"
+      ],
+      "modelLodReceiptSha256": "10967d130c5a2ff0e08764d8edd7ac366b91ae5efbd13d0110952f7d8f953dbd",
+      "modelLods": "3/3-v591-owned-meshopt-normals-stable-pivot",
+      "source": "NASA-3D-Resources-Asteroid-4-Vesta-A",
+      "microtexturePolicy": "poly-haven-cc0-exact-byte-reuse-presentation-only-not-vesta-observation",
+      "reflectance": "bounded-basaltic-achondrite-oren-nayar-opposition-no-glossy-specular",
+      "noTextureBytesCopied": true,
+      "measuredPhotometryClaim": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "bennu",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "7c2df60ee610ba33a42e346bd371ab2672139e256b654f777bdc06d95b3aafd8",
+      "overlayPath": "public/data/celestial-convergence-v591/bennu-asset-overlay.json",
+      "overlaySha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed",
+      "assetIds": [
+        "bennu-regolith-albedo",
+        "bennu-regolith-normal",
+        "bennu-regolith-roughness"
+      ],
+      "inheritedModelManifestSha256": "55b7d584969502b83444523726fa983cd11695b5d6abe6245e9faa42f2212671",
+      "inheritedModelLodReceiptSha256": "1329e20befa500150b8eadbb81577c69d4b2c7c42a3f849ecad1fe9e65375195",
+      "inheritedModelLods": "3/3-exact-byte-meshopt-normals-stable-pivot",
+      "microtexturePolicy": "poly-haven-cc0-presentation-only-not-bennu-observation",
+      "reflectance": "bounded-low-albedo-carbonaceous-oren-nayar-opposition-no-glossy-specular",
+      "noModelBytesCopied": true,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "eros",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "f4f69b8f7827676014576d23d9f1ad8d14a2f851635e4f0fdaecd513c965f281",
+      "aggregateAcquisitionReceiptSha256": "e12f2ff5b179ecffd4aae3fb9dc1c6da55de0a2f150d8539fbc9963da1b5f52b",
+      "metadataReceiptSha256": "f6f0469a290fdcb4ae0a00ef890cc1119b24c9dc04283e8da9a189fcac7a456b",
+      "overlayPath": "public/data/celestial-convergence-v591/eros-asset-overlay.json",
+      "overlaySha256": "0b72727b06dd0132ed35f5ee366bb4194884ab5e632d093e1c1e5dee90ccdee2",
+      "assetIds": [
+        "eros-regolith-albedo",
+        "eros-regolith-normal",
+        "eros-regolith-roughness"
+      ],
+      "modelLodReceiptSha256": "133e2f6194401c7afab1873fe22c93e2bd3044cc551dcb3c55affeefba02ff66",
+      "modelLods": "3/3-v591-owned-meshopt-normals-stable-pivot",
+      "source": "NASA-3D-Resources-eros",
+      "sourceDetailCeiling": "nasa-shape-200856-triangles",
+      "printableSplitReconstruction": "topology-paired-watertight-two-half-reconstruction",
+      "microtexturePolicy": "poly-haven-cc0-exact-byte-reuse-presentation-only-not-eros-observation",
+      "reflectance": "oren-nayar-plus-bounded-opposition-no-glossy-specular",
+      "noTextureBytesCopied": true,
+      "measuredPhotometryClaim": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "kleopatra",
+      "status": "admitted",
+      "acquisitionReceiptSha256": "bfd0f5ade3c3a555ea02878375fe2683255ded18307402cefe3e5b9a16ec0223",
+      "aggregateAcquisitionReceiptSha256": "e12f2ff5b179ecffd4aae3fb9dc1c6da55de0a2f150d8539fbc9963da1b5f52b",
+      "metadataReceiptSha256": "f6f0469a290fdcb4ae0a00ef890cc1119b24c9dc04283e8da9a189fcac7a456b",
+      "overlayPath": "public/data/celestial-convergence-v591/kleopatra-asset-overlay.json",
+      "overlaySha256": "860392c7900a193f695bb96f84eace277eb2694da58c88188c955da12cca7b65",
+      "assetIds": [
+        "kleopatra-regolith-albedo",
+        "kleopatra-regolith-normal",
+        "kleopatra-regolith-roughness"
+      ],
+      "modelLodReceiptSha256": "5689f7c26a5326dfba9e527626bce13037fc3e574a9b84cb3802b789c39df3f6",
+      "modelLods": "3/3-v591-owned-meshopt-normals-stable-pivot",
+      "source": "NASA-3D-Resources-kleopatra",
+      "sourceDetailCeiling": "nasa-low-resolution-radar-shape-4092-triangles",
+      "printableSplitReconstruction": "not-applicable",
+      "microtexturePolicy": "poly-haven-cc0-exact-byte-reuse-presentation-only-not-kleopatra-observation",
+      "reflectance": "oren-nayar-plus-bounded-metallic-edge-response-no-glossy-specular",
+      "noTextureBytesCopied": true,
+      "measuredPhotometryClaim": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "tempel-1",
+      "status": "admitted-pds-shape-observed-coverage-runtime-browser-pending",
+      "acquisitionReceiptSha256": "4f2c35ca750e975295f7b7560df87bd8913bbad3b07378c97addf287a3cda012",
+      "modelLodReceiptSha256": "f4ff2207798b2bd848c670f4d13903a9bfd3548cea4099d39c8705c1a3833708",
+      "buildReceiptSha256": "1f4734b2edb31f86d78ecead79cbb2e23031e47a04733baa2576f673d8781d42",
+      "overlayPath": "public/data/celestial-convergence-v591/tempel-1-asset-overlay.json",
+      "overlaySha256": "f0f83dd5d679ffa79ed3340f68c85de35f7877bcbe27a6af2a68259b9c1538e4",
+      "assetIds": [
+        "tempel-1-observation",
+        "tempel-1-observation-mask"
+      ],
+      "modelLods": "3/3-v591-owned-meshopt-normals-stable-pivot",
+      "source": "NASA-PDS-SBN-Deep-Impact-Stardust-NExT-shape-v2",
+      "sourceDetailCeiling": "pds-deep-impact-stardust-next-32040-triangles",
+      "observedCoverageFraction": 0.8043214699074074,
+      "unobservedAreaPolicy": "poly-haven-cc0-regolith-presentation-substrate-never-observation",
+      "tailPolicy": "fixed-seed-presentation-only-dust-anti-solar-ion-velocity",
+      "microtexturePolicy": "poly-haven-cc0-exact-byte-reuse-presentation-only-not-tempel-1-observation",
+      "measuredPhotometryClaim": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "ceres",
+      "status": "admitted-pds-dawn-radius-albedo-runtime-browser-pending",
+      "metadataReceiptSha256": "474ad14d5bfd1c56c2d84362b35950cb9660bd395e750a4f4538b6a00b7d8044",
+      "acquisitionReceiptSha256": "99a9b0ec8dbb6bca88dc2b244dbd902ca277a14e74d4361b07c6c896f329790c",
+      "modelLodReceiptSha256": "5fc7348c81f2129e00a8fe267836ea826e403a461c9256e39111207918692dd9",
+      "derivationReceiptSha256": "1b6fc4485e8ba48e428b2fa084be3d1de88bd8a21ae96b60570735d05e4cb151",
+      "buildReceiptSha256": "bdd1a76cbdf6e8400bf8c61cd78790cc75b7576febc98bc0eb6abe8db3e18db5",
+      "shapeBlockedReceiptSha256": "2363d73f03e209220f5d6bac6e9d441f7d6348f05ba15cef548dc1e302f8934c",
+      "centralMirrorBlockedReceiptSha256": "16e3b55c60e3cedae95063596830bf4fc5cb683a22530442c3933ec7fcfb32f9",
+      "overlayPath": "public/data/celestial-convergence-v591/ceres-asset-overlay.json",
+      "overlaySha256": "7c6a932cf0db2b88c967c5fd2483f7d51e4d1a79e78461746635f4e64368f576",
+      "assetIds": [
+        "ceres-albedo",
+        "ceres-normal",
+        "ceres-roughness",
+        "ceres-height"
+      ],
+      "modelLods": "3/3-v591-owned-pds-radius-derived-meshopt-normals-body-center-pivot",
+      "source": "NASA-PDS-Dawn-SPC-global-radius-and-relative-albedo",
+      "sourceDetailCeiling": "pds-dawn-spc-radius-2222x1111-261120-triangles",
+      "observationGrid": "2222x1111",
+      "opticalColorClaim": false,
+      "syntheticDetailAdded": false,
+      "microtexturePolicy": "poly-haven-cc0-exact-byte-reuse-presentation-only-not-ceres-observation",
+      "measuredPhotometryClaim": false,
+      "proceduralFallback": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "uranus",
+      "status": "admitted-registered-procedural-primary",
+      "overlayPath": "public/data/celestial-convergence-v591/ice-giant-primary-overlay.json",
+      "overlaySha256": "71fa5a03e4afc063f208b63f17cb87f3096bfd2cf40560a932a26114bae28bf5",
+      "assetIds": [],
+      "registeredMaterial": "ice-giant-flow-primary",
+      "paletteIdentity": "v590-voyager-calibrated-qualitative-palette-readonly",
+      "shaderProfile": "subtle-zonal-clouds-polar-haze-methane-limb-faint-rings",
+      "proceduralPrimary": true,
+      "proceduralFallback": false,
+      "observationTextureClaim": false,
+      "measuredPhotometryClaim": false,
+      "presentationOnly": true
+    },
+    {
+      "body": "neptune",
+      "status": "admitted-registered-procedural-primary",
+      "overlayPath": "public/data/celestial-convergence-v591/ice-giant-primary-overlay.json",
+      "overlaySha256": "71fa5a03e4afc063f208b63f17cb87f3096bfd2cf40560a932a26114bae28bf5",
+      "assetIds": [],
+      "registeredMaterial": "ice-giant-flow-primary",
+      "paletteIdentity": "v590-voyager-calibrated-qualitative-palette-readonly",
+      "shaderProfile": "zonal-clouds-methane-limb-bounded-dark-storm-faint-rings",
+      "proceduralPrimary": true,
+      "proceduralFallback": false,
+      "observationTextureClaim": false,
+      "measuredPhotometryClaim": false,
+      "presentationOnly": true
+    }
+  ],
+  "nebulae": [
+    {
+      "id": "orion-nebula",
+      "rightAscensionDeg": 83.8221,
+      "declinationDeg": -5.3911,
+      "angularSizeDeg": 1.1,
+      "baselineAdmission": "asset-blocked",
+      "v591Admission": "admitted-presentation-only",
+      "sourceAssetId": "PIA16684"
+    },
+    {
+      "id": "lagoon-nebula",
+      "rightAscensionDeg": 270.925,
+      "declinationDeg": -24.375,
+      "angularSizeDeg": 1.5,
+      "baselineAdmission": "asset-blocked",
+      "v591Admission": "admitted-presentation-only",
+      "sourceAssetId": "PIA13453"
+    },
+    {
+      "id": "eagle-nebula",
+      "rightAscensionDeg": 274.7,
+      "declinationDeg": -13.8067,
+      "angularSizeDeg": 0.6,
+      "baselineAdmission": "asset-blocked",
+      "v591Admission": "admitted-presentation-only",
+      "sourceAssetId": "PIA25433"
+    },
+    {
+      "id": "helix-nebula",
+      "rightAscensionDeg": 337.4108,
+      "declinationDeg": -20.8372,
+      "angularSizeDeg": 0.47,
+      "baselineAdmission": "asset-blocked",
+      "v591Admission": "admitted-presentation-only",
+      "sourceAssetId": "PIA15658"
+    },
+    {
+      "id": "veil-nebula",
+      "rightAscensionDeg": 312.75,
+      "declinationDeg": 30.7,
+      "angularSizeDeg": 3,
+      "baselineAdmission": "asset-blocked",
+      "v591Admission": "admitted-presentation-only",
+      "sourceAssetId": "PIA15415"
+    },
+    {
+      "id": "north-america-nebula",
+      "rightAscensionDeg": 314.7,
+      "declinationDeg": 44.3,
+      "angularSizeDeg": 2,
+      "baselineAdmission": "asset-blocked",
+      "v591Admission": "admitted-presentation-only",
+      "sourceAssetId": "PIA13843"
+    }
+  ],
+  "nebulaAssetOverlay": {
+    "path": "public/data/celestial-convergence-v591/nebula-asset-overlay.json",
+    "sha256": "b4195a1d98d1a618b96dae731c1c484b511b3ddbffb49ad877f0cc34cbd93781",
+    "admittedCount": 6,
+    "blockedCount": 0,
+    "presentationOnly": true,
+    "sciencePolicy": "marker-only-no-image-payload",
+    "cinematicPolicy": "verified-nasa-presentation-impostor-only"
+  },
+  "constellations": {
+    "count": 88,
+    "waypointCount": 484,
+    "uniqueGaiaSourceIdCount": 420,
+    "baselineBinding": "v590-readonly",
+    "v591PacketVersion": "v591-constellation-gaia-packet-v1",
+    "v591PacketPath": "public/data/celestial-convergence-v591/constellation-gaia-binding-v591.json",
+    "v591PacketSha256": "87e83d185be12627cf75b4cebc9d74ffbf47386e7dba66fa288bb10ed3d05a2f",
+    "v591PacketFileSha256": "b65d2d54ecd39a17825d1268b066a5109c05e8aa93d0691c70d27d23252b0232",
+    "frozenSourceFileSha256": "6c5aefed75d78f566fa598a2fe15bad5482af41f7a600d055c1554544012f5f5",
+    "frozenBindingSha256": "5d5faefe782b221729084dc9796969579515151afab8c1ed377f0cbf718937a8",
+    "maximumAnchorDistanceDeg": 1.4008261815085659,
+    "medianAnchorDistanceDeg": 0.4760630074038235,
+    "thresholdDeg": 1.5,
+    "defaultDesktopCount": 12,
+    "defaultMobileCount": 8,
+    "labelAtlasPath": "/textures/candidate-v591/constellations/labels-sdf.png",
+    "labelAtlasSha256": "82264f01e9dfa6d053396fee531b21585aa0980ea10b2ab1d6d86a0e5b50f831",
+    "labelAtlasBytes": 99214,
+    "labelAtlasMetadataSha256": "8dad330cf86edafcc860e792e457d790bc1aaa648e3015692a4ae4a3710462a7",
+    "presentationOnly": true,
+    "normalizedCelestialDirections": true,
+    "depthOcclusion": true,
+    "v591OverrideStatus": "admitted-v591-owned-presentation-packet"
+  },
+  "starfield": {
+    "source": "Gaia-readonly",
+    "baseline": "v590-readonly",
+    "v591OverrideStatus": "implemented-v591-gaia-deterministic-psf",
+    "opticsVersion": "v591-gaia-moffat-airy-optics-v1",
+    "drawPolicy": "one-point-draw-plus-one-instanced-bright-psf-draw",
+    "sourcePolicy": "gaia-position-color-magnitude-only",
+    "faintDensityPolicy": "deterministic-source-id-thinning-anchor-preserving",
+    "scienceBlend": "normal-linear-no-additive-halo",
+    "cinematicBlend": "normal-with-restrained-airy-halo-and-diffraction-spikes",
+    "sourceManifestDependency": "Gaia-readonly-v590-worker-and-catalog"
+  },
+  "runtime": {
+    "canvasCount": 1,
+    "baselineComponent": "v591-owned-shell-with-v590-readonly-layers",
+    "v591HeroOverrideCount": 16,
+    "v591HeroOverrideBodies": [
+      "sun",
+      "earth",
+      "mercury",
+      "venus",
+      "moon",
+      "mars",
+      "jupiter",
+      "saturn",
+      "vesta",
+      "bennu",
+      "eros",
+      "kleopatra",
+      "tempel-1",
+      "ceres",
+      "uranus",
+      "neptune"
+    ],
+    "presentationOnlyOverlay": false,
+    "duplicateGeometrySuppression": "admitted-v591-overrides-shadow-baseline-admission-to-asset-blocked"
+  },
+  "allowedSources": [
+    "NASA",
+    "JPL",
+    "GSFC",
+    "USGS-Astrogeology",
+    "NASA-PDS",
+    "NASA-3D-Resources",
+    "Poly-Haven-CC0",
+    "Gaia-existing-admission"
+  ],
+  "budgets": {
+    "sourceCacheBytesMaximum": 2147483648,
+    "fullCompressedBytesMaximum": 786432000,
+    "liteIncrementBytesMaximum": 9437184,
+    "liteTotalBytesMaximum": 85983232
+  },
+  "manifestSha256": "1470fa2a9ac00dfbaa9ab7c0fada6ec70fc2d49fc6c2cb074c66036337a29abe"
+}

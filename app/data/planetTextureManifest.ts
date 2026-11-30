@@ -32,7 +32,6 @@ const HD_ALBEDO_IDS = new Set([
   "earth",
   "moon",
   "mars",
-  "jupiter",
   "saturn",
   "uranus",
   "neptune",
@@ -88,7 +87,10 @@ export function hdTextureManifestEntryForBodyId(
   return out;
 }
 
-const V49_ALBEDO_IDS = new Set(["earth", "moon", "mars", "jupiter", "saturn", "sun"]);
+// Jupiter has no HD or v49 entry (美 5): its one albedo is the Cassini map at the base path
+// (`jupiter.jpg`, NASA PIA07782); the old v49 roughness and band-mask channels were derived from
+// the replaced Solar System Scope image and would not line up with it.
+const V49_ALBEDO_IDS = new Set(["earth", "moon", "mars", "saturn", "sun"]);
 
 export function v49TextureManifestEntryForBodyId(
   id: string,
@@ -104,7 +106,7 @@ export function v49TextureManifestEntryForBodyId(
     out.night = `${V49_BASE}/earth-night.jpg`;
     out.nightMask = `${V49_BASE}/earth-night-mask.jpg`;
   }
-  if (id === "jupiter" || id === "saturn") {
+  if (id === "saturn") {
     out.bandMask = `${V49_BASE}/${id}-band-mask.jpg`;
   }
   if (id === "saturn") {

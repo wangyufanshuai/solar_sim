@@ -1,0 +1,522 @@
+{
+  "generatedAt": "2026-11-17T15:26:13.103Z",
+  "passed": true,
+  "checks": {
+    "gpsGeoid": true,
+    "decimalWorldlines": true,
+    "rk4Worldlines": true,
+    "fourthOrderConvergence": true,
+    "shapiro": true,
+    "aberration": true,
+    "cspiceLightTime": true,
+    "fixtureSampling": true
+  },
+  "gps": {
+    "staticSpherical": {
+      "fractionalRate": 4.4487629073566087e-10,
+      "driftUsPerDay": 38.4373115195611,
+      "orbitalGravitationalRate": -1.6698147737641833e-10,
+      "orbitalKinematicRate": -8.349073868820916e-11,
+      "referenceGravitationalRate": -6.953485068002883e-10,
+      "gravitationalDriftUsPerDay": 45.65091134222237,
+      "kinematicDriftUsPerDay": -7.213599822661272,
+      "model": "weak-field-static-plus-kinematic"
+    },
+    "staticParameters": {
+      "centralMuM3PerSec2": 398600441800000,
+      "orbitalRadiusM": 26560000,
+      "referenceRadiusM": 6378137
+    },
+    "geoid": {
+      "fractionalRate": 4.464732995002567e-10,
+      "driftUsPerDay": 38.57529307682218,
+      "frequencyPresetFractionalRate": -4.464732995002567e-10,
+      "orbitalRate": -2.504557138997433e-10,
+      "geoidRate": -6.969290134e-10,
+      "semiMajorAxisM": 26561750,
+      "centralMuM3PerSec2": 398600441800000,
+      "geoidPotentialOverC2": 6.969290134e-10,
+      "model": "weak-field-geoid-plus-kinematic"
+    },
+    "publishedFractionalRate": 4.4647e-10,
+    "publishedError": 3.2995002566795464e-15,
+    "publishedReference": "https://tf.nist.gov/general/pdf/2444.pdf; eq. (2.5); printed rounded frequency preset -4.4647e-10"
+  },
+  "oneG": {
+    "properTimeS": 31557600,
+    "coordinateTimeS": 37468729.848254345,
+    "positionM": 5332469445011027,
+    "velocityMPerSec": 232287369.5930202,
+    "beta": 0.7748272626425452,
+    "gamma": 1.5818454538021696,
+    "properAccelerationMPerSec2": 9.80665,
+    "mode": "hypothetical-constant-proper-acceleration"
+  },
+  "sampling": {
+    "sampleCount": 4097,
+    "parameter": "proper-time",
+    "interpolation": "coordinate-time cubic Hermite",
+    "maximumMidpointPositionErrorM": 6,
+    "maximumMidpointProperTimeErrorS": 2.2351741790771484e-8
+  },
+  "decimal": {
+    "method": "Python stdlib Decimal, 80 significant digits, inputs from exact binary64 values",
+    "maximumRelativeError": 1.9884796274381715e-16,
+    "rows": [
+      {
+        "properTimeS": 0,
+        "positionErrorM": 0,
+        "positionRelativeError": 0,
+        "velocityRelativeError": 0,
+        "coordinateTimeRelativeError": 0,
+        "gammaRelativeError": 0
+      },
+      {
+        "properTimeS": 0.000001,
+        "positionErrorM": 8.077935669463161e-28,
+        "positionRelativeError": 1.6474403939088603e-16,
+        "velocityRelativeError": 1.727466458483377e-16,
+        "coordinateTimeRelativeError": 0,
+        "gammaRelativeError": 0
+      },
+      {
+        "properTimeS": 0.1,
+        "positionErrorM": 0,
+        "positionRelativeError": 0,
+        "velocityRelativeError": 0,
+        "coordinateTimeRelativeError": 0,
+        "gammaRelativeError": 0
+      },
+      {
+        "properTimeS": 1,
+        "positionErrorM": 8.881784197001252e-16,
+        "positionRelativeError": 1.8113798691706654e-16,
+        "velocityRelativeError": 1.8113798691706661e-16,
+        "coordinateTimeRelativeError": 0,
+        "gammaRelativeError": 0
+      },
+      {
+        "properTimeS": 86400,
+        "positionErrorM": 0,
+        "positionRelativeError": 0,
+        "velocityRelativeError": 0,
+        "coordinateTimeRelativeError": 1.6842472054871648e-16,
+        "gammaRelativeError": 0
+      },
+      {
+        "properTimeS": 31557600,
+        "positionErrorM": 1,
+        "positionRelativeError": 1.8753037599410611e-16,
+        "velocityRelativeError": 1.2829936659884073e-16,
+        "coordinateTimeRelativeError": 1.9884796274381715e-16,
+        "gammaRelativeError": 0
+      },
+      {
+        "properTimeS": 45000000,
+        "positionErrorM": 2,
+        "positionRelativeError": 1.6867988337269932e-16,
+        "velocityRelativeError": 0,
+        "coordinateTimeRelativeError": 0,
+        "gammaRelativeError": 1.9360947858336203e-16
+      }
+    ]
+  },
+  "rk4": {
+    "method": "independent coordinate-time RK4, dimensionless variables and compensated accumulation",
+    "steps": 20000,
+    "rows": [
+      {
+        "properTimeS": 31557600,
+        "coordinateTimeS": 37468729.848254345,
+        "beta": 0.7748272626425452,
+        "positionErrorM": 2,
+        "positionRelativeError": 3.7506075198821213e-16,
+        "velocityErrorMPerSec": 2.9802322387695312e-8,
+        "properTimeErrorS": 3.725290298461914e-9
+      },
+      {
+        "properTimeS": 45006225.31625571,
+        "coordinateTimeS": 63119817.7612504,
+        "beta": 0.9,
+        "positionErrorM": 4,
+        "positionRelativeError": 3.3725017340199093e-16,
+        "velocityErrorMPerSec": 0,
+        "properTimeErrorS": 0
+      }
+    ],
+    "convergence": [
+      {
+        "steps": 32,
+        "positionErrorM": 111837304
+      },
+      {
+        "steps": 64,
+        "positionErrorM": 7311143
+      },
+      {
+        "steps": 128,
+        "positionErrorM": 466931
+      }
+    ],
+    "convergenceRatios": [
+      15.29682896367914,
+      15.657865937365479
+    ],
+    "toleranceNote": "Position uses relative float64 tolerance: one metre is about one ULP at a one-year 1g distance."
+  },
+  "shapiro": {
+    "model": "static one-mass first-post-Newtonian approximation",
+    "reference": "https://iers-conventions.obspm.fr/content/chapter11/tn36_c11.pdf; eq. 11.17",
+    "rows": [
+      {
+        "name": "sun-1au-chord",
+        "emitterRadiusM": 149597870700,
+        "receiverRadiusM": 149597870700,
+        "separationM": 149597870700,
+        "geometricSeconds": 499.00478383615643,
+        "shapiroSeconds": 0.000010822409765604458,
+        "totalSeconds": 499.0047946585662,
+        "centralMuM3PerSec2": 132712440000000000000,
+        "model": "schwarzschild-one-way",
+        "numericalShapiroSeconds": 0.000010822409765604498,
+        "errorSeconds": 4.0657581468206416e-20
+      },
+      {
+        "name": "earth-orbit-to-orbit",
+        "emitterRadiusM": 26560000,
+        "receiverRadiusM": 42164000,
+        "separationM": 40000000,
+        "geometricSeconds": 0.13342563807926083,
+        "shapiroSeconds": 3.938307967405339e-11,
+        "totalSeconds": 0.1334256381186439,
+        "centralMuM3PerSec2": 398600441800000,
+        "model": "schwarzschild-one-way",
+        "numericalShapiroSeconds": 3.938307967405331e-11,
+        "errorSeconds": 7.754818242684634e-26
+      },
+      {
+        "name": "earth-radial-500km",
+        "emitterRadiusM": 6400000,
+        "receiverRadiusM": 6900000,
+        "separationM": 500000,
+        "geometricSeconds": 0.0016678204759907602,
+        "shapiroSeconds": 2.225659608735457e-12,
+        "totalSeconds": 0.0016678204782164198,
+        "centralMuM3PerSec2": 398600441800000,
+        "model": "schwarzschild-one-way",
+        "numericalShapiroSeconds": 2.2256596087354782e-12,
+        "errorSeconds": 2.1406529524077376e-26
+      }
+    ]
+  },
+  "aberration": {
+    "model": "Lorentz photon boost versus polar-angle formula",
+    "rowCount": 185,
+    "maximumErrorDeg": 6.361109362927034e-14,
+    "maximumFrequencyRatioError": 2.6645352591003757e-15,
+    "betaNineTransverse": {
+      "beta": 0.9,
+      "angleDeg": 90,
+      "errorDeg": 2.2263882770244617e-14,
+      "frequencyRatioError": 1.3322676295501878e-15
+    },
+    "rendererIntegration": "Claude-owned; numerical result is not a new GPU camera measurement"
+  },
+  "lightTime": {
+    "toolkit": "CSPICE_N0067",
+    "correction": "CN; no Shapiro or stellar aberration",
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "maximumErrorSeconds": 3.637978807091713e-12,
+    "maximumPositionErrorKm": 5.331201499700045e-7,
+    "rows": [
+      {
+        "emitterId": "moon",
+        "receiverId": "earth",
+        "receptionTdbS": 0,
+        "lightTimeSeconds": 1.3423106192902612,
+        "referenceSeconds": 1.342310619290275,
+        "errorSeconds": 1.3766765505351941e-14,
+        "positionErrorKm": 8.33000234328132e-9,
+        "residualSeconds": 7.791545186819349e-13,
+        "epochRoundoffSeconds": 0,
+        "iterations": 4
+      },
+      {
+        "emitterId": "moon",
+        "receiverId": "earth",
+        "receptionTdbS": 691200,
+        "lightTimeSeconds": 1.3300527367770019,
+        "referenceSeconds": 1.3300527367770383,
+        "errorSeconds": 3.6415315207705135e-14,
+        "positionErrorKm": 1.666000468656264e-8,
+        "residualSeconds": 1.694200335577989e-13,
+        "epochRoundoffSeconds": 2.053757164333092e-11,
+        "iterations": 4
+      },
+      {
+        "emitterId": "moon",
+        "receiverId": "earth",
+        "receptionTdbS": 721879253.184,
+        "lightTimeSeconds": 1.3393769792911074,
+        "referenceSeconds": 1.3393769792911308,
+        "errorSeconds": 2.3314683517128287e-14,
+        "positionErrorKm": 2.2351741790771484e-8,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 5.286898829837128e-8,
+        "iterations": 4
+      },
+      {
+        "emitterId": "moon",
+        "receiverId": "earth",
+        "receptionTdbS": 3000000000,
+        "lightTimeSeconds": 1.3520348869877652,
+        "referenceSeconds": 1.3520348869877004,
+        "errorSeconds": 6.483702463810914e-14,
+        "positionErrorKm": 3.414284955677271e-8,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 1.5863601410259776e-7,
+        "iterations": 4
+      },
+      {
+        "emitterId": "sun",
+        "receiverId": "earth",
+        "receptionTdbS": 0,
+        "lightTimeSeconds": 490.6851924408266,
+        "referenceSeconds": 490.6851924408266,
+        "errorSeconds": 0,
+        "positionErrorKm": 3.725290298461914e-9,
+        "residualSeconds": 1.0800249583553523e-12,
+        "epochRoundoffSeconds": 0,
+        "iterations": 3
+      },
+      {
+        "emitterId": "sun",
+        "receiverId": "earth",
+        "receptionTdbS": 691200,
+        "lightTimeSeconds": 490.72105115982663,
+        "referenceSeconds": 490.72105115982663,
+        "errorSeconds": 0,
+        "positionErrorKm": 1.666000468656264e-8,
+        "residualSeconds": 1.3073986337985843e-12,
+        "epochRoundoffSeconds": 4.4849457481177524e-11,
+        "iterations": 3
+      },
+      {
+        "emitterId": "sun",
+        "receiverId": "earth",
+        "receptionTdbS": 721879253.184,
+        "lightTimeSeconds": 493.4944475912871,
+        "referenceSeconds": 493.49444759128716,
+        "errorSeconds": 5.684341886080802e-14,
+        "positionErrorKm": 2.2351741790771484e-8,
+        "residualSeconds": 7.958078640513122e-13,
+        "epochRoundoffSeconds": 2.365709406149108e-9,
+        "iterations": 3
+      },
+      {
+        "emitterId": "sun",
+        "receiverId": "earth",
+        "receptionTdbS": 3000000000,
+        "lightTimeSeconds": 491.18427179346685,
+        "referenceSeconds": 491.18427179346685,
+        "errorSeconds": 0,
+        "positionErrorKm": 1.666000468656264e-8,
+        "residualSeconds": 9.094947017729282e-13,
+        "epochRoundoffSeconds": 1.8973025817103917e-8,
+        "iterations": 3
+      },
+      {
+        "emitterId": "mars-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 0,
+        "lightTimeSeconds": 923.0010819516502,
+        "referenceSeconds": 923.0010819516502,
+        "errorSeconds": 0,
+        "positionErrorKm": 7.450580596923828e-9,
+        "residualSeconds": 7.435119186993688e-11,
+        "epochRoundoffSeconds": 0,
+        "iterations": 4
+      },
+      {
+        "emitterId": "mars-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 691200,
+        "lightTimeSeconds": 944.6747126245665,
+        "referenceSeconds": 944.6747126245667,
+        "errorSeconds": 2.2737367544323206e-13,
+        "positionErrorKm": 7.450580596923828e-9,
+        "residualSeconds": 6.45741238258779e-11,
+        "epochRoundoffSeconds": 1.5347723092418164e-11,
+        "iterations": 4
+      },
+      {
+        "emitterId": "mars-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 721879253.184,
+        "lightTimeSeconds": 281.4380536748518,
+        "referenceSeconds": 281.4380536748516,
+        "errorSeconds": 2.2737367544323206e-13,
+        "positionErrorKm": 7.634573255449235e-8,
+        "residualSeconds": 1.1880274541908875e-11,
+        "epochRoundoffSeconds": 5.2286281970737036e-8,
+        "iterations": 4
+      },
+      {
+        "emitterId": "mars-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 3000000000,
+        "lightTimeSeconds": 731.2111801946679,
+        "referenceSeconds": 731.2111801946679,
+        "errorSeconds": 0,
+        "positionErrorKm": 7.450580596923828e-9,
+        "residualSeconds": 5.854872142663226e-11,
+        "epochRoundoffSeconds": 1.5387058738269843e-8,
+        "iterations": 4
+      },
+      {
+        "emitterId": "jupiter-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 0,
+        "lightTimeSeconds": 2305.9827441885045,
+        "referenceSeconds": 2305.9827441885045,
+        "errorSeconds": 0,
+        "positionErrorKm": 0,
+        "residualSeconds": 4.547473508864641e-13,
+        "epochRoundoffSeconds": 0,
+        "iterations": 4
+      },
+      {
+        "emitterId": "jupiter-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 691200,
+        "lightTimeSeconds": 2368.8737404357157,
+        "referenceSeconds": 2368.8737404357157,
+        "errorSeconds": 0,
+        "positionErrorKm": 2.1696418193818683e-7,
+        "residualSeconds": 1.3642420526593924e-12,
+        "epochRoundoffSeconds": 2.000888343900442e-11,
+        "iterations": 4
+      },
+      {
+        "emitterId": "jupiter-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 721879253.184,
+        "lightTimeSeconds": 2156.7989055205776,
+        "referenceSeconds": 2156.7989055205776,
+        "errorSeconds": 0,
+        "positionErrorKm": 1.862645149230957e-8,
+        "residualSeconds": 9.094947017729282e-13,
+        "epochRoundoffSeconds": 2.8747763280989602e-8,
+        "iterations": 4
+      },
+      {
+        "emitterId": "jupiter-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 3000000000,
+        "lightTimeSeconds": 2463.0885773758096,
+        "referenceSeconds": 2463.0885773758096,
+        "errorSeconds": 0,
+        "positionErrorKm": 5.960464477539063e-8,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 1.0530175131862052e-7,
+        "iterations": 4
+      },
+      {
+        "emitterId": "neptune-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 0,
+        "lightTimeSeconds": 15481.370230792416,
+        "referenceSeconds": 15481.370230792416,
+        "errorSeconds": 0,
+        "positionErrorKm": 2.384185791015625e-7,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 0,
+        "iterations": 4
+      },
+      {
+        "emitterId": "neptune-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 691200,
+        "lightTimeSeconds": 15503.729534788194,
+        "referenceSeconds": 15503.729534788194,
+        "errorSeconds": 0,
+        "positionErrorKm": 0,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 2.000888343900442e-11,
+        "iterations": 4
+      },
+      {
+        "emitterId": "neptune-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 721879253.184,
+        "lightTimeSeconds": 14684.998791154952,
+        "referenceSeconds": 14684.998791154949,
+        "errorSeconds": 3.637978807091713e-12,
+        "positionErrorKm": 8.429369702178807e-8,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 5.635774869006127e-8,
+        "iterations": 4
+      },
+      {
+        "emitterId": "neptune-barycenter",
+        "receiverId": "earth",
+        "receptionTdbS": 3000000000,
+        "lightTimeSeconds": 14624.282070351146,
+        "referenceSeconds": 14624.28207035115,
+        "errorSeconds": 3.637978807091713e-12,
+        "positionErrorKm": 5.331201499700045e-7,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 1.9123399397358298e-7,
+        "iterations": 4
+      },
+      {
+        "emitterId": "earth",
+        "receiverId": "moon",
+        "receptionTdbS": 0,
+        "lightTimeSeconds": 1.3425375884734323,
+        "referenceSeconds": 1.3425375884734274,
+        "errorSeconds": 4.884981308350689e-15,
+        "positionErrorKm": 7.450580596923828e-9,
+        "residualSeconds": 8.395506512215434e-13,
+        "epochRoundoffSeconds": 0,
+        "iterations": 4
+      },
+      {
+        "emitterId": "earth",
+        "receiverId": "moon",
+        "receptionTdbS": 691200,
+        "lightTimeSeconds": 1.3299172696200692,
+        "referenceSeconds": 1.3299172696200576,
+        "errorSeconds": 1.1546319456101628e-14,
+        "positionErrorKm": 1.0536712127723509e-8,
+        "residualSeconds": 1.3988810110276972e-13,
+        "epochRoundoffSeconds": 2.2255752796240813e-11,
+        "iterations": 4
+      },
+      {
+        "emitterId": "earth",
+        "receiverId": "moon",
+        "receptionTdbS": 721879253.184,
+        "lightTimeSeconds": 1.3396447577932558,
+        "referenceSeconds": 1.3396447577932407,
+        "errorSeconds": 1.509903313490213e-14,
+        "positionErrorKm": 2.1073424255447017e-8,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 3.190248398787787e-8,
+        "iterations": 4
+      },
+      {
+        "emitterId": "earth",
+        "receiverId": "moon",
+        "receptionTdbS": 3000000000,
+        "lightTimeSeconds": 1.3522325874894892,
+        "referenceSeconds": 1.352232587489503,
+        "errorSeconds": 1.3766765505351941e-14,
+        "positionErrorKm": 2.1073424255447017e-8,
+        "residualSeconds": 0,
+        "epochRoundoffSeconds": 1.3128221376668137e-7,
+        "iterations": 4
+      }
+    ]
+  }
+}

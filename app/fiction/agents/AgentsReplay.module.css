@@ -1,0 +1,372 @@
+.main {
+  --surface: #11171c;
+  --line: #2d3941;
+  --muted: #a7b5bf;
+  --accent: #eac886;
+  --rejected: #ffb2a5;
+  color: #eff2ed;
+  height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* The top line is sticky so the fiction badge stays on screen (X0 §6). Keep focused or
+     scrolled-to controls below it instead of under it; the bar is about 56 px tall at 375 px. */
+  scroll-padding-top: 72px;
+  background: radial-gradient(ellipse at top left, #16242b, transparent 48%), #080d10;
+}
+
+.content {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: 20px clamp(16px, 4vw, 54px) 36px;
+  display: grid;
+  gap: 20px;
+}
+
+.scrollBody {
+  display: contents;
+}
+
+.topLine,
+.header,
+.sectionHeader,
+.decisionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.topLine,
+.header,
+.decisionHeader {
+  flex-wrap: wrap;
+}
+
+.topLine {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  background: #111a20;
+  box-shadow: 0 8px 12px -8px rgb(0 0 0 / 0.7);
+}
+
+.nav,
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav a,
+.switch button,
+.sectionHeader button,
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+.nav a {
+  color: #c3e0e7;
+  font-size: 0.875rem;
+}
+
+.nav a:first-child {
+  color: #eff2ed;
+  font-weight: 650;
+  padding-left: 0;
+}
+
+.badge {
+  color: #f1cce9;
+  border: 1px solid #74486c;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  background: #2a1c2b;
+}
+
+.header {
+  align-items: end;
+}
+
+.header h1 {
+  color: #f3f1e8;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.13;
+  margin: 0 0 7px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.83rem;
+  overflow-wrap: anywhere;
+}
+
+.main button {
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  color: #e0e8e8;
+  background: #182127;
+}
+
+.main button:not(:disabled):hover,
+.nav a:hover,
+.details summary:hover {
+  background: #25313a;
+}
+
+.main button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #29241b;
+  border-color: #927744;
+}
+
+.main :is(button, a, summary):focus-visible {
+  outline: 2px solid #edf6ff;
+  outline-offset: 2px;
+}
+
+.main button:disabled {
+  color: #88959a;
+  opacity: 0.7;
+}
+
+.summaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary,
+.timeline,
+.civilization {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.summary {
+  padding: 13px 16px;
+}
+
+.summary h2,
+.sectionHeader h2,
+.civilization h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.metric {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 11px;
+  margin-block: 4px;
+}
+
+.metric strong {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+  font-weight: 650;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.summary[data-rejected]:not([data-rejected="0"]) .metric strong {
+  color: var(--rejected);
+}
+
+.timeline {
+  padding: 13px 16px 16px;
+}
+
+.sectionHeader {
+  margin-bottom: 12px;
+  align-items: end;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(17, minmax(40px, 1fr));
+  gap: 5px;
+}
+
+.ticks button {
+  display: grid;
+  line-height: 1.08;
+  min-height: 42px;
+  align-content: center;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+}
+
+.tickMark {
+  color: #91a8ad;
+}
+
+.ticks button[data-rejected="true"] .tickMark {
+  color: var(--rejected);
+  font-weight: 700;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.civilization h3 {
+  padding: 10px 15px;
+  background: #1b252b;
+  color: #d2e7eb;
+  border-radius: 9px 9px 0 0;
+}
+
+.decision {
+  padding: 11px 15px 5px;
+  border-top: 1px solid var(--line);
+}
+
+.decisionHeader {
+  gap: 4px 9px;
+  font-size: 0.85rem;
+}
+
+.verdict {
+  color: #b6d8b6;
+  font-weight: 650;
+  font-size: 0.77rem;
+}
+
+.verdict[data-rejected="true"],
+.reason {
+  color: var(--rejected);
+}
+
+.decisionActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-block: 6px 0;
+}
+
+.decisionActions dt,
+.reason {
+  font-size: 0.78rem;
+}
+
+.decisionActions dt {
+  color: var(--muted);
+}
+
+.decisionActions dd {
+  font-size: 0.91rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.reason {
+  margin-top: 6px;
+}
+
+.details summary {
+  display: list-item;
+  align-content: center;
+  width: fit-content;
+  padding: 6px 8px;
+  color: #bdd2dd;
+  cursor: pointer;
+  font-size: 0.79rem;
+}
+
+.details pre {
+  padding: 8px;
+  background: #0a1014;
+  color: #d4e5e8;
+  font: 0.78rem var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 11rem;
+  overflow-y: auto;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  padding: 14px 0;
+}
+
+@media (max-width: 900px) {
+  .ticks {
+    grid-template-columns: repeat(9, minmax(40px, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .main {
+    overflow: clip;
+  }
+
+  .content {
+    height: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .topLine {
+    position: static;
+  }
+
+  .scrollBody {
+    display: grid;
+    align-content: start;
+    gap: inherit;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 36px;
+    scroll-padding-block-start: 6px;
+  }
+}
+
+@media (max-width: 620px) {
+  .content {
+    gap: 14px;
+  }
+
+  .ticks {
+    grid-template-columns: repeat(6, minmax(40px, 1fr));
+  }
+
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .summary,
+  .timeline {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  .ticks {
+    grid-template-columns: repeat(5, minmax(40px, 1fr));
+  }
+}

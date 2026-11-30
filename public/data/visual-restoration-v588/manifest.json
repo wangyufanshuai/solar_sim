@@ -1,0 +1,1063 @@
+{
+  "version": "v588-visual-restoration-candidate-v1",
+  "generatedAt": "2026-08-09T00:00:00Z",
+  "status": "candidate-assets-admitted-no-procedural-hero-fallback",
+  "authorityNamespace": "candidate-v588",
+  "visualAuthority": "candidate-only-not-v263-not-v9-not-v562-not-v587",
+  "aestheticDirection": "deep-space-cinematic-restoration-with-linear-science-instrument-layer",
+  "assets": [
+    {
+      "id": "milky-way-desktop",
+      "body": "sky",
+      "role": "milky-way-background",
+      "variant": "desktop",
+      "colorSpace": "srgb-assumed-untagged",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/sky/milky-way-desktop.ktx2",
+        "bytes": 4747337,
+        "sha256": "f647d4b67c3d6a235a05a258f58b7acb47d3952d50f6a6048b352806b14eb258",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "etc1s-mipmapped"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/sky/milky-way-desktop.jpg",
+          "bytes": 14122321,
+          "sha256": "9d52abb4774cdca473606f514158b72a5af5950fa283e53d703b983a83ff1df2",
+          "dimensions": {
+            "width": 8192,
+            "height": 4096
+          },
+          "format": "jpeg",
+          "compression": "byte-copy-from-frozen-v9"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/sky/orbit-atlas-v9-base-8k.jpg",
+        "originalBytes": 14122321,
+        "originalSha256": "9d52abb4774cdca473606f514158b72a5af5950fa283e53d703b983a83ff1df2",
+        "relationship": "candidate-etc1s-plus-byte-preserving-v9-fallback",
+        "historicalV9IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4851/"
+      }
+    },
+    {
+      "id": "milky-way-mobile",
+      "body": "sky",
+      "role": "milky-way-background",
+      "variant": "mobile",
+      "colorSpace": "srgb-assumed-untagged",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/sky/milky-way-mobile.ktx2",
+        "bytes": 1074383,
+        "sha256": "944d736f3945818385aa392a7a818fb9c36c3f13074e0509416bfb5bc1f12d24",
+        "dimensions": {
+          "width": 4096,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "etc1s-mipmapped"
+      },
+      "fallback": {
+        "mobile": {
+          "url": "/textures/candidate-v588/sky/milky-way-mobile.jpg",
+          "bytes": 2594446,
+          "sha256": "eea88c57a8fd769c0ca70bcd53006a0314b9e8fab40dba1ad4a8b2317c24a0dc",
+          "dimensions": {
+            "width": 4096,
+            "height": 2048
+          },
+          "format": "jpeg",
+          "compression": "byte-copy-from-frozen-v9"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/sky/orbit-atlas-v9-base-4k.jpg",
+        "originalBytes": 2594446,
+        "originalSha256": "eea88c57a8fd769c0ca70bcd53006a0314b9e8fab40dba1ad4a8b2317c24a0dc",
+        "relationship": "candidate-etc1s-plus-byte-preserving-v9-fallback",
+        "historicalV9IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain",
+        "url": "https://svs.gsfc.nasa.gov/4851/"
+      }
+    },
+    {
+      "id": "earth-albedo",
+      "body": "earth",
+      "role": "albedo",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/earth-albedo.ktx2",
+        "bytes": 2594380,
+        "sha256": "7eca85286ddb871a5f3be9ad2ac6a74dbdab1f2b5b8ff851255c2842f9978777",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-albedo.webp",
+          "bytes": 350408,
+          "sha256": "028a521b35db14e7cab4930f239c6af997cbb087733084c2faf9f6e521a5b5a6",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/earth-albedo.webp",
+          "bytes": 99322,
+          "sha256": "d01b88d619b2181e703330daee41246240d181ceb1049b8b47a65c1fa284ad07",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_earth-albedo.ktx2",
+        "originalBytes": 2594380,
+        "originalSha256": "7eca85286ddb871a5f3be9ad2ac6a74dbdab1f2b5b8ff851255c2842f9978777",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "earth-clouds",
+      "body": "earth",
+      "role": "cloud-color",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/earth-clouds.ktx2",
+        "bytes": 5445903,
+        "sha256": "ddc91c0c17fa911b4568156a09000390f02176e30994c47c506e518274977ec0",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-clouds.webp",
+          "bytes": 828380,
+          "sha256": "adc68e4563863cad90dd49e16d26117926125ea9684af9866e6cafed0d05b8b0",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/earth-clouds.webp",
+          "bytes": 216494,
+          "sha256": "49f123ce042d2952234e83797d4ae0f1e670969ec1a5452402d0c90298787964",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_earth-clouds.ktx2",
+        "originalBytes": 5445903,
+        "originalSha256": "ddc91c0c17fa911b4568156a09000390f02176e30994c47c506e518274977ec0",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "earth-cloud-alpha",
+      "body": "earth",
+      "role": "cloud-alpha",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/earth-cloud-alpha.ktx2",
+        "bytes": 24236844,
+        "sha256": "08b0980926edb08f60fba48654c6a5f2c5dc614084918e8b8045ee53410f676a",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-cloud-alpha.webp",
+          "bytes": 1316200,
+          "sha256": "66e4c5a583c2c41a9d9e4f42f4c3fd32b9ad5e21480b33a29f08e9fa5db22029",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/earth-cloud-alpha.webp",
+          "bytes": 348756,
+          "sha256": "e505243117efbb9f3f75678734a9b84a7b4852748f914bb16bb0d694b28aae2f",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_earth-cloud-alpha.ktx2",
+        "originalBytes": 24236844,
+        "originalSha256": "08b0980926edb08f60fba48654c6a5f2c5dc614084918e8b8045ee53410f676a",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "earth-night",
+      "body": "earth",
+      "role": "night-emission",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/earth-night.ktx2",
+        "bytes": 1348019,
+        "sha256": "d8e93c08fa6437acd79a58d5bc55ec10a1b49eb5f4f89d929739a50a1366c3e9",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-night.webp",
+          "bytes": 221210,
+          "sha256": "dededa17c18fc8a543009bd80fc4ac5873f38d5854960bcee9cc951de5ff1ee4",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/earth-night.webp",
+          "bytes": 52414,
+          "sha256": "db342604378a8bf8d3bc2a62ed364ec18bbf3e00038d41be828f40043b7220fe",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_earth-night.ktx2",
+        "originalBytes": 1348019,
+        "originalSha256": "d8e93c08fa6437acd79a58d5bc55ec10a1b49eb5f4f89d929739a50a1366c3e9",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "earth-night-mask",
+      "body": "earth",
+      "role": "night-mask",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/earth-night-mask.ktx2",
+        "bytes": 5978777,
+        "sha256": "390868ff5a2d5e6db9884086c1b4fa8e0664044627c13b3b120cb58e84d01dec",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-night-mask.webp",
+          "bytes": 343398,
+          "sha256": "66eeb51fd9c99b826c8c5dcc5c8693991466b97bdbf7c96b92e1ed08789059ca",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/earth-night-mask.webp",
+          "bytes": 99878,
+          "sha256": "2e1fe2d8e6fb803203f0d8ef7911f69ace85be74de1b9d38f4b39c4895f6c722",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_earth-night-mask.ktx2",
+        "originalBytes": 5978777,
+        "originalSha256": "390868ff5a2d5e6db9884086c1b4fa8e0664044627c13b3b120cb58e84d01dec",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "earth-roughness",
+      "body": "earth",
+      "role": "roughness",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/earth-roughness.ktx2",
+        "bytes": 10297415,
+        "sha256": "08bc2afa115fe6727321d1c649b1ce9b335cbec2a354fd40f473fb0072e7e2b5",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/earth-roughness.webp",
+          "bytes": 464478,
+          "sha256": "aee87ce17259fb2dbc7c2124007a6bf6c3cea0765610b2d0cca7bdb0780a34ae",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/earth-roughness.webp",
+          "bytes": 132202,
+          "sha256": "9567954f027a0d0ab7c2e697f9df73a334e52b4acadf1b795ae37bd005c94b61",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_earth-roughness.ktx2",
+        "originalBytes": 10297415,
+        "originalSha256": "08bc2afa115fe6727321d1c649b1ce9b335cbec2a354fd40f473fb0072e7e2b5",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "jupiter-albedo",
+      "body": "jupiter",
+      "role": "albedo",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/jupiter-albedo.ktx2",
+        "bytes": 1434084,
+        "sha256": "e83daffd7831f31254f2a87dfed8df0a9dcb60dabe574cdc7c3f9b86b260935d",
+        "dimensions": {
+          "width": 4096,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/jupiter-albedo.webp",
+          "bytes": 501064,
+          "sha256": "5caa627aa6865c4d82bce9b0939ccf06d397c5778ba4b870a442ab3dbeeba9fd",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/jupiter-albedo.webp",
+          "bytes": 145106,
+          "sha256": "7782c9d3dbebd056f2a828f8cf1e92bc5591e3915f94996a422da18776aa53e9",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_jupiter-albedo.ktx2",
+        "originalBytes": 1434084,
+        "originalSha256": "e83daffd7831f31254f2a87dfed8df0a9dcb60dabe574cdc7c3f9b86b260935d",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "jupiter-band-mask",
+      "body": "jupiter",
+      "role": "band-mask",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/jupiter-band-mask.ktx2",
+        "bytes": 2213625,
+        "sha256": "64aed92b7792c1904aa6307128f1dd85e0acd4eedf449af5d6ec6a9bf1198d65",
+        "dimensions": {
+          "width": 2048,
+          "height": 1024
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/jupiter-band-mask.webp",
+          "bytes": 1240028,
+          "sha256": "1ef32dd3842c28fd20f18ccca8eafa99a4212c4e479a9f9653d5de4dd82af6f3",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/jupiter-band-mask.webp",
+          "bytes": 342496,
+          "sha256": "18718d7c99df8ea96751c66ea59ad9479c5d58ba9d68fcb8425bc2d4bde20ecd",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_jupiter-band-mask.ktx2",
+        "originalBytes": 2213625,
+        "originalSha256": "64aed92b7792c1904aa6307128f1dd85e0acd4eedf449af5d6ec6a9bf1198d65",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "jupiter-roughness",
+      "body": "jupiter",
+      "role": "roughness",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/jupiter-roughness.ktx2",
+        "bytes": 7604367,
+        "sha256": "6b1fa87e65fddce43175ff9611bfeaa5da0a7c1a59c683318af6cde5380f425c",
+        "dimensions": {
+          "width": 4096,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/jupiter-roughness.webp",
+          "bytes": 1072546,
+          "sha256": "32c4b4fc2ab07228785987df525ad571f455db9cce11f09fa0de7d9cadda0dfe",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/jupiter-roughness.webp",
+          "bytes": 286500,
+          "sha256": "a57bcbad0d8c44ec89a5b68f37be68ab74436f57fe5149932da84cc5275dbcbd",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_jupiter-roughness.ktx2",
+        "originalBytes": 7604367,
+        "originalSha256": "6b1fa87e65fddce43175ff9611bfeaa5da0a7c1a59c683318af6cde5380f425c",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "saturn-albedo",
+      "body": "saturn",
+      "role": "albedo",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/saturn-albedo.ktx2",
+        "bytes": 605613,
+        "sha256": "866cc878ec35500cfea382b56cc6d507582a686951b68ceb32c0a3e6131a13ea",
+        "dimensions": {
+          "width": 4096,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-albedo.webp",
+          "bytes": 189400,
+          "sha256": "368ee391db9438453f8bcbbc7495cc15dbe9163c414de38ab13bee2310c12881",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/saturn-albedo.webp",
+          "bytes": 47878,
+          "sha256": "e73dbb74fe07775b2c98e450ff2a73f9fc0df4940c546a80c0f2c5b47e86851b",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_saturn-albedo.ktx2",
+        "originalBytes": 605613,
+        "originalSha256": "866cc878ec35500cfea382b56cc6d507582a686951b68ceb32c0a3e6131a13ea",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "saturn-band-mask",
+      "body": "saturn",
+      "role": "band-mask",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/saturn-band-mask.ktx2",
+        "bytes": 2107077,
+        "sha256": "2d4dcf5be977b1f10a73e9f97fba564a1e4588c4b24af8cbad9bcfd7f5b94c8c",
+        "dimensions": {
+          "width": 2048,
+          "height": 1024
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-band-mask.webp",
+          "bytes": 1245568,
+          "sha256": "39d65947f5f7cec2e2c9684b8b78a1467a946d15886eb257ee08a566e9b16411",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/saturn-band-mask.webp",
+          "bytes": 311116,
+          "sha256": "f191cf7ebf17bf0a55a1b091a7f9fe0a46c976be1b9fb391da8fc091b0f30a90",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_saturn-band-mask.ktx2",
+        "originalBytes": 2107077,
+        "originalSha256": "2d4dcf5be977b1f10a73e9f97fba564a1e4588c4b24af8cbad9bcfd7f5b94c8c",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "saturn-ring-color",
+      "body": "saturn",
+      "role": "ring-color",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/saturn-ring-color.ktx2",
+        "bytes": 223764,
+        "sha256": "dcd035ee51c8bfbb7067e6f263ef9f4649901ce23145e084e6567db297cbc8d4",
+        "dimensions": {
+          "width": 2048,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-ring-color.webp",
+          "bytes": 170486,
+          "sha256": "84e1bd502764d9d2c645b74602ef07a25843a271721a3cd16872fbeda52834bd",
+          "dimensions": {
+            "width": 2048,
+            "height": 2048
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/saturn-ring-color.webp",
+          "bytes": 73380,
+          "sha256": "bb382023047e1a1bc8d324f48d981985b4e8a68ab42ad817d757126dcb6c258d",
+          "dimensions": {
+            "width": 1024,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_saturn-ring-color.ktx2",
+        "originalBytes": 223764,
+        "originalSha256": "dcd035ee51c8bfbb7067e6f263ef9f4649901ce23145e084e6567db297cbc8d4",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "saturn-ring-alpha",
+      "body": "saturn",
+      "role": "ring-alpha",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/saturn-ring-alpha.ktx2",
+        "bytes": 1539581,
+        "sha256": "6d561f87ce69390e0cd0696cc7ec7e5771b379169dcbffabadac930d57d2b95e",
+        "dimensions": {
+          "width": 2048,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-ring-alpha.webp",
+          "bytes": 654028,
+          "sha256": "7d5986aa916f66923179873320e04201284ec6a0e9e41dd7a676b58a656268de",
+          "dimensions": {
+            "width": 2048,
+            "height": 2048
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/saturn-ring-alpha.webp",
+          "bytes": 195828,
+          "sha256": "94a832897fb2c47c527886f55225495b9f7ecf1c872b90de10f50e0ed483a9ea",
+          "dimensions": {
+            "width": 1024,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_saturn-ring-alpha.ktx2",
+        "originalBytes": 1539581,
+        "originalSha256": "6d561f87ce69390e0cd0696cc7ec7e5771b379169dcbffabadac930d57d2b95e",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "saturn-roughness",
+      "body": "saturn",
+      "role": "roughness",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/saturn-roughness.ktx2",
+        "bytes": 4701390,
+        "sha256": "20339ac79f4dfaa12402549e9688d69dc0b2dbee9ca21d8a66f45e6b2aa741e9",
+        "dimensions": {
+          "width": 4096,
+          "height": 2048
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/saturn-roughness.webp",
+          "bytes": 593668,
+          "sha256": "09cf4fc662f606757ae28faf79e163b09763fc51516d4ad3c9fe2a0ba8ef1e0e",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/saturn-roughness.webp",
+          "bytes": 157594,
+          "sha256": "27a811dd5c94c6de9c808a8b7511da330da6134bd4441486d60a952fdd6e6d71",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_saturn-roughness.ktx2",
+        "originalBytes": 4701390,
+        "originalSha256": "20339ac79f4dfaa12402549e9688d69dc0b2dbee9ca21d8a66f45e6b2aa741e9",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "mars-albedo",
+      "body": "mars",
+      "role": "albedo",
+      "colorSpace": "srgb",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/mars-albedo.ktx2",
+        "bytes": 5719476,
+        "sha256": "a6e64c0ce12e18ffe9f08bc48578db2ed302c36fb44283d264d5b1b3d3e5bfc1",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/mars-albedo.webp",
+          "bytes": 691916,
+          "sha256": "d6c72b2a2fff9b1a22696ab786e0a7ccc9ad7d3f2054422165e2e4d4bf4ffdd3",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/mars-albedo.webp",
+          "bytes": 184718,
+          "sha256": "e16ad290d028b82b9b6072fe0b8b33653ceaeef8746ef9af9d6549efb42d781b",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-quality-94"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_mars-albedo.ktx2",
+        "originalBytes": 5719476,
+        "originalSha256": "a6e64c0ce12e18ffe9f08bc48578db2ed302c36fb44283d264d5b1b3d3e5bfc1",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    },
+    {
+      "id": "mars-roughness",
+      "body": "mars",
+      "role": "roughness",
+      "colorSpace": "linear",
+      "presentationOnly": true,
+      "primary": {
+        "url": "/textures/candidate-v588/ktx2/mars-roughness.ktx2",
+        "bytes": 28214077,
+        "sha256": "ee008ca125af8f68bde323135c6b9e9d8e6589f9554448e460ce57fc32d13568",
+        "dimensions": {
+          "width": 8192,
+          "height": 4096
+        },
+        "format": "ktx2",
+        "compression": "byte-copy-from-admitted-v49-ktx2"
+      },
+      "fallback": {
+        "desktop": {
+          "url": "/textures/candidate-v588/fallback/desktop/mars-roughness.webp",
+          "bytes": 1026334,
+          "sha256": "db12655a8850f5364edc8da32699c1364bc2190f3e06c5f7c138c1ead77add11",
+          "dimensions": {
+            "width": 2048,
+            "height": 1024
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        },
+        "mobile": {
+          "url": "/textures/candidate-v588/fallback/mobile/mars-roughness.webp",
+          "bytes": 269100,
+          "sha256": "e31092ecb1a4adfce42dac3d2e0147f3724e6976af3f4b23febf567cc5e2a732",
+          "dimensions": {
+            "width": 1024,
+            "height": 512
+          },
+          "format": "webp",
+          "compression": "webp-lossless"
+        }
+      },
+      "provenance": {
+        "originalPath": "public/textures/ktx2/planets_v49_mars-roughness.ktx2",
+        "originalBytes": 28214077,
+        "originalSha256": "ee008ca125af8f68bde323135c6b9e9d8e6589f9554448e460ce57fc32d13568",
+        "relationship": "candidate-byte-copy-plus-deterministic-decoded-fallback",
+        "historicalV49IdentityInherited": false
+      },
+      "license": {
+        "id": "NASA-public-domain-and-project-source-manifests",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    }
+  ],
+  "sourceManifest": [
+    {
+      "path": "public/textures/ktx2/planets_v49_earth-albedo.ktx2",
+      "bytes": 2594380,
+      "sha256": "7eca85286ddb871a5f3be9ad2ac6a74dbdab1f2b5b8ff851255c2842f9978777"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_earth-cloud-alpha.ktx2",
+      "bytes": 24236844,
+      "sha256": "08b0980926edb08f60fba48654c6a5f2c5dc614084918e8b8045ee53410f676a"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_earth-clouds.ktx2",
+      "bytes": 5445903,
+      "sha256": "ddc91c0c17fa911b4568156a09000390f02176e30994c47c506e518274977ec0"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_earth-night-mask.ktx2",
+      "bytes": 5978777,
+      "sha256": "390868ff5a2d5e6db9884086c1b4fa8e0664044627c13b3b120cb58e84d01dec"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_earth-night.ktx2",
+      "bytes": 1348019,
+      "sha256": "d8e93c08fa6437acd79a58d5bc55ec10a1b49eb5f4f89d929739a50a1366c3e9"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_earth-roughness.ktx2",
+      "bytes": 10297415,
+      "sha256": "08bc2afa115fe6727321d1c649b1ce9b335cbec2a354fd40f473fb0072e7e2b5"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_jupiter-albedo.ktx2",
+      "bytes": 1434084,
+      "sha256": "e83daffd7831f31254f2a87dfed8df0a9dcb60dabe574cdc7c3f9b86b260935d"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_jupiter-band-mask.ktx2",
+      "bytes": 2213625,
+      "sha256": "64aed92b7792c1904aa6307128f1dd85e0acd4eedf449af5d6ec6a9bf1198d65"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_jupiter-roughness.ktx2",
+      "bytes": 7604367,
+      "sha256": "6b1fa87e65fddce43175ff9611bfeaa5da0a7c1a59c683318af6cde5380f425c"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_mars-albedo.ktx2",
+      "bytes": 5719476,
+      "sha256": "a6e64c0ce12e18ffe9f08bc48578db2ed302c36fb44283d264d5b1b3d3e5bfc1"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_mars-roughness.ktx2",
+      "bytes": 28214077,
+      "sha256": "ee008ca125af8f68bde323135c6b9e9d8e6589f9554448e460ce57fc32d13568"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_saturn-albedo.ktx2",
+      "bytes": 605613,
+      "sha256": "866cc878ec35500cfea382b56cc6d507582a686951b68ceb32c0a3e6131a13ea"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_saturn-band-mask.ktx2",
+      "bytes": 2107077,
+      "sha256": "2d4dcf5be977b1f10a73e9f97fba564a1e4588c4b24af8cbad9bcfd7f5b94c8c"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_saturn-ring-alpha.ktx2",
+      "bytes": 1539581,
+      "sha256": "6d561f87ce69390e0cd0696cc7ec7e5771b379169dcbffabadac930d57d2b95e"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_saturn-ring-color.ktx2",
+      "bytes": 223764,
+      "sha256": "dcd035ee51c8bfbb7067e6f263ef9f4649901ce23145e084e6567db297cbc8d4"
+    },
+    {
+      "path": "public/textures/ktx2/planets_v49_saturn-roughness.ktx2",
+      "bytes": 4701390,
+      "sha256": "20339ac79f4dfaa12402549e9688d69dc0b2dbee9ca21d8a66f45e6b2aa741e9"
+    },
+    {
+      "path": "public/textures/sky/orbit-atlas-v9-base-4k.jpg",
+      "bytes": 2594446,
+      "sha256": "eea88c57a8fd769c0ca70bcd53006a0314b9e8fab40dba1ad4a8b2317c24a0dc"
+    },
+    {
+      "path": "public/textures/sky/orbit-atlas-v9-base-8k.jpg",
+      "bytes": 14122321,
+      "sha256": "9d52abb4774cdca473606f514158b72a5af5950fa283e53d703b983a83ff1df2"
+    }
+  ],
+  "sourceSha256": "b36c2d8836c4a673fbb535c693918acbe31832c20ebf6641d3e37399f0bdb94b",
+  "admission": {
+    "heroBodies": [
+      "earth",
+      "jupiter",
+      "saturn",
+      "mars"
+    ],
+    "heroProceduralFallbackAllowed": false,
+    "ktx2Primary": true,
+    "verifiedFallbackRequired": true,
+    "desktopFallbackMaxWidth": 2048,
+    "mobileFallbackMaxWidth": 1024,
+    "skyDesktopSource": "frozen-v9-8k-byte-copy",
+    "scienceFloatFieldsCompressed": false
+  },
+  "boundary": {
+    "formalProductPointer": "v263",
+    "frozenV9Rewritten": false,
+    "historicalEvidenceRewritten": false,
+    "v562Rewritten": false,
+    "v587ScientificPayloadWriteback": false,
+    "productionPromotionAllowed": false,
+    "singleCanvasRequired": true
+  },
+  "frozenBoundarySnapshotSha256": "c42426179b0696fa12c5d5745cbdbcb20a3d9e745a046fd100166383c7f49318",
+  "manifestSha256": "c2b5c64568d3a83dcafe32d12a71c9f4fbe5b58dcb8d0e2827164d2754a8611d"
+}

@@ -1,0 +1,52 @@
+{
+  "version": "v590-full-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "derived-assets-complete",
+  "sourceCachePolicy": "read-only-existing-admitted-source",
+  "assets": [
+    {
+      "id": "earth-normal",
+      "body": "earth",
+      "role": "normal",
+      "source": {
+        "path": "public/vendor/celestial-art-v589/sources/earth-height-21600x10800.png",
+        "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73934/gebco_08_rev_elev_21600x10800.png",
+        "host": "eoimages.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://visibleearth.nasa.gov/images/73934/topography"
+        },
+        "bytes": 18414843,
+        "sha256": "4a70590d40dd7b9c69b9ab359d1dc4475ce97c1d2d13625223b248364112c699"
+      },
+      "derivation": {
+        "tool": "sharp+v590-geodetic-gradient+KTX-Software",
+        "version": "sharp-0.35.3;ktx-4.4.2",
+        "parameters": "4096x2048 geodetic central gradient; longitude cos(latitude) compensation; strength=1.35; UASTC q2 zstd10 mipmapped; 2048x1024 lossless WebP mobile"
+      },
+      "variants": {
+        "fullDesktop": {
+          "url": "/textures/candidate-v590/full/ktx2/earth-normal.ktx2",
+          "bytes": 2231483,
+          "sha256": "fecc5409b303844730032b9e6000d718b14aae6afc692b9ae0451b2949f5e144",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-zstd10-mipmapped"
+        },
+        "fullMobile": {
+          "url": "/textures/candidate-v590/full/mobile/earth-normal.webp",
+          "bytes": 471908,
+          "sha256": "50ddd54a0978240c2e6bb27c24edd0c93d4c41ff87d3021425e03c675a259a02",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      }
+    }
+  ],
+  "receiptSha256": "72b531391adfb61fcc9c70558f1a398bc770ce88050335e4419f43e68230110c"
+}

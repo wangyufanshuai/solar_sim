@@ -26,24 +26,6 @@ export type AtlasVisualTokenFieldConsumerV316 = Readonly<{
 
 export const ATLAS_VISUAL_TOKEN_FIELD_CONSUMERS_V316: readonly AtlasVisualTokenFieldConsumerV316[] = Object.freeze([
   {
-    source: "app/components/GalaxyEnvironmentSupport.ts",
-    group: "sky",
-    fields: [
-      { token: "backgroundExposure", expression: "sky.backgroundExposure" },
-      { token: "blackLevel", expression: "sky.blackLevel" },
-      { token: "highlightShoulder", expression: "sky.highlightShoulder" },
-    ],
-  },
-  {
-    source: "app/components/GalaxyEnvironmentSphere.tsx",
-    group: "sky",
-    fields: [
-      { token: "starLuminance", expression: "visualSky.starLuminance" },
-      { token: "milkyWayOpacity", expression: "visualSky.milkyWayOpacity" },
-      { token: "nebulaOpacity", expression: "visualSky.nebulaOpacity" },
-    ],
-  },
-  {
     source: "app/components/Planet.tsx",
     group: "solar",
     fields: [
@@ -96,11 +78,6 @@ export const ATLAS_VISUAL_TOKEN_FIELD_CONSUMERS_V316: readonly AtlasVisualTokenF
       { token: "bloomThreshold", expression: "groups.postFx.bloomThreshold" },
       { token: "vignetteStrength", expression: "groups.postFx.vignetteStrength" },
     ],
-  },
-  {
-    source: "app/components/GalaxyEnvironmentSphere.tsx",
-    group: "postFx",
-    fields: [{ token: "saturation", expression: "groups.postFx.saturation" }],
   },
   {
     source: "app/components/KerrBlackHole.tsx",

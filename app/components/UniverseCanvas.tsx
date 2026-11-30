@@ -4,8 +4,6 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { memo, useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
 import { TRUE_VOID_TONE_MAPPING_EXPOSURE } from "../lib/trueVoid";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import UniverseScene, {
   normalizeAtlasCanvasSimulationProps,
   stabilizeAtlasCanvasSimulationGroups,
@@ -43,6 +41,7 @@ import {
 } from "../lib/v594CdpSoakSurface";
 import { registerV594ReleasedHeapSemanticPrototypes } from "../lib/v594ReleasedHeapSemanticProbe";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 export type { AtlasCanvasSimulationGroups, UniverseCanvasSimulationProps };
 
 export type UniverseCanvasObservationProfileV587 = Readonly<{
@@ -77,6 +76,12 @@ type UniverseCanvasLifecycleAuditControllerV594 = Readonly<{
 
 const POST_V594_CANVAS_IDENTITY = "atlas-main-single-canvas-v594" as const;
 const POST_V595_LIFECYCLE_CANDIDATE = "v595" as const;
+
+function atlasCanvasMaxDpr(): number {
+  if (typeof window === "undefined") return 1;
+  const coarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+  return Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+}
 
 function isCurrentV595LifecycleStellarCandidate(node: THREE.Object3D): boolean {
   // `atlasStellarRendererV594` names the inherited renderer contract; the
@@ -498,7 +503,6 @@ function UniverseCanvas({
     },
     [simulation],
   );
-  const visualEnhance = simulation?.visualEnhance ?? observationProfile?.visualEnhance ?? false;
   const presentationMode = simulation?.presentationMode ?? "orbit-atlas";
   const sceneMode = simulation?.sceneMode ?? observationProfile?.sceneMode ?? "kerr";
   // The observation scene owns its own renderer profile. Keep the legacy
@@ -528,7 +532,10 @@ function UniverseCanvas({
     <Canvas
       className="h-full w-full"
       style={{ display: "block" }}
-      dpr={visualEnhance ? [1, 1.5] : 1}
+      // Render at the screen's pixel density so HiDPI displays are not upscaled
+      // from CSS pixels. Capped at 2 (desktop) / 1.5 (touch screens) to bound
+      // fill cost; previously 1, or 1.5 only with "visual enhance" on.
+      dpr={[1, atlasCanvasMaxDpr()]}
       onPointerDown={(e) => {
         pointerDownRef.current = {
           x: e.nativeEvent.clientX,
@@ -664,14 +671,13 @@ function ObservationExposureDirectorV587({ mode }: { mode: "science" | "cinemati
 
 function RenderExposureDirector({ sceneMode, qualityTier }: { sceneMode: UniverseCanvasSimulationProps["sceneMode"]; qualityTier: NonNullable<UniverseCanvasSimulationProps["runtimeQualityTier"]> }) {
   const gl = useThree((state) => state.gl);
-  const visualProfile = useAtlasRuntimeStore((snapshot) => snapshot.visualProfile);
   useEffect(() => {
     const profile = createAtlasVisualDirectorV4(sceneMode, qualityTier);
-    const visual = resolveAtlasVisualProfileV299(visualProfile);
+    const visual = ATLAS_RENDER_STYLE;
     const exposure = TRUE_VOID_TONE_MAPPING_EXPOSURE * profile.exposure * visual.exposureMultiplier[sceneMode] * visual.groups.sky.backgroundExposure;
     setAtlasRenderExposureV274(exposure);
     gl.toneMappingExposure = exposure;
-  }, [gl, qualityTier, sceneMode, visualProfile]);
+  }, [gl, qualityTier, sceneMode]);
   return null;
 }
 

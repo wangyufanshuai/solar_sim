@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useAtlasDevMode } from "../lib/atlasDevMode";
+import { sceneSkyDirection } from "../lib/skyFrame";
 import MainlineAStellarAtlasV608 from "./MainlineAStellarAtlasV608";
 import MainlineANebulaAtlasV609 from "./MainlineANebulaAtlasV609";
 import MainlineANebulaReviewPanelV610 from "./MainlineANebulaReviewPanelV610";
@@ -26,22 +28,24 @@ import { useMainlineAPanelNavigationV637 } from "../lib/useMainlineAPanelNavigat
 import type { MainlineAPanelIdV637 } from "../lib/mainlineAPanelNavigationV637";
 import styles from "./MainlineAWorkspaceNavigationV637.module.css";
 
+/** Scene-frame (J2000 ecliptic) unit vector toward the hero's ICRS RA/Dec. */
 function directionForHero(hero: { raDeg: number; decDeg: number }): [number, number, number] {
-  const ra = hero.raDeg * Math.PI / 180;
-  const dec = hero.decDeg * Math.PI / 180;
-  return [Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra)];
+  return sceneSkyDirection(hero.raDeg, hero.decDeg);
 }
 
 export default function PostV593StellarRosterPanel({
   selectedCatalogId,
   onFocus,
   onOpenPerformance,
+  onOpenKerrStudio,
 }: Readonly<{
   selectedCatalogId: string;
   onFocus: (direction: [number, number, number], catalogId?: string) => void;
   onOpenPerformance?: () => void;
+  onOpenKerrStudio?: () => void;
 }>) {
   const [toolsExpanded, setToolsExpanded] = useState(false);
+  const devMode = useAtlasDevMode();
   const toolbarRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLButtonElement>(null);
   const toolsId = useId();
@@ -120,10 +124,19 @@ export default function PostV593StellarRosterPanel({
         <div id={toolsId} hidden={!toolsExpanded} className={styles.secondaryActions} aria-label="更多图集工具">
           <button type="button" onClick={(event) => openPanel("roster", event.currentTarget)} className={styles.action} aria-haspopup="dialog">恒星名录 · 24</button>
           <button type="button" onClick={(event) => openPanel("web-sky", event.currentTarget)} className={styles.action} aria-haspopup="dialog">星空导览 · 24+12</button>
-          <button type="button" onClick={(event) => openPanel("nebula-review", event.currentTarget)} className={styles.action} aria-haspopup="dialog">清权审查</button>
-          <button type="button" onClick={(event) => openPanel("hero-review", event.currentTarget)} className={styles.action} aria-haspopup="dialog">恒星补齐</button>
-          <button type="button" onClick={(event) => openPerformance(event.currentTarget)} className={styles.action}>性能生命周期</button>
-          <p className={styles.toolsHint}>候选资料与审核记录可在这里查看。性能观察可以收起后继续选择天体。</p>
+          {devMode ? (
+            <>
+              <button type="button" onClick={(event) => openPanel("nebula-review", event.currentTarget)} className={styles.action} aria-haspopup="dialog">清权审查</button>
+              <button type="button" onClick={(event) => openPanel("hero-review", event.currentTarget)} className={styles.action} aria-haspopup="dialog">恒星补齐</button>
+              <button type="button" onClick={(event) => openPerformance(event.currentTarget)} className={styles.action}>性能生命周期</button>
+            </>
+          ) : null}
+          {onOpenKerrStudio ? (
+            <button type="button" data-mainline-a-kerr-studio="true" className={styles.action}
+              onClick={() => { setToolsExpanded(false); onOpenKerrStudio(); }}>Kerr 黑洞 · 光线追踪</button>
+          ) : null}
+          <a href="/lab" data-mainline-a-relativity-lab="true" className={styles.action}>相对论实验室 · 验证结果</a>
+          {devMode ? <p className={styles.toolsHint}>候选资料与审核记录可在这里查看。性能观察可以收起后继续选择天体。</p> : null}
         </div>
       </div>
       <div ref={boundaryRef}>

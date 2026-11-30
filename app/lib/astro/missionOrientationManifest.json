@@ -1,0 +1,138 @@
+{
+  "url": "/data/flight/mission-orientation.bin",
+  "format": 1,
+  "byteLength": 2427776,
+  "sha256": "475809036aa1c204ac049b25da43a581a23ed78bc880c75b1966bbdf69f34fe4",
+  "windowsTdbSeconds": [
+    [
+      -86400.0,
+      864000.0
+    ],
+    [
+      599572800.0,
+      978264000.0
+    ]
+  ],
+  "kernels": [
+    {
+      "id": "earth-long-term",
+      "body": "earth",
+      "frame": "ITRF93",
+      "frameId": 13000,
+      "pckClassId": 3000,
+      "baseFrame": "ECLIPJ2000",
+      "baseFrameId": 17,
+      "fileName": "SPICEEarthPredictedKernel.bpc",
+      "byteLength": 19179520,
+      "sha256": "f5ed4d1f460dbcf40bf24f657ab9021718048e18fb723093bfd229066b4e3a49",
+      "coverageTdbSeconds": [
+        788961669.1839275,
+        3972715269.1828375
+      ],
+      "lastObservedUtc": "2025 AUG 26 00:00:00.000 UTC",
+      "lastObservedTdbSeconds": 809438469.1827236,
+      "assetWindowsTdbSeconds": [
+        [
+          834494469.184639,
+          978264000.0
+        ]
+      ],
+      "recordCount": 1664
+    },
+    {
+      "id": "earth-historical",
+      "body": "earth",
+      "frame": "ITRF93",
+      "frameId": 13000,
+      "pckClassId": 3000,
+      "baseFrame": "ECLIPJ2000",
+      "baseFrameId": 17,
+      "fileName": "SPICEEarthCurrentKernel.bpc",
+      "byteLength": 12094464,
+      "sha256": "6d899c83542e32dfd77f3b3b79383db88860adca59adf60f4823780760589a52",
+      "coverageTdbSeconds": [
+        -1197547158.8155186,
+        809438469.182724
+      ],
+      "lastObservedUtc": "2025 AUG 26 00:00:00.000 UTC",
+      "lastObservedTdbSeconds": 809438469.1827236,
+      "assetWindowsTdbSeconds": [
+        [
+          -86400.0,
+          -43135.816087188054
+        ]
+      ],
+      "recordCount": 1
+    },
+    {
+      "id": "earth-high-precision",
+      "body": "earth",
+      "frame": "ITRF93",
+      "frameId": 13000,
+      "pckClassId": 3000,
+      "baseFrame": "ECLIPJ2000",
+      "baseFrameId": 17,
+      "fileName": "earth_latest_high_prec.bpc",
+      "byteLength": 5037056,
+      "sha256": "94b3cedf59698eedf429ed50e25a2c9cec3e916cbc1bc5ce405671ce11b3a527",
+      "coverageTdbSeconds": [
+        -43135.816087188054,
+        834494469.184639
+      ],
+      "lastObservedUtc": "2026 MAR 16 00:00:00.000 UTC",
+      "lastObservedTdbSeconds": 826891269.1855679,
+      "assetWindowsTdbSeconds": [
+        [
+          -43135.816087188054,
+          864000.0
+        ],
+        [
+          599572800.0,
+          834494469.184639
+        ]
+      ],
+      "recordCount": 2731
+    },
+    {
+      "id": "moon-de421",
+      "body": "moon",
+      "frame": "MOON_PA_DE421",
+      "frameId": 31006,
+      "pckClassId": 31006,
+      "baseFrame": "J2000",
+      "baseFrameId": 1,
+      "fileName": "SPICELunaCurrentKernel.bpc",
+      "byteLength": 1770496,
+      "sha256": "656f90616403d75a75f0cd6c8830fc5b44f8cb4facb5ccb8915e752b397520cf",
+      "coverageTdbSeconds": [
+        -3155716800.0,
+        1609416000.0
+      ],
+      "lastObservedUtc": null,
+      "lastObservedTdbSeconds": null,
+      "assetWindowsTdbSeconds": [
+        [
+          -86400.0,
+          864000.0
+        ],
+        [
+          599572800.0,
+          978264000.0
+        ]
+      ],
+      "recordCount": 552
+    }
+  ],
+  "supportKernels": [
+    {
+      "fileName": "SPICELunaFrameKernel.tf",
+      "byteLength": 22044,
+      "sha256": "5e085087f440c933abed1001a271e35c7cceb442496e4c556da54692f7d771ab"
+    },
+    {
+      "fileName": "SPICELeapSecondKernel.tls",
+      "byteLength": 5409,
+      "sha256": "f15293b0747e5fb01a865596281cb0534f7c77274e78184bd64260cc92be3706"
+    }
+  ]
+}

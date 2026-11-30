@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-11-17T10:58:53.670Z",
+  "base": "http://127.0.0.1:3002",
+  "fraction": 0.08333333333333333,
+  "checks": {
+    "instantKept": true,
+    "oemMassLabelled": true,
+    "oemThrustHidden": true,
+    "tleMassHidden": true,
+    "tleThrustHidden": true,
+    "noOrionModel": true,
+    "oemFrame": true,
+    "tleFrame": true,
+    "crossCheckShown": true,
+    "oemInterpolation": true,
+    "tleInterpolation": true
+  },
+  "craftOemMinusTleKm": 0.27588215214150424,
+  "oem": {
+    "tdb": 848103069.1587791,
+    "craftKm": [
+      3446.4664513365456,
+      -1430.9746281384487,
+      5667.910179849463
+    ],
+    "source": "数据来源OEMTLE格式 CCSDS OEMNASA/JSC/FOD/TOPO ISS.OEM_J2K_EPH.txt（2026-11-17 取得，节选前 31 个状态）坐标 EME2000 → ICRF（IAU2000 frame bias）时间 UTC → TDB（F1 时间尺度）插值 源坐标系 4 点 7 次 Hermite（跨边界或间距不均时退回三次） · 采样 31质量 模型值 · 推力 源数据没有，不显示 · 姿态 源数据没有，不显示质量取 OEM 注释 MASS=473406.5 kg 的常值（源文件声明，不是遥测）；源文件没有推力和姿态。Source states are retained without interpolation or joining segment gaps. Covariances and unsupported frames require separate adapters.",
+    "speedMass": "|v| 7.668 km/s · 质量 473,407 kg（模型值）",
+    "engine": false,
+    "crewModule": "不画航天器模型（占位模型是 Orion，不是该目标），只画位置标记",
+    "timeUtc": "2026-11-16 12:09:59.976 UTC"
+  },
+  "tle": {
+    "tdb": 848103069.1587791,
+    "craftKm": [
+      3446.403157691912,
+      -1431.1301103472551,
+      5668.129109425272
+    ],
+    "source": "数据来源OEMTLE格式 TLE（SGP4 推算）CelesTrak GP，NORAD 25544（2026-11-17 取得）坐标 TEME → ICRF（IAU1976/1980 + Eqeq94 + IAU2000 bias (classical approximation)）时间 UTC → TDB（F1 时间尺度）插值 源坐标系三次 Hermite · 采样 121质量 源数据没有，不显示 · 推力 源数据没有，不显示 · 姿态 源数据没有，不显示TLE 只有平均根数，没有质量、推力和姿态。与 OEM 在其 31 个源历元逐点比较：最大 0.52 km，均方根 0.31 km（两个来源之差，不是任一来源的误差）SGP4 WGS72, satellite.js 7.0.0. TEME requires an explicit frame conversion.Prediction age and orbital-fit uncertainty are not inferred from numerical implementation agreement. Mass, thrust and attitude are absent from TLE.",
+    "speedMass": "|v| 7.668 km/s",
+    "engine": false,
+    "crewModule": "不画航天器模型（占位模型是 Orion，不是该目标），只画位置标记",
+    "timeUtc": "2026-11-16 12:09:59.976 UTC"
+  }
+}

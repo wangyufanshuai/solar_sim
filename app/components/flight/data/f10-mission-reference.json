@@ -1,0 +1,148 @@
+{
+  "generatedBy": "scripts/flight/f10-mission-assets.mts",
+  "note": "Node F10-a runtime with DE440s; valuesSha256 is over little-endian Float64 rows [TDB s, pos km×3, vel km/s×3, mass kg, thrust N×3, attitude xyzw].",
+  "ephemeris": {
+    "revision": "de440s-2020-12-21",
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  "presets": {
+    "apollo-free-return": {
+      "revision": 1,
+      "scriptSha256": "dcdcb6f46ed827b2018cd689beda6c1144a30b554d8faa88f76a6056174de7ea",
+      "valuesSha256": "491eeb817d839643227af075a599735b745aebd50455030d2d92b0cb66d9ce90",
+      "samples": 1604,
+      "events": 5,
+      "ephemerisRevision": null,
+      "deltaVMPerSec": 3461.1171943440186,
+      "propellant": {
+        "usedKg": 1.1908763557814757,
+        "remainingKg": 0.5
+      },
+      "comparisons": [
+        {
+          "label": "对 F7 冻结圆型三体共转积分，1,603 个节点最大位置差",
+          "value": 0.06627707683699488,
+          "unit": "m",
+          "reference": "app/lib/flight/fixtures/apollo-free-return.json"
+        }
+      ]
+    },
+    "artemis-opf": {
+      "revision": 1,
+      "scriptSha256": "5754e1f34161348f85b82f511c59052e328a3d6f25c8bf570ee2cff0fcf3b833",
+      "valuesSha256": "7ac633b4ab497ce7408447638cfe50af49926287e319c31400f7e9a77c4066d9",
+      "samples": 305,
+      "events": 2,
+      "ephemerisRevision": "de440s-2020-12-21",
+      "deltaVMPerSec": 178.6402320293187,
+      "propellant": {
+        "usedKg": 1292.628646293666,
+        "remainingKg": 6719.489544936689
+      },
+      "comparisons": [
+        {
+          "label": "对 F7 工程算例，303 个同历元状态最大位置差",
+          "value": 0.000025998306927917395,
+          "unit": "m",
+          "reference": "F7 Artemis I 工程算例（buildArtemisEngineeringBenchmark，档案在仓库外）"
+        },
+        {
+          "label": "最大速度差",
+          "value": 2.2368131011060967e-8,
+          "unit": "m/s",
+          "reference": "F7 Artemis I 工程算例（buildArtemisEngineeringBenchmark，档案在仓库外）"
+        },
+        {
+          "label": "最大质量差",
+          "value": 1.4551915228366852e-11,
+          "unit": "kg",
+          "reference": "F7 Artemis I 工程算例（buildArtemisEngineeringBenchmark，档案在仓库外）"
+        },
+        {
+          "label": "推进剂用量差",
+          "value": 2.0607535589078907e-7,
+          "unit": "kg",
+          "reference": "F7 Artemis I 工程算例（buildArtemisEngineeringBenchmark，档案在仓库外）"
+        }
+      ]
+    },
+    "earth-mars-2028": {
+      "revision": 1,
+      "scriptSha256": "e402bdcf0272b14ad61a824e1875a027830456e777a035b91408aaa900a4616d",
+      "valuesSha256": "7fcc27f3ffe0198b82e1630787012d45258a3c6fa75a58899c9836b8689c66a4",
+      "samples": 2198,
+      "events": 7,
+      "ephemerisRevision": "de440s-2020-12-21",
+      "deltaVMPerSec": 5153.643230093367,
+      "propellant": {
+        "usedKg": 6966.495507106556,
+        "remainingKg": 533.5044928934444
+      },
+      "comparisons": [
+        {
+          "label": "对 F8 五段积分，2198 个样本最大位置差",
+          "value": 0,
+          "unit": "m",
+          "reference": "app/lib/flight/fixtures/earth-mars-2028.json（F8 五段积分）"
+        },
+        {
+          "label": "最大速度差",
+          "value": 0,
+          "unit": "m/s",
+          "reference": "app/lib/flight/fixtures/earth-mars-2028.json（F8 五段积分）"
+        },
+        {
+          "label": "最大质量差",
+          "value": 0,
+          "unit": "kg",
+          "reference": "app/lib/flight/fixtures/earth-mars-2028.json（F8 五段积分）"
+        },
+        {
+          "label": "捕获关机质量与 F8 报告 massAfterCaptureKg 之差",
+          "value": 0,
+          "unit": "kg",
+          "reference": "docs/handoff/f8-earth-mars-2028-report.json"
+        }
+      ]
+    },
+    "mars2020-tcm3": {
+      "revision": 1,
+      "scriptSha256": "63de46fb477c6ddf31e870edfc408ca99a9dcac84a514544fe7127640f6d1e7e",
+      "valuesSha256": "a7fe8c8685f622ca70e7688d7f8d40649ccc57d1b4591865de4006a0d4b31728",
+      "samples": 152,
+      "events": 7,
+      "ephemerisRevision": "de440s-2020-12-21",
+      "deltaVMPerSec": 0.10898693732714673,
+      "propellant": {
+        "usedKg": 0.20182895648622434,
+        "remainingKg": 65.22656897108254
+      },
+      "comparisons": [
+        {
+          "label": "脉冲后状态位置差",
+          "value": 0,
+          "unit": "m",
+          "reference": "docs/handoff/mars2020-navigation-report.json（TCM-3 重建脉冲与预报）"
+        },
+        {
+          "label": "脉冲后状态速度差",
+          "value": 0,
+          "unit": "m/s",
+          "reference": "docs/handoff/mars2020-navigation-report.json（TCM-3 重建脉冲与预报）"
+        },
+        {
+          "label": "B 平面 (B·T, B·R) 差",
+          "value": 0,
+          "unit": "m",
+          "reference": "docs/handoff/mars2020-navigation-report.json（TCM-3 重建脉冲与预报）"
+        },
+        {
+          "label": "入口时刻差",
+          "value": 0,
+          "unit": "s",
+          "reference": "docs/handoff/mars2020-navigation-report.json（TCM-3 重建脉冲与预报）"
+        }
+      ]
+    }
+  }
+}

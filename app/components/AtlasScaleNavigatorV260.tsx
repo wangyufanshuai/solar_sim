@@ -1,5 +1,6 @@
 "use client";
 
+import { useAtlasDevMode } from "../lib/atlasDevMode";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ATLAS_SCALE_BANDS_V260, ATLAS_SCALE_BAND_ORDER_V260, atlasScaleLogProgressV260 } from "../lib/atlasScaleBandsV260";
 import { atlasScaleObjectAvailabilityV273 } from "../lib/atlasScaleJourneyV268";
@@ -19,6 +20,7 @@ export default function AtlasScaleNavigatorV260({ embedded = false, focusObjectI
   const controlsId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const displayedBand = journey.lifecycle === "transition" ? journey.finalTarget : scaleBand;
+  const devMode = useAtlasDevMode();
   const positionStatus = atlasScaleObjectAvailabilityV273(selectedObjectId, displayedBand);
   const profile = ATLAS_SCALE_BANDS_V260[displayedBand];
   const displayedIndex = ATLAS_SCALE_BAND_ORDER_V260.indexOf(displayedBand);
@@ -71,8 +73,8 @@ export default function AtlasScaleNavigatorV260({ embedded = false, focusObjectI
       <div className="mt-1 h-px bg-white/8"><div className="h-px bg-gradient-to-r from-cyan-400/50 to-amber-300/50 transition-[width] duration-700" style={{ width: `${atlasScaleLogProgressV260(displayedBand) * 100}%` }} /></div>
       <div className="mt-1 flex items-center justify-between gap-3 text-[9px] text-slate-600"><span>{journey.lifecycle === "transition" ? `${ATLAS_SCALE_BANDS_V260[journey.from].label} → ${ATLAS_SCALE_BANDS_V260[journey.to].label} · 900 ms log handoff` : profile.dataLayer}</span><span>{profile.referenceSpan} {profile.unit} · {profile.trust}{profile.publicDeploymentBlocked ? " · LOCAL ONLY" : ""}</span></div>
       {breadcrumb ? <p className="mt-1 truncate text-[8px] text-slate-700">return path · {breadcrumb}</p> : null}
-      {positionStatus === "position-unavailable" ? <p className="mt-1 text-[8px] text-amber-300/60">Selection passport retained · position unavailable in target band</p> : null}
-      {positionStatus === "angular-shell-only" ? <p className="mt-1 text-[8px] text-amber-300/60">Selection passport retained · angular shell only; no distance is invented</p> : null}
+      {devMode && positionStatus === "position-unavailable" ? <p className="mt-1 text-[8px] text-amber-300/60">Selection passport retained · position unavailable in target band</p> : null}
+      {devMode && positionStatus === "angular-shell-only" ? <p className="mt-1 text-[8px] text-amber-300/60">Selection passport retained · angular shell only; no distance is invented</p> : null}
       </div>
     </nav>
   );

@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-11-17T08:44:59.006Z",
+  "roadmap": "F6",
+  "passed": true,
+  "scope": "Codex physics, astro observation functions and data. No Flight UI/A10 integration or production build in this milestone.",
+  "unitTests": {
+    "command": "node node_modules/vitest/vitest.mjs run app/lib/astro app/lib/flight app/workers/de440Ephemeris.worker.test.ts app/lib/kerr-v4/kerrReference.test.ts --exclude tmp/** --exclude **/.next*/**",
+    "exitCode": 0,
+    "filesPassed": 24,
+    "testsPassed": 201
+  },
+  "typeCheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false --skipLibCheck --target ES2017 --module ESNext --moduleResolution bundler --resolveJsonModule --strict --types node app/lib/flight/relativisticFlight.ts app/lib/flight/relativisticFlight.test.ts app/lib/astro/lightTime.ts app/lib/astro/lightTime.test.ts scripts/validate-relativistic-flight.mts",
+    "exitCode": 0,
+    "scope": "Targeted strict type check; no full-repository type-check claim"
+  },
+  "physicalValidation": {
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/validate-relativistic-flight.mts",
+    "report": "f6-relativistic-validation.json",
+    "referenceGenerator": "python scripts/validate-relativistic-reference.py"
+  },
+  "kerr": {
+    "command": "PW_CHANNEL=msedge node node_modules/tsx/dist/cli.mjs scripts/kerr-v4/validate.mts",
+    "exitCode": 0,
+    "configs": [
+      {
+        "config": "a0.9-i75",
+        "statusAgreement": 1,
+        "gpuStepBudgetExhausted": 0,
+        "totalFluxRelativeError": null
+      },
+      {
+        "config": "a0-i60",
+        "statusAgreement": 1,
+        "gpuStepBudgetExhausted": 0,
+        "totalFluxRelativeError": null
+      },
+      {
+        "config": "a0.99-i85",
+        "statusAgreement": 0.999755859375,
+        "gpuStepBudgetExhausted": 1,
+        "totalFluxRelativeError": null
+      },
+      {
+        "config": "a-0.6-i45",
+        "statusAgreement": 1,
+        "gpuStepBudgetExhausted": 0,
+        "totalFluxRelativeError": null
+      },
+      {
+        "config": "thin-a0.5-i30",
+        "statusAgreement": null,
+        "gpuStepBudgetExhausted": 0,
+        "totalFluxRelativeError": 2.884812416895777e-06
+      },
+      {
+        "config": "thin-a0.94-i60",
+        "statusAgreement": null,
+        "gpuStepBudgetExhausted": 0,
+        "totalFluxRelativeError": 1.920517321453117e-06
+      }
+    ],
+    "baselineNote": "a0.99-i85 retains 99.9755859375% status agreement and one exhausted ray at the existing 4,000-step budget."
+  },
+  "a7": {
+    "command": "PW_CHANNEL=msedge node node_modules/tsx/dist/cli.mjs scripts/a7-visual-physics.mts",
+    "exitCode": 0,
+    "passed": 96,
+    "total": 96,
+    "betaCameraRegression": 0.9,
+    "maximumCameraPositionErrorDeg": 0.035588268085475515,
+    "note": "Existing A10 test scene. This does not certify a new spacecraft camera integration."
+  },
+  "handoff": {
+    "contractModified": false,
+    "claudeVisualDirectoriesModified": false,
+    "fixture": "app/lib/flight/fixtures/hypothetical-1g-to-09c.json",
+    "fixtureType": "Hypothetical local-inertial worldline; SI units; no absolute TDB epoch",
+    "review": "f6-contract-proposal.md"
+  },
+  "push": false,
+  "deployment": false,
+  "completionAudit": {
+    "physicsCommit": "eb4f18f7",
+    "verifiedAt": "2026-11-17T09:01:10.422+00:00",
+    "freshReruns": [
+      "F6 numerical validation",
+      "24 files / 201 tests",
+      "targeted strict TypeScript",
+      "Kerr GPU",
+      "A7 GPU 96/96"
+    ],
+    "nativeReferenceRegeneration": {
+      "matchesFrozenBytes": true,
+      "lfOnly": true,
+      "decimalWorldlines": 7,
+      "cspiceRows": 24,
+      "sha256": "9d1c276929ff1ba4f8ad03314d51d0f5ce316a9932107cdaacdd1213857551a4"
+    },
+    "requirementEvidence": "f6-relativistic-flight.md, Codex goal completion audit",
+    "remainingClaudeWork": "Shared contract review, HUD and spacecraft camera integration are outside this Codex physics/data goal"
+  }
+}

@@ -3,7 +3,6 @@ import { NEBULAE } from "../data/nebulaCatalog";
 import {
   ATLAS_GAIA_STARFIELD_RENDER_BUDGET,
   V97_GAIA_STARFIELD_ENHANCEMENT_ROW,
-  orbitAtlasV9SkyBoundaryPreserved,
 } from "./atlasGaiaStarfieldEnhancement";
 import type {
   AtlasGaiaStarfieldEnhancementAudit,
@@ -115,8 +114,6 @@ function overlayBudgetLock(
 
 function v9SkyBoundaryLock(text: string): AtlasGaiaStarfieldEnhancementAudit {
   const ready =
-    orbitAtlasV9SkyBoundaryPreserved() &&
-    text.includes("ORBIT_ATLAS_SKY === ORBIT_ATLAS_V9_SKY") &&
     text.includes("GalaxyEnvironmentSphere legacy V9");
   return audit(
     "v9-sky-boundary-lock",

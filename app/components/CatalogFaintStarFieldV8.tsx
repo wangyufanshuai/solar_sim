@@ -7,13 +7,13 @@ import type { AtlasGaiaStarfieldEnhancementQualityTier } from "../lib/simulation
 import { acquireAtlasResource } from "../lib/atlasResourceLifecycle";
 import { getAtlasDeliveryProfile } from "../lib/atlasDeliveryProfile";
 import { CATALOG_STREAM_BUDGET_V8 } from "../lib/catalogTileV8";
+import { ICRS_FROM_ECLIPTIC, mul, raDecOf } from "../lib/skyFrame";
 import type {
   CatalogStreamWorkerRequestV9,
   CatalogStreamWorkerResponseV9,
 } from "../workers/catalogStream.worker";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 const SKY_RADIUS = 10_000_000;
 
 type PointState = {
@@ -23,17 +23,12 @@ type PointState = {
   recordCount: number;
 };
 
-function galacticDirectionToIcrs(
+/** Camera direction (scene frame) → ICRS (α, δ) for the tile cone query. */
+function sceneDirectionToIcrs(
   direction: THREE.Vector3,
 ): { raDeg: number; decDeg: number } {
-  const x = -0.0548755604 * direction.x + 0.4941094279 * direction.y - 0.867666149 * direction.z;
-  const y = -0.8734370902 * direction.x - 0.44482963 * direction.y - 0.1980763734 * direction.z;
-  const z = -0.4838350155 * direction.x + 0.7469822445 * direction.y + 0.4559837762 * direction.z;
-  const length = Math.hypot(x, y, z) || 1;
-  return {
-    raDeg: ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360,
-    decDeg: (Math.asin(THREE.MathUtils.clamp(z / length, -1, 1)) * 180) / Math.PI,
-  };
+  const [raDeg, decDeg] = raDecOf(mul(ICRS_FROM_ECLIPTIC, [direction.x, direction.y, direction.z]));
+  return { raDeg, decDeg };
 }
 
 export default function CatalogFaintStarFieldV8({
@@ -55,12 +50,7 @@ export default function CatalogFaintStarFieldV8({
   const viewKeyRef = useRef("");
   const directionRef = useRef(new THREE.Vector3());
   const [pointState, setPointState] = useState<PointState | null>(null);
-  const catalogOpacityMultiplier = useAtlasRuntimeStore(
-    (snapshot) => {
-      const profile = resolveAtlasVisualProfileV299(snapshot.visualProfile);
-      return profile.catalogOpacityMultiplier * profile.groups.catalog.faintStarOpacity;
-    },
-  );
+  const catalogOpacityMultiplier = ATLAS_RENDER_STYLE.catalogOpacityMultiplier * ATLAS_RENDER_STYLE.groups.catalog.faintStarOpacity;
   const streamEnabled = enabled && getAtlasDeliveryProfile() !== "vercel-lite";
   const recordBudget = closeupSuppressed
     ? CATALOG_STREAM_BUDGET_V8.closeup.faint
@@ -174,7 +164,7 @@ export default function CatalogFaintStarFieldV8({
     if (!streamEnabled || !worker) return;
     if (pointsRef.current) pointsRef.current.position.copy(camera.position);
     camera.getWorldDirection(directionRef.current);
-    const { raDeg, decDeg } = galacticDirectionToIcrs(directionRef.current);
+    const { raDeg, decDeg } = sceneDirectionToIcrs(directionRef.current);
     const fovDeg = Math.min(180, camera.fov * Math.max(1, size.width / Math.max(1, size.height)));
     const key = `${Math.round(raDeg * 4)}:${Math.round(decDeg * 4)}:${Math.round(fovDeg)}:${recordBudget}:${selectedSourceId}`;
     if (key === viewKeyRef.current) return;

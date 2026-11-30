@@ -1,0 +1,761 @@
+"use client";
+/**
+ * Roadmap F10-v3: /flight/mission — the mission workbench.
+ *
+ * Load one of Codex's four F10-a mission scripts (missionPresets.ts), edit it (masses, coast and burn
+ * durations, thrust, Isp, impulse, third bodies, radiation pressure, segments, or the raw JSON), and
+ * recompute it in app/workers/missionSimulation.worker.ts. The Worker runs the same runMissionScript
+ * as Node; the page assembles its Float64 chunks and hashes them (SHA-256 over the little-endian rows),
+ * so an unedited preset is checked bit for bit against the Node digest in data/f10-mission-reference.json
+ * (scripts/flight/f10-mission-assets.mts), which also carries Codex's comparisons against each reference.
+ *
+ * Results: an orthographic 3D view per integration centre (ICRF → J2000 ecliptic, drag to turn), the
+ * event table, altitude / mass / cumulative-Δv curves on a shared time axis, and CCSDS OEM export
+ * through Codex's exportOem.
+ *
+ * Dev hook: window.__missionDebug (loadPreset, setScript, run, cancel, script, result, status).
+ */
+import Link from "next/link";
+import { memo, startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { de440Manifest, loadDe440Asset, sha256Hex } from "../../lib/astro/de440Asset";
+import { DE440S_METADATA } from "../../lib/astro/de440Asset";
+import { exportOem } from "../../lib/flight/oemExport";
+import { loadMissionPreset, missionPresetIds, type MissionPresetId } from "../../lib/flight/missionPresets";
+import { missionEphemerisBodyIds, validateMissionScript, type MissionScript, type MissionSegment } from "../../lib/flight/missionScript";
+import type { MissionSimulationWorkerRequest, MissionSimulationWorkerResponse } from "../../workers/missionSimulation.worker";
+import { EPHEMERIS_URL } from "./flightEphemeris";
+import {
+  BODY_LABEL, EVENT_LABEL, STRIDE, appendCoast, appendImpulse, concatLegValues, formatElapsed, legAt, legCentralRadiusM,
+  missionOemSegments, missionSeries, originGroups, originId, radiationPressureActive, radiationPressureAvailable, removeSegment,
+  rowAtOrBefore, rowCount, rowPos, rowThrust, rowTime, segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setIsp, setMasses,
+  setRadiationPressure, setSegmentDuration, setThirdBody, tdbLabel, thirdBodyActive, thirdBodyIds, timeAxis, viewProjector,
+  type SeriesPoint, type WorkbenchLeg, type WorkbenchRun,
+} from "./missionWorkbench";
+import reference from "./data/f10-mission-reference.json";
+
+const SURFACE = "#1a1a19";
+const TEXT = { primary: "#f0efec", secondary: "#c3c2b7", muted: "#8f8e86" };
+const CRAFT = "#d95926";
+const BODY_COLOR: Record<string, string> = { earth: "#3987e5", "mars-barycenter": "#199e70", sun: "#e8c46a", moon: TEXT.muted };
+const GRID = "rgba(240,239,236,0.10)";
+
+const PRESET_LABEL: Record<MissionPresetId, string> = {
+  "apollo-free-return": "阿波罗式自由返回",
+  "artemis-opf": "Artemis I 外向动力飞掠",
+  "earth-mars-2028": "2028 地火（假想）",
+  "mars2020-tcm3": "毅力号 TCM-3",
+};
+const KIND_LABEL: Record<MissionSegment["kind"], string> = { propagate: "滑行", "finite-burn": "有限推力", "impulsive-burn": "脉冲" };
+
+type Reference = {
+  presets: Record<string, {
+    revision: number; scriptSha256: string; valuesSha256: string; samples: number;
+    comparisons: { label: string; value: number; unit: string; reference: string }[];
+  }>;
+};
+const REF = reference as unknown as Reference;
+
+// ---------------------------------------------------------------- Worker client
+
+type Done = Extract<MissionSimulationWorkerResponse, { type: "done" }>;
+type Job = { readonly id: number; readonly promise: Promise<WorkbenchRun | "cancelled"> };
+
+class MissionWorkerClient {
+  private readonly worker: Worker;
+  private nextId = 1;
+  private readonly handlers = new Map<number, (r: MissionSimulationWorkerResponse) => void>();
+  private ephemeris: Promise<void> | null = null;
+
+  constructor() {
+    this.worker = new Worker(new URL("../../workers/missionSimulation.worker.ts", import.meta.url), { type: "module" });
+    this.worker.onmessage = (e: MessageEvent<MissionSimulationWorkerResponse>) => this.handlers.get(e.data.requestId)?.(e.data);
+  }
+
+  private post(request: MissionSimulationWorkerRequest, transfer: Transferable[] = []) { this.worker.postMessage(request, transfer); }
+
+  /** Fetch and SHA-check DE440s once, then hand the bytes to the Worker (transferred, not copied). */
+  loadEphemeris(): Promise<void> {
+    this.ephemeris ??= loadDe440Asset(de440Manifest(EPHEMERIS_URL)).then((bytes) => new Promise<void>((resolve, reject) => {
+      const requestId = this.nextId++;
+      this.handlers.set(requestId, (r) => {
+        this.handlers.delete(requestId);
+        if (r.type === "loaded") resolve(); else reject(new Error(r.type === "error" ? r.message : r.type));
+      });
+      this.post({ type: "load", requestId, bytes, revision: DE440S_METADATA.revision }, [bytes]);
+    })).catch((e) => { this.ephemeris = null; throw e; });
+    return this.ephemeris;
+  }
+
+  run(script: MissionScript, onProgress: (finished: number, total: number) => void): Job {
+    const id = this.nextId++;
+    const chunks = new Map<string, { offset: number; values: Float64Array }[]>();
+    const promise = new Promise<WorkbenchRun | "cancelled">((resolve, reject) => {
+      this.handlers.set(id, (r) => {
+        if (r.type === "progress") onProgress(r.finishedSegments, r.totalSegments);
+        else if (r.type === "chunk") chunks.set(r.segmentId, [...(chunks.get(r.segmentId) ?? []), { offset: r.sampleOffset, values: r.values }]);
+        else {
+          this.handlers.delete(id);
+          if (r.type === "done") resolve(assemble(r, chunks));
+          else if (r.type === "cancelled") resolve("cancelled");
+          else reject(new Error(r.type === "error" ? r.message : r.type));
+        }
+      });
+    });
+    this.post({ type: "run", requestId: id, script });
+    return { id, promise };
+  }
+
+  cancel(id: number) { this.post({ type: "cancel", requestId: id }); }
+  dispose() { this.worker.terminate(); }
+}
+
+function assemble(done: Done, chunks: Map<string, { offset: number; values: Float64Array }[]>): WorkbenchRun {
+  const legs: WorkbenchLeg[] = done.segments.map((g) => {
+    const values = new Float64Array(g.sampleCount * STRIDE);
+    for (const c of chunks.get(g.id) ?? []) values.set(c.values, c.offset * STRIDE);
+    return { id: g.id, kind: g.kind, origin: g.origin, diagnostics: g.diagnostics, propellantUsedKg: g.propellantUsedKg, deltaVMPerSec: g.deltaVMPerSec, values };
+  });
+  return {
+    id: done.id, revision: done.revision, scriptSha256: done.scriptSha256, ephemerisRevision: done.ephemerisRevision,
+    events: done.events, propellant: done.propellant, deltaVMPerSec: done.deltaVMPerSec, legs,
+  };
+}
+
+// ---------------------------------------------------------------- small controls
+
+const fmt = (v: number, digits = 6) => (Number.isFinite(v) ? Number(v.toPrecision(digits)).toLocaleString("en-US", { maximumFractionDigits: 12 }) : "—");
+
+/** Shows the value to 10 significant digits; only text the user typed is committed (a rounded display never edits the script). */
+function NumberField({ value, onCommit, unit, label, testId, hint, width = "w-28" }: {
+  value: number; onCommit: (v: number) => void; unit?: string; label: string; testId?: string; hint?: string; width?: string;
+}) {
+  const shown = String(Number(value.toPrecision(10)));
+  const [text, setText] = useState(shown);
+  useEffect(() => setText(shown), [shown]);
+  const commit = () => {
+    const v = Number(text);
+    if (text !== shown && Number.isFinite(v)) onCommit(v); else setText(shown);
+  };
+  return (
+    <label className="inline-flex items-center gap-1">
+      <span className="sr-only">{label}</span>
+      <input type="text" inputMode="decimal" value={text} aria-label={label} data-testid={testId}
+        onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === "Enter") commit(); }}
+        className={`${width} rounded border border-white/15 bg-black/40 px-1.5 py-0.5 text-right tabular-nums text-[12px] outline-none focus:border-cyan-300/70`} style={{ color: TEXT.primary }} />
+      {unit ? <span style={{ color: TEXT.muted }}>{unit}</span> : null}
+      {hint ? <span className="whitespace-nowrap" style={{ color: TEXT.muted }}>（{hint}）</span> : null}
+    </label>
+  );
+}
+
+const button = "min-h-8 rounded border px-2.5 text-[12px] disabled:opacity-40";
+const quiet = `${button} border-white/15 text-slate-300 hover:border-white/30`;
+const primary = `${button} border-cyan-300/70 bg-cyan-300/15 text-cyan-100 hover:bg-cyan-300/25`;
+
+// ---------------------------------------------------------------- editor
+
+function SegmentTable({ script, onEdit }: { script: MissionScript; onEdit: (f: (s: MissionScript) => MissionScript) => void }) {
+  const spans = segmentSpans(script);
+  return (
+    <table className="w-full border-collapse text-[12px]" data-testid="mission-segments">
+      <thead style={{ color: TEXT.muted }}>
+        <tr className="text-left"><th className="py-1 pr-2 font-normal">#</th><th className="pr-2 font-normal">段</th><th className="pr-2 font-normal">类型</th>
+          <th className="whitespace-nowrap pr-2 font-normal">开始（任务时）</th><th className="pr-2 font-normal">参数</th><th /></tr>
+      </thead>
+      <tbody>
+        {script.segments.map((g, k) => {
+          const span = spans[k]!;
+          const duration = span.endS - span.startS;
+          return (
+            <tr key={g.id} className="border-t border-white/10 align-middle" data-segment={g.id}>
+              <td className="py-1 pr-2 tabular-nums" style={{ color: TEXT.muted }}>{k + 1}</td>
+              <td className="whitespace-nowrap pr-2 font-mono text-[11px]">{g.id}</td>
+              <td className="whitespace-nowrap pr-2" style={{ color: TEXT.secondary }}>{KIND_LABEL[g.kind]}</td>
+              <td className="whitespace-nowrap pr-2 tabular-nums" style={{ color: TEXT.secondary }}>{formatElapsed(span.startS - script.epochTdbS)}</td>
+              <td className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1 pr-2">
+                {g.kind === "propagate" ? (
+                  <>时长 <NumberField label={`${g.id} 时长`} testId={`dur-${g.id}`} value={duration} unit="s" hint={formatElapsed(duration)} onCommit={(v) => onEdit((s) => setSegmentDuration(s, k, v))} /></>
+                ) : null}
+                {g.kind === "finite-burn" ? (
+                  <>
+                    推力 <NumberField label={`${g.id} 推力`} testId={`thrust-${g.id}`} value={Math.hypot(...g.thrustN)} unit="N" onCommit={(v) => onEdit((s) => setBurnThrust(s, k, v))} />
+                    比冲 <NumberField label={`${g.id} 比冲`} width="w-20" value={g.ispS} unit="s" onCommit={(v) => onEdit((s) => setIsp(s, k, v))} />
+                    点火时长 <NumberField label={`${g.id} 点火时长`} testId={`burn-${g.id}`} value={(g.cutoffS ?? g.endS) - (g.ignitionS ?? (k ? script.segments[k - 1]!.endS : 0))} unit="s"
+                      onCommit={(v) => onEdit((s) => setBurnDuration(s, k, v))} />
+                    {g.steering ? <span style={{ color: TEXT.muted }}>（{g.steering === "prograde" ? "顺速度" : "逆速度"}指向）</span> : null}
+                  </>
+                ) : null}
+                {g.kind === "impulsive-burn" ? (
+                  <>
+                    Δv <NumberField label={`${g.id} Δv`} testId={`dv-${g.id}`} value={Math.hypot(...g.deltaVMPerSec)} unit="m/s" onCommit={(v) => onEdit((s) => setImpulse(s, k, v))} />
+                    比冲 <NumberField label={`${g.id} 比冲`} width="w-20" value={g.ispS} unit="s" onCommit={(v) => onEdit((s) => setIsp(s, k, v))} />
+                  </>
+                ) : null}
+                {g.kind !== "impulsive-burn" && g.origin ? <span style={{ color: TEXT.muted }}>中心 {BODY_LABEL[originId(g.origin)] ?? originId(g.origin)}</span> : null}
+              </td>
+              <td className="text-right">
+                <button type="button" className="whitespace-nowrap text-[11px] text-slate-400 hover:text-red-300 disabled:opacity-30" disabled={script.segments.length <= 1}
+                  onClick={() => onEdit((s) => removeSegment(s, k))} aria-label={`删除 ${g.id}`}>删除</button>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+const Editor = memo(function Editor({ script, preset, onEdit, onReplace }: {
+  script: MissionScript; preset: MissionScript; onEdit: (f: (s: MissionScript) => MissionScript) => void; onReplace: (s: MissionScript) => void;
+}) {
+  const [coastH, setCoastH] = useState(24);
+  const [json, setJson] = useState("");
+  const [jsonError, setJsonError] = useState<string | null>(null);
+  const bodies = thirdBodyIds(preset);
+  return (
+    <section className="flex flex-col gap-3" data-testid="mission-editor">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span style={{ color: TEXT.muted }}>航天器</span>
+        <span>干质量 <NumberField label="干质量" testId="dry-mass" value={script.spacecraft.dryMassKg} unit="kg" onCommit={(v) => onEdit((s) => setMasses(s, v, s.initialState.massKg))} /></span>
+        <span>初始质量 <NumberField label="初始质量" testId="initial-mass" value={script.initialState.massKg} unit="kg" onCommit={(v) => onEdit((s) => setMasses(s, s.spacecraft.dryMassKg, v))} /></span>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-testid="mission-forces">
+        <span style={{ color: TEXT.muted }}>力模型</span>
+        <span style={{ color: TEXT.secondary }}>中心体点质量（各段中心见下表）</span>
+        {bodies.map((id) => (
+          <label key={id} className="inline-flex items-center gap-1.5">
+            <input type="checkbox" checked={thirdBodyActive(script, id)} data-testid={`third-${id}`}
+              onChange={(e) => onEdit((s) => setThirdBody(s, preset, id, e.target.checked))} />
+            {BODY_LABEL[id] ?? id}引力{preset.forceModel.circularThirdBody?.id === id ? "（圆轨道模型）" : "（DE440s）"}
+          </label>
+        ))}
+        {radiationPressureAvailable(preset) ? (
+          <label className="inline-flex items-center gap-1.5">
+            <input type="checkbox" checked={radiationPressureActive(script)} data-testid="srp"
+              onChange={(e) => onEdit((s) => setRadiationPressure(s, preset, e.target.checked))} />
+            太阳光压（炮弹模型）
+          </label>
+        ) : null}
+      </div>
+      <SegmentTable script={script} onEdit={onEdit} />
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className={quiet} onClick={() => onEdit((s) => appendCoast(s, coastH * 3600))}>追加滑行</button>
+        <NumberField label="追加滑行时长" width="w-16" value={coastH} unit="h" onCommit={setCoastH} />
+        <button type="button" className={quiet} onClick={() => onEdit((s) => appendImpulse(s, [0, 0, 0]))}>追加脉冲（Δv 为 0，方向在 JSON 中编辑）</button>
+      </div>
+      <details className="rounded border border-white/10 p-2" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setJson(JSON.stringify(script, null, 1)); }}>
+        <summary className="cursor-pointer" style={{ color: TEXT.secondary }}>任务脚本 JSON（全部字段可改）</summary>
+        <textarea value={json} onChange={(e) => setJson(e.target.value)} spellCheck={false} data-testid="mission-json"
+          className="mt-2 h-64 w-full rounded border border-white/15 bg-black/50 p-2 font-mono text-[11px]" style={{ color: TEXT.primary }} />
+        <div className="mt-1 flex items-center gap-3">
+          <button type="button" className={quiet} onClick={() => {
+            try {
+              const next = JSON.parse(json) as MissionScript;
+              validateMissionScript(next);
+              onReplace(next); setJsonError(null);
+            } catch (e) { setJsonError(e instanceof Error ? e.message : String(e)); }
+          }}>应用 JSON</button>
+          {jsonError ? <span className="text-red-300">{jsonError}</span> : null}
+        </div>
+      </details>
+    </section>
+  );
+});
+
+// ---------------------------------------------------------------- 3D view
+
+const SCENE = 420;
+function niceLength(target: number) {
+  const p = 10 ** Math.floor(Math.log10(target));
+  return [1, 2, 5, 10].map((m) => m * p).reverse().find((v) => v <= target) ?? p;
+}
+
+type Ghost = { readonly run: WorkbenchRun; readonly script: MissionScript };
+
+/**
+ * The frame fits the trajectory (and the previous result's, when shown). The central body is inside
+ * the fit when it lies within three half-widths of the trajectory's box; otherwise an edge marker gives
+ * its direction and projected distance, so a flyby 400,000 km from Earth is not drawn as a dot.
+ */
+const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, cursorT, ghost, ghostLegs }: {
+  run: WorkbenchRun; script: MissionScript; legs: readonly number[]; cursorT: number | null;
+  ghost: Ghost | null; ghostLegs: readonly number[];
+}) {
+  const [view, setView] = useState({ az: -60, el: 35 });
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const project = useMemo(() => viewProjector(view.az, view.el, script.frame), [view, script.frame]);
+  const groupLegs = useMemo(() => legs.map((k) => run.legs[k]!), [run, legs]);
+  const radiusKm = legCentralRadiusM(script, legs[0]!) / 1000;
+  // projection, fit and path strings change only with the result or the camera, not with the cursor
+  const fit = useMemo(() => {
+    const projectLeg = (leg: WorkbenchLeg) => Array.from({ length: rowCount(leg) }, (_, i) => project(rowPos(leg, i)));
+    const projected = groupLegs.map(projectLeg);
+    const ghostProjected = ghost ? ghostLegs.map((k) => projectLeg(ghost.run.legs[k]!)) : [];
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const pts of [...projected, ...ghostProjected]) for (const [x, y] of pts) {
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    let cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, half = Math.max((x1 - x0) / 2, (y1 - y0) / 2, 1e-3);
+    const includeBody = Math.hypot(cx, cy) <= 3 * half;
+    if (includeBody) {
+      x0 = Math.min(x0, -radiusKm); x1 = Math.max(x1, radiusKm); y0 = Math.min(y0, -radiusKm); y1 = Math.max(y1, radiusKm);
+      cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; half = Math.max((x1 - x0) / 2, (y1 - y0) / 2);
+    }
+    const scale = (SCENE / 2 - 24) / half;
+    const toPx = ([x, y]: readonly number[]): [number, number] => [SCENE / 2 + (x! - cx) * scale, SCENE / 2 - (y! - cy) * scale];
+    const d = (pts: [number, number, number][]) => pts.map((p, i) => { const [a, b] = toPx(p); return `${i ? "L" : "M"}${a.toFixed(2)},${b.toFixed(2)}`; }).join("");
+    // a finite-burn leg is drawn thick only where its samples carry thrust (a cutoff can come before the leg ends)
+    const runs = (leg: WorkbenchLeg, pts: [number, number, number][]) => {
+      const out: { burn: boolean; d: string }[] = [];
+      let from = 0;
+      for (let i = 1; i <= pts.length; i++) {
+        const on = (k: number) => leg.kind === "finite-burn" && rowThrust(leg, k) > 0;
+        if (i === pts.length || on(i) !== on(from)) { out.push({ burn: on(from), d: d(pts.slice(from, Math.min(i + 1, pts.length))) }); from = i; }
+      }
+      return out;
+    };
+    return { cx, cy, half, scale, toPx, includeBody, paths: projected.map((pts, j) => runs(groupLegs[j]!, pts)), ghostPaths: ghostProjected.map(d) };
+  }, [groupLegs, ghost, ghostLegs, project, radiusKm]);
+  const { scale, toPx } = fit;
+  const body = originId(groupLegs[0]!.origin);
+  const bar = niceLength(fit.half * 0.8);
+  const cursorLeg = cursorT === null ? -1 : legAt(run, cursorT);
+  const cursor = cursorLeg >= 0 && legs.includes(cursorLeg) ? toPx(project(rowPos(run.legs[cursorLeg]!, rowAtOrBefore(run.legs[cursorLeg]!, cursorT!)))) : null;
+  const events = run.events.flatMap((e) => {
+    const k = legAt(run, e.tdb.secondsSinceJ2000);
+    if (!legs.includes(k)) return [];
+    const leg = run.legs[k]!;
+    return [{ e, xy: toPx(project(rowPos(leg, rowAtOrBefore(leg, e.tdb.secondsSinceJ2000)))) }];
+  });
+  const bodyColor = BODY_COLOR[body] ?? TEXT.muted;
+  const [bx, by] = toPx([0, 0]);
+  const dist = Math.hypot(fit.cx, fit.cy), ux = -fit.cx / dist, uy = fit.cy / dist; // screen direction to the body
+  return (
+    <svg width={SCENE} height={SCENE} viewBox={`0 0 ${SCENE} ${SCENE}`} role="img" data-testid="mission-scene" data-origin={body}
+      aria-label={`轨迹，以${BODY_LABEL[body] ?? body}为中心，正交投影`} className="touch-none select-none max-lg:h-auto max-lg:max-w-full"
+      style={{ background: SURFACE, borderRadius: 4, cursor: "grab" }}
+      onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; (e.target as Element).setPointerCapture?.(e.pointerId); }}
+      onPointerMove={(e) => {
+        if (!drag.current) return;
+        const dx = e.clientX - drag.current.x, dy = e.clientY - drag.current.y;
+        drag.current = { x: e.clientX, y: e.clientY };
+        setView((v) => ({ az: v.az - dx * 0.4, el: Math.max(-90, Math.min(90, v.el + dy * 0.4)) }));
+      }}
+      onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+      {fit.includeBody ? (
+        <>
+          <circle cx={bx} cy={by} r={Math.max(3, radiusKm * scale)} fill={bodyColor} fillOpacity={0.4} stroke={bodyColor} strokeWidth={1} />
+          <text x={bx + Math.max(3, radiusKm * scale) + 4} y={by + 4} fill={TEXT.secondary} fontSize={11}>{BODY_LABEL[body] ?? body}</text>
+        </>
+      ) : (
+        <g data-testid="mission-body-marker">
+          <path d={`M${SCENE / 2 + ux * 196},${SCENE / 2 + uy * 196}l${(-ux * 9 - uy * 5).toFixed(2)},${(-uy * 9 + ux * 5).toFixed(2)}l${(uy * 10).toFixed(2)},${(-ux * 10).toFixed(2)}z`} fill={bodyColor} />
+          <text x={SCENE / 2 + ux * 170} y={SCENE / 2 + uy * 170 + 4} fill={TEXT.secondary} fontSize={11} textAnchor={ux > 0.3 ? "end" : ux < -0.3 ? "start" : "middle"}>
+            {BODY_LABEL[body] ?? body}方向，投影距离 {fmt(dist, 3)} km
+          </text>
+        </g>
+      )}
+      {fit.ghostPaths.map((d, j) => <path key={`g${j}`} d={d} fill="none" stroke={TEXT.muted} strokeWidth={1.5} strokeDasharray="4 3" data-ghost-leg={j} />)}
+      {fit.paths.map((runs, j) => {
+        const leg = groupLegs[j]!;
+        if (rowCount(leg) < 2) return null;
+        return runs.map((r, i) => <path key={`${leg.id}-${i}`} d={r.d} fill="none" stroke={r.burn ? TEXT.primary : CRAFT} strokeWidth={r.burn ? 3 : 1.5}
+          strokeLinejoin="round" data-leg={leg.id} data-burn={r.burn || undefined} />);
+      })}
+      {events.map(({ e, xy }, i) => <circle key={i} cx={xy[0]} cy={xy[1]} r={3} fill={SURFACE} stroke={TEXT.secondary} strokeWidth={1.5}><title>{EVENT_LABEL[e.kind]} {e.label ?? ""}</title></circle>)}
+      {cursor ? <circle cx={cursor[0]} cy={cursor[1]} r={5} fill={CRAFT} stroke={SURFACE} strokeWidth={2} data-testid="mission-cursor-dot" /> : null}
+      <g transform={`translate(14 ${SCENE - 16})`}>
+        <line x1={0} x2={bar * scale} y1={0} y2={0} stroke={TEXT.secondary} strokeWidth={1.5} />
+        <text x={0} y={-5} fill={TEXT.muted} fontSize={10}>{fmt(bar, 3)} km</text>
+      </g>
+      <text x={SCENE - 10} y={SCENE - 12} fill={TEXT.muted} fontSize={10} textAnchor="end">方位 {fmt(((view.az % 360) + 360) % 360, 3)}° · 黄道仰角 {fmt(view.el, 3)}°（拖动旋转）</text>
+    </svg>
+  );
+});
+
+function SceneLegend({ ghost }: { ghost: boolean }) {
+  return (
+    <div className="flex items-center gap-4 text-[11px]" style={{ color: TEXT.muted }}>
+      <svg width={300} height={10} aria-hidden>
+        <line x1={0} x2={14} y1={5} y2={5} stroke={CRAFT} strokeWidth={1.5} /><text x={18} y={9} fill={TEXT.muted} fontSize={11}>滑行</text>
+        <line x1={54} x2={68} y1={5} y2={5} stroke={TEXT.primary} strokeWidth={3} /><text x={72} y={9} fill={TEXT.muted} fontSize={11}>有限推力</text>
+        <circle cx={132} cy={5} r={3} fill={SURFACE} stroke={TEXT.secondary} strokeWidth={1.5} /><text x={139} y={9} fill={TEXT.muted} fontSize={11}>事件</text>
+        {ghost ? <><line x1={176} x2={194} y1={5} y2={5} stroke={TEXT.muted} strokeWidth={1.5} strokeDasharray="4 3" /><text x={198} y={9} fill={TEXT.muted} fontSize={11}>上次结果</text></> : null}
+      </svg>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- charts
+
+const CW = 640, CH = 112, ML = 70, MR = 14, MT = 18, MB = 8;
+type Axis = ReturnType<typeof timeAxis>;
+
+function lastAtOrBefore(series: readonly SeriesPoint[], t: number) {
+  let lo = 0, hi = series.length - 1;
+  if (t <= series[0]!.t) return 0;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (series[mid]!.t <= t) lo = mid; else hi = mid - 1; }
+  return lo;
+}
+
+type Field = "altitudeKm" | "massKg" | "deltaVMPerSec";
+function Chart({ title, unit, series, ghost, field, log, axis, edges, cursorT, onCursor, testId }: {
+  title: string; unit: string; series: readonly SeriesPoint[]; ghost: readonly SeriesPoint[] | null; field: Field; log?: boolean;
+  axis: Axis; edges: readonly { startS: number; id: string }[]; cursorT: number | null; onCursor: (t: number | null) => void; testId: string;
+}) {
+  const value = (p: SeriesPoint) => p[field];
+  const { lo, hi, y, ticks, paths, ghostPaths } = useMemo(() => {
+    const tf = (v: number) => (log ? Math.log10(Math.max(v, 1)) : v);
+    let lo = Infinity, hi = -Infinity;
+    for (const p of [...series, ...(ghost ?? [])]) { const v = tf(p[field]); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    if (log) { lo = Math.floor(lo); hi = Math.ceil(hi); }
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    const pad = log ? 0 : (hi - lo) * 0.06;
+    const y = (v: number) => MT + (1 - (tf(v) - (lo - pad)) / (hi - lo + 2 * pad)) * (CH - MT - MB);
+    const ticks = log
+      ? Array.from({ length: hi - lo + 1 }, (_, i) => 10 ** (lo + i)).filter((_, i, a) => a.length <= 6 || i % Math.ceil(a.length / 6) === 0)
+      : [lo, (lo + hi) / 2, hi];
+    // one sub-path per leg for altitude (each leg has its own central body); one path for mass and Δv
+    const draw = (points: readonly SeriesPoint[]) => {
+      const out: string[] = [];
+      let d = "", prevLeg = -1;
+      for (const p of points) {
+        if (log && p.leg !== prevLeg && d) { out.push(d); d = ""; }
+        d += `${d ? "L" : "M"}${axis.toX(p.t).toFixed(2)},${y(p[field]).toFixed(2)}`;
+        prevLeg = p.leg;
+      }
+      if (d) out.push(d);
+      return out;
+    };
+    return { lo, hi, y, ticks, paths: draw(series), ghostPaths: ghost ? draw(ghost) : [] };
+  }, [series, ghost, field, log, axis]);
+  const at = cursorT === null ? null : series[lastAtOrBefore(series, cursorT)]!;
+  const cx = at ? axis.toX(cursorT!) : 0;
+  return (
+    <svg width={CW} height={CH} viewBox={`0 0 ${CW} ${CH}`} data-testid={testId} className="block max-lg:h-auto max-lg:max-w-full"
+      onPointerMove={(e) => {
+        const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * CW;
+        onCursor(x < ML || x > CW - MR ? null : axis.toT(x));
+      }}>
+      <text x={0} y={12} fill={TEXT.secondary} fontSize={11}>{title}<tspan fill={TEXT.muted}>（{unit}{log ? "，对数" : ""}）</tspan></text>
+      {ticks.map((v) => {
+        const ty = log ? MT + (1 - (Math.log10(v) - lo) / (hi - lo)) * (CH - MT - MB) : y(v);
+        return (
+          <g key={v}>
+            <line x1={ML} x2={CW - MR} y1={ty} y2={ty} stroke={GRID} />
+            <text x={ML - 6} y={ty + 3.5} fill={TEXT.muted} fontSize={10} textAnchor="end">{log ? fmt(v, 2) : fmt(v, 4)}</text>
+          </g>
+        );
+      })}
+      {edges.map((e) => <line key={e.id} x1={axis.toX(e.startS)} x2={axis.toX(e.startS)} y1={MT} y2={CH - MB} stroke={GRID} strokeDasharray="2 3" />)}
+      {ghostPaths.map((p, i) => <path key={`g${i}`} d={p} fill="none" stroke={TEXT.muted} strokeWidth={1.5} strokeDasharray="4 3" />)}
+      {paths.map((p, i) => <path key={i} d={p} fill="none" stroke={CRAFT} strokeWidth={2} strokeLinejoin="round" />)}
+      {at ? (
+        <g pointerEvents="none">
+          <line x1={cx} x2={cx} y1={MT} y2={CH - MB} stroke={TEXT.secondary} strokeWidth={1} />
+          <circle cx={cx} cy={y(value(at))} r={4} fill={CRAFT} stroke={SURFACE} strokeWidth={2} />
+          <text x={cx > CW - 170 ? cx - 8 : cx + 8} y={MT + 12} fill={TEXT.primary} fontSize={11} textAnchor={cx > CW - 170 ? "end" : "start"}>{fmt(value(at), 7)} {unit}</text>
+        </g>
+      ) : null}
+    </svg>
+  );
+}
+
+const Charts = memo(function Charts({ script, run, ghost, cursorT, onCursor }: {
+  script: MissionScript; run: WorkbenchRun; ghost: Ghost | null; cursorT: number | null; onCursor: (t: number | null) => void;
+}) {
+  const [mode, setMode] = useState<"segment" | "linear">("segment");
+  const series = useMemo(() => missionSeries(script, run), [script, run]);
+  const ghostSeries = useMemo(() => (ghost ? missionSeries(ghost.script, ghost.run) : null), [ghost]);
+  const spans = useMemo(() => segmentSpans(script), [script]);
+  const axis = useMemo(() => timeAxis(spans, mode, ML, CW - MR), [spans, mode]);
+  const edges = useMemo(() => spans.filter((s, k) => k > 0 && s.endS > s.startS), [spans]);
+  if (!series.length) return null;
+  return (
+    <section className="flex flex-col gap-1" data-testid="mission-charts" onPointerLeave={() => onCursor(null)}>
+      <div className="flex items-center gap-3">
+        <span style={{ color: TEXT.muted }}>时间轴</span>
+        {(["segment", "linear"] as const).map((m) => (
+          <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
+            className={`rounded border px-2 py-0.5 text-[11px] ${mode === m ? "border-cyan-300/70 bg-cyan-300/15 text-cyan-100" : "border-white/15 text-slate-300"}`}>
+            {m === "segment" ? "按段等宽" : "按时间线性"}
+          </button>
+        ))}
+        <span className="tabular-nums" style={{ color: TEXT.secondary }} data-testid="mission-cursor-time">
+          {ghost ? <span className="mr-3"><svg width={18} height={8} className="mr-1 inline"><line x1={0} x2={18} y1={4} y2={4} stroke={TEXT.muted} strokeWidth={1.5} strokeDasharray="4 3" /></svg>上次结果</span> : null}
+          {cursorT === null ? "悬停曲线查看数值" : `${tdbLabel(cursorT)} TDB · T+${formatElapsed(cursorT - script.epochTdbS)}`}
+        </span>
+      </div>
+      <Chart title="高度（距该段中心天体表面）" unit="km" log series={series} ghost={ghostSeries} field="altitudeKm" axis={axis} edges={edges} cursorT={cursorT} onCursor={onCursor} testId="chart-altitude" />
+      <Chart title="质量" unit="kg" series={series} ghost={ghostSeries} field="massKg" axis={axis} edges={edges} cursorT={cursorT} onCursor={onCursor} testId="chart-mass" />
+      <Chart title="累计理想 Δv" unit="m/s" series={series} ghost={ghostSeries} field="deltaVMPerSec" axis={axis} edges={edges} cursorT={cursorT} onCursor={onCursor} testId="chart-dv" />
+      <svg width={CW} height={20} viewBox={`0 0 ${CW} 20`} className="block max-lg:h-auto max-lg:max-w-full">
+        {spans.filter((s) => s.endS > s.startS).map((s) => {
+          const xa = axis.toX(s.startS), xb = axis.toX(s.endS);
+          return <text key={s.id} x={(xa + xb) / 2} y={13} fill={TEXT.muted} fontSize={10} textAnchor="middle">{xb - xa > 60 ? s.id : ""}</text>;
+        })}
+      </svg>
+    </section>
+  );
+});
+
+// ---------------------------------------------------------------- page
+
+type Status = "idle" | "ephemeris" | "running" | "done" | "cancelled" | "error";
+type Result = { run: WorkbenchRun; script: MissionScript; valuesSha256: string; workerMs: number; previous: Ghost | null };
+declare global { interface Window { __missionDebug?: unknown } }
+
+export default function MissionWorkbenchView() {
+  const [presetId, setPresetId] = useState<MissionPresetId>("apollo-free-return");
+  const [preset, setPreset] = useState<MissionScript | null>(null);
+  const [script, setScript] = useState<MissionScript | null>(null);
+  const [editError, setEditError] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [progress, setProgress] = useState<[number, number]>([0, 0]);
+  const [runError, setRunError] = useState<string | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [cursorT, setCursorT] = useState<number | null>(null);
+  const [group, setGroup] = useState(0);
+  const client = useRef<MissionWorkerClient | null>(null);
+  const active = useRef<Job | null>(null);
+  const state = useRef({ script, result, status });
+  state.current = { script, result, status };
+
+  useEffect(() => {
+    client.current = new MissionWorkerClient();
+    return () => { client.current?.dispose(); client.current = null; };
+  }, []);
+
+  // The Worker takes one job at a time: a newer call cancels the running job, and a call that was
+  // overtaken while it waited (for DE440s, or for a cancellation) returns without posting.
+  const seq = useRef(0);
+  const run = useCallback(async (s: MissionScript) => {
+    const c = client.current;
+    if (!c) return;
+    const mine = ++seq.current;
+    setRunError(null);
+    try {
+      if (missionEphemerisBodyIds(s).length) { setStatus("ephemeris"); await c.loadEphemeris(); }
+      while (active.current && mine === seq.current) { c.cancel(active.current.id); await active.current.promise.catch(() => undefined); }
+      if (mine !== seq.current) return;
+      setStatus("running"); setProgress([0, s.segments.length]);
+      const t0 = performance.now();
+      const job = c.run(s, (f, n) => setProgress([f, n]));
+      active.current = job;
+      const out = await job.promise;
+      if (active.current === job) active.current = null;
+      if (mine !== seq.current) return;
+      if (out === "cancelled") { setStatus("cancelled"); return; }
+      const workerMs = performance.now() - t0;
+      const valuesSha256 = await sha256Hex(concatLegValues(out).buffer as ArrayBuffer);
+      if (mine !== seq.current) return;
+      // a transition render yields to the browser, so drawing a few thousand vertices is not one long task
+      startTransition(() => {
+        // the previous result of the same mission stays as a dashed ghost, so an edit can be compared
+        setResult((prev) => ({
+          run: out, script: s, valuesSha256, workerMs,
+          previous: prev && prev.script.id === s.id ? (prev.run.scriptSha256 !== out.scriptSha256 ? { run: prev.run, script: prev.script } : prev.previous) : null,
+        }));
+        setGroup(0); setCursorT(null); setStatus("done");
+      });
+    } catch (e) {
+      if (mine !== seq.current) return;
+      active.current = null;
+      setRunError(e instanceof Error ? e.message : String(e)); setStatus("error");
+    }
+  }, []);
+
+  const presetSeq = useRef(0);
+  const loadPreset = useCallback(async (id: MissionPresetId) => {
+    const mine = ++presetSeq.current;
+    const s = await loadMissionPreset(id);
+    if (mine !== presetSeq.current) return;
+    setPresetId(id); setPreset(s); setScript(s); setEditError(null);
+    await run(s);
+  }, [run]);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("preset");
+    void loadPreset((missionPresetIds as readonly string[]).includes(q ?? "") ? (q as MissionPresetId) : "apollo-free-return");
+  }, [loadPreset]);
+
+  const replace = useCallback((next: MissionScript) => {
+    if (!preset) return;
+    setScript({ ...next, revision: Math.max(next.revision, preset.revision + 1) });
+  }, [preset]);
+  const edit = useCallback((f: (s: MissionScript) => MissionScript) => {
+    if (!script) return;
+    try {
+      const next = f(script);
+      validateMissionScript(next);
+      replace(next); setEditError(null);
+    } catch (e) { setEditError(e instanceof Error ? e.message : String(e)); }
+  }, [script, replace]);
+
+  useEffect(() => {
+    window.__missionDebug = {
+      loadPreset, run: () => (state.current.script ? run(state.current.script) : undefined),
+      setScript: (s: MissionScript) => { validateMissionScript(s); setScript(s); },
+      cancel: () => { if (active.current) client.current?.cancel(active.current.id); },
+      script: () => state.current.script,
+      status: () => state.current.status,
+      result: () => {
+        const r = state.current.result;
+        return r && { valuesSha256: r.valuesSha256, scriptSha256: r.run.scriptSha256, samples: r.run.legs.reduce((n, l) => n + rowCount(l), 0),
+          events: r.run.events.length, deltaVMPerSec: r.run.deltaVMPerSec, propellant: r.run.propellant, workerMs: r.workerMs };
+      },
+    };
+    return () => { delete window.__missionDebug; };
+  }, [loadPreset, run]);
+
+  const ref = REF.presets[presetId];
+  const stale = !!result && !!script && result.script !== script;
+  const identical = result && ref && result.run.scriptSha256 === ref.scriptSha256;
+  const groups = useMemo(() => (result ? originGroups(result.run) : []), [result]);
+  const [showGhost, setShowGhost] = useState(true);
+  const ghost = showGhost ? result?.previous ?? null : null;
+  const ghostGroups = useMemo(() => (ghost ? originGroups(ghost.run) : []), [ghost]);
+  const ghostLegs = useMemo(() => ghostGroups.find((g) => g.id === groups[group]?.id)?.legs ?? [], [ghostGroups, groups, group]);
+  const busy = status === "running" || status === "ephemeris";
+  const finalMass = result ? (() => { const l = result.run.legs.at(-1)!; return l.values[(rowCount(l) - 1) * STRIDE + 7]!; })() : NaN;
+
+  const downloadOem = () => {
+    if (!result) return;
+    const segments = missionOemSegments(result.script, result.run);
+    if (!segments?.length) return;
+    const text = exportOem({ objectName: result.script.id, objectId: `ORBIT-ATLAS-${result.script.id}-R${result.script.revision}`,
+      creationDateUtc: new Date().toISOString().slice(0, 19) + "Z", segments });
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `${result.script.id}-r${result.script.revision}.oem`; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <main className="min-h-[100dvh] bg-black p-5 text-[12px] max-lg:p-3" style={{ color: TEXT.primary }} data-testid="mission-view" data-status={status}>
+      <div className="mb-2 flex items-baseline gap-4 max-lg:justify-between" data-testid="mission-header">
+        <h1 className="text-[15px] leading-6">任务工作台（F10）</h1>
+        <Link href="/flight" className="text-cyan-300 hover:underline">← 返回飞行视图</Link>
+        <Link href="/flight/mars" className="text-cyan-300/80 hover:underline">火星任务 →</Link>
+      </div>
+      <p className="mb-3 max-w-5xl leading-5" style={{ color: TEXT.secondary }}>
+        载入 Codex F10-a 的任务脚本，修改参数后在 Web Worker 里重新积分（与 Node 端同一个 runMissionScript）。未修改的预设，页面结果的 SHA-256 与 Node 参考逐位比对；
+        对照数字是 Codex 对各自参考解的误差。2028 地火任务是假想设计，不是实际或计划中的任务。
+      </p>
+      <div className="mb-3 flex flex-wrap items-center gap-2" data-testid="mission-presets">
+        {missionPresetIds.map((id) => (
+          <button key={id} type="button" aria-pressed={presetId === id} data-preset={id} disabled={busy && presetId !== id}
+            onClick={() => void loadPreset(id)}
+            className={`${button} ${presetId === id ? "border-cyan-300/70 bg-cyan-300/15 text-cyan-100" : "border-white/15 text-slate-300 hover:border-white/30"}`}>
+            {PRESET_LABEL[id]}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 max-xl:grid-cols-1">
+        <div className="flex flex-col gap-3">
+          {script && preset ? <Editor script={script} preset={preset} onEdit={edit} onReplace={replace} /> : <p style={{ color: TEXT.muted }}>载入预设…</p>}
+          {editError ? <p className="text-red-300" data-testid="mission-edit-error">修改未应用：{editError}</p> : null}
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className={primary} disabled={!script || busy} onClick={() => script && void run(script)} data-testid="mission-run">重新计算</button>
+            <button type="button" className={quiet} disabled={!busy} onClick={() => active.current && client.current?.cancel(active.current.id)}>取消</button>
+            <button type="button" className={quiet} disabled={!preset || busy} onClick={() => void loadPreset(presetId)}>恢复预设</button>
+            <span className="tabular-nums" style={{ color: status === "error" ? "#f0a0a0" : TEXT.secondary }} data-testid="mission-status">
+              {status === "ephemeris" ? "载入 DE440s 星历（约 31 MB，校验 SHA-256）…"
+                : status === "running" ? `Worker 积分中：${progress[0]} / ${progress[1]} 段`
+                : status === "cancelled" ? "已取消" : status === "error" ? `出错：${runError}`
+                : status === "done" && stale ? "脚本已修改，结果是修改前的，点“重新计算”" : status === "done" ? "已完成" : ""}
+            </span>
+          </div>
+          {result ? (
+            <section className="rounded border border-white/10 p-3 leading-6" data-testid="mission-summary">
+              <div className="grid grid-cols-[auto_1fr] gap-x-4">
+                <span style={{ color: TEXT.muted }}>总 Δv</span><span className="tabular-nums">{fmt(result.run.deltaVMPerSec, 9)} m/s</span>
+                <span style={{ color: TEXT.muted }}>推进剂</span><span className="tabular-nums">用去 {fmt(result.run.propellant.usedKg, 9)} kg，剩 {fmt(result.run.propellant.remainingKg, 9)} kg；末质量 {fmt(finalMass, 9)} kg</span>
+                <span style={{ color: TEXT.muted }}>样本 / 事件</span><span className="tabular-nums">{result.run.legs.reduce((n, l) => n + rowCount(l), 0)} 个状态，{result.run.events.length} 个事件，Worker 用时 {fmt(result.workerMs, 3)} ms</span>
+                <span style={{ color: TEXT.muted }}>星历</span><span>{result.run.ephemerisRevision ?? "不需要（只用解析力模型）"}</span>
+                <span style={{ color: TEXT.muted }}>脚本 SHA-256</span><span className="font-mono text-[11px]">{result.run.scriptSha256.slice(0, 16)}… 版本 {result.run.revision}</span>
+                <span style={{ color: TEXT.muted }}>结果 SHA-256</span>
+                <span className="font-mono text-[11px]" data-testid="mission-values-sha">
+                  {result.valuesSha256.slice(0, 16)}…{" "}
+                  {identical ? (result.valuesSha256 === ref!.valuesSha256
+                    ? <span className="font-sans text-[12px] text-emerald-300" data-testid="mission-parity">✓ 与 Node 参考逐位一致（{ref!.samples} 个样本）</span>
+                    : <span className="font-sans text-[12px] text-red-300" data-testid="mission-parity">✗ 与 Node 参考 {ref!.valuesSha256.slice(0, 16)}… 不一致</span>)
+                    : <span className="font-sans text-[12px]" style={{ color: TEXT.muted }}>已修改的脚本没有存档参考；scripts/flight/f10-mission-check.mts 逐位对照 Node</span>}
+                </span>
+              </div>
+              {identical && ref ? (
+                <table className="mt-2 w-full text-[12px]" data-testid="mission-comparisons">
+                  <tbody>
+                    {ref.comparisons.map((c) => (
+                      <tr key={c.label} className="border-t border-white/10">
+                        <td className="py-1 pr-3" style={{ color: TEXT.secondary }}>{c.label}</td>
+                        <td className="whitespace-nowrap pr-3 text-right tabular-nums">{c.value === 0 ? "0" : c.value.toExponential(3)} {c.unit}</td>
+                        <td className="text-[11px]" style={{ color: TEXT.muted }}>{c.reference}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+              <div className="mt-2">
+                <button type="button" className={quiet} onClick={downloadOem} disabled={result.script.frame !== "ICRF"} data-testid="mission-oem">
+                  导出 CCSDS OEM（ICRF / TDB，{result.run.legs.filter((l) => l.kind !== "impulsive-burn" && rowCount(l) > 1).length} 个数据块）
+                </button>
+              </div>
+            </section>
+          ) : null}
+          {result ? (
+            <section data-testid="mission-events">
+              <h2 className="mb-1 text-[13px]">事件</h2>
+              <table className="w-full text-[12px]">
+                <thead style={{ color: TEXT.muted }}><tr className="text-left"><th className="py-1 pr-3 font-normal">时刻（TDB）</th><th className="pr-3 font-normal">任务时</th><th className="pr-3 font-normal">事件</th><th className="font-normal">说明</th></tr></thead>
+                <tbody>
+                  {result.run.events.map((e, i) => (
+                    <tr key={i} className="cursor-pointer border-t border-white/10 hover:bg-white/5" onClick={() => {
+                      const k = legAt(result.run, e.tdb.secondsSinceJ2000);
+                      setCursorT(e.tdb.secondsSinceJ2000);
+                      setGroup(Math.max(0, groups.findIndex((g) => g.legs.includes(k))));
+                    }} data-event={e.kind}>
+                      <td className="py-1 pr-3 tabular-nums">{tdbLabel(e.tdb.secondsSinceJ2000)}</td>
+                      <td className="pr-3 tabular-nums" style={{ color: TEXT.secondary }}>T+{formatElapsed(e.tdb.secondsSinceJ2000 - result.script.epochTdbS)}</td>
+                      <td className="pr-3">{EVENT_LABEL[e.kind]}{e.bodyId ? `（${BODY_LABEL[e.bodyId] ?? e.bodyId}）` : ""}</td>
+                      <td style={{ color: TEXT.secondary }}>{e.label ?? ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ) : null}
+        </div>
+        <div className="flex flex-col gap-3">
+          {result ? (
+            <>
+              <div className="flex flex-wrap items-center gap-2" data-testid="mission-groups">
+                <span style={{ color: TEXT.muted }}>积分中心</span>
+                {groups.map((g, k) => (
+                  <button key={g.id} type="button" aria-pressed={group === k} onClick={() => setGroup(k)} data-group={g.id}
+                    className={`rounded border px-2 py-0.5 text-[11px] ${group === k ? "border-cyan-300/70 bg-cyan-300/15 text-cyan-100" : "border-white/15 text-slate-300"}`}>
+                    {BODY_LABEL[g.id] ?? g.id}（{g.legs.map((l) => result.run.legs[l]!.id).join("、")}）
+                  </button>
+                ))}
+                {result.previous ? (
+                  <label className="ml-2 inline-flex items-center gap-1.5" style={{ color: TEXT.secondary }}>
+                    <input type="checkbox" checked={showGhost} onChange={(e) => setShowGhost(e.target.checked)} data-testid="mission-ghost" />
+                    显示上次结果（虚线）
+                  </label>
+                ) : null}
+              </div>
+              <SceneLegend ghost={!!ghost} />
+              {groups[group] ? <TrajectoryScene run={result.run} script={result.script} legs={groups[group]!.legs} cursorT={cursorT} ghost={ghost} ghostLegs={ghostLegs} /> : null}
+              <Charts script={result.script} run={result.run} ghost={ghost} cursorT={cursorT} onCursor={setCursorT} />
+              <p className="max-w-[640px] leading-5" style={{ color: TEXT.muted }}>
+                高度是到该段积分中心的距离减去中心天体半径，换中心处曲线断开。Δv 是推进剂消耗对应的理想速度增量：有限推力段 g₀·Isp·ln(m₀/m)，脉冲段按脚本给定值；滑行段不变。
+                时刻是 TDB 按 J2000 起算的均匀日历（{rowTime(result.run.legs[0]!, 0).toFixed(3)} s 起）。
+              </p>
+            </>
+          ) : status === "error" ? null : <p style={{ color: TEXT.muted }}>计算中…</p>}
+        </div>
+      </div>
+    </main>
+  );
+}

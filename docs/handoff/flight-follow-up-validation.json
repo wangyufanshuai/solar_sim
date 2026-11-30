@@ -1,0 +1,73 @@
+{
+  "clientDate": "2026-11-18",
+  "scope": "P0 R6 shared contract / boundary validator and ISS model-mass metadata; remaining P1-P3 are planned",
+  "baselineCommit": "86758777",
+  "tests": {
+    "filesPassed": 24,
+    "testsPassed": 214,
+    "targetedStrictTypeScript": true
+  },
+  "iss": {
+    "trajectoryAndEventsUnchanged": true,
+    "oldMassStatus": "measured",
+    "newMassStatus": "modeled",
+    "massKg": [
+      473406.5
+    ]
+  },
+  "worldline": {
+    "bytesUnchanged": true,
+    "sha256": "4325f2a4c1f4ae29abbf560104d59f155455c3d6e1d109220868bafb77b822d3",
+    "sampleCount": 4097
+  },
+  "physicalErrorReport": "f6-relativistic-validation.json",
+  "claudeVisualFilesModified": false,
+  "reviewSourceCommit": "96b2b422",
+  "sharedContractModified": true,
+  "pushed": false,
+  "deployed": false,
+  "gpu": {
+    "kerrExitCode": 0,
+    "a7ExitCode": 0,
+    "a7Passed": 96,
+    "a7Total": 96,
+    "kerrConfigs": [
+      {
+        "name": "a0.9-i75",
+        "statusAgreement": 1,
+        "exhausted": 0,
+        "totalFluxRelativeError": null
+      },
+      {
+        "name": "a0-i60",
+        "statusAgreement": 1,
+        "exhausted": 0,
+        "totalFluxRelativeError": null
+      },
+      {
+        "name": "a0.99-i85",
+        "statusAgreement": 0.999755859375,
+        "exhausted": 1,
+        "totalFluxRelativeError": null
+      },
+      {
+        "name": "a-0.6-i45",
+        "statusAgreement": 1,
+        "exhausted": 0,
+        "totalFluxRelativeError": null
+      },
+      {
+        "name": "thin-a0.5-i30",
+        "statusAgreement": null,
+        "exhausted": 0,
+        "totalFluxRelativeError": 2.884812416895777e-06
+      },
+      {
+        "name": "thin-a0.94-i60",
+        "statusAgreement": null,
+        "exhausted": 0,
+        "totalFluxRelativeError": 1.920517321453117e-06
+      }
+    ]
+  }
+}

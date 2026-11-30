@@ -1,0 +1,702 @@
+{
+  "scope": {
+    "source": "DE440s",
+    "de440Sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "frame": "ICRF",
+    "timeScale": "TDB",
+    "centers": [
+      "earth",
+      "sun",
+      "mars-barycenter"
+    ],
+    "assumptions": "Newtonian point masses, DE440s Mars barycenter, one parking-orbit injection and one Mars capture burn",
+    "selection": "lowest total ideal delta-v among the feasible sampled cells"
+  },
+  "baseline": {
+    "request": {
+      "departureDatesUtc": [
+        "2028-11-30T00:00:00Z"
+      ],
+      "flightDays": [
+        320
+      ]
+    },
+    "cells": [
+      {
+        "departureTdbSeconds": 912427269.1830742,
+        "nominalFlightDays": 320,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 320.00081814058126,
+          "captureCompleteTdbSeconds": 940075339.8704205,
+          "departureC3Km2PerSec2": 8.942556699888643,
+          "departure": {
+            "thrustN": 164284.82888470014,
+            "durationS": 150,
+            "deltaVKmPerSec": 3.60709291171277
+          },
+          "capture": {
+            "thrustN": 35000,
+            "durationS": 162.67648267745972,
+            "deltaVKmPerSec": 1.5465503211392226,
+            "periapsisAltitudeKm": 249.99995655411158,
+            "apoapsisAltitudeKm": 9999.999935513246,
+            "periapsisResidualKm": -0.00004344588842286612,
+            "apoapsisResidualKm": -0.00006448675412684679,
+            "closestSampledAltitudeKm": 250.7780246132902,
+            "periodS": 23881.65583523644,
+            "eccentricity": 0.572103194548399
+          },
+          "bPlane": {
+            "bDotTKm": 6567.364963379776,
+            "bDotRKm": -0.0000011516517588461284,
+            "vInfinityKmPerSec": 3.2624085186803278,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 939945669.1830742
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.1536432328519926,
+          "initialMassKg": 10000,
+          "propellantUsedKg": 6966.495509138023,
+          "remainingPropellantKg": 533.5044908619761,
+          "approachPositionResidualKm": 0.000015993088273268033
+        }
+      }
+    ]
+  },
+  "alternate": {
+    "request": {
+      "departureDatesUtc": [
+        "2028-11-23T00:00:00Z",
+        "2028-11-30T00:00:00Z",
+        "2028-12-07T00:00:00Z"
+      ],
+      "flightDays": [
+        310,
+        320
+      ],
+      "inputs": {
+        "payloadMassKg": 650,
+        "earthThrustLimitN": 140000,
+        "marsCaptureThrustN": 28000,
+        "marsPeriapsisAltitudeKm": 400,
+        "marsApoapsisAltitudeKm": 12000
+      }
+    },
+    "cells": [
+      {
+        "departureTdbSeconds": 911822469.1829154,
+        "nominalFlightDays": 310,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 310.001012516019,
+          "captureCompleteTdbSeconds": 938606556.6642995,
+          "departureC3Km2PerSec2": 9.122595037858217,
+          "departure": {
+            "thrustN": 139036.6121295804,
+            "durationS": 189,
+            "deltaVKmPerSec": 3.614204524192222
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 195.9485626220703,
+            "deltaVKmPerSec": 1.37427890636508,
+            "periapsisAltitudeKm": 399.999999854474,
+            "apoapsisAltitudeKm": 11999.999949670995,
+            "periapsisResidualKm": -1.4552597349393182e-7,
+            "apoapsisResidualKm": -0.00005032900480728131,
+            "closestSampledAltitudeKm": 400.0329188121286,
+            "periodS": 28540.548910345093,
+            "eccentricity": 0.6044065394872161
+          },
+          "bPlane": {
+            "bDotTKm": 7093.396845610253,
+            "bDotRKm": -3.054619810427539e-7,
+            "vInfinityKmPerSec": 3.017282733667432,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 938476869.1829154
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 4.988483430557302,
+          "initialMassKg": 10650,
+          "propellantUsedKg": 7286.7507867173435,
+          "remainingPropellantKg": 213.24921328265646,
+          "approachPositionResidualKm": 0.000008274161302666266
+        }
+      },
+      {
+        "departureTdbSeconds": 911822469.1829154,
+        "nominalFlightDays": 320,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 320.00105549414263,
+          "captureCompleteTdbSeconds": 939470560.3776094,
+          "departureC3Km2PerSec2": 9.347774641710789,
+          "departure": {
+            "thrustN": 139278.36561750062,
+            "durationS": 189,
+            "deltaVKmPerSec": 3.6239465175642684
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 204.44736123085022,
+            "deltaVKmPerSec": 1.4494777355245825,
+            "periapsisAltitudeKm": 399.9999706356766,
+            "apoapsisAltitudeKm": 11999.99993408168,
+            "periapsisResidualKm": -0.000029364323381741997,
+            "apoapsisResidualKm": -0.00006591832061531022,
+            "closestSampledAltitudeKm": 400.154089975621,
+            "periodS": 28540.54881039542,
+            "eccentricity": 0.6044065416084642
+          },
+          "bPlane": {
+            "bDotTKm": 6891.555078188495,
+            "bDotRKm": -8.41946075524902e-7,
+            "vInfinityKmPerSec": 3.154990300351738,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 939340869.1829154
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.0734242530888505,
+          "initialMassKg": 10650,
+          "propellantUsedKg": 7354.880376214826,
+          "remainingPropellantKg": 145.11962378517364,
+          "approachPositionResidualKm": 0.000024386300165920582
+        }
+      },
+      {
+        "departureTdbSeconds": 912427269.1830742,
+        "nominalFlightDays": 310,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 310.00103642932106,
+          "captureCompleteTdbSeconds": 939211358.7305676,
+          "departureC3Km2PerSec2": 8.891702562562143,
+          "departure": {
+            "thrustN": 138850.28143043097,
+            "durationS": 189,
+            "deltaVKmPerSec": 3.6067105634732397
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 201.2157061100006,
+            "deltaVKmPerSec": 1.415492572138635,
+            "periapsisAltitudeKm": 400.0000016903068,
+            "apoapsisAltitudeKm": 12000.00005223849,
+            "periapsisResidualKm": 0.0000016903068171814084,
+            "apoapsisResidualKm": 0.000052238490752642974,
+            "closestSampledAltitudeKm": 400.09806952339295,
+            "periodS": 28540.5491432288,
+            "eccentricity": 0.6044065414478698
+          },
+          "bPlane": {
+            "bDotTKm": 6979.606090998797,
+            "bDotRKm": -4.88304522150429e-7,
+            "vInfinityKmPerSec": 3.093271733567177,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 939081669.1830742
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.022203135611875,
+          "initialMassKg": 10650,
+          "propellantUsedKg": 7314.577211189828,
+          "remainingPropellantKg": 185.42278881017228,
+          "approachPositionResidualKm": 0.0000010670509454694218
+        }
+      },
+      {
+        "departureTdbSeconds": 912427269.1830742,
+        "nominalFlightDays": 320,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 320.00110564399927,
+          "captureCompleteTdbSeconds": 940075364.7107158,
+          "departureC3Km2PerSec2": 8.94253889913919,
+          "departure": {
+            "thrustN": 138898.29664813646,
+            "durationS": 189,
+            "deltaVKmPerSec": 3.608640451724181
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 212.2253861427307,
+            "deltaVKmPerSec": 1.5097659466817268,
+            "periapsisAltitudeKm": 399.9999658842585,
+            "apoapsisAltitudeKm": 11999.999951145976,
+            "periapsisResidualKm": -0.00003411574152778485,
+            "apoapsisResidualKm": -0.00004885402449872345,
+            "closestSampledAltitudeKm": 400.31555567889745,
+            "periodS": 28540.54883786071,
+            "eccentricity": 0.6044065423573932
+          },
+          "bPlane": {
+            "bDotTKm": 6744.325053939897,
+            "bDotRKm": -0.0000011200922926946077,
+            "vInfinityKmPerSec": 3.262394985858386,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 939945669.1830742
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.118406398405908,
+          "initialMassKg": 10650,
+          "propellantUsedKg": 7391.478605680744,
+          "remainingPropellantKg": 108.52139431925616,
+          "approachPositionResidualKm": 0.000020703315984218298
+        }
+      },
+      {
+        "departureTdbSeconds": 913032069.183246,
+        "nominalFlightDays": 310,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 310.0010815285946,
+          "captureCompleteTdbSeconds": 939816162.6273166,
+          "departureC3Km2PerSec2": 9.043035697784836,
+          "departure": {
+            "thrustN": 139099.90389425564,
+            "durationS": 189,
+            "deltaVKmPerSec": 3.6167529288943463
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 208.85979342460632,
+            "deltaVKmPerSec": 1.4842275018409872,
+            "periapsisAltitudeKm": 399.9999950843944,
+            "apoapsisAltitudeKm": 12000.000039569122,
+            "periapsisResidualKm": -0.000004915605586575111,
+            "apoapsisResidualKm": 0.000039569122236571275,
+            "closestSampledAltitudeKm": 400.2379245075167,
+            "periodS": 28540.549100233053,
+            "eccentricity": 0.6044065417389566
+          },
+          "bPlane": {
+            "bDotTKm": 6802.426471676586,
+            "bDotRKm": -1.2970895113539882e-7,
+            "vInfinityKmPerSec": 3.2171825404527614,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 939686469.183246
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.1009804307353335,
+          "initialMassKg": 10650,
+          "propellantUsedKg": 7377.233394063671,
+          "remainingPropellantKg": 122.76660593632914,
+          "approachPositionResidualKm": 0.000003449322645008493
+        }
+      },
+      {
+        "departureTdbSeconds": 913032069.183246,
+        "nominalFlightDays": 320,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 320.0011732416462,
+          "captureCompleteTdbSeconds": 940680170.5513242,
+          "departureC3Km2PerSec2": 8.820182860027208,
+          "departure": {
+            "thrustN": 138857.42816923078,
+            "durationS": 189,
+            "deltaVKmPerSec": 3.6069977607661885
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 222.004718542099,
+            "deltaVKmPerSec": 1.5939426939847596,
+            "periapsisAltitudeKm": 399.99996800238614,
+            "apoapsisAltitudeKm": 11999.999957503605,
+            "periapsisResidualKm": -0.000031997613859857665,
+            "apoapsisResidualKm": -0.00004249639459885657,
+            "closestSampledAltitudeKm": 400.6029649718362,
+            "periodS": 28540.548856766876,
+            "eccentricity": 0.6044065423113697
+          },
+          "bPlane": {
+            "bDotTKm": 6559.006334664111,
+            "bDotRKm": -1.5072828318807296e-7,
+            "vInfinityKmPerSec": 3.4084462426466944,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 940550469.183246
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.200940454750948,
+          "initialMassKg": 10650,
+          "propellantUsedKg": 7456.209245822976,
+          "remainingPropellantKg": 43.790754177023246,
+          "approachPositionResidualKm": 0.000005997037527043446
+        }
+      }
+    ],
+    "selectedIndex": 0,
+    "selectedDesign": {
+      "departureTdbS": 911822469.1829154,
+      "earthBurnEndTdbS": 911822658.1829154,
+      "earthThrustN": 139036.6121295804,
+      "cruiseStartTdbS": 912168069.1829154,
+      "marsApproachTdbS": 938476869.1829154,
+      "unpoweredPeriapsisTdbS": 938606458.6900182,
+      "captureStartTdbS": 938606360.7157369,
+      "captureEndTdbS": 938606556.6642995,
+      "orbitEndTdbS": 938635097.2133224,
+      "parkingStateEarthCentered": {
+        "positionM": [
+          5859494.234779271,
+          2754885.574986619,
+          -1635371.893355968
+        ],
+        "velocityMPerSec": [
+          -1827.702447430009,
+          6305.3095171752,
+          4073.0761658221886
+        ],
+        "massKg": 10650
+      },
+      "inputs": {
+        "payloadMassKg": 650,
+        "initialPropellantKg": 7500,
+        "earthThrustLimitN": 140000,
+        "marsCaptureThrustN": 28000,
+        "marsPeriapsisAltitudeKm": 400,
+        "marsApoapsisAltitudeKm": 12000
+      }
+    },
+    "reference": {
+      "scipyVersion": "1.17.1",
+      "legs": [
+        {
+          "id": "earth-departure",
+          "independentLeg": {
+            "positionKm": {
+              "value": 4.4398974135934733e-7,
+              "index": 437,
+              "tdbSecondsSinceJ2000": 912168069.1829154
+            },
+            "velocityKmPerSec": {
+              "value": 3.893002024170526e-12,
+              "index": 49,
+              "tdbSecondsSinceJ2000": 911822979.1829154
+            },
+            "massKg": {
+              "value": 2.7284841053187847e-12,
+              "index": 37,
+              "tdbSecondsSinceJ2000": 911822654.1829154
+            }
+          },
+          "continuousFromParkingOrbit": {
+            "positionKm": {
+              "value": 4.4398974135934733e-7,
+              "index": 437,
+              "tdbSecondsSinceJ2000": 912168069.1829154
+            },
+            "velocityKmPerSec": {
+              "value": 3.893002024170526e-12,
+              "index": 49,
+              "tdbSecondsSinceJ2000": 911822979.1829154
+            },
+            "massKg": {
+              "value": 2.7284841053187847e-12,
+              "index": 37,
+              "tdbSecondsSinceJ2000": 911822654.1829154
+            }
+          }
+        },
+        {
+          "id": "cruise",
+          "independentLeg": {
+            "positionKm": {
+              "value": 0.00007384985571033652,
+              "index": 1218,
+              "tdbSecondsSinceJ2000": 938476869.1829154
+            },
+            "velocityKmPerSec": {
+              "value": 8.689241724100288e-12,
+              "index": 1218,
+              "tdbSecondsSinceJ2000": 938476869.1829154
+            },
+            "massKg": {
+              "value": 0,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 912168069.1829154
+            }
+          },
+          "continuousFromParkingOrbit": {
+            "positionKm": {
+              "value": 0.00021338363258487298,
+              "index": 1218,
+              "tdbSecondsSinceJ2000": 938476869.1829154
+            },
+            "velocityKmPerSec": {
+              "value": 2.6737042776959555e-11,
+              "index": 1218,
+              "tdbSecondsSinceJ2000": 938476869.1829154
+            },
+            "massKg": {
+              "value": 2.7284841053187847e-12,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 912168069.1829154
+            }
+          }
+        },
+        {
+          "id": "mars-approach",
+          "independentLeg": {
+            "positionKm": {
+              "value": 7.863857936767511e-9,
+              "index": 140,
+              "tdbSecondsSinceJ2000": 938602760.7157369
+            },
+            "velocityKmPerSec": {
+              "value": 3.014192602651982e-12,
+              "index": 262,
+              "tdbSecondsSinceJ2000": 938606300.7157369
+            },
+            "massKg": {
+              "value": 0,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 938476869.1829154
+            }
+          },
+          "continuousFromParkingOrbit": {
+            "positionKm": {
+              "value": 0.0004611202708670139,
+              "index": 264,
+              "tdbSecondsSinceJ2000": 938606360.7157369
+            },
+            "velocityKmPerSec": {
+              "value": 2.6334523038450933e-7,
+              "index": 264,
+              "tdbSecondsSinceJ2000": 938606360.7157369
+            },
+            "massKg": {
+              "value": 2.7284841053187847e-12,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 938476869.1829154
+            }
+          }
+        },
+        {
+          "id": "mars-capture",
+          "independentLeg": {
+            "positionKm": {
+              "value": 4.4845098553460095e-12,
+              "index": 48,
+              "tdbSecondsSinceJ2000": 938606552.7157369
+            },
+            "velocityKmPerSec": {
+              "value": 7.981260432826178e-15,
+              "index": 47,
+              "tdbSecondsSinceJ2000": 938606548.7157369
+            },
+            "massKg": {
+              "value": 1.4551915228366852e-11,
+              "index": 16,
+              "tdbSecondsSinceJ2000": 938606424.7157369
+            }
+          },
+          "continuousFromParkingOrbit": {
+            "positionKm": {
+              "value": 0.00047890047986977704,
+              "index": 49,
+              "tdbSecondsSinceJ2000": 938606556.6642995
+            },
+            "velocityKmPerSec": {
+              "value": 2.6334523038450933e-7,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 938606360.7157369
+            },
+            "massKg": {
+              "value": 1.8189894035458565e-11,
+              "index": 16,
+              "tdbSecondsSinceJ2000": 938606424.7157369
+            }
+          }
+        },
+        {
+          "id": "mars-orbit",
+          "independentLeg": {
+            "positionKm": {
+              "value": 1.257572123906373e-7,
+              "index": 237,
+              "tdbSecondsSinceJ2000": 938634996.6642995
+            },
+            "velocityKmPerSec": {
+              "value": 8.628254273177397e-11,
+              "index": 237,
+              "tdbSecondsSinceJ2000": 938634996.6642995
+            },
+            "massKg": {
+              "value": 0,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 938606556.6642995
+            }
+          },
+          "continuousFromParkingOrbit": {
+            "positionKm": {
+              "value": 0.00567412488847951,
+              "index": 238,
+              "tdbSecondsSinceJ2000": 938635097.2133224
+            },
+            "velocityKmPerSec": {
+              "value": 0.000003843870684817616,
+              "index": 237,
+              "tdbSecondsSinceJ2000": 938634996.6642995
+            },
+            "massKg": {
+              "value": 9.549694368615746e-12,
+              "index": 0,
+              "tdbSecondsSinceJ2000": 938606556.6642995
+            }
+          }
+        }
+      ],
+      "referenceInsertion": {
+        "semimajorAxisKm": 9596.18970024811,
+        "eccentricity": 0.6044065379180817,
+        "periapsisRadiusKm": 3796.189906315995,
+        "apoapsisRadiusKm": 15396.189494180222
+      },
+      "frameSwitches": [
+        {
+          "enteringLeg": "cruise",
+          "tdbSecondsSinceJ2000": 912168069.1829154,
+          "differentialAccelerationMPerSec2": 1.888091026381723e-10
+        },
+        {
+          "enteringLeg": "mars-approach",
+          "tdbSecondsSinceJ2000": 938476869.1829154,
+          "differentialAccelerationMPerSec2": 5.884133187270167e-11
+        }
+      ]
+    },
+    "maxPositionDifferenceM": 5.6741248884795095,
+    "maxVelocityDifferenceMPerSec": 0.003843870684817616
+  },
+  "constraints": {
+    "lowFuel": {
+      "departureTdbSeconds": 912427269.1830742,
+      "nominalFlightDays": 320,
+      "status": "constraint-violation",
+      "constraint": "propellant",
+      "detail": "Earth departure requires more than the available propellant"
+    },
+    "lowThrust": {
+      "departureTdbSeconds": 912427269.1830742,
+      "nominalFlightDays": 320,
+      "status": "constraint-violation",
+      "constraint": "earth-thrust",
+      "detail": "Earth injection exceeds one quarter of the parking orbit"
+    },
+    "marsCapture": {
+      "request": {
+        "departureDatesUtc": [
+          "2028-12-07T00:00:00Z"
+        ],
+        "flightDays": [
+          320
+        ],
+        "inputs": {
+          "payloadMassKg": 700,
+          "earthThrustLimitN": 140000,
+          "marsCaptureThrustN": 28000,
+          "marsPeriapsisAltitudeKm": 400,
+          "marsApoapsisAltitudeKm": 12000
+        }
+      },
+      "nearFuelLimit": {
+        "departureTdbSeconds": 913032069.183246,
+        "nominalFlightDays": 320,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 320.00117927200677,
+          "captureCompleteTdbSeconds": 940680171.0723474,
+          "departureC3Km2PerSec2": 8.8201840032493,
+          "departure": {
+            "thrustN": 138776.18357129625,
+            "durationS": 190,
+            "deltaVKmPerSec": 3.607042084825493
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 223.0467381477356,
+            "deltaVKmPerSec": 1.593960008434396,
+            "periapsisAltitudeKm": 399.99993383673564,
+            "apoapsisAltitudeKm": 12000.000003405004,
+            "periapsisResidualKm": -0.00006616326436414965,
+            "apoapsisResidualKm": 0.000003405004463274963,
+            "closestSampledAltitudeKm": 400.6309749042334,
+            "periodS": 28540.54888294482,
+            "eccentricity": 0.604406546113602
+          },
+          "bPlane": {
+            "bDotTKm": 6559.050594784686,
+            "bDotRKm": -0.0000035596722227637656,
+            "vInfinityKmPerSec": 3.4084462830074598,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 940550469.183246
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.2010020932598895,
+          "initialMassKg": 10700,
+          "propellantUsedKg": 7491.260640705446,
+          "remainingPropellantKg": 8.739359294554106,
+          "approachPositionResidualKm": 0.00003166048374381858
+        }
+      },
+      "overFuelLimit": {
+        "departureTdbSeconds": 913032069.183246,
+        "nominalFlightDays": 320,
+        "status": "constraint-violation",
+        "constraint": "propellant",
+        "detail": "Modeled Mars capture ends 8.770385 kg below dry mass"
+      },
+      "sameWetMass": {
+        "departureTdbSeconds": 913032069.183246,
+        "nominalFlightDays": 320,
+        "status": "feasible",
+        "metrics": {
+          "flightDaysToCapture": 320.0011822939457,
+          "captureCompleteTdbSeconds": 940680171.3334429,
+          "departureC3Km2PerSec2": 8.820184000790181,
+          "departure": {
+            "thrustN": 139100.42698810456,
+            "durationS": 190,
+            "deltaVKmPerSec": 3.6070420847151445
+          },
+          "capture": {
+            "thrustN": 28000,
+            "durationS": 223.56887531280518,
+            "deltaVKmPerSec": 1.5939687135819165,
+            "periapsisAltitudeKm": 399.99999528529224,
+            "apoapsisAltitudeKm": 12000.000053088173,
+            "periapsisResidualKm": -0.00000471470775664784,
+            "apoapsisResidualKm": 0.00005308817344484851,
+            "closestSampledAltitudeKm": 400.6453164152417,
+            "periodS": 28540.54913083699,
+            "eccentricity": 0.6044065420008171
+          },
+          "bPlane": {
+            "bDotTKm": 6559.072967808858,
+            "bDotRKm": 0.0000018820514924300369,
+            "vInfinityKmPerSec": 3.4084462816173313,
+            "estimateTdb": {
+              "scale": "TDB",
+              "secondsSinceJ2000": 940550469.183246
+            }
+          },
+          "totalIdealDeltaVKmPerSec": 5.201010798297061,
+          "initialMassKg": 10725,
+          "propellantUsedKg": 7508.770383617019,
+          "remainingPropellantKg": 16.229616382980566,
+          "approachPositionResidualKm": 0.000019787006592716985
+        }
+      },
+      "additionalPropellantNeededKg": 8.770383617019434
+    }
+  }
+}

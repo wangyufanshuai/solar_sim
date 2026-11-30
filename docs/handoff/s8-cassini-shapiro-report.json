@@ -1,0 +1,109 @@
+{
+  "fixtureSha256": "af9914117878b011bcdee9621984ffc87d31ffac2c21599ee8a9bf7e67c703f2",
+  "fixtureBytes": 577322,
+  "stateArchiveSha256": "8f8e9242ac48a522c606585b5ae1e3acdcb953374fa864288d488bdd83978492",
+  "stateCadenceS": 600,
+  "publishedNodes": 5306,
+  "conjunction": {
+    "definition": "Earth receive time of minimum solar impact parameter over either retarded leg",
+    "tdbSeconds": 77945351.79252324,
+    "calendarTdb": "2002-06-21T15:29:11.792 TDB",
+    "utc": {
+      "year": 2002,
+      "month": 6,
+      "day": 21,
+      "hour": 15,
+      "minute": 28,
+      "second": 7.608152029009943
+    },
+    "minimumImpactParameterSolarRadii": 1.6666366973424989,
+    "uplinkImpactParameterSolarRadii": 1.6666366973424989,
+    "downlinkImpactParameterSolarRadii": 1.69568312995393,
+    "solarElongationDeg": 0.44461314253092016
+  },
+  "peakDelay": {
+    "tdbSeconds": 77941017.57186931,
+    "gamma1Us": 258.44939874456406,
+    "gamma0Us": 129.22469937228203
+  },
+  "yExtremaAtTenMinuteNodes": {
+    "beforeConjunction": {
+      "tdbSeconds": 77893800,
+      "y": 4.230346912361139e-10
+    },
+    "afterConjunction": {
+      "tdbSeconds": 77988000,
+      "y": -4.228304065991281e-10
+    }
+  },
+  "paper": {
+    "doi": "10.1038/nature01997",
+    "observationDates": [
+      "2002-06-06",
+      "2002-07-07"
+    ],
+    "conjunctionDate": "2002-06-21",
+    "minimumImpactParameterSolarRadii": 1.6,
+    "peakAbsoluteFrequencyShift": 6e-10
+  },
+  "paperDifference": {
+    "impactParameterSolarRadii": 0.06663669734249877,
+    "peakFrequencyToReportedPeakRatio": 0.7050578187268565
+  },
+  "horizons": {
+    "sourceSha256": "43de496e1f854e8f98513fa78bac355807d01c632116374b69d28a0b34c4a241",
+    "sourceBytes": 1722457,
+    "comparedNodes": 8785,
+    "firstTdbSeconds": 75297600,
+    "lastTdbSeconds": 80568000,
+    "maxPositionDifference": {
+      "tdbSeconds": 80568000,
+      "positionDifferenceKm": 340.17341406980944,
+      "velocityDifferenceKmPerSec": 0.000035262385645598445
+    },
+    "maxVelocityDifference": {
+      "tdbSeconds": 75297600,
+      "positionDifferenceKm": 154.01636287081445,
+      "velocityDifferenceKmPerSec": 0.000045261956123797566
+    }
+  },
+  "cspice": {
+    "comparedNodes": 8785,
+    "maxUp": {
+      "tdbSeconds": 80454600,
+      "uplinkNs": 0.12823875294998288,
+      "downlinkNs": 0.13005774235352874,
+      "roundTripNs": 0.2582964953035116
+    },
+    "maxDown": {
+      "tdbSeconds": 80454600,
+      "uplinkNs": 0.12823875294998288,
+      "downlinkNs": 0.13005774235352874,
+      "roundTripNs": 0.2582964953035116
+    },
+    "maxRoundTrip": {
+      "tdbSeconds": 80454600,
+      "uplinkNs": 0.12823875294998288,
+      "downlinkNs": 0.13005774235352874,
+      "roundTripNs": 0.2582964953035116
+    },
+    "lightTimeMaxNs": 0.2582964953035116,
+    "maxEpochRoundoffNs": 7.450580596923828,
+    "thresholdNs": 1
+  },
+  "straightLineIntegral": {
+    "comparedLegs": 206,
+    "integralWorst": {
+      "tdbSeconds": 77941017.57186931,
+      "leg": "downlink",
+      "relativeError": 3.760656186784607e-12,
+      "refinementRelativeChange": 2.097527015887449e-16
+    },
+    "integralMaxRefinement": 3.185818099377096e-14,
+    "subdivisions": 32768
+  },
+  "frequencyDifference": {
+    "halfStepS": 30,
+    "derivativeMaxRefinement": 4.4998907669354573e-17
+  }
+}

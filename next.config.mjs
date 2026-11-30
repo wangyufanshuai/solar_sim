@@ -144,6 +144,15 @@ const nextConfig = {
         resolve(projectRoot, "app/components/RelativityResearchWorkbenchReleaseBoundaryV564.tsx"),
       ));
     }
+    // F4: satellite.js 7 re-exports its threaded WASM propagator (dist/wasm), which imports
+    // node:module / node:worker_threads. /flight uses only the JS sgp4 + twoline2satrec, so the
+    // browser build replaces that one module with an empty one.
+    if (!isServer) {
+      config.resolve.alias = {
+        ...(config.resolve.alias ?? {}),
+        [resolve(projectRoot, "node_modules/satellite.js/dist/wasm/index.js")]: false,
+      };
+    }
     const statsOutput = process.env.ATLAS_WEBPACK_STATS?.trim();
     if (!dev && !isServer && !nextRuntime && statsOutput) {
       config.plugins.push({

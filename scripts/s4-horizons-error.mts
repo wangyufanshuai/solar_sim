@@ -5,6 +5,8 @@
  * Run from next-web:  npx tsx scripts/s4-horizons-error.mts
  *
  * Part 1. Starts SolarSystemPhysics from its J2000 ephemeris with the full default body set
+ * (or S4_BODY_COUNT leading bodies). Advances in at most one-day requests and requires
+ * adaptive DP to finish every request, including the full interval to the 10-year checkpoint.
  * and advances it with the app's adaptive DP5(4) path, once with invC2 = 0 (Newton) and once
  * with invC2 = 1/c^2 (EIH 1PN). At each checkpoint of public/data/horizons-validation-j2000.json
  * (heliocentric, ecliptic J2000, geometric) it reports |r_sim - r_Horizons| per body, using
@@ -17,7 +19,7 @@
  * 6 pi G M_sun / (c^2 a (1 - e^2)) per orbit (42.98 arcsec per century). Planetary
  * perturbations are present in both runs and cancel in the difference to first order.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -25,11 +27,8 @@ const { SolarSystemPhysics } = require("../app/lib/solarSystemPhysics") as typeo
 const { SOLAR_SYSTEM_BODIES } = require("../app/data/planetsJ2000") as typeof import("../app/data/planetsJ2000");
 const { C_LIGHT, G_SI, AU_METERS, DAY_SECONDS } = require("../app/lib/physicalConstants") as typeof import("../app/lib/physicalConstants");
 const { NASA_MASS_KG } = require("../app/data/nasaMasses") as typeof import("../app/data/nasaMasses");
-const { EARTH_GM_DE440, MOON_GM_DE440 } = require("../app/lib/physicalConstants") as typeof import("../app/lib/physicalConstants");
 
 const INV_C2 = 1 / (C_LIGHT * C_LIGHT);
-const outputPath = process.env.S4_OUTPUT ?? "output/s4/horizons-error.json";
-if (existsSync(outputPath)) throw new Error(`Output already exists; choose a fresh S4_OUTPUT: ${outputPath}`);
 const AU_KM = AU_METERS / 1000;
 const ref = JSON.parse(readFileSync("public/data/horizons-validation-j2000.json", "utf8"));
 const ids: string[] = SOLAR_SYSTEM_BODIES.map((b: any) => b.id);
@@ -41,57 +40,45 @@ function helio(p: InstanceType<typeof SolarSystemPhysics>, i: number): [number, 
   return [p.posAu[3 * i] - p.posAu[0], p.posAu[3 * i + 1] - p.posAu[1], p.posAu[3 * i + 2] - p.posAu[2]];
 }
 
-// Defaults to the actual app mass. SUN_GM=legacy reproduces the pre-S4 rounded mass.
-if (process.env.SUN_GM && !["legacy", "iau"].includes(process.env.SUN_GM)) throw new Error("SUN_GM must be legacy or iau");
-const earthMoonSofteningMeters = process.env.S4_EARTH_MOON_SOFTENING_M === undefined
-  ? undefined : Number(process.env.S4_EARTH_MOON_SOFTENING_M);
-if (earthMoonSofteningMeters !== undefined && process.env.S4_PART2 !== "0") {
-  throw new Error("Earth–Moon pair softening is limited to the checkpoint experiment (S4_PART2=0)");
-}
+// SUN_GM=legacy reproduces the previous rounded solar mass for a controlled comparison.
 function part1(mode: "newton" | "eih") {
-  const p = new SolarSystemPhysics({ forceFixedRk4: false,
-    earthMoonSofteningMeters,
-    softeningMeters: process.env.S4_SOFTENING_M ? Number(process.env.S4_SOFTENING_M) : undefined });
+  const activeN = Number(process.env.S4_BODY_COUNT ?? SOLAR_SYSTEM_BODIES.length);
+  if (!Number.isInteger(activeN) || activeN < 2 || activeN > SOLAR_SYSTEM_BODIES.length) {
+    throw new RangeError("S4_BODY_COUNT must select at least two available bodies");
+  }
+  const p = new SolarSystemPhysics({ activeN, forceFixedRk4: false });
   p.resetFromEphemeris();
   if (process.env.SUN_GM === "legacy") p.mass[0] = NASA_MASS_KG.sun;
-  if (process.env.S4_EARTH_MOON_GM === "de440") {
-    p.mass[ids.indexOf("earth")] = EARTH_GM_DE440 / G_SI;
-    p.mass[ids.indexOf("moon")] = MOON_GM_DE440 / G_SI;
-  } else if (process.env.S4_EARTH_MOON_GM) throw new Error("S4_EARTH_MOON_GM must be de440 or unset");
   let day = 0;
   const rows: any[] = [];
-  const earthMoon: { checkpoint: string; geocentricErrorKm: number; barycenterErrorKm: number }[] = [];
-  const integrationModes: string[] = [];
+  let acceptedSubsteps = 0;
+  let rejectedSubsteps = 0;
   const start = performance.now();
   for (const cp of ref.checkpoints) {
-    if (cp.offsetDays > day) {
-      integrationModes.push(p.stepSimulatedSeconds((cp.offsetDays - day) * DAY_SECONDS, mode === "eih" ? INV_C2 : 0).mode);
-      day = cp.offsetDays;
+    while (cp.offsetDays > day) {
+      const nextDay = Math.min(day + 1, cp.offsetDays);
+      const duration = (nextDay - day) * DAY_SECONDS;
+      const metrics = p.stepSimulatedSeconds(duration, mode === "eih" ? INV_C2 : 0);
+      if (metrics.mode !== "dp" || Math.abs(metrics.simSecondsAdvanced - duration) > 1e-6) {
+        throw new Error(`S4 reference run requires complete adaptive DP at day ${day}: ${JSON.stringify(metrics)}`);
+      }
+      acceptedSubsteps += metrics.acceptedSubsteps;
+      rejectedSubsteps += metrics.rejectedSubsteps;
+      day = nextDay;
     }
     for (const b of cp.bodies) {
       if (b.id === "sun") continue;
       const i = ids.indexOf(b.id);
-      if (i < 0) continue;
+      if (i < 0 || i >= p.n) continue;
       const r = helio(p, i);
       const d = Math.hypot(r[0] - b.x_au, r[1] - b.y_au, r[2] - b.z_au);
       rows.push({ checkpoint: cp.label, days: cp.offsetDays, body: b.id, errorKm: d * AU_KM,
         relative: d / Math.hypot(b.x_au, b.y_au, b.z_au) });
     }
-    const er = cp.bodies.find((b: {id: string}) => b.id === "earth");
-    const mr = cp.bodies.find((b: {id: string}) => b.id === "moon");
-    if (er && mr) {
-      const e = helio(p, ids.indexOf("earth")), m = helio(p, ids.indexOf("moon"));
-      const refE = [er.x_au, er.y_au, er.z_au], refM = [mr.x_au, mr.y_au, mr.z_au];
-      const w = MOON_GM_DE440 / (EARTH_GM_DE440 + MOON_GM_DE440);
-      earthMoon.push({checkpoint: cp.label,
-        geocentricErrorKm: Math.hypot(...e.map((x,k) => m[k]-x-refM[k]+refE[k])) * AU_KM,
-        barycenterErrorKm: Math.hypot(...e.map((x,k) => (1-w)*(x-refE[k])+w*(m[k]-refM[k]))) * AU_KM});
-    }
   }
-  return { mode, bodies: p.n, sunGmSi: p.G * p.mass[0], softeningMeters: Math.sqrt(p.eps2),
-    ...(earthMoonSofteningMeters === undefined ? {} : { earthMoonSofteningMeters }),
-    earthGmSi: p.G*p.mass[ids.indexOf("earth")], moonGmSi: p.G*p.mass[ids.indexOf("moon")],
-    integrationModes, earthMoon, seconds: (performance.now() - start) / 1000, rows };
+  return { mode, bodies: p.n, sunGmSi: p.G * p.mass[0], advancedDays: day,
+    acceptedSubsteps, rejectedSubsteps, fallbackCount: 0,
+    seconds: (performance.now() - start) / 1000, rows };
 }
 
 function varpi(r: number[], v: number[], mu: number) {
@@ -163,4 +150,4 @@ console.log(JSON.stringify(out.mercury));
 out.sunGm = process.env.SUN_GM === "legacy" ? "legacy-rounded-mass" : "iau-nominal";
 console.warn = quiet;
 mkdirSync("output/s4", { recursive: true });
-writeFileSync(outputPath, JSON.stringify(out, null, 1) + "\n", { flag: "wx" });
+writeFileSync(`output/s4/horizons-error${process.env.SUN_GM === "legacy" ? "-legacy" : "-sun-gm-iau"}.json`, JSON.stringify(out, null, 1) + "\n");

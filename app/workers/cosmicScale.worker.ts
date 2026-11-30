@@ -1,21 +1,15 @@
 /// <reference lib="webworker" />
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 export type CosmicScaleWorkerRequestV260 = { type: "load"; band: "local-group" | "near-universe"; requestId: number };
 export type CosmicScaleWorkerResponseV260 =
   | { type: "points"; requestId: number; band: "local-group" | "near-universe"; positions: Float32Array; colors: Float32Array; sizes: Float32Array; count: number; provenance: string; publicDeploymentBlocked: boolean }
   | { type: "error"; requestId: number; message: string };
 
-function equatorialToGalactic(raDeg: number, decDeg: number, radius: number): [number, number, number] {
-  const ra = raDeg * Math.PI / 180;
-  const dec = decDeg * Math.PI / 180;
-  const x = Math.cos(dec) * Math.cos(ra);
-  const y = Math.cos(dec) * Math.sin(ra);
-  const z = Math.sin(dec);
-  return [
-    (-0.0548755604 * x - 0.8734370902 * y - 0.4838350155 * z) * radius,
-    (0.4941094279 * x - 0.44482963 * y + 0.7469822445 * z) * radius,
-    (-0.867666149 * x - 0.1980763734 * y + 0.4559837762 * z) * radius,
-  ];
+/** ICRS (α, δ) at `radius` in the scene frame (J2000 ecliptic, skyFrame.ts), like every sky layer. */
+function equatorialToScene(raDeg: number, decDeg: number, radius: number): [number, number, number] {
+  const [x, y, z] = sceneSkyDirection(raDeg, decDeg);
+  return [x * radius, y * radius, z * radius];
 }
 
 async function decompressJson<T>(response: Response): Promise<T> {
@@ -36,7 +30,7 @@ async function openNgcPoints() {
   const colors = new Float32Array(rows.length * 3);
   const sizes = new Float32Array(rows.length);
   rows.forEach((row, index) => {
-    const position = equatorialToGalactic(row.raDeg, row.decDeg, 8_000);
+    const position = equatorialToScene(row.raDeg, row.decDeg, 8_000);
     positions.set(position, index * 3);
     const galaxy = row.type.startsWith("G");
     colors.set(galaxy ? [0.28, 0.72, 0.82] : row.type.includes("Cl") ? [0.82, 0.63, 0.31] : [0.46, 0.58, 0.78], index * 3);
@@ -61,7 +55,7 @@ async function cosmicflowsPoints() {
     const decDeg = Number(values[index.DEJ2000!]);
     const distanceMpc = Number(values[index.distance_mpc!]);
     if (![raDeg, decDeg, distanceMpc].every(Number.isFinite) || distanceMpc <= 0) continue;
-    const position = equatorialToGalactic(raDeg, decDeg, distanceMpc * 20);
+    const position = equatorialToScene(raDeg, decDeg, distanceMpc * 20);
     positions.set(position, count * 3);
     const normalized = Math.min(1, Math.log10(1 + distanceMpc) / 3);
     colors.set([0.2 + normalized * 0.35, 0.7 - normalized * 0.28, 0.82 - normalized * 0.18], count * 3);

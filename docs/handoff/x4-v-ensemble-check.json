@@ -1,0 +1,83 @@
+{
+  "ensemble": {
+    "seeds": 1000,
+    "nodes": 201,
+    "readouts": 150,
+    "medianPixels": 75,
+    "bandPixels": 15,
+    "maxCursorErrorPx": 0.01597114999998439,
+    "mobile": [
+      {
+        "width": 375,
+        "height": 812,
+        "outsideX": false,
+        "overflowPx": 0,
+        "hudOverflowPx": 0,
+        "selectHeight": 40,
+        "summaryHeight": 40,
+        "hudClimateGapPx": 8.015625,
+        "readoutInsideHud": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "outsideX": false,
+        "overflowPx": 0,
+        "hudOverflowPx": 0,
+        "selectHeight": 40,
+        "summaryHeight": 40,
+        "hudClimateGapPx": 8.015625,
+        "readoutInsideHud": true
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "outsideX": false,
+        "overflowPx": 0,
+        "hudOverflowPx": 0,
+        "selectHeight": 40,
+        "summaryHeight": 40,
+        "hudClimateGapPx": 8.015625,
+        "readoutInsideHud": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "outsideX": false,
+        "overflowPx": 0,
+        "hudOverflowPx": 0,
+        "selectHeight": 40,
+        "summaryHeight": 40,
+        "hudClimateGapPx": 59.125,
+        "readoutInsideHud": true
+      }
+    ],
+    "sceneChecks": {
+      "x2b": {
+        "sameCameraError": 1.4210854715202004e-14,
+        "changedPixels": 20,
+        "maxChannelDelta": 1,
+        "frameHashes": 121
+      },
+      "hanhai": {
+        "sameCameraError": 9.947598300641403e-14,
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "frameHashes": 5001
+      }
+    }
+  },
+  "climateCheck": {
+    "ok": true,
+    "cursorMaxErrorPx": 1.1368683772161603e-13,
+    "horizonMaxErrorPx": 5.684341886080802e-14,
+    "rerun": {
+      "allMatch": "true",
+      "text": "逐帧对照夹具5001/5001 帧一致",
+      "hash": "86da36f9",
+      "source": "浏览器内重跑（1465 ms）"
+    },
+    "errors": []
+  },
+  "source": "app/lib/fiction/fixtures/fiction-civilization-ensemble.json"
+}

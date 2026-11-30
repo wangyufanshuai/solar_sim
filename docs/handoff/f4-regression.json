@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-11-17T06:48:30.931088+00:00",
+  "roadmap": "F4",
+  "unitTests": {
+    "files": 18,
+    "passed": 169
+  },
+  "strictTargetedTypeScript": true,
+  "kerr": {
+    "command": "PW_CHANNEL=msedge tsx scripts/kerr-v4/validate.mts",
+    "exitCode": 0,
+    "thermalStatusAgreement": {
+      "a0.9-i75": 1,
+      "a0-i60": 1,
+      "a0.99-i85": 0.999755859375,
+      "a-0.6-i45": 1
+    },
+    "extremeSpinExhaustedRays": 1,
+    "thinDiskTotalFluxRelativeError": [
+      2.884812416895777e-06,
+      1.920517321453117e-06
+    ]
+  },
+  "a7": {
+    "command": "PW_CHANNEL=msedge tsx scripts/a7-visual-physics.mts",
+    "exitCode": 0,
+    "passed": 96,
+    "total": 96,
+    "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU via ANGLE D3D11"
+  },
+  "scope": "Observed command results. Generated baseline JSON files were restored after verification.",
+  "f4ReplayFixtures": {
+    "issOemSamples": 31,
+    "starlinkSgp4Samples": 361,
+    "junoHorizonsSamples": 31,
+    "derivedPeriapsis": [
+      "ISS",
+      "Starlink"
+    ],
+    "sourceEvents": "none in these excerpts"
+  },
+  "oemInterpolation": {
+    "method": "guarded-Hermite-7",
+    "maxEightMinuteGapPositionErrorKm": 0.0018160570601048595,
+    "cubicComparisonKm": 1.5305408298698235,
+    "improvementFactor": 842.7823461568162
+  }
+}

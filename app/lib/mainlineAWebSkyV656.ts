@@ -4,6 +4,7 @@ import { MAINLINE_A_BETA_STELLAR_IDS_V641, MAINLINE_A_BETA_STELLAR_PENDING_IDS_V
 import { STELLAR_HERO_BY_ID_V592 } from "./stellarHeroesV592";
 import { selectCelestialCatalogEntry } from "./celestialCatalog";
 import { stellarAtlasFocusTarget } from "./mainlineAStellarAtlasV608";
+import { sceneSkyDirection } from "./skyFrame";
 
 export type WebSkyStarV656 = Readonly<{
   id: string;
@@ -196,10 +197,7 @@ export function filterWebSkyConstellationsV656(
 function directionV656(raDeg: number, decDeg: number): [number, number, number] | null {
   if (!Number.isFinite(raDeg) || !Number.isFinite(decDeg)
     || raDeg < 0 || raDeg >= 360 || decDeg < -90 || decDeg > 90) return null;
-  const ra = raDeg * Math.PI / 180;
-  const dec = decDeg * Math.PI / 180;
-  return [Math.cos(dec) * Math.cos(ra), Math.sin(dec),
-    Math.cos(dec) * Math.sin(ra)];
+  return sceneSkyDirection(raDeg, decDeg);
 }
 
 export function focusWebSkyStarV656(row: WebSkyStarV656): WebSkyFocusTargetV656 | null {

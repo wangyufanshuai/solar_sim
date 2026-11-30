@@ -1,0 +1,554 @@
+{
+  "source": {
+    "file": "artemis-i-orion-horizons.txt",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-1023%27&CENTER=%27500%40399%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27YES%27&EPHEM_TYPE=%27VECTORS%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&TIME_TYPE=%27TDB%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&START_TIME=%272022-11-16+08%3A48%3A00%27&STOP_TIME=%272022-12-11+17%3A18%3A00%27&STEP_SIZE=%272+min%27",
+    "bytes": 3569972,
+    "sha256": "8f32509461b92304ebb713b8542304eb1147622ff3db57cec1f0148baf062a23"
+  },
+  "replay": {
+    "file": "artemis-i-replay.json",
+    "bytes": 4405401,
+    "sha256": "c320786e594c3ccdc76411fd101e47d0551ff5c065caeef4325b115e100c52f4",
+    "nodes": 18256,
+    "cadenceS": 120
+  },
+  "trajectoryCoverage": {
+    "startTdb": "2022-11-16T08:48:00",
+    "endTdb": "2022-12-11T17:18:00"
+  },
+  "roundTripAgainstArchivedVectors": {
+    "maxCalendarDifferenceS": 0.000048041343688964844,
+    "maxPositionKm": 0,
+    "maxVelocityKmPerSec": 0
+  },
+  "heldOutAtTwoMinuteMidpoints": {
+    "trainingCadenceS": 240,
+    "count": 9127,
+    "positionMedian": {
+      "tdbSeconds": 723380279.9999616,
+      "positionKm": 6.740713624989053e-8,
+      "velocityKmPerSec": 1.4909518962332117e-7
+    },
+    "positionP95": {
+      "tdbSeconds": 721926599.9999616,
+      "positionKm": 0.00006903143627112491,
+      "velocityKmPerSec": 6.741765436946199e-7
+    },
+    "largestPosition": {
+      "tdbSeconds": 722524199.9999903,
+      "positionKm": 12.031154192560612,
+      "velocityKmPerSec": 0.056607468585479534
+    },
+    "nearbySourceIntervals": [
+      {
+        "endRow": 5529,
+        "endCalendarTdb": "A.D. 2022-Nov-24 01:06:00.0000",
+        "velocityChangeKmPerSec": 1.1522130755139055,
+        "displacementMinusVelocityTrapezoidKm": 16.754568219330608
+      },
+      {
+        "endRow": 5530,
+        "endCalendarTdb": "A.D. 2022-Nov-24 01:08:00.0000",
+        "velocityChangeKmPerSec": 0.5232406511759145,
+        "displacementMinusVelocityTrapezoidKm": 16.754527542838215
+      },
+      {
+        "endRow": 5531,
+        "endCalendarTdb": "A.D. 2022-Nov-24 01:10:00.0000",
+        "velocityChangeKmPerSec": 0.7502248904953619,
+        "displacementMinusVelocityTrapezoidKm": 24.062306055208648
+      },
+      {
+        "endRow": 5532,
+        "endCalendarTdb": "A.D. 2022-Nov-24 01:12:00.0000",
+        "velocityChangeKmPerSec": 0.000391952139633763,
+        "displacementMinusVelocityTrapezoidKm": 0.000010885812200320303
+      }
+    ]
+  },
+  "flybys": {
+    "lunarRadiusKm": 1737.4,
+    "ephemeris": "DE440s",
+    "ephemerisSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "values": [
+      {
+        "eventId": "outbound-closest-approach",
+        "nasaUtc": "2022-11-21T12:57:00Z",
+        "nasaReportedPrecisionS": 60,
+        "tdbSeconds": 722307526.2568188,
+        "residualS": 37.07398581504822,
+        "altitudeAboveMeanRadiusKm": 130.39340105470455,
+        "coarserGrid": {
+          "cadenceS": 240,
+          "timeShiftS": -0.31124353408813477,
+          "altitudeShiftKm": -0.02407796206580315
+        }
+      },
+      {
+        "eventId": "return-closest-approach",
+        "nasaUtc": "2022-12-05T16:43:00Z",
+        "nasaReportedPrecisionS": 60,
+        "tdbSeconds": 723530704.7130756,
+        "residualS": 55.529916524887085,
+        "altitudeAboveMeanRadiusKm": 129.41492701785023,
+        "coarserGrid": {
+          "cadenceS": 240,
+          "timeShiftS": 5.788902044296265,
+          "altitudeShiftKm": 0.1576369734709715
+        }
+      }
+    ]
+  },
+  "eventAlignment": [
+    {
+      "eventId": "outbound-powered-flyby",
+      "tdbSeconds": 722306723.1828328,
+      "archiveNodeIndices": [
+        3718,
+        3719
+      ],
+      "archiveBracketTdbSeconds": [
+        722306640.0000384,
+        722306759.9999616
+      ],
+      "nearestNodeDifferenceS": 36.81712877750397,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        -337705.69553348894,
+        -162177.34272809137,
+        -59751.35146373556
+      ],
+      "velocityKmPerSec": [
+        0.723331530894041,
+        1.2162392040435055,
+        0.5239076279971454
+      ]
+    },
+    {
+      "eventId": "outbound-powered-flyby-end",
+      "tdbSeconds": 722306872.7828329,
+      "archiveNodeIndices": [
+        3719,
+        3720
+      ],
+      "archiveBracketTdbSeconds": [
+        722306759.9999616,
+        722306879.9999712
+      ],
+      "nearestNodeDifferenceS": 7.217138290405273,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        -337590.49213681713,
+        -162002.0147524976,
+        -59676.79880720741
+      ],
+      "velocityKmPerSec": [
+        0.8196034511567197,
+        1.1271334135143527,
+        0.4722689778280127
+      ]
+    },
+    {
+      "eventId": "outbound-closest-approach",
+      "tdbSeconds": 722307489.182833,
+      "archiveNodeIndices": [
+        3725,
+        3726
+      ],
+      "archiveBracketTdbSeconds": [
+        722307480.0000192,
+        722307600.0000288
+      ],
+      "nearestNodeDifferenceS": 9.18281376361847,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        -336859.82794980257,
+        -161307.01378070668,
+        -59404.10056225432
+      ],
+      "velocityKmPerSec": [
+        1.5802723757044594,
+        1.0590953652594424,
+        0.37637513349282214
+      ]
+    },
+    {
+      "eventId": "dro-insertion",
+      "tdbSeconds": 722685217.182928,
+      "archiveNodeIndices": [
+        6872,
+        6873
+      ],
+      "archiveBracketTdbSeconds": [
+        722685119.9999903,
+        722685240
+      ],
+      "nearestNodeDifferenceS": 22.81707203388214,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        92811.28211535783,
+        -332947.8116437177,
+        -178258.98469289273
+      ],
+      "velocityKmPerSec": [
+        1.043889694589227,
+        0.027908335969551824,
+        -0.060497535357886226
+      ]
+    },
+    {
+      "eventId": "dro-insertion-end",
+      "tdbSeconds": 722685305.082928,
+      "archiveNodeIndices": [
+        6873,
+        6874
+      ],
+      "archiveBracketTdbSeconds": [
+        722685240,
+        722685360.0000097
+      ],
+      "nearestNodeDifferenceS": 54.91708171367645,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        92901.44113127886,
+        -332948.36866294517,
+        -178265.68408502406
+      ],
+      "velocityKmPerSec": [
+        1.0081413525773573,
+        -0.03938649118067804,
+        -0.0913853984943486
+      ]
+    },
+    {
+      "eventId": "dro-departure",
+      "tdbSeconds": 723203706.1830672,
+      "archiveNodeIndices": [
+        11193,
+        11194
+      ],
+      "archiveBracketTdbSeconds": [
+        723203640,
+        723203760.0000097
+      ],
+      "nearestNodeDifferenceS": 53.8169424533844,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        370883.81725658145,
+        -92135.70467587223,
+        -73509.94314474179
+      ],
+      "velocityKmPerSec": [
+        0.009446144471636794,
+        0.9207788962889765,
+        0.47471866341697255
+      ]
+    },
+    {
+      "eventId": "dro-departure-end",
+      "tdbSeconds": 723203811.2830672,
+      "archiveNodeIndices": [
+        11194,
+        11195
+      ],
+      "archiveBracketTdbSeconds": [
+        723203760.0000097,
+        723203880.0000192
+      ],
+      "nearestNodeDifferenceS": 51.28305757045746,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        370890.431179299,
+        -92039.18240768083,
+        -73459.99874689752
+      ],
+      "velocityKmPerSec": [
+        0.1106846727531787,
+        0.9162536602971254,
+        0.4756501549335172
+      ]
+    },
+    {
+      "eventId": "return-closest-approach",
+      "tdbSeconds": 723530649.1831591,
+      "archiveNodeIndices": [
+        13918,
+        13919
+      ],
+      "archiveBracketTdbSeconds": [
+        723530639.9999808,
+        723530759.9999903
+      ],
+      "nearestNodeDifferenceS": 9.183178305625916,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        277029.94917411625,
+        256314.4117685622,
+        112790.17161825864
+      ],
+      "velocityKmPerSec": [
+        1.4387242257929205,
+        1.3892256759462183,
+        0.041559382170810746
+      ]
+    },
+    {
+      "eventId": "return-powered-flyby",
+      "tdbSeconds": 723530669.1831591,
+      "archiveNodeIndices": [
+        13918,
+        13919
+      ],
+      "archiveBracketTdbSeconds": [
+        723530639.9999808,
+        723530759.9999903
+      ],
+      "nearestNodeDifferenceS": 29.183178305625916,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        277058.87909725524,
+        256341.9439101982,
+        112790.83004377404
+      ],
+      "velocityKmPerSec": [
+        1.4549290869734408,
+        1.3637911282068138,
+        0.023958139648285384
+      ]
+    },
+    {
+      "eventId": "return-powered-flyby-end",
+      "tdbSeconds": 723530876.2831591,
+      "archiveNodeIndices": [
+        13919,
+        13920
+      ],
+      "archiveBracketTdbSeconds": [
+        723530759.9999903,
+        723530880
+      ],
+      "nearestNodeDifferenceS": 3.7168408632278442,
+      "interpolation": "cubic-Hermite",
+      "positionKm": [
+        277388.6633949688,
+        256593.1301321103,
+        112771.12561175296
+      ],
+      "velocityKmPerSec": [
+        1.7162075992347947,
+        1.0574512414628416,
+        -0.21190013822709275
+      ]
+    }
+  ],
+  "missionTimeline": [
+    {
+      "id": "launch",
+      "label": "发射",
+      "utc": "2022-11-16T06:47:44Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20230010480",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 721853333.1827288
+      },
+      "coverage": "before-ephemeris"
+    },
+    {
+      "id": "tli",
+      "label": "地月转移注入点火",
+      "utc": "2022-11-16T08:17:11Z",
+      "precisionS": 1,
+      "sourceReference": "https://www.nasa.gov/reference/artemis-i-mission-timeline/",
+      "kind": "burn-start",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 721858700.18273
+      },
+      "coverage": "before-ephemeris"
+    },
+    {
+      "id": "icps-separation",
+      "label": "Orion 与 ICPS 分离",
+      "utc": "2022-11-16T08:45:20Z",
+      "precisionS": 1,
+      "sourceReference": "https://www.nasa.gov/reference/artemis-i-mission-timeline/",
+      "kind": "staging",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 721860389.1827303
+      },
+      "coverage": "before-ephemeris"
+    },
+    {
+      "id": "outbound-powered-flyby",
+      "label": "去程近月点火",
+      "utc": "2022-11-21T12:44:14Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-start",
+      "bodyId": "moon",
+      "durationS": 149.6,
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722306723.1828328
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "outbound-powered-flyby-end",
+      "label": "去程近月关机（据时长推算）",
+      "utc": "2022-11-21T12:46:43.600Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-end",
+      "bodyId": "moon",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722306872.7828329
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "outbound-closest-approach",
+      "label": "去程最近月点（NASA 公布）",
+      "utc": "2022-11-21T12:57:00Z",
+      "precisionS": 60,
+      "sourceReference": "https://www.nasa.gov/blogs/missions/2022/11/21/artemis-i-flight-day-six-orion-performs-lunar-flyby-closest-outbound-approach/",
+      "kind": "periapsis",
+      "bodyId": "moon",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722307489.182833
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "dro-insertion",
+      "label": "进入远距逆行轨道点火",
+      "utc": "2022-11-25T21:52:28Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-start",
+      "bodyId": "moon",
+      "durationS": 87.9,
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722685217.182928
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "dro-insertion-end",
+      "label": "进入远距逆行轨道关机（据时长推算）",
+      "utc": "2022-11-25T21:53:55.900Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-end",
+      "bodyId": "moon",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 722685305.082928
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "dro-departure",
+      "label": "离开远距逆行轨道点火",
+      "utc": "2022-12-01T21:53:57Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-start",
+      "bodyId": "moon",
+      "durationS": 105.1,
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 723203706.1830672
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "dro-departure-end",
+      "label": "离开远距逆行轨道关机（据时长推算）",
+      "utc": "2022-12-01T21:55:42.100Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-end",
+      "bodyId": "moon",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 723203811.2830672
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "return-closest-approach",
+      "label": "返程最近月点（NASA 公布）",
+      "utc": "2022-12-05T16:43:00Z",
+      "precisionS": 60,
+      "sourceReference": "https://www.nasa.gov/blogs/artemis/2022/12/05/artemis-i-flight-day-20-orion-conducts-return-powered-flyby/",
+      "kind": "periapsis",
+      "bodyId": "moon",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 723530649.1831591
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "return-powered-flyby",
+      "label": "返程近月点火",
+      "utc": "2022-12-05T16:43:20Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-start",
+      "bodyId": "moon",
+      "durationS": 207.1,
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 723530669.1831591
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "return-powered-flyby-end",
+      "label": "返程近月关机（据时长推算）",
+      "utc": "2022-12-05T16:46:47.100Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20240003648",
+      "kind": "burn-end",
+      "bodyId": "moon",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 723530876.2831591
+      },
+      "coverage": "covered"
+    },
+    {
+      "id": "entry-interface",
+      "label": "地球再入界面",
+      "utc": "2022-12-11T17:20:11Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20230010480",
+      "bodyId": "earth",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 724051280.1833122
+      },
+      "coverage": "after-ephemeris"
+    },
+    {
+      "id": "splashdown",
+      "label": "太平洋溅落",
+      "utc": "2022-12-11T17:40:13Z",
+      "precisionS": 1,
+      "sourceReference": "https://ntrs.nasa.gov/citations/20230010480",
+      "bodyId": "earth",
+      "tdb": {
+        "scale": "TDB",
+        "secondsSinceJ2000": 724052482.1833125
+      },
+      "coverage": "after-ephemeris"
+    }
+  ]
+}

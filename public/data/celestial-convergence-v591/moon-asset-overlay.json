@@ -1,0 +1,465 @@
+{
+  "version": "v591-moon-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "moon-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "96a3c0f619d4ea443e492b6295ac5bfa2f3890e62a284bf6f4e9c81c1f815cb0",
+  "noNetworkRequestsPerformed": true,
+  "derivationDeterministic": true,
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "moon-albedo",
+      "body": "moon",
+      "role": "albedo",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-albedo.ktx2",
+          "bytes": 29215205,
+          "sha256": "0fb80a64f9c04c6aa035bf2382e198fd03c38f3bc93d1b7adf4bfbd9ac976054",
+          "width": 8192,
+          "height": 4096,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-albedo.webp",
+          "bytes": 7282446,
+          "sha256": "ca8e2782a689dbe598e18105a6fd92785c32f11e8488391e87d1febdd62ffdb1",
+          "width": 8192,
+          "height": 4096,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-93"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-albedo.ktx2",
+          "bytes": 2083441,
+          "sha256": "5eef5f05fba572da62aa873356dedab636bea25a58033f88f026e7402a0e8685",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-albedo.webp",
+          "bytes": 375538,
+          "sha256": "7aec466568ff59676ccc911984618d71474eae2ba5b8f5cfd2561a2f2062555d",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-91"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/moon/lite/desktop/moon-albedo.webp",
+          "bytes": 81092,
+          "sha256": "e55a6bb2b6732625bd180040995bf7a729b558ce31fea205540bbc0c95cb0efa",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/moon/lite/mobile/moon-albedo.webp",
+          "bytes": 19624,
+          "sha256": "b4c492f13c7df4b091a5b4616de7c7427fd37e801caee3477e12e04d6ae7ebda",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "96a3c0f619d4ea443e492b6295ac5bfa2f3890e62a284bf6f4e9c81c1f815cb0",
+        "path": "source-cache/celestial-convergence-v591/moon/lroc-color-2025-16bit-srgb-8k.tif",
+        "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+        "finalUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+        "host": "svs.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://svs.gsfc.nasa.gov/4720/"
+        },
+        "bytes": 243289792,
+        "sha256": "db7808e878b6a55eb409bb231eab8deb477f84b5c9d7396d76ff73e5d54992d9",
+        "width": 8192,
+        "height": 4096,
+        "bitDepth": 16,
+        "observationIdentity": "2025 LROC WAC color mosaic, 16-bit sRGB 8K derivative",
+        "observationLimit": "NASA SVS states that the color map is optimized for aesthetics rather than scientific analysis; v591 uses it only as a presentation albedo source."
+      },
+      "derivation": {
+        "tool": "v591-lossless-tiff-strip-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "direct NASA 16-bit sRGB mosaic conversion; exact duplicated longitude seam; 8K/2K/1K/512 LOD; UASTC RDO single-thread",
+        "sourceRangeRaw": {
+          "minimum": 2037,
+          "maximum": 41371,
+          "mean": 18961.595629099153
+        },
+        "heightMetersPerRawUnit": 0.5,
+        "lunarRadiusMeters": 1737400,
+        "normalReliefGain": 1.35,
+        "vertexReliefGain": 1,
+        "seamMeanAbsoluteDelta": 0,
+        "observationLimit": "NASA SVS states that the color map is optimized for aesthetics rather than scientific analysis; v591 uses it only as a presentation albedo source."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 8192,
+          "height": 4096
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "moon-normal",
+      "body": "moon",
+      "role": "height-derived-normal",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-normal.ktx2",
+          "bytes": 8561097,
+          "sha256": "1f927c08496b32dce0b6345a36327b7e36ae0035cfada3e8099e8a4d7855d048",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-normal.webp",
+          "bytes": 10118644,
+          "sha256": "a6332652630e674aa3eab935ac2ab035f6fe6eb90726b546b085faa69021b324",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-normal.ktx2",
+          "bytes": 2307672,
+          "sha256": "9ec1b4743d37486f6679e5e1fbd5ac63b10a03f4d8c3de30b2c397f8bf2f2a54",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-normal.webp",
+          "bytes": 3004766,
+          "sha256": "72924393b5a2956c50f1f454668d48b3d7ef4c3d06e73e1c2d1b450b1dd70680",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/moon/lite/desktop/moon-normal.webp",
+          "bytes": 755688,
+          "sha256": "60f93991176d4bde9dc7ec33e136027a0700f7b6f25e3646f4d215bae9ccff0d",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/moon/lite/mobile/moon-normal.webp",
+          "bytes": 184098,
+          "sha256": "bcec9e5dcd10e271cc542fd915e1ba98be04d251c823c1ccc02cb58ff56842c8",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "96a3c0f619d4ea443e492b6295ac5bfa2f3890e62a284bf6f4e9c81c1f815cb0",
+        "path": "source-cache/celestial-convergence-v591/moon/ldem-16-uint.tif",
+        "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+        "finalUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+        "host": "svs.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://svs.gsfc.nasa.gov/4720/"
+        },
+        "bytes": 33201026,
+        "sha256": "45a2b32d56e81ed30db07fead8abc842b249b6511219d9ca2c53f81bc2dc5d62",
+        "width": 5760,
+        "height": 2880,
+        "bitDepth": 16,
+        "observationIdentity": "LRO LOLA LDEM at 16 pixels per degree, unsigned 16-bit half-meter units",
+        "observationLimit": "Presentation geometry derives from the public LOLA cylindrical elevation product and does not alter Orbit Atlas scientific state."
+      },
+      "derivation": {
+        "tool": "v591-lossless-tiff-strip-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "LOLA uint16 half-meter elevation; source range 2037-41371; mean datum 18961.595629099153; spherical-gradient normal relief gain 1.35; vertex relief gain 1; exact duplicated longitude seam; UASTC RDO single-thread",
+        "sourceRangeRaw": {
+          "minimum": 2037,
+          "maximum": 41371,
+          "mean": 18961.595629099153
+        },
+        "heightMetersPerRawUnit": 0.5,
+        "lunarRadiusMeters": 1737400,
+        "normalReliefGain": 1.35,
+        "vertexReliefGain": 1,
+        "seamMeanAbsoluteDelta": 0,
+        "observationLimit": "Presentation geometry derives from the public LOLA cylindrical elevation product and does not alter Orbit Atlas scientific state."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "moon-roughness",
+      "body": "moon",
+      "role": "height-derived-roughness",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-roughness.ktx2",
+          "bytes": 1704922,
+          "sha256": "b794c2e96b80185b226bbe5cfc9dcb64906d1540a7492e098a7266fae57b9024",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-roughness.webp",
+          "bytes": 1099538,
+          "sha256": "fd8a8737b07f17a37869372ef1c99c75e880e208ec2abda2519918ae1816f2d4",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-roughness.ktx2",
+          "bytes": 1705046,
+          "sha256": "2cc0be54ef79961eee598bb0e4c765db5459555d8ccfb11de9923d735be2ca22",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-roughness.webp",
+          "bytes": 1099652,
+          "sha256": "468708cfef975ed1a4225576f84b3da61c2eeeaf55c4a5230c5c817f60a65d8f",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/moon/lite/desktop/moon-roughness.webp",
+          "bytes": 277118,
+          "sha256": "7a9009c5fe775298d0b2e659350497890a72467d9e5de19903f50c5c3e109265",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/moon/lite/mobile/moon-roughness.webp",
+          "bytes": 67856,
+          "sha256": "1e5860ca617ab6fbdaa114bf239a2b87e4df278e1c03bfcb18a047c66b1823c5",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "96a3c0f619d4ea443e492b6295ac5bfa2f3890e62a284bf6f4e9c81c1f815cb0",
+        "path": "source-cache/celestial-convergence-v591/moon/ldem-16-uint.tif",
+        "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+        "finalUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+        "host": "svs.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://svs.gsfc.nasa.gov/4720/"
+        },
+        "bytes": 33201026,
+        "sha256": "45a2b32d56e81ed30db07fead8abc842b249b6511219d9ca2c53f81bc2dc5d62",
+        "width": 5760,
+        "height": 2880,
+        "bitDepth": 16,
+        "observationIdentity": "LRO LOLA LDEM at 16 pixels per degree, unsigned 16-bit half-meter units",
+        "observationLimit": "Presentation geometry derives from the public LOLA cylindrical elevation product and does not alter Orbit Atlas scientific state."
+      },
+      "derivation": {
+        "tool": "v591-lossless-tiff-strip-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "LOLA uint16 half-meter elevation; source range 2037-41371; mean datum 18961.595629099153; spherical-gradient normal relief gain 1.35; vertex relief gain 1; exact duplicated longitude seam; UASTC RDO single-thread",
+        "sourceRangeRaw": {
+          "minimum": 2037,
+          "maximum": 41371,
+          "mean": 18961.595629099153
+        },
+        "heightMetersPerRawUnit": 0.5,
+        "lunarRadiusMeters": 1737400,
+        "normalReliefGain": 1.35,
+        "vertexReliefGain": 1,
+        "seamMeanAbsoluteDelta": 0,
+        "observationLimit": "Presentation geometry derives from the public LOLA cylindrical elevation product and does not alter Orbit Atlas scientific state."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "moon-height",
+      "body": "moon",
+      "role": "height-displacement",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-height.ktx2",
+          "bytes": 5984182,
+          "sha256": "bb84e4dc17a5030aa3dd39701fbb5d4e439ac7ee2be45ce0361c9ddfb261845a",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.35-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/moon/full/desktop/moon-height.webp",
+          "bytes": 2291144,
+          "sha256": "ae2e43fd4dec9e0590d950a60ebf47571b0fc94b9c4cc23244b8387f4eea881f",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-height.ktx2",
+          "bytes": 1850144,
+          "sha256": "6f1dc1c5abeea4535c42510de4215db110db74f32e77a2ffacbdbf8c45146a90",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.35-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/moon/full/mobile/moon-height.webp",
+          "bytes": 805820,
+          "sha256": "666eefb5dcea31eade4c784b3fe4342d3ea0c1684b43a74589c2442b09dceeb8",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/moon/lite/desktop/moon-height.webp",
+          "bytes": 246154,
+          "sha256": "70645cad46ed772ff517bc6c80fd4d9a68f0b76f214ff66fc5d8002e8e44ea38",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/moon/lite/mobile/moon-height.webp",
+          "bytes": 70788,
+          "sha256": "dc1feadece00cbf830f62b216ff3e0a024fc61c9ea8d45f2d105dd2ba651156e",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "96a3c0f619d4ea443e492b6295ac5bfa2f3890e62a284bf6f4e9c81c1f815cb0",
+        "path": "source-cache/celestial-convergence-v591/moon/ldem-16-uint.tif",
+        "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+        "finalUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+        "host": "svs.gsfc.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://svs.gsfc.nasa.gov/4720/"
+        },
+        "bytes": 33201026,
+        "sha256": "45a2b32d56e81ed30db07fead8abc842b249b6511219d9ca2c53f81bc2dc5d62",
+        "width": 5760,
+        "height": 2880,
+        "bitDepth": 16,
+        "observationIdentity": "LRO LOLA LDEM at 16 pixels per degree, unsigned 16-bit half-meter units",
+        "observationLimit": "Presentation geometry derives from the public LOLA cylindrical elevation product and does not alter Orbit Atlas scientific state."
+      },
+      "derivation": {
+        "tool": "v591-lossless-tiff-strip-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "LOLA uint16 half-meter elevation; source range 2037-41371; mean datum 18961.595629099153; spherical-gradient normal relief gain 1.35; vertex relief gain 1; exact duplicated longitude seam; UASTC RDO single-thread",
+        "sourceRangeRaw": {
+          "minimum": 2037,
+          "maximum": 41371,
+          "mean": 18961.595629099153
+        },
+        "heightMetersPerRawUnit": 0.5,
+        "lunarRadiusMeters": 1737400,
+        "normalReliefGain": 1.35,
+        "vertexReliefGain": 1,
+        "seamMeanAbsoluteDelta": 0,
+        "observationLimit": "Presentation geometry derives from the public LOLA cylindrical elevation product and does not alter Orbit Atlas scientific state."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "receiptSha256": "25cf9a06057886066d8a927ffefa6b7bc52bb2ca3ab64183d2cbfd2a950a482a"
+}

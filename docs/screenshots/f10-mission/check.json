@@ -1,0 +1,77 @@
+{
+  "base": "http://127.0.0.1:3002",
+  "presets": {
+    "apollo-free-return": {
+      "samples": 1604,
+      "valuesSha256": "491eeb817d839643227af075a599735b745aebd50455030d2d92b0cb66d9ce90",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 722.554999999702,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    },
+    "artemis-opf": {
+      "samples": 305,
+      "valuesSha256": "7ac633b4ab497ce7408447638cfe50af49926287e319c31400f7e9a77c4066d9",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 72.82000000029802,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    },
+    "earth-mars-2028": {
+      "samples": 2198,
+      "valuesSha256": "7fcc27f3ffe0198b82e1630787012d45258a3c6fa75a58899c9836b8689c66a4",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 554.5450000017881,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    },
+    "mars2020-tcm3": {
+      "samples": 152,
+      "valuesSha256": "a7fe8c8685f622ca70e7688d7f8d40649ccc57d1b4591865de4006a0d4b31728",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 315.0100000053644,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    }
+  },
+  "edits": {
+    "artemis-opf: OPF 推力 +5 %": {
+      "samples": 305,
+      "deltaVMPerSec": 187.8491842617197,
+      "valuesSha256": "ec9bda9353c3e47b703506441a1751b9747db265822a1f1d2d06c020c29f2592",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 108.33500000089407,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    },
+    "mars2020-tcm3: TCM-3 Δv ×1.1": {
+      "samples": 152,
+      "deltaVMPerSec": 0.11988563105986141,
+      "valuesSha256": "7fcc078f3c9965d4d7dd8d60442eb87ff64ae88e95942496b9f6ce29f882bbcc",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 340.42500000447035,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    },
+    "earth-mars-2028: 日心巡航 +1 天": {
+      "samples": 2198,
+      "deltaVMPerSec": 5153.643230093367,
+      "valuesSha256": "03afa7fa2a8fa7bc7d78175b2f264c8158884cf2e21a6a79378130dfd8fd6703",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 949.070000000298,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    },
+    "apollo-free-return: 去掉月球引力": {
+      "samples": 1604,
+      "deltaVMPerSec": 3461.1171943440186,
+      "valuesSha256": "839b9256068d18b8ffb413ffb042af25b4d7a1fcbeaef4185e04c008f1464c61",
+      "identicalToNode": true,
+      "recomputeWorkerMs": 549.3250000029802,
+      "longTasksOver50Ms": [],
+      "maxLongTaskMs": 0
+    }
+  },
+  "longTasksOver50Ms": [],
+  "pageErrors": []
+}

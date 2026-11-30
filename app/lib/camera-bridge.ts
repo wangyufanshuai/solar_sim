@@ -22,8 +22,11 @@ export function dispatchCameraZoom(delta: number) {
   );
 }
 
-export function dispatchCameraFocusOrigin() {
-  window.dispatchEvent(new CustomEvent(CAMERA_FOCUS_ORIGIN_EVENT));
+/** Orbit Atlas origin views: "map" = top-down orbit chart (default), "opening" = low ecliptic shot (orbitAtlasOpeningView). */
+export type CameraFocusOriginDetail = { view?: "map" | "opening" };
+
+export function dispatchCameraFocusOrigin(view: "map" | "opening" = "map") {
+  window.dispatchEvent(new CustomEvent<CameraFocusOriginDetail>(CAMERA_FOCUS_ORIGIN_EVENT, { detail: { view } }));
 }
 
 export function dispatchCameraFocusBody(

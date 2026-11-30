@@ -1,0 +1,73 @@
+{
+  "version": "v264r2-healpix-stream-catalog-v10",
+  "scheme": "NESTED",
+  "orders": [
+    3,
+    5,
+    6
+  ],
+  "generatedAt": "2026-07-19T15:57:08.555056Z",
+  "sourceV8ManifestSha256": "e3375fa7b9f290383a0d7a872cb416402ac84100b9185c2455d89aab2ef1199e",
+  "sourceV9ManifestSha256": "bee66a763202404b5649595dd5674072559515f41a791278f1b01e46c1f1c9bb",
+  "sourceV9CanonicalSha256": "68ea2f7972213bd420ffe9b85f6b02a3be977c58e3f3094d57d3796fbd45f421",
+  "counts": {
+    "searchable": 1224219,
+    "renderable": 1221242,
+    "spatial3d": 758955
+  },
+  "archive": {
+    "url": "data/catalog-healpix-v8/catalog-v8.bin",
+    "sha256": "d95af95cded3e608bcadbae4b02c157a25034fc646a795aa79e5b1cea25d1066",
+    "byteLength": 39393216,
+    "headerBytes": 128,
+    "recordBytes": 32,
+    "recordsOffset": 313472
+  },
+  "index": {
+    "url": "data/catalog-healpix-v10/catalog-v10.index.bin",
+    "sha256": "22911e0ca0de8e81410ab3a1eceebb322ba40193833158fa1d23709ffd2cab48",
+    "byteLength": 983040,
+    "entryBytes": 20,
+    "cellCount": 49152,
+    "checksum": "crc32-per-tile",
+    "encoding": "implicit-cell-parent-rowcount-v1"
+  },
+  "sourceIndex": {
+    "version": "catalog-source-index-v1",
+    "entryBytes": 16,
+    "entryCount": 1221242,
+    "pageEntries": 4096,
+    "data": {
+      "url": "data/catalog-healpix-v9/catalog-v9.source-index.bin",
+      "sha256": "e8e6c688111b206a0231b58952982eb4a88a87344530c0d42bc2e5458272bbfb",
+      "byteLength": 19539872
+    },
+    "directory": {
+      "url": "data/catalog-healpix-v9/catalog-v9.source-directory.bin",
+      "sha256": "1401ec8dab5b21c5a36f45e6a24e0b48fd429a2d0b4f1ca816b0f65d184ee138",
+      "byteLength": 7176,
+      "entryBytes": 24,
+      "pageCount": 299
+    }
+  },
+  "cache": {
+    "memoryBytes": 67108864,
+    "persistentBytes": 134217728,
+    "maxConcurrentRanges": 4
+  },
+  "transfer": {
+    "balancedArchiveBudgetBytes": 1600000,
+    "coldTransferLimitBytes": 2621440,
+    "coldUpperBoundBytes": 2592568
+  },
+  "fallbacks": [
+    "data/catalog-healpix-v9/manifest.json",
+    "data/catalog-healpix-v8/manifest.json",
+    "data/gaia-dr3-nearby-46000-v255.json",
+    "data/gaia-dr3-bright-5000.json"
+  ],
+  "canonical": true,
+  "livePhysicsMutation": "not-applied",
+  "workerPhysicsMutation": "not-applied",
+  "manifestSha256": "68fd59ae6d91a9e7882fd20bc26f2052566c1eeed7667d3b751bbd8a3810cfc9"
+}

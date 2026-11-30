@@ -1,0 +1,692 @@
+<title>Kerr Observatory v4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap">
+<style>
+/* Layout: one-screen instrument. Live trace fills the stage; a narrow instrument
+   column on the right holds controls, analytic readouts and the validation record. */
+:root {
+  --void: #050506;
+  --panel: #0d0c0b;
+  --rule: #2a2622;
+  --ink: #ece4d8;
+  --ink-dim: #9a9086;
+  --copper: #e09a5b;
+  --cyan: #8fc9d6;
+  --good: #8fcf9a;
+  --f-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-body: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--void); color: var(--ink); font-family: var(--f-body); font-size: 14px; }
+.app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+.stage { position: relative; min-width: 0; min-height: 0; background: var(--void); }
+#view { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; image-rendering: auto; }
+#view:active { cursor: grabbing; }
+.stage-label { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: 16px; pointer-events: none; display: grid; gap: 4px; }
+.stage-label h1 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 30px; letter-spacing: 0.01em; color: var(--ink); text-wrap: balance; }
+.stage-label p { margin: 0; font-family: var(--f-data); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); }
+.hint { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 14px; font-family: var(--f-data); font-size: 11px; color: var(--ink-dim); pointer-events: none; }
+.frame-time { position: absolute; right: 16px; bottom: 14px; font-family: var(--f-data); font-size: 11px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+aside { background: var(--panel); border-left: 1px solid var(--rule); overflow-y: auto; padding-block: 18px 24px; padding-left: 18px; padding-right: max(18px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
+section { display: grid; gap: 10px; }
+.eyebrow { margin: 0; font-family: var(--f-data); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+.modes { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); }
+.modes button { appearance: none; background: transparent; color: var(--ink-dim); border: 0; padding: 9px 0; font: 500 12px var(--f-data); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.modes.three { grid-template-columns: 1fr 1fr 1fr; }
+.modes.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.ctl select { grid-column: 1 / -1; width: 100%; background: transparent; color: var(--ink); border: 1px solid var(--rule); font: 12px var(--f-data); padding: 6px; }
+.ctl select option { background: var(--void); }
+#geo-ctl { display: grid; gap: 12px; }
+#geo-ctl[hidden] { display: none; }
+.modes button + button { border-left: 1px solid var(--rule); }
+.modes button[aria-pressed="true"] { color: var(--void); background: var(--copper); }
+.modes button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+#mode-note, #observer-note { margin: 0; color: var(--ink-dim); font-size: 13px; line-height: 1.45; }
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: baseline; }
+.ctl label { font-size: 13px; color: var(--ink); }
+.ctl output { font-family: var(--f-data); font-size: 12px; color: var(--copper); font-variant-numeric: tabular-nums; }
+.ctl input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--copper); margin: 0; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.check input { accent-color: var(--copper); }
+dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; }
+dt { color: var(--ink-dim); font-size: 13px; }
+dd { margin: 0; font-family: var(--f-data); font-size: 12px; color: var(--cyan); font-variant-numeric: tabular-nums; text-align: right; }
+table { width: 100%; border-collapse: collapse; font-family: var(--f-data); font-size: 11px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 400; color: var(--ink-dim); padding: 0 0 6px; border-bottom: 1px solid var(--rule); }
+td { padding: 6px 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
+td.ok { color: var(--good); }
+th:not(:first-child), td:not(:first-child) { text-align: right; }
+.fine { margin: 0; color: var(--ink-dim); font-size: 12.5px; line-height: 1.5; }
+#fallback[hidden], [hidden] { display: none !important; }
+#fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ink-dim); }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 58vh auto; height: auto; }
+  html, body { height: auto; }
+  aside { border-left: 0; border-top: 1px solid var(--rule); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .stage-label h1 { font-size: 24px; }
+  .hint { display: none; }
+}
+</style>
+
+<div class="app">
+  <div class="stage">
+    <canvas id="view" aria-label="Live Kerr black hole ray-traced view. Drag to orbit, scroll to change distance."></canvas>
+    <div class="stage-label">
+      <h1>Kerr Observatory</h1>
+      <p>per-pixel null geodesics · Kerr–Schild · thin disk</p>
+    </div>
+    <div class="hint">drag to orbit · scroll to move in or out</div>
+    <div class="frame-time" id="ro-frame">—</div>
+    <div id="fallback" hidden>This view needs WebGL2. Open the page in a current desktop browser.</div>
+  </div>
+
+  <aside>
+    <section>
+      <p class="eyebrow">Display</p>
+      <div class="modes" role="group" aria-label="Display mode">
+        <button type="button" data-mode="cinematic" aria-pressed="true">Cinematic</button>
+        <button type="button" data-mode="science" aria-pressed="false">Science</button>
+      </div>
+      <p id="mode-note">Same geometry, redshift and colour. Adds disk turbulence, luminance compression (γ = 0.42) and bloom.</p>
+    </section>
+
+    <section>
+      <p class="eyebrow">Black hole and observer</p>
+      <div class="modes four" role="group" aria-label="Observer motion">
+        <button type="button" data-observer="static" aria-pressed="true">Static</button>
+        <button type="button" data-observer="circular" aria-pressed="false">Orbiting</button>
+        <button type="button" data-observer="infall" aria-pressed="false">Falling</button>
+        <button type="button" data-observer="geodesic" aria-pressed="false">Geodesic</button>
+      </div>
+      <p id="observer-note">At rest outside the hole. Sky colours as a static observer sees them.</p>
+      <div id="geo-ctl" hidden>
+        <div class="ctl"><label for="in-geo">Orbit (E, L, Q)</label><output id="val-geo"></output>
+          <select id="in-geo">
+            <option value="rain">Rain: E 1, L 0, Q 0</option>
+            <option value="spin">With angular momentum: E 1, L 2, Q 3</option>
+            <option value="polar">Over the pole: E 1, L 0, Q 10</option>
+            <option value="whirl">Near-critical: E 1, L 3.4, Q 1</option>
+          </select></div>
+        <div class="ctl"><label for="in-tau">Proper time along the orbit</label><output id="val-tau">0 M</output><input id="in-tau" type="range" min="0" max="1000" step="1" value="0"></div>
+        <div class="modes" role="group" aria-label="Camera orientation">
+          <button type="button" data-look="gyroscope" aria-pressed="true">Gyroscope</button>
+          <button type="button" data-look="hole" aria-pressed="false">Toward hole</button>
+        </div>
+      </div>
+      <div class="ctl"><label for="in-spin">Spin a/M</label><output id="val-spin">0.900</output><input id="in-spin" type="range" min="-0.99" max="0.99" step="0.01"></div>
+      <div class="ctl"><label for="in-incl">Inclination from spin axis</label><output id="val-incl">83°</output><input id="in-incl" type="range" min="3" max="177" step="1"></div>
+      <div class="ctl"><label for="in-dist">Observer distance</label><output id="val-dist">110 M</output><input id="in-dist" type="range" min="18" max="400" step="0.1"></div>
+      <div class="ctl"><label for="in-fov">Vertical field of view</label><output id="val-fov">20°</output><input id="in-fov" type="range" min="10" max="90" step="1"></div>
+      <div class="ctl"><label for="in-temp">Disk peak temperature</label><output id="val-temp">7.0 kK</output><input id="in-temp" type="range" min="3000" max="30000" step="100"></div>
+      <label class="check"><input id="in-animate" type="checkbox"> Keplerian disk rotation (re-traces every frame)</label>
+    </section>
+
+    <section>
+      <p class="eyebrow">Analytic radii (units of M)</p>
+      <dl>
+        <dt>Outer horizon r₊</dt><dd id="ro-rh">—</dd>
+        <dt>Disk inner edge (ISCO)</dt><dd id="ro-isco">—</dd>
+        <dt>Photon orbits co / counter</dt><dd id="ro-ph">—</dd>
+        <dt>Observer speed vs static</dt><dd id="ro-v">—</dd>
+        <dt id="ro-geo-label" hidden>Worldline</dt><dd id="ro-geo" hidden>—</dd>
+      </dl>
+    </section>
+
+    <section>
+      <p class="eyebrow">GPU vs float64 reference · 128×128</p>
+      <table>
+        <thead><tr><th>case</th><th>class match</th><th>max |Δg|/g</th></tr></thead>
+        <tbody>
+          <tr><td>a 0.9 · i 75°</td><td class="ok">100%</td><td>1.0e-4</td></tr>
+          <tr><td>a 0 · i 60°</td><td class="ok">100%</td><td>2.9e-5</td></tr>
+          <tr><td>a 0.99 · i 85°</td><td class="ok">99.98%</td><td>3.4e-5</td></tr>
+          <tr><td>a −0.6 · i 45°</td><td class="ok">100%</td><td>3.1e-5</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Reference: Dormand–Prince 5(4), rtol 1e-10. It reproduces the Schwarzschild shadow to 1e-6, both Kerr shadow edges at a = 0.9 to 0.01 M, and face-on redshift to 1e-8.</p>
+    </section>
+
+    <section>
+      <p class="eyebrow">Model scope</p>
+      <p class="fine">Vacuum Kerr, test photons, opaque Novikov–Thorne disk from the ISCO outward, static observer. Colour is the blackbody at the observed temperature g·T. No plasma, no GRMHD. Sky (when served over http): 8,885 catalogue stars (every star to V 6.5, HYG v4.1: Hipparcos + Yale BSC) as point sources and the NASA SVS Deep Star Maps 2020 Milky Way, both lensed; oriented with the galactic centre behind the hole (a chosen view). Opened as a local file the sky falls back to procedural stars.</p>
+    </section>
+  </aside>
+</div>
+<script>"use strict";(()=>{function R(r,t,e,n){let a=t*t+e*e+n*n-r*r,i=.5*(a+Math.sqrt(a*a+4*r*r*n*n));return Math.sqrt(Math.max(i,1e-300))}function F(r){return 1+Math.sqrt(Math.max(0,1-r*r))}function V(r){let t=1+Math.cbrt(1-r*r)*(Math.cbrt(1+r)+Math.cbrt(1-r)),e=Math.sqrt(3*r*r+t*t);return 3+e-Math.sign(r||1)*Math.sqrt(Math.max(0,(3-t)*(3+t+2*e)))}function G(r){let t=Math.abs(r);return{prograde:2*(1+Math.cos(2/3*Math.acos(-t))),retrograde:2*(1+Math.cos(2/3*Math.acos(t)))}}function q(r,t,e,n){let o=R(r,t,e,n),a=o*o,i=r*r,c=t*t+e*e+n*n,s=o*(2*a-c+i),u=[t*a/s,e*a/s,(n*a+i*n)/s],p=a*a+i*n*n,v=2*a*o/p,y=[0,0,0];for(let l=0;l<3;l++){let x=4*a*o*u[l]+(l===2?2*i*n:0);y[l]=(6*a*u[l]*p-2*a*o*x)/(p*p)}let b=a+i,g=(o*t+r*e)/b,m=(o*e-r*t)/b,d=n/o,h=[[0,0,0],[0,0,0],[0,0,0]];for(let l=0;l<3;l++){let x=2*o*u[l],k=u[l]*t+(l===0?o:0)+(l===1?r:0),E=u[l]*e+(l===1?o:0)-(l===0?r:0);h[l][0]=(k*b-(o*t+r*e)*x)/(b*b),h[l][1]=(E*b-(o*e-r*t)*x)/(b*b),h[l][2]=(l===2?1/o:0)-n*u[l]/a}return{r:o,f:v,l:[g,m,d],dr:u,df:y,dl:h}}function D(r,t,e,n){let{f:o,l:a}=q(r,t,e,n),i=[1,a[0],a[1],a[2]],c=[];for(let s=0;s<4;s++){c.push([]);for(let u=0;u<4;u++)c[s].push((s===u?s===0?-1:1:0)+o*i[s]*i[u])}return c}function I(r,t,e){let n=0;for(let o=0;o<4;o++)for(let a=0;a<4;a++)n+=r[o][a]*t[o]*e[a];return n}function fe(r,t){return[0,1,2,3].map(e=>r[e][0]*t[0]+r[e][1]*t[1]+r[e][2]*t[2]+r[e][3]*t[3])}function te(r,t,e,n){let o=q(r,e[0],e[1],e[2]),a=-t+o.l[0]*n[0]+o.l[1]*n[1]+o.l[2]*n[2],i=[n[0]-o.f*a*o.l[0],n[1]-o.f*a*o.l[1],n[2]-o.f*a*o.l[2]],c=[0,0,0];for(let s=0;s<3;s++){let u=o.dl[s][0]*n[0]+o.dl[s][1]*n[1]+o.dl[s][2]*n[2];c[s]=.5*o.df[s]*a*a+o.f*a*u}return[i,c]}function L(r,t){let e=Math.sqrt(t),n=t*e,o=1/(n+r),a=Math.sqrt(n-3*e+2*r),i=Math.pow(t,.75),c=(n-2*e+r)/(i*a),s=(t*t-2*r*e+r*r)/(i*a),u=(n+r)/(i*a);return{omega:o,energy:c,angularMomentum:s,ut:u}}function re(r,t,e){let n=R(r,t,e,0),{omega:o}=L(r,n),a=[1,-o*e,o*t,0],i=D(r,t,e,0),c=-I(i,a,a),s=1/Math.sqrt(c);return a.map(u=>u*s)}function de(r,t,e){let n=Math.hypot(t[0],t[1],t[2]);if(!(n>0))return[0,0,Math.sqrt(e*e+r*r)/Math.sqrt(1+r*r/(e*e))];if(R(r,t[0],t[1],t[2])>=e)return t;let o=t[2]/n,a=Math.sqrt((e*e+r*r)/(1+r*r*o*o/(e*e)))/n;return[t[0]*a,t[1]*a,t[2]*a]}function ne(r,t,e,n,o,a){let i=Math.sin(e),c=[t*i*Math.cos(n),t*i*Math.sin(n),t*Math.cos(e)];return{spin:r,position:c,forward:[-c[0],-c[1],-c[2]],up:[0,0,1],fovY:o,aspect:a}}function pe(r,t,e,n,o,a="static-centre"){let i=Math.sqrt(t*t+r*r),c=[i*Math.cos(e),i*Math.sin(e),0],s=[-c[0],-c[1],0],u=a==="static-centre"?Be(r,c,s):s;return{spin:r,position:c,forward:u,up:[0,0,1],fovY:n,aspect:o,observer:"circular"}}function Be(r,t,e){let n=D(r,t[0],t[1],t[2]),o=oe(r,t,"static"),a=oe(r,t,"circular"),i=[0,e[0],e[1],e[2]],c=I(n,i,o),s=i.map((y,b)=>y+c*o[b]),u=Math.sqrt(I(n,s,s)),p=o.map((y,b)=>-y+s[b]/u),v=p[0]/a[0];return[p[1]-v*a[1],p[2]-v*a[2],p[3]-v*a[3]]}function he(r,t,e,n){let o=Math.sin(e);return[o*(t*Math.cos(n)-r*Math.sin(n)),o*(t*Math.sin(n)+r*Math.cos(n)),t*Math.cos(e)]}function ze(r,t){let[e,n,o]=t,a=r,i=R(a,e,n,o),c=o/i,s=Math.max(0,1-c*c),u=Math.sqrt(s),p=i*i+a*a*c*c,v=Math.sqrt(i*i+a*a),y=Math.sqrt(2*i),b=(v*(v*v+v*y+y*y)/(v+y)-a*a*s)/p,g=-y*v/p,m=-a*y/((v+y)*p),d=Math.atan2(n,e)-Math.atan2(a,i),h=Math.cos(d),l=Math.sin(d);return[b,u*(h*g-(i*l+a*h)*m),u*(l*g+(i*h-a*l)*m),c*g]}function oe(r,t,e="static"){let[n,o,a]=t;if(e==="geodesic")throw new Error("a geodesic camera takes its 4-velocity from KerrCameraInput.velocity");if(e==="infall"){if(!(R(r,n,o,a)>F(r)))throw new Error("the infalling camera must be outside the horizon (rays are captured at r_+)");return ze(r,t)}let c=D(r,n,o,a)[0][0];if(c>=0)throw new Error("camera is inside the ergosphere: the sky colour needs a static observer there");if(e==="static")return[1/Math.sqrt(-c),0,0,0];let s=R(r,n,o,a);if(Math.abs(a)>1e-9*s)throw new Error("a circular-orbit observer must be on the equator (z = 0)");let u=r>=0?G(r).prograde:G(r).retrograde;if(s<=u)throw new Error("no timelike circular orbit at or inside the photon orbit");return re(r,n,o)}function B(r){let[t,e,n]=r.position,o=D(r.spin,t,e,n),a;if(r.observer==="geodesic"){if(!r.velocity)throw new Error("a geodesic camera needs KerrCameraInput.velocity");if(!(R(r.spin,t,e,n)>F(r.spin)))throw new Error("the geodesic camera must be outside the horizon (rays are captured at r_+)");a=r.velocity}else a=oe(r.spin,r.position,r.observer);let i=r.observer==="infall"||r.observer==="geodesic"?1:Math.sqrt(-o[0][0]);if(r.observer==="geodesic"&&r.tetrad){let d=r.tetrad;return{spin:r.spin,position:r.position,observer:"geodesic",u:a,eForward:d.eForward,eRight:d.eRight,eUp:d.eUp,metric:o,skyRef:i,tanHalfFovY:Math.tan(r.fovY/2),aspect:r.aspect}}let c=(d,h)=>{let l=d.slice(),x=I(o,l,a);l=l.map((E,S)=>E+x*a[S]);for(let E of h){let S=I(o,l,E);l=l.map((w,A)=>w-S*E[A])}let k=Math.sqrt(I(o,l,l));return l.map(E=>E/k)},s=r.forward,u=r.up,p=Math.hypot(s[0],s[1],s[2]);Math.abs((s[0]*u[0]+s[1]*u[1]+s[2]*u[2])/(p*Math.hypot(u[0],u[1],u[2])))>.999&&(u=[0,1,0]);let y=[s[1]*u[2]-s[2]*u[1],s[2]*u[0]-s[0]*u[2],s[0]*u[1]-s[1]*u[0]],b=c([0,s[0],s[1],s[2]],[]),g=c([0,u[0],u[1],u[2]],[b]),m=c([0,y[0],y[1],y[2]],[b,g]);return{spin:r.spin,position:r.position,observer:r.observer??"static",u:a,eForward:b,eRight:m,eUp:g,metric:o,skyRef:i,tanHalfFovY:Math.tan(r.fovY/2),aspect:r.aspect}}function Pe(r,t){let e=r,{r:n,theta:o,phi:a}=t,i=t.energy,c=t.angularMomentum,s=t.carterQ,u=Math.cos(o),p=Math.sin(o),v=p*p,y=n*n+e*e*u*u,b=n*n-2*n+e*e;if(!(b>0))throw new Error("the geodesic must start outside the horizon");let g=i*(n*n+e*e)-e*c,m=g*g-b*(n*n+(c-e*i)**2+s),d=s-u*u*(e*e*(1-i*i)+c*c/v),h=1e-12*Math.max(1,g*g);if(m<-h||d<-1e-12*Math.max(1,s))throw new Error("no geodesic with these constants passes through the start (R < 0 or \u0398 < 0)");let l=t.radialSign*Math.sqrt(Math.max(m,0))/y,x=t.polarSign*Math.sqrt(Math.max(d,0))/y,k=(-(e*i-c/v)+e*g/b)/y,S=(-e*(e*i*v-c)+(n*n+e*e)*g/b)/y+2*n/b*l,w=k+e/b*l,A=Math.cos(a),O=Math.sin(a),Y=n*A-e*O,me=n*O+e*A;return{position:he(e,n,o,a),u:[S,u*x*Y+p*(l*A-me*w),u*x*me+p*(l*O+Y*w),l*u-n*p*x]}}function Ye(r,t,e,n){let o=q(r,t[0],t[1],t[2]),a=[1,o.l[0],o.l[1],o.l[2]],i=x=>x[1]*o.df[0]+x[2]*o.df[1]+x[3]*o.df[2],c=x=>[0,0,1,2].map((k,E)=>E===0?0:x[1]*o.dl[0][k]+x[2]*o.dl[1][k]+x[3]*o.dl[2][k]),s=a[0]*e[0]+a[1]*e[1]+a[2]*e[2]+a[3]*e[3],u=a[0]*n[0]+a[1]*n[1]+a[2]*n[2]+a[3]*n[3],p=i(e),v=i(n),y=c(e),b=c(n),g=y[1]*n[1]+y[2]*n[2]+y[3]*n[3],m=b[1]*e[1]+b[2]*e[2]+b[3]*e[3],d=[0,0,0,0];for(let x=0;x<4;x++){let k=p*a[x]*u+o.f*(y[x]*u+a[x]*g),E=v*a[x]*s+o.f*(b[x]*s+a[x]*m),S=0;if(x>0){let w=x-1,A=[0,o.dl[w][0],o.dl[w][1],o.dl[w][2]],O=A[1]*e[1]+A[2]*e[2]+A[3]*e[3],Y=A[1]*n[1]+A[2]*n[2]+A[3]*n[3];S=o.df[w]*s*u+o.f*(O*u+s*Y)}d[x]=.5*(k+E-S)}let h=[-1,o.l[0],o.l[1],o.l[2]],l=h[0]*d[0]+h[1]*d[1]+h[2]*d[2]+h[3]*d[3];return[-d[0]-o.f*h[0]*l,d[1]-o.f*h[1]*l,d[2]-o.f*h[2]*l,d[3]-o.f*h[3]*l]}function be(r,t,e,n){let o=q(r,t[0],t[1],t[2]),a=-e+o.l[0]*n[0]+o.l[1]*n[1]+o.l[2]*n[2];return[-e+o.f*a,n[0]-o.f*a*o.l[0],n[1]-o.f*a*o.l[1],n[2]-o.f*a*o.l[2]]}function H(r,t,e,n,o){let[a,i]=te(r,t,e,n),c=be(r,e,t,n);return{dt:c[0],dx:a,dk:i,de:o.map(s=>Ye(r,e,c,s).map(u=>-u))}}function xe(r,t,e,n){let o=(m,d,h)=>[m[0]+h*d[0],m[1]+h*d[1],m[2]+h*d[2]],a=(m,d,h)=>m.map((l,x)=>l.map((k,E)=>k+h*d[x][E])),i=[e.e[0],e.e[1],e.e[2]],c=H(r,t,e.x,e.k,i),s=H(r,t,o(e.x,c.dx,n/2),o(e.k,c.dk,n/2),a(i,c.de,n/2)),u=H(r,t,o(e.x,s.dx,n/2),o(e.k,s.dk,n/2),a(i,s.de,n/2)),p=H(r,t,o(e.x,u.dx,n),o(e.k,u.dk,n),a(i,u.de,n)),v=(m,d,h,l)=>n/6*(m+2*d+2*h+l),y=[0,1,2].map(m=>e.x[m]+v(c.dx[m],s.dx[m],u.dx[m],p.dx[m])),b=[0,1,2].map(m=>e.k[m]+v(c.dk[m],s.dk[m],u.dk[m],p.dk[m])),g=i.map((m,d)=>m.map((h,l)=>h+v(c.de[d][l],s.de[d][l],u.de[d][l],p.de[d][l])));return{tau:e.tau+n,t:e.t+v(c.dt,s.dt,u.dt,p.dt),x:y,k:b,u:be(r,y,t,b),e:g}}function ve(r,t,e={}){let{position:n,u:o}=Pe(r,t),a=B({spin:r,position:n,forward:e.forward??[-n[0],-n[1],-n[2]],up:e.up??[0,0,1],fovY:1,aspect:1,observer:"geodesic",velocity:o}),i=fe(D(r,...n),o),c=i[0],s=e.hScale??.001,u=e.rMin??F(r)+.1,p=e.rMax??1e4,v=e.tauMax??1e6,y=e.maxSteps??2e5,b={tau:0,t:0,x:n,k:[i[1],i[2],i[3]],u:o,e:[a.eForward,a.eRight,a.eUp]},g=[b],m="tau";for(;;){let d=R(r,...b.x);if(d<u){m="horizon";break}if(d>p){m="escape";break}if(b.tau>=v)break;if(g.length>y){m="steps";break}b=xe(r,c,b,Math.min(s*d,v-b.tau)),g.push(b)}return{spin:r,pt:c,hScale:s,samples:g,end:m}}function ye(r,t){let e=r.samples;if(t<=e[0].tau)return e[0];if(t>=e[e.length-1].tau)return e[e.length-1];let n=0,o=e.length-1;for(;o-n>1;){let i=n+o>>1;e[i].tau<=t?n=i:o=i}let a=t-e[n].tau;return a>0?xe(r.spin,r.pt,e[n],a):e[n]}function ge(r,t,e,n,o){let a={spin:r,position:t.x,forward:[-t.x[0],-t.x[1],-t.x[2]],up:[0,0,1],fovY:n,aspect:o,observer:"geodesic",velocity:t.u};return e==="gyroscope"?{...a,tetrad:{eForward:t.e[0],eRight:t.e[1],eUp:t.e[2]}}:a}var Me={rain:{energy:1,angularMomentum:0,carterQ:0},spin:{energy:1,angularMomentum:2,carterQ:3},polar:{energy:1,angularMomentum:0,carterQ:10},whirl:{energy:1,angularMomentum:3.4,carterQ:1}};var z=128,C=64,K=1e3,W=1e5;function Ee(r,t,e=z){let n=V(r),o=4096,a=Math.log(n),i=Math.log(t),c=[];for(let l=0;l<=o;l++)c.push(Math.exp(a+(i-a)*l/o));let s=1e-6,u=l=>{let x=L(r,l),k=(L(r,l*(1+s)).angularMomentum-L(r,l*(1-s)).angularMomentum)/(2*l*s);return(x.energy-x.omega*x.angularMomentum)*k},p=new Float64Array(o+1),v=u(c[0])*c[0],y=(i-a)/o;for(let l=1;l<=o;l++){let x=u(c[l])*c[l];p[l]=p[l-1]+.5*(v+x)*y,v=x}let b=l=>{let x=c[l],k=L(r,x),E=-1.5*Math.sqrt(x)/Math.pow(x*Math.sqrt(x)+r,2),S=k.energy-k.omega*k.angularMomentum;return Math.max(0,-E/(x*S*S)*p[l])},g=new Float64Array(o+1),m=0,d=0;for(let l=0;l<=o;l++)g[l]=b(l),g[l]>m&&(m=g[l],d=l);let h=new Float32Array(e);for(let l=0;l<e;l++){let x=l/(e-1)*o,k=Math.min(o-1,Math.floor(x)),E=x-k;h[l]=((1-E)*g[k]+E*g[k+1])/m}return{rIn:n,rOut:t,values:h,rPeak:c[d]}}function He(r){let t=(a,i,c,s)=>{let u=(a-i)/(a<i?c:s);return Math.exp(-.5*u*u)},e=1.056*t(r,599.8,37.9,31)+.362*t(r,442,16,26.7)-.065*t(r,501.1,20.4,26.2),n=.821*t(r,568.8,46.9,40.5)+.286*t(r,530.9,16.3,31.1),o=1.217*t(r,437,11.8,36)+.681*t(r,459,26,13.8);return[e,n,o]}function We(r,t){let e=r*1e-9;return 1/(Math.pow(e,5)*(Math.exp(.01438776877/(e*t))-1))}function ke(r){let t=0,e=0,n=0;for(let c=380;c<=780;c+=2){let s=We(c,r),u=He(c);t+=s*u[0],e+=s*u[1],n+=s*u[2]}t/=e,n/=e,e=1;let o=3.2406*t-1.5372*e-.4986*n,a=-.9689*t+1.8758*e+.0415*n,i=.0557*t-.204*e+1.057*n;return[Math.max(0,o),Math.max(0,a),Math.max(0,i)]}var Te=.02;function Re(r,t){return Math.max(8*r,20*t,600)}var Et=1/5,kt=3/10,Tt=4/5,Rt=8/9,St=1/5,_t=3/40,At=9/40,Ft=44/45,Lt=-56/15,wt=32/9,Dt=19372/6561,Ct=-25360/2187,It=64448/6561,Vt=-212/729,Kt=9017/3168,Ut=-355/33,Ot=46732/5247,Gt=49/176,qt=-5103/18656,Bt=35/384,zt=500/1113,Pt=125/192,Yt=-2187/6784,Ht=11/84,Wt=71/57600,Nt=-71/16695,Xt=71/1920,$t=-17253/339200,Jt=22/525,Qt=-1/40;var _e=`#version 300 es
+in vec2 position;
+void main() { gl_Position = vec4(position, 0.0, 1.0); }
+`,Ae=`#version 300 es
+precision highp float;
+precision highp int;
+
+uniform vec2  uResolution;
+uniform float uSpin;
+uniform float uRh;
+uniform float uCapture;
+uniform float uRIn;
+uniform float uROut;
+uniform float uEscapeR;
+uniform float uStepScale;
+uniform int   uMaxSteps;
+uniform vec3  uCamPos;
+uniform vec4  uU;
+uniform int   uSkyToInfinity; // 1: sky Doppler referred to infinity (infalling / geodesic observer), 0: to a static observer
+uniform vec4  uEF;
+uniform vec4  uER;
+uniform vec4  uEU;
+uniform mat4  uG;
+uniform float uTanHalfFov;
+uniform float uAspect;
+uniform vec4  uFlux4[${z/4}];
+uniform vec3  uBB[${C}];
+uniform vec4  uBBLogY4[${C/4}];
+uniform float uDiskTMax;
+uniform float uExposure;
+uniform float uStarBrightness;
+uniform float uTime;
+uniform float uDiskDetail;
+uniform float uLumGamma;
+uniform int   uMode;
+uniform vec2  uJitter;   // sub-pixel sample offset in pixels for temporal supersampling; 0 in validation
+uniform int   uSkySource;             // 0 procedural stars; 1 catalogue stars + Milky Way texture (kerrSkyV4.ts)
+uniform highp sampler2D uStarCells;   // 6N x 2N RGBA32F, two slots per cell: (cell x, cell y, flux re mag 0, T_eff)
+uniform int   uStarCellsN;
+uniform sampler2D uMilkyWay;          // equirect ICRS, value = sqrt(L / L_ref), row 0 = dec +90
+uniform float uMilkyWayGain;          // display radiance at L = L_ref
+uniform float uStarFlux;              // display radiance scale of a magnitude-0 star
+uniform mat3  uIcrsFromKS;
+// optically thin 230 GHz model (kerrThinDisk.ts): 0 = opaque thermal disk, 1 = transparent layer
+uniform int   uThin;
+uniform float uThinP;    // emissivity J \u221D r^-p
+uniform float uIscoE;    // ISCO energy and angular momentum, kept by the plunging gas inside the ISCO
+uniform float uIscoL;
+
+out vec4 outColor;
+
+float ksRadius(vec3 p) {
+  float a2 = uSpin * uSpin;
+  float b = dot(p, p) - a2;
+  float r2 = 0.5 * (b + sqrt(b * b + 4.0 * a2 * p.z * p.z));
+  return sqrt(max(r2, 1e-12));
+}
+
+// Hamilton's equations; mirrors photonRhs() in kerrMetricKS.ts
+void rhs(float kt, vec3 x, vec3 k, out vec3 dx, out vec3 dk) {
+  float a = uSpin, a2 = a * a;
+  float r = ksRadius(x);
+  float r2 = r * r;
+  float R2 = dot(x, x);
+  float den = r * (2.0 * r2 - R2 + a2);
+  vec3 dr = vec3(x.x * r2, x.y * r2, x.z * r2 + a2 * x.z) / den;
+  float q = r2 * r2 + a2 * x.z * x.z;
+  float f = 2.0 * r2 * r / q;
+  vec3 dq = 4.0 * r2 * r * dr + vec3(0.0, 0.0, 2.0 * a2 * x.z);
+  vec3 df = (6.0 * r2 * dr * q - 2.0 * r2 * r * dq) / (q * q);
+  float s = r2 + a2;
+  float nxv = r * x.x + a * x.y;
+  float nyv = r * x.y - a * x.x;
+  vec3 l = vec3(nxv / s, nyv / s, x.z / r);
+  vec3 ds = 2.0 * r * dr;
+  // dl_j/dx_i for j = x, y, z (vectors indexed by i)
+  vec3 dlx = ((dr * x.x + vec3(r, a, 0.0)) * s - nxv * ds) / (s * s);
+  vec3 dly = ((dr * x.y + vec3(-a, r, 0.0)) * s - nyv * ds) / (s * s);
+  vec3 dlz = vec3(0.0, 0.0, 1.0 / r) - x.z * dr / r2;
+  float L = -kt + dot(l, k);
+  dx = k - f * L * l;
+  vec3 dL = dlx * k.x + dly * k.y + dlz * k.z;
+  dk = 0.5 * df * L * L + f * L * dL;
+}
+
+void rk4(float kt, vec3 x, vec3 k, float h, out vec3 xo, out vec3 ko) {
+  vec3 dx1, dk1, dx2, dk2, dx3, dk3, dx4, dk4;
+  rhs(kt, x, k, dx1, dk1);
+  rhs(kt, x + 0.5 * h * dx1, k + 0.5 * h * dk1, dx2, dk2);
+  rhs(kt, x + 0.5 * h * dx2, k + 0.5 * h * dk2, dx3, dk3);
+  rhs(kt, x + h * dx3, k + h * dk3, dx4, dk4);
+  xo = x + h / 6.0 * (dx1 + 2.0 * dx2 + 2.0 * dx3 + dx4);
+  ko = k + h / 6.0 * (dk1 + 2.0 * dk2 + 2.0 * dk3 + dk4);
+}
+
+float fluxAt(int i) { return uFlux4[i / 4][i - 4 * (i / 4)]; }
+float logYAt(int i) { return uBBLogY4[i / 4][i - 4 * (i / 4)]; }
+
+float sampleFlux(float r) {
+  if (r < uRIn || r > uROut) return 0.0;
+  float t = (log(r) - log(uRIn)) / (log(uROut) - log(uRIn)) * float(${z-1});
+  int i0 = clamp(int(floor(t)), 0, ${z-2});
+  float w = t - float(i0);
+  return mix(fluxAt(i0), fluxAt(i0 + 1), w);
+}
+
+// observed blackbody: linear sRGB chroma (Y=1) and ln Y(T) relative to 6500 K
+vec3 blackbody(float T, out float lnY) {
+  float t = (log(T) - log(${K.toFixed(1)})) / (log(${W.toFixed(1)}) - log(${K.toFixed(1)})) * float(${C-1});
+  t = clamp(t, 0.0, float(${C-1}) - 0.001);
+  int i0 = int(floor(t));
+  float w = t - float(i0);
+  lnY = mix(logYAt(i0), logYAt(i0 + 1), w);
+  return mix(uBB[i0], uBB[i0 + 1], w);
+}
+
+// circular-orbit emitter: returns k\xB7u_em, so g = 1 / (k\xB7u)
+float kDotEmitter(float kt, vec3 x, vec3 k) {
+  float a = uSpin;
+  float r = ksRadius(vec3(x.xy, 0.0));
+  float omega = 1.0 / (r * sqrt(r) + a);
+  vec4 v = vec4(1.0, -omega * x.y, omega * x.x, 0.0);
+  // g_{\u03BC\u03BD} = \u03B7 + f l l at z = 0
+  float a2 = a * a;
+  float f = 2.0 / r;
+  float s = r * r + a2;
+  vec4 l = vec4(1.0, (r * x.x + a * x.y) / s, (r * x.y - a * x.x) / s, 0.0);
+  float vl = dot(l, v);
+  float vv = -v.x * v.x + dot(v.yzw, v.yzw) + f * vl * vl;
+  float ut = inversesqrt(-vv);
+  return ut * (kt * v.x + dot(k, v.yzw));
+}
+
+// metric inner product at the equatorial point (x, y, 0): g = \u03B7 + f l l with f = 2/r there
+float gEq(vec4 l, float f, vec4 p, vec4 q) {
+  return -p.x * q.x + dot(p.yzw, q.yzw) + f * dot(l, p) * dot(l, q);
+}
+
+// thin-disk emitter: Keplerian outside the ISCO, Cunningham plunge inside; returns k\xB7u.
+// Mirrors thinDiskVelocity()/plungeVelocity() in kerrThinDisk.ts: u = T e_t + A e_\u03C1 + B e_\u03C6,
+// u_t = \u2212E and u\xB7\u2202_\u03C6 = L fix T and B linearly in A, u\xB7u = \u22121 is quadratic in A, and the
+// root with dr/d\u03C4 < 0 is taken.
+float kDotThinEmitter(float kt, vec3 x, vec3 k, float r) {
+  if (r >= uRIn) return kDotEmitter(kt, x, k);
+  float a = uSpin;
+  float f = 2.0 / r;
+  float s = r * r + a * a;
+  vec4 l = vec4(1.0, (r * x.x + a * x.y) / s, (r * x.y - a * x.x) / s, 0.0);
+  float rho = length(x.xy);
+  vec4 et = vec4(1.0, 0.0, 0.0, 0.0), er = vec4(0.0, x.x / rho, x.y / rho, 0.0), ep = vec4(0.0, -x.y / rho, x.x / rho, 0.0);
+  float m11 = gEq(l, f, et, et), m12 = gEq(l, f, et, ep), m22 = gEq(l, f, ep, ep);
+  float det = m11 * m22 - m12 * m12;
+  float gtr = gEq(l, f, et, er), gpr = gEq(l, f, ep, er);
+  // (T, B) = (T0 + T1 A, B0 + B1 A)
+  float T0 = (-uIscoE * m22 - m12 * uIscoL / rho) / det, T1 = (-gtr * m22 + m12 * gpr) / det;
+  float B0 = (m11 * uIscoL / rho + m12 * uIscoE) / det, B1 = (-m11 * gpr + m12 * gtr) / det;
+  vec4 v0 = T0 * et + B0 * ep, v1 = T1 * et + er + B1 * ep;
+  float c2 = gEq(l, f, v1, v1), c1 = 2.0 * gEq(l, f, v0, v1), c0 = gEq(l, f, v0, v0) + 1.0;
+  float sq = sqrt(max(c1 * c1 - 4.0 * c2 * c0, 0.0));
+  vec4 ua = v0 + v1 * ((-c1 + sq) / (2.0 * c2)), ub = v0 + v1 * ((-c1 - sq) / (2.0 * c2));
+  // dr/d\u03C4 \u221D (x, y)\xB7(u^x, u^y) in the plane (\u2202_i r \u221D x_i at z = 0)
+  vec4 u = dot(x.xy, ua.yz) <= dot(x.xy, ub.yz) ? ua : ub;
+  return kt * u.x + dot(k, u.yzw);
+}
+
+// 230 GHz display map for the thin model: matplotlib "afmhot" ramp of the scaled intensity
+// (a false-colour map, not a visible-light colour)
+vec3 afmhot(float v) {
+  v = clamp(v, 0.0, 1.0);
+  return clamp(vec3(2.0 * v, 2.0 * v - 0.5, 2.0 * v - 1.0), 0.0, 1.0);
+}
+
+float hash13(vec3 p) {
+  p = fract(p * 0.1031);
+  p += dot(p, p.zyx + 31.32);
+  return fract((p.x + p.y) * p.z);
+}
+
+float vnoise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float n000 = hash13(i), n100 = hash13(i + vec3(1, 0, 0)), n010 = hash13(i + vec3(0, 1, 0)), n110 = hash13(i + vec3(1, 1, 0));
+  float n001 = hash13(i + vec3(0, 0, 1)), n101 = hash13(i + vec3(1, 0, 1)), n011 = hash13(i + vec3(0, 1, 1)), n111 = hash13(i + vec3(1, 1, 1));
+  return mix(mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y), mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y), f.z);
+}
+
+// Presentation-only emissivity pattern (procedural noise, not a turbulence or MHD
+// simulation) at disk radius r, azimuth phi, after the flow has sheared it for a
+// time t. Built in (ln r, angle) space:
+//  - the angle is phi \u2212 \u03A9(r)\xB7t plus 2.2\xB7ln r, so features are trailing spirals;
+//  - filaments: 5 octaves of ridged value noise, ~7\xD7 finer radially than
+//    azimuthally, with the radius warped by a low-frequency noise so they meander;
+//  - clumps: one low-frequency noise for broad bright and dim patches;
+//  - lanes: 1D noise in ln r for irregular darker annuli.
+// Returns a multiplier with mean \u2248 1.
+float diskPattern(float r, float phi, float t, float seed) {
+  float omega = 1.0 / (r * sqrt(r) + uSpin);
+  float lr = log(r);
+  float v = phi - omega * t + 2.2 * lr + seed;
+  vec2 c = vec2(cos(v), sin(v));
+  float warp = vnoise(vec3(c * 1.3, lr * 2.0 + 7.3 + seed));
+  float clump = vnoise(vec3(c * 2.1 + 3.7, lr * 3.5 + seed));
+  float l = lr + 0.12 * (warp - 0.5);
+  float fil = 0.0, amp = 0.5, fr = 1.0;
+  for (int o = 0; o < 5; o++) {
+    float n = vnoise(vec3(c * 1.6 * fr, l * 11.0 * fr + float(o) * 3.1 + seed));
+    fil += amp * (1.0 - abs(2.0 * n - 1.0));
+    amp *= 0.55;
+    fr *= 2.07;
+  }
+  fil /= 1.055;
+  float lanes = 0.6 + 0.4 * smoothstep(0.25, 0.6, vnoise(vec3(l * 6.0, 1.7, 4.2 + seed)));
+  return (0.22 + 2.6 * fil * fil) * (0.65 + 0.7 * clump) * lanes;
+}
+
+// Presentation-only disk structure; multiplies the physical emissivity and is never
+// used in uMode 1. With uTime = 0 it is one static pattern. When the disk is
+// animated, differential rotation would wind any fixed pattern into ever finer
+// rings, so two copies are sheared for at most DISK_RESEED_M each, half a period
+// apart, and cross-faded with triangular weights (each copy is re-seeded while its
+// weight is zero). This is a display loop, not an evolution of the flow.
+const float DISK_RESEED_M = 60.0;
+float diskStructure(float r, float phi) {
+  float s;
+  if (uTime == 0.0) {
+    s = diskPattern(r, phi, 0.0, 0.0);
+  } else {
+    float p1 = uTime / DISK_RESEED_M, p2 = p1 + 0.5;
+    float t1 = fract(p1), t2 = fract(p2);
+    float w1 = 1.0 - abs(2.0 * t1 - 1.0);
+    float a = diskPattern(r, phi, (t1 - 0.5) * DISK_RESEED_M, floor(p1) * 2.39);
+    float b = diskPattern(r, phi, (t2 - 0.5) * DISK_RESEED_M, floor(p2) * 2.39 + 1.1);
+    // the mean of two uncorrelated patterns has less contrast; restore it about 1
+    s = max(1.0 + (mix(b, a, w1) - 1.0) / sqrt(w1 * w1 + (1.0 - w1) * (1.0 - w1)), 0.05);
+  }
+  return mix(1.0, s, uDiskDetail);
+}
+
+// unit sky direction of cube-face grid coordinates (inverse of the face/uv split in sky())
+vec3 faceDir(float face, vec2 uv) {
+  if (face < 0.5) return normalize(vec3(1.0, uv));
+  if (face < 1.5) return normalize(vec3(-1.0, uv));
+  if (face < 2.5) return normalize(vec3(uv.x, 1.0, uv.y));
+  if (face < 3.5) return normalize(vec3(uv.x, -1.0, uv.y));
+  if (face < 4.5) return normalize(vec3(uv, 1.0));
+  return normalize(vec3(uv, -1.0));
+}
+
+// Sky Doppler (S7). skyD = \u03BD_camera / \u03BD_ref is 1 for the static camera; for a moving
+// camera it is computed per ray in main() (\u03BD_ref: a static observer at the camera for the
+// circular-orbit observer, infinity for the infalling and general geodesic ones). A blackbody star of
+// temperature T is seen as a blackbody of temperature skyD\xB7T (exact: I_\u03BD/\u03BD\xB3 is invariant),
+// so its chroma comes from skyD\xB7T and its visible-band intensity scales by Y(skyD\xB7T)/Y(T).
+// Its solid angle change from aberration is already in the Jacobian magnification mu.
+// The diffuse Milky Way / galactic band is not a blackbody; it is re-coloured as if it were
+// a 4500 K blackbody (approximation: one effective temperature for integrated starlight).
+const float SKY_DIFFUSE_T = 4500.0;
+vec3 starDoppler(float T, float skyD, out vec3 chroma) {
+  float lnY0, lnY1;
+  chroma = blackbody(T * skyD, lnY1);
+  if (skyD == 1.0) return chroma;
+  blackbody(T, lnY0);
+  return chroma * exp(lnY1 - lnY0);
+}
+vec3 diffuseDoppler(float skyD) {
+  if (skyD == 1.0) return vec3(1.0);
+  float lnY0, lnY1;
+  vec3 c0 = blackbody(SKY_DIFFUSE_T, lnY0);
+  vec3 c1 = blackbody(SKY_DIFFUSE_T * skyD, lnY1);
+  return c1 / max(c0, vec3(1e-6)) * exp(lnY1 - lnY0);
+}
+
+// Procedural catalogue-free starfield (not a star catalogue), sampled by the lensed
+// escape direction d, so the Einstein ring and multiple images come for free.
+// Stars are point sources: each one is placed on cube-face grids (3\xD73 neighbour
+// search), its sky offset from d is mapped back to pixel units through the local
+// lensing Jacobian (ex, ey = sky displacement per pixel step), and it is drawn as
+// a fixed screen-space Gaussian PSF of sigma 0.6 px. Its brightness is multiplied by
+// the point-source magnification mu = (unlensed pixel solid angle) / (lensed pixel
+// solid angle), capped at 40 for display. Stars therefore stay round and brighten
+// near the critical curve instead of smearing into arcs.
+// Fluxes are drawn from a power law N(>S) \u221D S^-1.25 (an approximation to bright-star
+// number counts) over a 300:1 range, so a few stars are bright and most are faint.
+// Colours are blackbody chromaticities for temperatures uniform in ln T between
+// 3300 K and 12000 K (an illustrative spread, not a stellar population model).
+vec3 sky(vec3 d, vec3 ex, vec3 ey, float pixAngle, float skyD) {
+  vec3 ad = abs(d);
+  float face;
+  vec2 uv;
+  if (ad.x >= ad.y && ad.x >= ad.z) { face = d.x > 0.0 ? 0.0 : 1.0; uv = d.yz / ad.x; }
+  else if (ad.y >= ad.z) { face = d.y > 0.0 ? 2.0 : 3.0; uv = d.xz / ad.y; }
+  else { face = d.z > 0.0 ? 4.0 : 5.0; uv = d.xy / ad.z; }
+  float a11 = dot(ex, ex), a12 = dot(ex, ey), a22 = dot(ey, ey);
+  float det = max(a11 * a22 - a12 * a12, 1e-24);
+  float mu = min(pixAngle * pixAngle / sqrt(det), 40.0);
+  vec3 col = vec3(0.0);
+  for (int layer = 0; layer < 3; layer++) {
+    float N = 110.0 + 80.0 * float(layer);
+    vec2 g = (uv * 0.5 + 0.5) * N;
+    vec2 base = floor(g);
+    for (int dy = -1; dy <= 1; dy++) {
+      for (int dx = -1; dx <= 1; dx++) {
+        vec2 cell = base + vec2(float(dx), float(dy));
+        vec3 key = vec3(cell, face * 13.0 + float(layer) * 101.0);
+        float hsh = hash13(key);
+        if (hsh < 0.9) continue;
+        vec2 pos = cell + 0.15 + 0.7 * vec2(hash13(key + 1.7), hash13(key + 5.3));
+        vec3 o = faceDir(face, pos / N * 2.0 - 1.0) - d;
+        // least-squares pixel offset q with o \u2248 q.x ex + q.y ey
+        vec2 b = vec2(dot(o, ex), dot(o, ey));
+        vec2 q = vec2(a22 * b.x - a12 * b.y, a11 * b.y - a12 * b.x) / det;
+        float psf = exp(-dot(q, q) * 1.39);
+        if (psf < 1e-4) continue;
+        float flux = min(pow(max(1.0 - (hsh - 0.9) / 0.1, 1e-4), -0.8), 300.0);
+        vec3 sc;
+        vec3 sd = starDoppler(exp(mix(8.1017, 9.3927, hash13(key + 9.1))), skyD, sc);
+        col += sd * flux * mu * psf * 0.03;
+      }
+    }
+  }
+  // faint galactic band around a tilted great circle; smooth value-noise clouds and
+  // dust lanes (presentation only, not a Milky Way model)
+  vec3 n = normalize(vec3(0.25, 0.9, 0.35));
+  float lat = dot(d, n);
+  float cloud = 0.55 * vnoise(d * 9.0) + 0.3 * vnoise(d * 23.0 + 4.1) + 0.15 * vnoise(d * 61.0 + 9.7);
+  float band = exp(-pow(lat / (0.13 + 0.06 * cloud), 2.0));
+  float dust = smoothstep(0.35, 0.75, vnoise(d * 15.0 + 2.3)) * exp(-pow(lat / 0.05, 2.0));
+  col += vec3(0.62, 0.55, 0.47) * diffuseDoppler(skyD) * band * (0.006 + 0.03 * cloud * cloud) * (1.0 - 0.7 * dust);
+  return col * uStarBrightness;
+}
+
+// Catalogue sky (uSkySource 1). Same point-source method as sky(): each star of the
+// cube-face cell texture is mapped to pixel units through the lensing Jacobian and drawn
+// as a sigma 0.6 px Gaussian times the point-source magnification mu (capped at 40).
+// Star colour is the blackbody chromaticity at its T_eff. The diffuse Milky Way is the
+// NASA SVS map sampled with the lensed footprint (textureGrad), so it is lensed as an
+// extended source. d, ex, ey are in KS axes; uIcrsFromKS rotates them to ICRS.
+vec3 catalogueSky(vec3 dKs, vec3 exKs, vec3 eyKs, float pixAngle, float skyD) {
+  vec3 d = uIcrsFromKS * dKs, ex = uIcrsFromKS * exKs, ey = uIcrsFromKS * eyKs;
+  vec3 ad = abs(d);
+  float face;
+  vec2 uv;
+  if (ad.x >= ad.y && ad.x >= ad.z) { face = d.x > 0.0 ? 0.0 : 1.0; uv = d.yz / ad.x; }
+  else if (ad.y >= ad.z) { face = d.y > 0.0 ? 2.0 : 3.0; uv = d.xz / ad.y; }
+  else { face = d.z > 0.0 ? 4.0 : 5.0; uv = d.xy / ad.z; }
+  float a11 = dot(ex, ex), a12 = dot(ex, ey), a22 = dot(ey, ey);
+  float det = max(a11 * a22 - a12 * a12, 1e-24);
+  float mu = min(pixAngle * pixAngle / sqrt(det), 40.0);
+  float N = float(uStarCellsN);
+  vec2 base = floor((uv * 0.5 + 0.5) * N);
+  vec3 col = vec3(0.0);
+  for (int dy = -1; dy <= 1; dy++) {
+    for (int dx = -1; dx <= 1; dx++) {
+      vec2 cell = base + vec2(float(dx), float(dy));
+      if (cell.x < 0.0 || cell.y < 0.0 || cell.x >= N || cell.y >= N) continue;
+      for (int slot = 0; slot < 2; slot++) {
+        vec4 st = texelFetch(uStarCells, ivec2(int(face) * uStarCellsN + int(cell.x), slot * uStarCellsN + int(cell.y)), 0);
+        if (st.z <= 0.0) break;
+        vec3 o = faceDir(face, (cell + st.xy) / N * 2.0 - 1.0) - d;
+        vec2 b = vec2(dot(o, ex), dot(o, ey));
+        vec2 q = vec2(a22 * b.x - a12 * b.y, a11 * b.y - a12 * b.x) / det;
+        float psf = exp(-dot(q, q) * 1.39);
+        if (psf < 1e-4) continue;
+        vec3 sc;
+        col += starDoppler(st.w, skyD, sc) * st.z * uStarFlux * mu * psf;
+      }
+    }
+  }
+  // Milky Way: equirect with u = 0.5 - ra/(2 pi), v (texture, row 0 at the top) = 1 - dec_colatitude/pi
+  const float TAU = 6.28318531;
+  vec2 mw = vec2(0.5 - atan(d.y, d.x) / TAU, 1.0 - acos(clamp(d.z, -1.0, 1.0)) / 3.14159265);
+  vec3 dx1 = normalize(d + ex), dy1 = normalize(d + ey);
+  vec2 gx = vec2(0.5 - atan(dx1.y, dx1.x) / TAU, 1.0 - acos(clamp(dx1.z, -1.0, 1.0)) / 3.14159265) - mw;
+  vec2 gy = vec2(0.5 - atan(dy1.y, dy1.x) / TAU, 1.0 - acos(clamp(dy1.z, -1.0, 1.0)) / 3.14159265) - mw;
+  gx.x -= floor(gx.x + 0.5);
+  gy.x -= floor(gy.x + 0.5);
+  vec3 e = textureGrad(uMilkyWay, mw, gx, gy).rgb;
+  col += e * e * uMilkyWayGain * diffuseDoppler(skyD);
+  return col * uStarBrightness;
+}
+
+vec3 acesFilm(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+vec3 toSRGB(vec3 c) {
+  return mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+void main() {
+  vec2 ndc = ((gl_FragCoord.xy + uJitter) / uResolution) * 2.0 - 1.0;
+  float sx = ndc.x * uTanHalfFov * uAspect;
+  float sy = ndc.y * uTanHalfFov;
+  vec4 kUp = -uU + (uEF + sx * uER + sy * uEU) * inversesqrt(1.0 + sx * sx + sy * sy);
+  vec4 kLow = uG * kUp;
+  float kt = kLow.x;
+  vec3 x = uCamPos;
+  vec3 k = kLow.yzw;
+
+  float status = 4.0;
+  float rEmit = 0.0;
+  float gEmit = 0.0;
+  float order = 0.0;
+  float phiEmit = 0.0;
+  vec3 escapeDir = vec3(0.0);
+  float iThin = 0.0;
+
+  for (int i = 0; i < 4000; i++) {
+    if (i >= uMaxSteps) break;
+    float r = ksRadius(x);
+    // finer steps inside ~2M of the horizon, where near-extremal photon orbits live
+    float h = uStepScale * max(r - uRh, 0.02) * mix(0.3, 1.0, smoothstep(uRh, uRh + 2.0, r));
+    vec3 xn, kn;
+    rk4(kt, x, k, h, xn, kn);
+    if (x.z * xn.z < 0.0 && max(abs(x.z), abs(xn.z)) > 1e-6) {
+      // secant refinement of the equatorial crossing from the last accepted state
+      float lo = 0.0, hi = h, zlo = x.z, zhi = xn.z;
+      vec3 xc = xn, kc = kn;
+      for (int it = 0; it < 3; it++) {
+        float t = lo + (hi - lo) * zlo / (zlo - zhi);
+        rk4(kt, x, k, t, xc, kc);
+        if (xc.z * zlo > 0.0) { lo = t; zlo = xc.z; } else { hi = t; zhi = xc.z; }
+      }
+      float rc = ksRadius(vec3(xc.xy, 0.0));
+      if (uThin == 1) {
+        // transparent layer: add g\xB3 J(r) and keep going (I_obs = \u03A3 g\xB3 J over crossings)
+        if (rc > uRh && rc <= uROut) {
+          float gc = 1.0 / kDotThinEmitter(kt, xc, kc, rc);
+          iThin += gc * gc * gc * pow(rc, -uThinP);
+        }
+      } else if (rc >= uRIn && rc <= uROut) {
+        status = 1.0;
+        rEmit = rc;
+        gEmit = 1.0 / kDotEmitter(kt, xc, kc);
+        phiEmit = atan(xc.y, xc.x);
+        break;
+      }
+      order += 1.0;
+    }
+    x = xn;
+    k = kn;
+    float rn = ksRadius(x);
+    if (rn < uCapture) { status = 2.0; break; }
+    vec3 dx, dk;
+    rhs(kt, x, k, dx, dk);
+    if (rn > uEscapeR && dot(x, dx) > 0.0) { status = 3.0; escapeDir = normalize(dx); break; }
+  }
+
+  if (uMode == 1) {
+    outColor = uThin == 1 ? vec4(status, iThin, 0.0, order) : vec4(status, rEmit, gEmit, order);
+    return;
+  }
+  if (uThin == 1) {
+    // no stars at 230 GHz; uExposure maps the intensity onto the colour ramp. afmhot is a
+    // display-referred colour map: written as is in mode 0, decoded to linear for the HDR path
+    vec3 c = afmhot(iThin * uExposure);
+    vec3 lin = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+    outColor = uMode == 2 ? vec4(lin, 1.0) : vec4(c, 1.0);
+    return;
+  }
+
+  // Lensing Jacobian of the escape direction per pixel (2\xD72 quad differences, after
+  // the loop so control flow has reconverged). Where a neighbour in the quad did not
+  // escape the difference is meaningless; fall back to the unlensed footprint.
+  float pixAngle = 2.0 * uTanHalfFov / uResolution.y;
+  vec3 ex = dFdx(escapeDir), ey = dFdy(escapeDir);
+  ex -= escapeDir * dot(escapeDir, ex);
+  ey -= escapeDir * dot(escapeDir, ey);
+  if (!(length(ex) < 60.0 * pixAngle && length(ey) < 60.0 * pixAngle) || length(cross(ex, ey)) < 1e-4 * pixAngle * pixAngle) {
+    vec3 t1 = normalize(cross(escapeDir, abs(escapeDir.z) < 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0)));
+    ex = t1 * pixAngle;
+    ey = cross(escapeDir, t1) * pixAngle;
+  }
+
+  vec3 col = vec3(0.0);
+  if (status == 1.0) {
+    float F = sampleFlux(rEmit) * diskStructure(rEmit, phiEmit);
+    // presentation taper so the disk does not end in a hard edge at rOut
+    F *= mix(1.0, smoothstep(uROut, 0.6 * uROut, rEmit), uDiskDetail);
+    float Tobs = gEmit * uDiskTMax * pow(max(F, 0.0), 0.25);
+    if (Tobs > 0.0) {
+      float lnY;
+      vec3 chroma = blackbody(Tobs, lnY);
+      // uLumGamma = 1 is the physical visible-band luminance; < 1 compresses the
+      // Doppler/temperature dynamic range for display (colour is unchanged).
+      col = chroma * exp(lnY * uLumGamma);
+    }
+  } else if (status == 3.0) {
+    // skyD = skyRef/k_t (skyDoppler() in kerrCameraV4.ts): skyRef = \u221A(\u2212g_tt) for the static and
+    // circular observers (exactly 1 for the static camera, whose u has no spatial part, so static
+    // images are unchanged bit for bit), skyRef = 1 (frequency relative to infinity) for the
+    // infalling and general geodesic observers, which may be inside the ergosphere where g_tt > 0
+    float skyD = dot(uU.yzw, uU.yzw) > 0.0 ? (uSkyToInfinity == 1 ? 1.0 : sqrt(max(-uG[0][0], 0.0))) / kt : 1.0;
+    col = uSkySource == 1 ? catalogueSky(escapeDir, ex, ey, pixAngle, skyD) : sky(escapeDir, ex, ey, pixAngle, skyD);
+  }
+  col *= uExposure;
+  if (uMode == 2) { outColor = vec4(col, 1.0); return; } // linear HDR for an external bloom/tone-map pass
+  outColor = vec4(toSRGB(acesFilm(col)), 1.0);
+}
+`,X={rOut:28,diskTMax:7e3,exposure:.5,stepScale:.04,maxSteps:1500,starBrightness:1,diskDetail:.85,luminanceGamma:.42},Fe={...X,diskDetail:0,luminanceGamma:1,exposure:.9};function Ne(r=C){let t=o=>{let a=0;for(let i=380;i<=780;i+=2){let c=i*1e-9,s=.821*Math.exp(-.5*Math.pow((i-568.8)/(i<568.8?46.9:40.5),2))+.286*Math.exp(-.5*Math.pow((i-530.9)/(i<530.9?16.3:31.1),2));a+=s/(Math.pow(c,5)*(Math.exp(.01438776877/(c*o))-1))}return a},e=Math.log(t(6500)),n=new Float32Array(r);for(let o=0;o<r;o++){let a=Math.exp(Math.log(K)+(Math.log(W)-Math.log(K))*o/(r-1));n[o]=Math.log(t(a))-e}return n}var Se=new Map,N=null;function Le(r,t){let e=B(r),n=`${r.spin.toFixed(6)}:${t.rOut}`,o=Se.get(n);if(o||(o={flux:Ee(r.spin,t.rOut)},Se.set(n,o)),!N){let s=new Float32Array(C*3);for(let u=0;u<C;u++){let p=Math.exp(Math.log(K)+(Math.log(W)-Math.log(K))*u/(C-1));s.set(ke(p),u*3)}N={bb:s,bbLogY:Ne()}}let a=F(r.spin),i=Math.hypot(...r.position),c=L(r.spin,V(r.spin));return{frame:e,flux:o.flux,bb:N.bb,bbLogY:N.bbLogY,rh:a,capture:a+Te,escapeR:Re(i,t.rOut),iscoE:c.energy,iscoL:c.angularMomentum}}function we(r){let t=new Float32Array(16);for(let e=0;e<4;e++)for(let n=0;n<4;n++)t[e*4+n]=r[n][e];return t}var ae=Math.PI/180,De=23.439291111*ae;function $(r,t){let e=r*ae,n=t*ae;return[Math.cos(n)*Math.cos(e),Math.cos(n)*Math.sin(e),Math.sin(n)]}var Ce=r=>[r[0],r[3],r[6],r[1],r[4],r[7],r[2],r[5],r[8]];var Ie=(r,t)=>{let e=new Array(9).fill(0);for(let n=0;n<3;n++)for(let o=0;o<3;o++)for(let a=0;a<3;a++)e[n*3+o]+=r[n*3+a]*t[a*3+o];return e},se=(()=>{let r=Math.cos(De),t=Math.sin(De);return[1,0,0,0,r,t,0,-t,r]})(),nr=Ce(se);var Xe=Ce([-.0548755604162154,-.873437090234885,-.4838350155487132,.4941094278755837,-.4448296299600112,.746982244497219,-.8676661490190047,-.1980763734312015,.4559837761750669]),ar=Ie(se,Xe);var sr=Ie(se,[1,0,0,0,0,1,0,1,0]),$e=[266.40499,-28.93617],Je=[192.85948,27.12825];function Ve(){let r=$(...$e),t=$(...Je),e=[-r[0],-r[1],-r[2]],n=t[0]*e[0]+t[1]*e[1]+t[2]*e[2],o=[t[0]-n*e[0],t[1]-n*e[1],t[2]-n*e[2]],a=Math.hypot(...o),i=[o[0]/a,o[1]/a,o[2]/a],c=[i[1]*e[2]-i[2]*e[1],i[2]*e[0]-i[0]*e[2],i[0]*e[1]-i[1]*e[0]];return[e[0],c[0],i[0],e[1],c[1],i[1],e[2],c[2],i[2]]}var Ke=256,Ue=24,Oe=.012;function Qe(r,t){let e=Math.abs(r[0]),n=Math.abs(r[1]),o=Math.abs(r[2]),a,i,c;return e>=n&&e>=o?(a=r[0]>0?0:1,i=r[1]/e,c=r[2]/e):n>=o?(a=r[1]>0?2:3,i=r[0]/n,c=r[2]/n):(a=r[2]>0?4:5,i=r[0]/o,c=r[1]/o),{face:a,gx:(i*.5+.5)*t,gy:(c*.5+.5)*t}}var J=2;function Ze(r,t=Ke){let e=new Float32Array(6*t*t*J*4),n=0,o=[...r].sort((a,i)=>a[2]-i[2]);for(let[a,i,c,s]of o){let{face:u,gx:p,gy:v}=Qe($(a,i),t),y=Math.min(t-1,Math.floor(p)),b=Math.min(t-1,Math.floor(v)),g=!1;for(let m=0;m<J&&!g;m++){let d=((m*t+b)*6*t+u*t+y)*4;e[d+2]>0||(e[d]=p-y,e[d+1]=v-b,e[d+2]=Math.pow(10,-.4*c),e[d+3]=s,g=!0)}g||n++}return{cells:e,dropped:n}}async function Ge(r,t=""){let e=await fetch(`${t}data/sky-bright-stars-v1.json`);if(!e.ok)throw new Error(`sky catalogue ${e.status}`);let n=await e.json(),o=new Image;o.crossOrigin="anonymous",o.src=`${t}${n.milkyWay.file.replace(/^\//,"")}`,await o.decode();let a=Ke,{cells:i,dropped:c}=Ze(n.stars,a);return{cells:i,n:a,dropped:c,milkyWayImage:o,icrsFromKs:r}}function Q(r,t,e){let n=r.createShader(t);if(r.shaderSource(n,e),r.compileShader(n),!r.getShaderParameter(n,r.COMPILE_STATUS))throw new Error(`shader compile failed: ${r.getShaderInfoLog(n)}`);return n}var Z=class{constructor(t){this.loc=new Map;this.sky=null;this.gl=t;let e=t.createProgram();if(t.attachShader(e,Q(t,t.VERTEX_SHADER,_e)),t.attachShader(e,Q(t,t.FRAGMENT_SHADER,Ae)),t.bindAttribLocation(e,0,"position"),t.linkProgram(e),!t.getProgramParameter(e,t.LINK_STATUS))throw new Error(`program link failed: ${t.getProgramInfoLog(e)}`);this.program=e,this.vao=t.createVertexArray(),t.bindVertexArray(this.vao);let n=t.createBuffer();t.bindBuffer(t.ARRAY_BUFFER,n),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW),t.enableVertexAttribArray(0),t.vertexAttribPointer(0,2,t.FLOAT,!1,0,0)}u(t){return this.loc.has(t)||this.loc.set(t,this.gl.getUniformLocation(this.program,t)),this.loc.get(t)}setSky(t){let e=this.gl;if(this.sky&&(e.deleteTexture(this.sky.cells),this.sky.milkyWay&&e.deleteTexture(this.sky.milkyWay),this.sky=null),!t)return;let n=e.createTexture();e.bindTexture(e.TEXTURE_2D,n),e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL,!1),e.texImage2D(e.TEXTURE_2D,0,e.RGBA32F,6*t.n,t.n*J,0,e.RGBA,e.FLOAT,t.cells),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.NEAREST),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.NEAREST);let o=null;t.milkyWayImage&&(o=e.createTexture(),e.bindTexture(e.TEXTURE_2D,o),e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL,!0),e.texImage2D(e.TEXTURE_2D,0,e.RGB8,e.RGB,e.UNSIGNED_BYTE,t.milkyWayImage),e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL,!1),e.generateMipmap(e.TEXTURE_2D),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.REPEAT),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE));let a=t.icrsFromKs;this.sky={cells:n,n:t.n,milkyWay:o,icrsFromKs:new Float32Array([a[0],a[3],a[6],a[1],a[4],a[7],a[2],a[5],a[8]])}}draw(t,e,n,o,a=0,i=0,c=[0,0]){let s=this.gl,u=t.frame;s.useProgram(this.program),s.viewport(0,0,n,o),s.uniform2f(this.u("uResolution"),n,o),s.uniform1f(this.u("uSpin"),u.spin),s.uniform1f(this.u("uRh"),t.rh),s.uniform1f(this.u("uCapture"),t.capture),s.uniform1f(this.u("uRIn"),t.flux.rIn),s.uniform1f(this.u("uROut"),t.flux.rOut),s.uniform1f(this.u("uEscapeR"),t.escapeR),s.uniform1f(this.u("uStepScale"),e.stepScale),s.uniform1i(this.u("uMaxSteps"),e.maxSteps),s.uniform3f(this.u("uCamPos"),u.position[0],u.position[1],u.position[2]),s.uniform4fv(this.u("uU"),u.u),s.uniform1i(this.u("uSkyToInfinity"),u.observer==="infall"||u.observer==="geodesic"?1:0),s.uniform4fv(this.u("uEF"),u.eForward),s.uniform4fv(this.u("uER"),u.eRight),s.uniform4fv(this.u("uEU"),u.eUp),s.uniformMatrix4fv(this.u("uG"),!1,we(u.metric)),s.uniform1f(this.u("uTanHalfFov"),u.tanHalfFovY),s.uniform1f(this.u("uAspect"),u.aspect),s.uniform4fv(this.u("uFlux4"),t.flux.values),s.uniform3fv(this.u("uBB"),t.bb),s.uniform4fv(this.u("uBBLogY4"),t.bbLogY),s.uniform1f(this.u("uDiskTMax"),e.diskTMax),s.uniform1f(this.u("uExposure"),e.exposure),s.uniform1f(this.u("uStarBrightness"),e.starBrightness),s.uniform1f(this.u("uTime"),i),s.uniform1f(this.u("uDiskDetail"),a===1?0:e.diskDetail),s.uniform1f(this.u("uLumGamma"),e.luminanceGamma),s.uniform1i(this.u("uMode"),a),s.uniform2f(this.u("uJitter"),a===1?0:c[0],a===1?0:c[1]),s.uniform1i(this.u("uThin"),e.emission==="thin230"?1:0),s.uniform1f(this.u("uThinP"),e.thinProfileP??3),s.uniform1f(this.u("uIscoE"),t.iscoE),s.uniform1f(this.u("uIscoL"),t.iscoL);let p=this.sky;s.uniform1i(this.u("uSkySource"),p?1:0),p&&(s.activeTexture(s.TEXTURE0),s.bindTexture(s.TEXTURE_2D,p.cells),s.uniform1i(this.u("uStarCells"),0),s.activeTexture(s.TEXTURE1),s.bindTexture(s.TEXTURE_2D,p.milkyWay),s.uniform1i(this.u("uMilkyWay"),1),s.activeTexture(s.TEXTURE0),s.uniform1i(this.u("uStarCellsN"),p.n),s.uniform1f(this.u("uStarFlux"),Ue),s.uniform1f(this.u("uMilkyWayGain"),p.milkyWay?Oe:0),s.uniformMatrix3fv(this.u("uIcrsFromKS"),!1,p.icrsFromKs)),s.bindVertexArray(this.vao),s.drawArrays(s.TRIANGLES,0,3)}diagnostics(t,e,n,o){let a=this.gl;if(!a.getExtension("EXT_color_buffer_float"))throw new Error("EXT_color_buffer_float unavailable");let i=a.createTexture();a.bindTexture(a.TEXTURE_2D,i),a.texImage2D(a.TEXTURE_2D,0,a.RGBA32F,n,o,0,a.RGBA,a.FLOAT,null);let c=a.createFramebuffer();a.bindFramebuffer(a.FRAMEBUFFER,c),a.framebufferTexture2D(a.FRAMEBUFFER,a.COLOR_ATTACHMENT0,a.TEXTURE_2D,i,0),this.draw(t,e,n,o,1);let s=new Float32Array(n*o*4);return a.readPixels(0,0,n,o,a.RGBA,a.FLOAT,s),a.bindFramebuffer(a.FRAMEBUFFER,null),a.deleteFramebuffer(c),a.deleteTexture(i),s}};function je(r){return r<=0?[0,0]:[(.5+.7548776662466927*r)%1-.5,(.5+.5698402909980532*r)%1-.5]}var et=.55,tt=.22,rt=`#version 300 es
+in vec2 position; out vec2 vUv;
+void main() { vUv = position * 0.5 + 0.5; gl_Position = vec4(position, 0.0, 1.0); }`,ot=`#version 300 es
+precision highp float; in vec2 vUv; uniform sampler2D uSrc; uniform vec2 uTexel; out vec4 o;
+void main() {
+  vec3 c = texture(uSrc, vUv + uTexel * vec2(-1.0, -1.0)).rgb + texture(uSrc, vUv + uTexel * vec2(1.0, -1.0)).rgb
+         + texture(uSrc, vUv + uTexel * vec2(-1.0, 1.0)).rgb + texture(uSrc, vUv + uTexel * vec2(1.0, 1.0)).rgb;
+  o = vec4(c * 0.25, 1.0);
+}`,nt=`#version 300 es
+precision highp float; in vec2 vUv; uniform sampler2D uSrc; uniform vec2 uTexel; out vec4 o;
+void main() {
+  vec3 c = vec3(0.0);
+  c += texture(uSrc, vUv + uTexel * vec2(-1.0, -1.0)).rgb + texture(uSrc, vUv + uTexel * vec2(1.0, -1.0)).rgb;
+  c += texture(uSrc, vUv + uTexel * vec2(-1.0, 1.0)).rgb + texture(uSrc, vUv + uTexel * vec2(1.0, 1.0)).rgb;
+  c += 2.0 * (texture(uSrc, vUv + uTexel * vec2(-1.0, 0.0)).rgb + texture(uSrc, vUv + uTexel * vec2(1.0, 0.0)).rgb
+            + texture(uSrc, vUv + uTexel * vec2(0.0, -1.0)).rgb + texture(uSrc, vUv + uTexel * vec2(0.0, 1.0)).rgb);
+  c += 4.0 * texture(uSrc, vUv).rgb;
+  o = vec4(c / 16.0, 1.0);
+}`,at=`#version 300 es
+precision highp float; in vec2 vUv; uniform sampler2D uHdr; uniform sampler2D uBloom; uniform float uBloomStrength;
+// uDisplayLinear = 1: stop after ACES and leave the sRGB encode to the host renderer's output pass
+// (the R3F scene); 0 (default, also the standalone demo where it is never set): encode sRGB here.
+uniform float uDisplayLinear; out vec4 o;
+vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+vec3 srgb(vec3 c) { return mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+// two hashes of the pixel coordinate; their difference is triangular noise in (-1, 1)
+float h12(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+void main() {
+  vec3 c = texture(uHdr, vUv).rgb + uBloomStrength * texture(uBloom, vUv).rgb;
+  // triangular dither of \xB11 output code before 8-bit quantisation, so the faint
+  // outer disk and sky gradients do not band
+  float d = (h12(gl_FragCoord.xy) - h12(gl_FragCoord.xy + 71.7)) / 255.0;
+  if (uDisplayLinear > 0.5) { o = vec4(aces(c), 1.0); return; }
+  o = vec4(srgb(aces(c)) + d, 1.0);
+}`,j=class{constructor(t,e){this.targets=[];this.key="";this.bloomStrength=tt;this.levels=6;this.gl=t,this.tracer=e,this.supported=!!t.getExtension("EXT_color_buffer_float")||!!t.getExtension("EXT_color_buffer_half_float");let n=a=>{let i=t.createProgram();if(t.attachShader(i,Q(t,t.VERTEX_SHADER,rt)),t.attachShader(i,Q(t,t.FRAGMENT_SHADER,a)),t.bindAttribLocation(i,0,"position"),t.linkProgram(i),!t.getProgramParameter(i,t.LINK_STATUS))throw new Error(`post program link failed: ${t.getProgramInfoLog(i)}`);return i};this.down=n(ot),this.up=n(nt),this.comp=n(at),this.vao=t.createVertexArray(),t.bindVertexArray(this.vao);let o=t.createBuffer();t.bindBuffer(t.ARRAY_BUFFER,o),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW),t.enableVertexAttribArray(0),t.vertexAttribPointer(0,2,t.FLOAT,!1,0,0)}ensure(t,e){let n=`${t}x${e}`;if(n===this.key)return;let o=this.gl;for(let c of this.targets)o.deleteTexture(c.tex),o.deleteFramebuffer(c.fb);this.targets=[];let a=t,i=e;for(let c=0;c<=this.levels;c++){let s=o.createTexture();o.bindTexture(o.TEXTURE_2D,s),o.texImage2D(o.TEXTURE_2D,0,o.RGBA16F,a,i,0,o.RGBA,o.HALF_FLOAT,null),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_MIN_FILTER,o.LINEAR),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_MAG_FILTER,o.LINEAR),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_WRAP_S,o.CLAMP_TO_EDGE),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_WRAP_T,o.CLAMP_TO_EDGE);let u=o.createFramebuffer();o.bindFramebuffer(o.FRAMEBUFFER,u),o.framebufferTexture2D(o.FRAMEBUFFER,o.COLOR_ATTACHMENT0,o.TEXTURE_2D,s,0),this.targets.push({tex:s,fb:u,w:a,h:i}),a=Math.max(1,a>>1),i=Math.max(1,i>>1)}o.bindFramebuffer(o.FRAMEBUFFER,null),this.key=n}pass(t,e,n,o,a){let i=this.gl;i.useProgram(t),i.bindFramebuffer(i.FRAMEBUFFER,n?n.fb:null),i.viewport(0,0,o,a),i.activeTexture(i.TEXTURE0),i.bindTexture(i.TEXTURE_2D,e.tex),i.uniform1i(i.getUniformLocation(t,"uSrc"),0),i.uniform2f(i.getUniformLocation(t,"uTexel"),1/e.w,1/e.h),i.bindVertexArray(this.vao),i.drawArrays(i.TRIANGLES,0,3)}render(t,e,n,o,a=0,i=0){let c=this.gl;if(!this.supported){c.bindFramebuffer(c.FRAMEBUFFER,null),this.tracer.draw(t,e,n,o,0,a);return}this.ensure(n,o);let s=this.targets;c.bindFramebuffer(c.FRAMEBUFFER,s[0].fb),i>0&&(c.enable(c.BLEND),c.blendColor(0,0,0,1/(i+1)),c.blendFunc(c.CONSTANT_ALPHA,c.ONE_MINUS_CONSTANT_ALPHA)),this.tracer.draw(t,e,n,o,2,a,je(i)),c.disable(c.BLEND);for(let u=1;u<s.length;u++)this.pass(this.down,s[u-1],s[u],s[u].w,s[u].h);c.enable(c.BLEND),c.blendColor(0,0,0,et),c.blendFunc(c.CONSTANT_ALPHA,c.ONE);for(let u=s.length-1;u>1;u--)this.pass(this.up,s[u],s[u-1],s[u-1].w,s[u-1].h);c.disable(c.BLEND),c.useProgram(this.comp),c.bindFramebuffer(c.FRAMEBUFFER,null),c.viewport(0,0,n,o),c.activeTexture(c.TEXTURE0),c.bindTexture(c.TEXTURE_2D,s[0].tex),c.uniform1i(c.getUniformLocation(this.comp,"uHdr"),0),c.activeTexture(c.TEXTURE1),c.bindTexture(c.TEXTURE_2D,s[1].tex),c.uniform1i(c.getUniformLocation(this.comp,"uBloom"),1),c.uniform1f(c.getUniformLocation(this.comp,"uBloomStrength"),this.bloomStrength),c.bindVertexArray(this.vao),c.drawArrays(c.TRIANGLES,0,3),c.activeTexture(c.TEXTURE0)}};var M=r=>document.getElementById(r),_=M("view"),U=_.getContext("webgl2",{antialias:!1,preserveDrawingBuffer:!0}),st=Me,f={spin:.9,incl:83,az:0,dist:110,fov:20,tmax:7e3,mode:"cinematic",observer:"static",animate:!1,time:40,geo:"rain",tau:0,look:"gyroscope"},T=(r,t=3)=>r.toFixed(t),ie=()=>Math.max(f.dist,X.rOut+2),ee=()=>f.observer==="infall"||f.observer==="geodesic"?2:18;function ue(r){let t=ne(f.spin,f.dist,f.incl*Math.PI/180,f.az*Math.PI/180,f.fov*Math.PI/180,r);return{...t,position:de(f.spin,t.position,F(f.spin)+.1),observer:"infall"}}var P=null;function le(){let r=[f.spin,f.dist,f.incl,f.az,f.geo].join("|");if(P?.key===r)return P;let t=f.spin,e=ue(1).position,n=R(t,e[0],e[1],e[2]),o=Math.acos(Math.max(-1,Math.min(1,e[2]/n))),a=Math.atan2(e[1],e[0])-Math.atan2(t,n);try{let i=ve(t,{...st[f.geo],r:n,theta:o,phi:a,radialSign:-1,polarSign:1},{rMax:1.2*n+1});P={key:r,w:i,error:""}}catch(i){P={key:r,w:null,error:i.message.includes("\u0398")?"no such orbit through this point: move the inclination towards 90\xB0":i.message}}return P}function ce(){let{w:r}=le();if(!r)return null;let t=r.samples[r.samples.length-1].tau;return{w:r,end:t,s:ye(r,f.tau/1e3*t)}}function qe(){let r=f.spin,t=G(r);if(M("ro-rh").textContent=T(F(r)),M("ro-isco").textContent=T(V(r)),M("ro-ph").textContent=`${T(r>=0?t.prograde:t.retrograde)} / ${T(r>=0?t.retrograde:t.prograde)}`,M("val-spin").textContent=T(r,3),f.observer==="circular"){let e=ie(),n=L(r,e).energy/Math.sqrt(1-2/e),o=Math.sqrt(Math.max(0,1-1/(n*n)));M("ro-v").textContent=`${T(o)} c \xB7 D ${T(Math.sqrt((1-o)/(1+o)),2)}\u2013${T(Math.sqrt((1+o)/(1-o)),2)}`}else if(f.observer==="infall"){let e=ue(1).position,n=R(r,e[0],e[1],e[2]),o=e[2]/n,a=1-2*n/(n*n+r*r*o*o);M("ro-v").textContent=a>0?`${T(Math.sqrt(1-a))} c (r = ${T(n,2)} M)`:`no static observer (r = ${T(n,2)} M, in the ergosphere)`}else if(f.observer==="geodesic"){let e=ce();if(!e)M("ro-v").textContent=le().error;else{let n=R(r,e.s.x[0],e.s.x[1],e.s.x[2]),o=D(r,e.s.x[0],e.s.x[1],e.s.x[2])[0][0],a=-e.w.pt;M("ro-v").textContent=o<0?`${T(Math.sqrt(Math.max(0,1+o/(a*a))))} c (r = ${T(n,2)} M)`:`no static observer (r = ${T(n,2)} M, in the ergosphere)`,M("ro-geo").textContent=`\u03C4 ${T(e.s.tau,1)} of ${T(e.end,1)} M \xB7 ${e.w.end==="horizon"?"ends 0.1 M above r\u208A":"turns back outward"}`}M("val-tau").textContent=e?`${T(e.s.tau,1)} M`:"\u2014"}else M("ro-v").textContent="0 (at rest)";M("ro-geo").hidden=M("ro-geo-label").hidden=f.observer!=="geodesic"||!ce(),M("val-incl").textContent=f.observer==="circular"?"90\xB0 (orbit plane)":`${f.incl.toFixed(0)}\xB0`,M("val-dist").textContent=f.observer==="circular"?`r = ${ie().toFixed(0)} M`:`${f.dist.toFixed(f.dist<10?1:0)} M`,M("val-fov").textContent=`${f.fov.toFixed(0)}\xB0`,M("val-temp").textContent=`${(f.tmax/1e3).toFixed(1)} kK`}if(!U)M("fallback").hidden=!1;else{let r=new Z(U),t=new j(U,r),e=0,n=!0,o=16,a=o;Ge(Ve()).then(m=>{r.setSky(m),n=!0,document.documentElement.dataset.kerrSky="real"}).catch(()=>{document.documentElement.dataset.kerrSky="procedural"});let i=()=>({...f.mode==="science"?Fe:X,diskTMax:f.tmax}),c=m=>{let d=ce();if(!d)throw new Error(le().error);return ge(f.spin,d.s,f.look,f.fov*Math.PI/180,m)},s=(m,d=0)=>{let h=Math.max(160,Math.floor(_.clientWidth*m)),l=Math.max(90,Math.floor(_.clientHeight*m));(_.width!==h||_.height!==l)&&(_.width=h,_.height=l);let x=f.observer==="circular"?pe(f.spin,ie(),f.az*Math.PI/180,f.fov*Math.PI/180,h/l):f.observer==="infall"?ue(h/l):f.observer==="geodesic"?c(h/l):ne(f.spin,f.dist,f.incl*Math.PI/180,f.az*Math.PI/180,f.fov*Math.PI/180,h/l),k=performance.now();try{let E=i(),S=Le(x,E);f.mode==="science"?(U.bindFramebuffer(U.FRAMEBUFFER,null),r.draw(S,E,h,l,0,f.time)):t.render(S,E,h,l,f.time,d),U.finish(),M("ro-frame").textContent=`${(performance.now()-k).toFixed(0)} ms \xB7 ${h}\xD7${l}${d>0?` \xB7 ${d+1} spp`:""}`}catch(E){M("ro-frame").textContent=String(E.message).slice(0,60)}},u=m=>{let d=m<e,h=Math.min(devicePixelRatio||1,1.5);f.animate?(f.time+=.6,s(.45)):n?(s(d?.45:h),n=d,a=d||f.mode==="science"?o:1):a<o&&s(h,a++),requestAnimationFrame(u)},p=(m=260)=>{e=performance.now()+m,n=!0,qe()},v=null;_.addEventListener("pointerdown",m=>{v={x:m.clientX,y:m.clientY,az:f.az,incl:f.incl},_.setPointerCapture(m.pointerId)}),_.addEventListener("pointermove",m=>{v&&(f.az=v.az-(m.clientX-v.x)*.3,f.incl=Math.min(177,Math.max(3,v.incl-(m.clientY-v.y)*.25)),M("in-incl").value=String(f.incl),p())});let y=()=>{v=null,p(0)};_.addEventListener("pointerup",y),_.addEventListener("pointercancel",y),_.addEventListener("wheel",m=>{m.preventDefault(),f.dist=Math.min(400,Math.max(ee(),f.dist*Math.exp(m.deltaY*.001))),M("in-dist").value=String(f.dist),p()},{passive:!1});let b=(m,d)=>{let h=M(m);h.value=String(f[d]),h.addEventListener("input",()=>{f[d]=Number(h.value),p()}),h.addEventListener("change",()=>p(0))};b("in-spin","spin"),b("in-incl","incl"),b("in-dist","dist"),b("in-fov","fov"),b("in-temp","tmax");for(let m of document.querySelectorAll("[data-mode]"))m.addEventListener("click",()=>{f.mode=m.dataset.mode;for(let d of document.querySelectorAll("[data-mode]"))d.setAttribute("aria-pressed",String(d===m));M("mode-note").textContent=f.mode==="science"?"Smooth Page\u2013Thorne emissivity, physical visible-band luminance, no bloom.":"Same geometry, redshift and colour. Adds disk turbulence, luminance compression (\u03B3 = 0.42) and bloom.",p(0)});for(let m of document.querySelectorAll("[data-observer]"))m.addEventListener("click",()=>{f.observer=m.dataset.observer;for(let h of document.querySelectorAll("[data-observer]"))h.setAttribute("aria-pressed",String(h===m));M("in-incl").disabled=f.observer==="circular",M("geo-ctl").hidden=f.observer!=="geodesic";let d=M("in-dist");d.min=String(ee()),f.dist<ee()&&(f.dist=ee()),d.value=String(f.dist),M("observer-note").textContent=f.observer==="circular"?"On the circular geodesic in the equatorial plane, r \u2265 30 M so it stays outside the disk; aimed so the centre pixel sees what a static camera's centre pixel sees. Aberration and the Doppler shift of starlight are traced; the camera's own gravitational blueshift is not.":f.observer==="geodesic"?"Free fall on a general timelike geodesic (E, L, Carter Q), integrated in proper time from the chosen point (RK4, step 0.001 r). Gyroscope: the camera axes are parallel-transported along the fall, so the view turns only by geodetic precession and frame dragging. Toward hole: same velocity, aimed at the hole's coordinate direction. Starlight colours are relative to infinity.":f.observer==="infall"?"Falling freely from rest at infinity, straight in (E = 1, L = 0), passing the chosen point with the static camera's coordinate aim; allowed down to 0.1 M above the horizon, inside the ergosphere. Starlight colours are relative to infinity, so the fall's blueshift is included.":"At rest outside the hole. Sky colours as a static observer sees them.",p(0)});let g=M("in-tau");g.addEventListener("input",()=>{f.tau=Number(g.value),p()}),g.addEventListener("change",()=>p(0)),M("in-geo").addEventListener("change",m=>{f.geo=m.target.value,p(0)});for(let m of document.querySelectorAll("[data-look]"))m.addEventListener("click",()=>{f.look=m.dataset.look;for(let d of document.querySelectorAll("[data-look]"))d.setAttribute("aria-pressed",String(d===m));p(0)});M("in-animate").addEventListener("change",m=>{f.animate=m.target.checked,p(0)}),new ResizeObserver(()=>p(0)).observe(_),qe(),requestAnimationFrame(u)}})();
+</script>

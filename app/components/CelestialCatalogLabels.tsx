@@ -11,16 +11,11 @@ import {
 } from "../lib/celestialCatalog";
 import type { FloatingOriginState } from "../lib/floatingOrigin";
 import type { MutableRefObject } from "react";
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 const LABEL_DISTANCE_SCENE = 10_200;
 function raDecToVector(raHours: number, decDeg: number): THREE.Vector3 {
-  const ra = (raHours * 15 * Math.PI) / 180;
-  const dec = (decDeg * Math.PI) / 180;
-  return new THREE.Vector3(
-    Math.cos(dec) * Math.cos(ra) * LABEL_DISTANCE_SCENE,
-    Math.sin(dec) * LABEL_DISTANCE_SCENE,
-    Math.cos(dec) * Math.sin(ra) * LABEL_DISTANCE_SCENE,
-  );
+  return new THREE.Vector3(...sceneSkyDirection(raHours * 15, decDeg)).multiplyScalar(LABEL_DISTANCE_SCENE);
 }
 
 export default function CelestialCatalogLabels({
@@ -99,7 +94,10 @@ export default function CelestialCatalogLabels({
             data-deep-sky-selected-label={selectedCatalogId === entry.id ? "true" : "false"}
           >
             <span className="text-white/76">{celestialDisplayNameZh(entry)}</span>
-            <span className="ml-1 text-white/34">{celestialKindLabelZh(entry.kind)}</span>
+            {/* Skip the kind tag when the name already ends with it (仙女座星系 + 星系). */}
+            {celestialDisplayNameZh(entry).endsWith(celestialKindLabelZh(entry.kind))
+              ? null
+              : <span className="ml-1 text-white/34">{celestialKindLabelZh(entry.kind)}</span>}
           </button>
         </Html>
       ))}

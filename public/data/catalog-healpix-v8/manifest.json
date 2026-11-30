@@ -1,0 +1,54 @@
+{
+  "version": "v257-healpix-stream-catalog-v8",
+  "scheme": "NESTED",
+  "orders": [
+    3,
+    5,
+    6
+  ],
+  "generatedAt": "2026-07-19T07:55:00Z",
+  "source": {
+    "path": "dist/catalog-v7/catalog-v7.sqlite",
+    "sha256": "cf121d7ae5179996fb080d54f18e087f798e9e196c472238d23d1d3469f3ab17",
+    "rowCount": 1224219
+  },
+  "counts": {
+    "searchable": 1224219,
+    "renderable": 1221242,
+    "spatial3d": 758955
+  },
+  "archive": {
+    "url": "data/catalog-healpix-v8/catalog-v8.bin",
+    "sha256": "d95af95cded3e608bcadbae4b02c157a25034fc646a795aa79e5b1cea25d1066",
+    "byteLength": 39393216,
+    "headerBytes": 128,
+    "recordBytes": 32,
+    "recordsOffset": 313472
+  },
+  "index": {
+    "url": "data/catalog-healpix-v8/catalog-v8.index.bin",
+    "sha256": "87bcd28449ab77e95594203b18a247bcb5cfaace57735b4c747d8d463eb869b4",
+    "byteLength": 1376256,
+    "entryBytes": 28,
+    "cellCount": 49152
+  },
+  "cache": {
+    "memoryBytes": 67108864,
+    "persistentBytes": 134217728,
+    "maxConcurrentRanges": 4
+  },
+  "fallbacks": [
+    "data/gaia-dr3-nearby-46000-v255.json",
+    "data/gaia-dr3-bright-5000.json"
+  ],
+  "builder": {
+    "script": "scripts/build-catalog-healpix-v8.py",
+    "python": "3.12",
+    "numpy": "2.2.6",
+    "astropyHealpix": "1.1.2",
+    "recordSort": "healpix-order6,g-quantized,rowid"
+  },
+  "canonical": true,
+  "livePhysicsMutation": "not-applied",
+  "workerPhysicsMutation": "not-applied"
+}

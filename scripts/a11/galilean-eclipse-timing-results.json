@@ -1,0 +1,2650 @@
+{
+  "schema": "a11-galilean-umbra-timing-v1",
+  "referencePath": "scripts/a11/horizons-galilean-eclipses.json",
+  "window": {
+    "startJdTdb": 2451545,
+    "stopJdTdb": 2451575,
+    "start": "2000-01-01 12:00:00",
+    "stop": "2000-01-31 12:00:00",
+    "stepMinutes": 5
+  },
+  "notes": [
+    "Events describe satellite centres crossing the finite-Sun umbra or penumbra cone.",
+    "A contact at a window edge is included only if it has a two-sided bracket in the vectors."
+  ],
+  "reference": {
+    "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "targets": {
+      "jupiter": "599",
+      "io": "501",
+      "europa": "502",
+      "ganymede": "503",
+      "callisto": "504"
+    },
+    "center": "500@10 (Sun)",
+    "frame": "ECLIPTIC J2000",
+    "timeScale": "TDB",
+    "correction": "NONE",
+    "units": "KM-S",
+    "startJdTdb": 2451545,
+    "stopJdTdb": 2451575,
+    "stepMinutes": 5,
+    "rowCount": 8641,
+    "sourceFetchedAt": "2026-11-20T14:46:21.088Z",
+    "responseSha256": {
+      "jupiter": "c20181009a693ad59c742d1af1901d6a4846e7f7ff7c62b673e14512ecea2897",
+      "io": "5fdafbd8cc11ca2bde3e68f1a1445afd3b7e76a87671ea94feb1865da9ef5b8f",
+      "europa": "d48fea99b0cfa83a1db7192c488e0b1be1679471d7eb5fd3d93e299f6f28c906",
+      "ganymede": "1ff41b75a8cb5666997dbd472a28f5523ba24ef1041bf3b578928c14f65b4df5",
+      "callisto": "2ceaaf6d40903d84071de6dc6261f3f1dbede4137fd5f36f5c4048968bd77b56"
+    }
+  },
+  "comparison": {
+    "byMoon": {
+      "io": {
+        "referenceEvents": 51,
+        "simulationEvents": 51,
+        "matchedEvents": 51,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": 17.245933413505554,
+        "matched": [
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451545.0453135166,
+            "simulationJdTdb": 2451545.0453135134,
+            "deltaSeconds": -0.0002816319465637207
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451545.0893334853,
+            "simulationJdTdb": 2451545.089333476,
+            "deltaSeconds": -0.0008046627044677734
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451545.1333344085,
+            "simulationJdTdb": 2451545.133334393,
+            "deltaSeconds": -0.0013276934623718262
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451546.815194097,
+            "simulationJdTdb": 2451546.8151816423,
+            "deltaSeconds": -1.0760754346847534
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451546.8591982503,
+            "simulationJdTdb": 2451546.85918554,
+            "deltaSeconds": -1.0981634259223938
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451546.9032107163,
+            "simulationJdTdb": 2451546.9031982548,
+            "deltaSeconds": -1.0766789317131042
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451548.5850630156,
+            "simulationJdTdb": 2451548.585038104,
+            "deltaSeconds": -2.152352035045624
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451548.6290599178,
+            "simulationJdTdb": 2451548.6290352135,
+            "deltaSeconds": -2.134448289871216
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451548.673071562,
+            "simulationJdTdb": 2451548.673046589,
+            "deltaSeconds": -2.157662808895111
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451550.3549281787,
+            "simulationJdTdb": 2451550.354890775,
+            "deltaSeconds": -3.2316863536834717
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451550.3989344584,
+            "simulationJdTdb": 2451550.3988975273,
+            "deltaSeconds": -3.190849721431732
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451550.4429308223,
+            "simulationJdTdb": 2451550.442893479,
+            "deltaSeconds": -3.226456046104431
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451552.1248118198,
+            "simulationJdTdb": 2451552.124762108,
+            "deltaSeconds": -4.295088350772858
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451552.1688188114,
+            "simulationJdTdb": 2451552.168768455,
+            "deltaSeconds": -4.350811243057251
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451552.212810039,
+            "simulationJdTdb": 2451552.2127602855,
+            "deltaSeconds": -4.298709332942963
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451553.8946943684,
+            "simulationJdTdb": 2451553.894632122,
+            "deltaSeconds": -5.378083884716034
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451553.9386826754,
+            "simulationJdTdb": 2451553.938620093,
+            "deltaSeconds": -5.407132208347321
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451553.982689334,
+            "simulationJdTdb": 2451553.9826271287,
+            "deltaSeconds": -5.374543368816376
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451555.6645603105,
+            "simulationJdTdb": 2451555.6644855286,
+            "deltaSeconds": -6.461159884929657
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451555.7085510567,
+            "simulationJdTdb": 2451555.7084772536,
+            "deltaSeconds": -6.376589834690094
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451555.7525477996,
+            "simulationJdTdb": 2451555.752472979,
+            "deltaSeconds": -6.464499235153198
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451557.4344227044,
+            "simulationJdTdb": 2451557.434335319,
+            "deltaSeconds": -7.550109922885895
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451557.4784234846,
+            "simulationJdTdb": 2451557.4783367557,
+            "deltaSeconds": -7.493381202220917
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451557.5224071513,
+            "simulationJdTdb": 2451557.5223200633,
+            "deltaSeconds": -7.524400949478149
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451559.2043041363,
+            "simulationJdTdb": 2451559.2042047083,
+            "deltaSeconds": -8.59057903289795
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451559.2482949635,
+            "simulationJdTdb": 2451559.2481929236,
+            "deltaSeconds": -8.816246688365936
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451559.2922841455,
+            "simulationJdTdb": 2451559.2921847515,
+            "deltaSeconds": -8.587642014026642
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451560.9741860316,
+            "simulationJdTdb": 2451560.9740739805,
+            "deltaSeconds": -9.68121886253357
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451561.018165456,
+            "simulationJdTdb": 2451561.0180539796,
+            "deltaSeconds": -9.631571173667908
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451561.0621626964,
+            "simulationJdTdb": 2451561.0620503267,
+            "deltaSeconds": -9.708738327026367
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451562.7440494453,
+            "simulationJdTdb": 2451562.7439247672,
+            "deltaSeconds": -10.772180557250977
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451562.7880374296,
+            "simulationJdTdb": 2451562.7879144526,
+            "deltaSeconds": -10.625208914279938
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451562.832021045,
+            "simulationJdTdb": 2451562.8318965067,
+            "deltaSeconds": -10.76011061668396
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451564.513910977,
+            "simulationJdTdb": 2451564.513774307,
+            "deltaSeconds": -11.808304488658905
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451564.55790612,
+            "simulationJdTdb": 2451564.557768468,
+            "deltaSeconds": -11.893156170845032
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451564.6018823073,
+            "simulationJdTdb": 2451564.601745589,
+            "deltaSeconds": -11.812448501586914
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451566.283792585,
+            "simulationJdTdb": 2451566.2836434296,
+            "deltaSeconds": -12.887035310268402
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451566.3277688213,
+            "simulationJdTdb": 2451566.3276181114,
+            "deltaSeconds": -13.021333515644073
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451566.371759246,
+            "simulationJdTdb": 2451566.371610312,
+            "deltaSeconds": -12.867924571037292
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451568.0536760166,
+            "simulationJdTdb": 2451568.0535141327,
+            "deltaSeconds": -13.986767828464508
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451568.0976519776,
+            "simulationJdTdb": 2451568.09749195,
+            "deltaSeconds": -13.82639855146408
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451568.141639131,
+            "simulationJdTdb": 2451568.141477043,
+            "deltaSeconds": -14.004430174827576
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451569.823539303,
+            "simulationJdTdb": 2451569.823364683,
+            "deltaSeconds": -15.087184309959412
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451569.8675263994,
+            "simulationJdTdb": 2451569.8673535483,
+            "deltaSeconds": -14.934338629245758
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451569.911500042,
+            "simulationJdTdb": 2451569.9113258915,
+            "deltaSeconds": -15.046589076519012
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451571.593403505,
+            "simulationJdTdb": 2451571.5932173016,
+            "deltaSeconds": -16.087983548641205
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451571.637389411,
+            "simulationJdTdb": 2451571.637199131,
+            "deltaSeconds": -16.440224647521973
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451571.681364789,
+            "simulationJdTdb": 2451571.681178535,
+            "deltaSeconds": -16.092368960380554
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451573.3632824556,
+            "simulationJdTdb": 2451573.3630835563,
+            "deltaSeconds": -17.184899747371674
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451573.407251897,
+            "simulationJdTdb": 2451573.407053294,
+            "deltaSeconds": -17.159271240234375
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451573.4512402443,
+            "simulationJdTdb": 2451573.4510406386,
+            "deltaSeconds": -17.245933413505554
+          }
+        ]
+      },
+      "europa": {
+        "referenceEvents": 24,
+        "simulationEvents": 24,
+        "matchedEvents": 24,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": 15.30206948518753,
+        "matched": [
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451546.7588964105,
+            "simulationJdTdb": 2451546.7588837272,
+            "deltaSeconds": -1.0958299040794373
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451546.810992646,
+            "simulationJdTdb": 2451546.81097964,
+            "deltaSeconds": -1.1237114667892456
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451546.8630860928,
+            "simulationJdTdb": 2451546.863072895,
+            "deltaSeconds": -1.1402875185012817
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451550.313519813,
+            "simulationJdTdb": 2451550.313484436,
+            "deltaSeconds": -3.056591749191284
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451550.365610679,
+            "simulationJdTdb": 2451550.365575157,
+            "deltaSeconds": -3.069104254245758
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451550.4177069934,
+            "simulationJdTdb": 2451550.417671335,
+            "deltaSeconds": -3.080892562866211
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451553.868787145,
+            "simulationJdTdb": 2451553.868727181,
+            "deltaSeconds": -5.180861055850983
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451553.9208798134,
+            "simulationJdTdb": 2451553.9208199736,
+            "deltaSeconds": -5.170159041881561
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451553.9729772867,
+            "simulationJdTdb": 2451553.972917338,
+            "deltaSeconds": -5.179573595523834
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451557.423395471,
+            "simulationJdTdb": 2451557.4233136536,
+            "deltaSeconds": -7.069042325019836
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451557.475492724,
+            "simulationJdTdb": 2451557.475410478,
+            "deltaSeconds": -7.106056809425354
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451557.527588577,
+            "simulationJdTdb": 2451557.527505252,
+            "deltaSeconds": -7.199276983737946
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451560.9786510426,
+            "simulationJdTdb": 2451560.9785448303,
+            "deltaSeconds": -9.176735579967499
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451561.030745524,
+            "simulationJdTdb": 2451561.0306388526,
+            "deltaSeconds": -9.21640545129776
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451561.082836188,
+            "simulationJdTdb": 2451561.082728465,
+            "deltaSeconds": -9.307251870632172
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451564.533260094,
+            "simulationJdTdb": 2451564.5331309177,
+            "deltaSeconds": -11.160832643508911
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451564.5853497,
+            "simulationJdTdb": 2451564.58521952,
+            "deltaSeconds": -11.247535049915314
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451564.637435879,
+            "simulationJdTdb": 2451564.637306031,
+            "deltaSeconds": -11.218889057636261
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451568.0885136696,
+            "simulationJdTdb": 2451568.0883598994,
+            "deltaSeconds": -13.285745680332184
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451568.1405966617,
+            "simulationJdTdb": 2451568.140441758,
+            "deltaSeconds": -13.383673131465912
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451568.192679884,
+            "simulationJdTdb": 2451568.1925258427,
+            "deltaSeconds": -13.309161365032196
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451571.6431327653,
+            "simulationJdTdb": 2451571.642955658,
+            "deltaSeconds": -15.30206948518753
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451571.69521387,
+            "simulationJdTdb": 2451571.695037713,
+            "deltaSeconds": -15.219993889331818
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451571.747299844,
+            "simulationJdTdb": 2451571.7471239073,
+            "deltaSeconds": -15.200923383235931
+          }
+        ]
+      },
+      "ganymede": {
+        "referenceEvents": 12,
+        "simulationEvents": 12,
+        "matchedEvents": 12,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": 13.47886472940445,
+        "matched": [
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451548.460773294,
+            "simulationJdTdb": 2451548.460752571,
+            "deltaSeconds": -1.7904549837112427
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451548.505130651,
+            "simulationJdTdb": 2451548.5051099053,
+            "deltaSeconds": -1.7924264073371887
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451548.549489818,
+            "simulationJdTdb": 2451548.5494695744,
+            "deltaSeconds": -1.7490550875663757
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451555.628895328,
+            "simulationJdTdb": 2451555.628828981,
+            "deltaSeconds": -5.732376873493195
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451555.6730333716,
+            "simulationJdTdb": 2451555.6729685976,
+            "deltaSeconds": -5.596469342708588
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451555.717158249,
+            "simulationJdTdb": 2451555.7170935827,
+            "deltaSeconds": -5.587175488471985
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451562.796589524,
+            "simulationJdTdb": 2451562.7964801835,
+            "deltaSeconds": -9.447021782398224
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451562.8405002384,
+            "simulationJdTdb": 2451562.840391731,
+            "deltaSeconds": -9.375044703483582
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451562.884414592,
+            "simulationJdTdb": 2451562.8843051577,
+            "deltaSeconds": -9.455108642578125
+          },
+          {
+            "kind": "umbra-ingress",
+            "referenceJdTdb": 2451569.9644360384,
+            "simulationJdTdb": 2451569.9642848163,
+            "deltaSeconds": -13.065589964389801
+          },
+          {
+            "kind": "umbra-maximum",
+            "referenceJdTdb": 2451570.0081505245,
+            "simulationJdTdb": 2451570.007997655,
+            "deltaSeconds": -13.20793479681015
+          },
+          {
+            "kind": "umbra-egress",
+            "referenceJdTdb": 2451570.051877247,
+            "simulationJdTdb": 2451570.051721242,
+            "deltaSeconds": -13.47886472940445
+          }
+        ]
+      },
+      "callisto": {
+        "referenceEvents": 0,
+        "simulationEvents": 0,
+        "matchedEvents": 0,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": null,
+        "matched": []
+      }
+    },
+    "passed": true
+  },
+  "penumbraComparison": {
+    "byMoon": {
+      "io": {
+        "referenceEvents": 34,
+        "simulationEvents": 34,
+        "matchedEvents": 34,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": 17.201918363571167,
+        "matched": [
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451545.044760887,
+            "simulationJdTdb": 2451545.044760884,
+            "deltaSeconds": -0.0002816319465637207
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451545.1338872323,
+            "simulationJdTdb": 2451545.1338872164,
+            "deltaSeconds": -0.0013679265975952148
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451546.8146417076,
+            "simulationJdTdb": 2451546.814629242,
+            "deltaSeconds": -1.0770410299301147
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451546.9037626763,
+            "simulationJdTdb": 2451546.903750203,
+            "deltaSeconds": -1.077684760093689
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451548.5845097443,
+            "simulationJdTdb": 2451548.584484808,
+            "deltaSeconds": -2.1544843912124634
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451548.673625917,
+            "simulationJdTdb": 2451548.673601005,
+            "deltaSeconds": -2.152392268180847
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451550.3543738974,
+            "simulationJdTdb": 2451550.3543364517,
+            "deltaSeconds": -3.2353073358535767
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451550.443484224,
+            "simulationJdTdb": 2451550.443446842,
+            "deltaSeconds": -3.2297953963279724
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451552.1242600675,
+            "simulationJdTdb": 2451552.124210312,
+            "deltaSeconds": -4.298870265483856
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451552.2133624693,
+            "simulationJdTdb": 2451552.2133126687,
+            "deltaSeconds": -4.302772879600525
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451553.894141733,
+            "simulationJdTdb": 2451553.8940794272,
+            "deltaSeconds": -5.383233726024628
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451553.983240942,
+            "simulationJdTdb": 2451553.983178757,
+            "deltaSeconds": -5.372773110866547
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451555.6640067357,
+            "simulationJdTdb": 2451555.663931875,
+            "deltaSeconds": -6.46795928478241
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451555.753101825,
+            "simulationJdTdb": 2451555.7530269227,
+            "deltaSeconds": -6.471540033817291
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451557.4338690424,
+            "simulationJdTdb": 2451557.433782105,
+            "deltaSeconds": -7.511405646800995
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451557.5229601804,
+            "simulationJdTdb": 2451557.522873006,
+            "deltaSeconds": -7.5318843126297
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451559.2037521144,
+            "simulationJdTdb": 2451559.2036525956,
+            "deltaSeconds": -8.59842449426651
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451559.2928362386,
+            "simulationJdTdb": 2451559.2927367543,
+            "deltaSeconds": -8.59544724225998
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451560.973633083,
+            "simulationJdTdb": 2451560.97352092,
+            "deltaSeconds": -9.690874814987183
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451561.0627160813,
+            "simulationJdTdb": 2451561.062604283,
+            "deltaSeconds": -9.65937227010727
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451562.743495504,
+            "simulationJdTdb": 2451562.7433706885,
+            "deltaSeconds": -10.784049332141876
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451562.8325746977,
+            "simulationJdTdb": 2451562.8324500276,
+            "deltaSeconds": -10.771496593952179
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451564.5133593106,
+            "simulationJdTdb": 2451564.513222663,
+            "deltaSeconds": -11.806333065032959
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451564.602435009,
+            "simulationJdTdb": 2451564.602298159,
+            "deltaSeconds": -11.823834478855133
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451566.283240239,
+            "simulationJdTdb": 2451566.283090942,
+            "deltaSeconds": -12.899266183376312
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451566.3723110473,
+            "simulationJdTdb": 2451566.372161982,
+            "deltaSeconds": -12.879230082035065
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451568.053122702,
+            "simulationJdTdb": 2451568.0529606496,
+            "deltaSeconds": -14.001332223415375
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451568.1421934934,
+            "simulationJdTdb": 2451568.142031224,
+            "deltaSeconds": -14.020080864429474
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451569.8229849422,
+            "simulationJdTdb": 2451569.822810778,
+            "deltaSeconds": -15.047796070575714
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451569.912053374,
+            "simulationJdTdb": 2451569.9118790454,
+            "deltaSeconds": -15.06199836730957
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451571.592851646,
+            "simulationJdTdb": 2451571.592665275,
+            "deltaSeconds": -16.1024272441864
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451571.681917221,
+            "simulationJdTdb": 2451571.681730793,
+            "deltaSeconds": -16.107375919818878
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451573.3627297264,
+            "simulationJdTdb": 2451573.36253063,
+            "deltaSeconds": -17.201918363571167
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451573.451792752,
+            "simulationJdTdb": 2451573.451594199,
+            "deltaSeconds": -17.154966294765472
+          }
+        ]
+      },
+      "europa": {
+        "referenceEvents": 16,
+        "simulationEvents": 16,
+        "matchedEvents": 16,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": 15.275515615940094,
+        "matched": [
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451546.757671564,
+            "simulationJdTdb": 2451546.757658836,
+            "deltaSeconds": -1.0996922850608826
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451546.864313608,
+            "simulationJdTdb": 2451546.864300324,
+            "deltaSeconds": -1.1477306485176086
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451550.312292958,
+            "simulationJdTdb": 2451550.312257902,
+            "deltaSeconds": -3.028830885887146
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451550.418929804,
+            "simulationJdTdb": 2451550.4188939524,
+            "deltaSeconds": -3.0975893139839172
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451553.867562589,
+            "simulationJdTdb": 2451553.8675031783,
+            "deltaSeconds": -5.133064091205597
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451553.974198743,
+            "simulationJdTdb": 2451553.9741384853,
+            "deltaSeconds": -5.206248164176941
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451557.422176689,
+            "simulationJdTdb": 2451557.422094506,
+            "deltaSeconds": -7.100585103034973
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451557.5288082263,
+            "simulationJdTdb": 2451557.5287256707,
+            "deltaSeconds": -7.1328118443489075
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451560.977430891,
+            "simulationJdTdb": 2451560.9773241905,
+            "deltaSeconds": -9.21889990568161
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451561.0840584813,
+            "simulationJdTdb": 2451561.083951718,
+            "deltaSeconds": -9.224331378936768
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451564.5320354146,
+            "simulationJdTdb": 2451564.531905608,
+            "deltaSeconds": -11.21530830860138
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451564.638663216,
+            "simulationJdTdb": 2451564.638532681,
+            "deltaSeconds": -11.27823293209076
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451568.0872877743,
+            "simulationJdTdb": 2451568.0871332367,
+            "deltaSeconds": -13.352049887180328
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451568.193905143,
+            "simulationJdTdb": 2451568.1937503056,
+            "deltaSeconds": -13.37796002626419
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451571.641908482,
+            "simulationJdTdb": 2451571.6417329754,
+            "deltaSeconds": -15.163788199424744
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451571.7485202164,
+            "simulationJdTdb": 2451571.7483434165,
+            "deltaSeconds": -15.275515615940094
+          }
+        ]
+      },
+      "ganymede": {
+        "referenceEvents": 8,
+        "simulationEvents": 8,
+        "matchedEvents": 8,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": 13.455408811569214,
+        "matched": [
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451548.457307722,
+            "simulationJdTdb": 2451548.457287052,
+            "deltaSeconds": -1.7858684062957764
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451548.552955575,
+            "simulationJdTdb": 2451548.5529352245,
+            "deltaSeconds": -1.7582684755325317
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451555.6254136,
+            "simulationJdTdb": 2451555.6253474914,
+            "deltaSeconds": -5.71177750825882
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451555.7206417215,
+            "simulationJdTdb": 2451555.7205769774,
+            "deltaSeconds": -5.593894422054291
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451562.7930913763,
+            "simulationJdTdb": 2451562.792982144,
+            "deltaSeconds": -9.437687695026398
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451562.8879128466,
+            "simulationJdTdb": 2451562.8878034293,
+            "deltaSeconds": -9.453660249710083
+          },
+          {
+            "kind": "penumbra-ingress",
+            "referenceJdTdb": 2451569.960926662,
+            "simulationJdTdb": 2451569.9607752203,
+            "deltaSeconds": -13.08458000421524
+          },
+          {
+            "kind": "penumbra-egress",
+            "referenceJdTdb": 2451570.0553867803,
+            "simulationJdTdb": 2451570.0552310464,
+            "deltaSeconds": -13.455408811569214
+          }
+        ]
+      },
+      "callisto": {
+        "referenceEvents": 0,
+        "simulationEvents": 0,
+        "matchedEvents": 0,
+        "missing": 0,
+        "extra": 0,
+        "maxAbsDeltaSeconds": null,
+        "matched": []
+      }
+    },
+    "passed": true
+  },
+  "simulationSeconds": 29.2856942,
+  "homepage": {
+    "browser": "158.0.4370.33",
+    "sampleCount": 243,
+    "rows": [
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451545.0453135166,
+        "pageJdTdb": 2451545.0453136708,
+        "deltaSeconds": 0.01331716775894165,
+        "bracket": {
+          "pageJdTdb": 2451545.0453136708,
+          "firstId": 13,
+          "secondId": 14,
+          "a": 0.0005889897399447203,
+          "b": -0.011111903902663513
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451545.1333344085,
+        "pageJdTdb": 2451545.13333356,
+        "deltaSeconds": -0.07330477237701416,
+        "bracket": {
+          "pageJdTdb": 2451545.13333356,
+          "firstId": 38,
+          "secondId": 39,
+          "a": -0.004704299380386896,
+          "b": 0.007054530134794036
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451546.815194097,
+        "pageJdTdb": 2451546.815182247,
+        "deltaSeconds": -1.0238125920295715,
+        "bracket": {
+          "pageJdTdb": 2451546.815182247,
+          "firstId": 522,
+          "secondId": 523,
+          "a": 0.009093208066774213,
+          "b": -0.0026781304521708927
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451546.9032107163,
+        "pageJdTdb": 2451546.90319788,
+        "deltaSeconds": -1.1090666055679321,
+        "bracket": {
+          "pageJdTdb": 2451546.90319788,
+          "firstId": 548,
+          "secondId": 549,
+          "a": -0.0014256939246613657,
+          "b": 0.010357926641421768
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451548.5850630156,
+        "pageJdTdb": 2451548.5850389516,
+        "deltaSeconds": -2.0791277289390564,
+        "bracket": {
+          "pageJdTdb": 2451548.5850389516,
+          "firstId": 1032,
+          "secondId": 1033,
+          "a": 0.005769463909309116,
+          "b": -0.005975756187391373
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451548.673071562,
+        "pageJdTdb": 2451548.673046129,
+        "deltaSeconds": -2.197413146495819,
+        "bracket": {
+          "pageJdTdb": 2451548.673046129,
+          "firstId": 1057,
+          "secondId": 1058,
+          "a": -0.009808034771241654,
+          "b": 0.0019060574644681593
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451550.3549281787,
+        "pageJdTdb": 2451550.3548913267,
+        "deltaSeconds": -3.184010088443756,
+        "bracket": {
+          "pageJdTdb": 2451550.3548913267,
+          "firstId": 1542,
+          "secondId": 1543,
+          "a": 0.0024452901125225227,
+          "b": -0.009271363446223693
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451550.4429308223,
+        "pageJdTdb": 2451550.4428926324,
+        "deltaSeconds": -3.2995998859405518,
+        "bracket": {
+          "pageJdTdb": 2451550.4428926324,
+          "firstId": 1567,
+          "secondId": 1568,
+          "a": -0.006494343805817902,
+          "b": 0.005247837882841257
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451552.1248118198,
+        "pageJdTdb": 2451552.12476233,
+        "deltaSeconds": -4.275897145271301,
+        "bracket": {
+          "pageJdTdb": 2451552.12476233,
+          "firstId": 2051,
+          "secondId": 2052,
+          "a": 0.010979654290043406,
+          "b": -0.0008067678942854301
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451552.212810039,
+        "pageJdTdb": 2451552.2127595926,
+        "deltaSeconds": -4.358576238155365,
+        "bracket": {
+          "pageJdTdb": 2451552.2127595926,
+          "firstId": 2077,
+          "secondId": 2078,
+          "a": -0.0032336615759599365,
+          "b": 0.008535263717778326
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451553.8946943684,
+        "pageJdTdb": 2451553.894632899,
+        "deltaSeconds": -5.310934782028198,
+        "bracket": {
+          "pageJdTdb": 2451553.894632899,
+          "firstId": 2561,
+          "secondId": 2562,
+          "a": 0.00769431649096687,
+          "b": -0.004065749584589433
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451553.982689334,
+        "pageJdTdb": 2451553.9826271175,
+        "deltaSeconds": -5.375508964061737,
+        "bracket": {
+          "pageJdTdb": 2451553.9826271175,
+          "firstId": 2586,
+          "secondId": 2587,
+          "a": -0.011655600767153964,
+          "b": 0.0000396492894621179
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451555.6645603105,
+        "pageJdTdb": 2451555.6644863198,
+        "deltaSeconds": -6.39280378818512,
+        "bracket": {
+          "pageJdTdb": 2451555.6644863198,
+          "firstId": 3071,
+          "secondId": 3072,
+          "a": 0.004365266330279838,
+          "b": -0.0073674250312688065
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451555.7525477996,
+        "pageJdTdb": 2451555.752472286,
+        "deltaSeconds": -6.524366140365601,
+        "bracket": {
+          "pageJdTdb": 2451555.752472286,
+          "firstId": 3096,
+          "secondId": 3097,
+          "a": -0.00834815702101901,
+          "b": 0.0033764805736587506
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451557.4344227044,
+        "pageJdTdb": 2451557.4343355885,
+        "deltaSeconds": -7.526814937591553,
+        "bracket": {
+          "pageJdTdb": 2451557.4343355885,
+          "firstId": 3581,
+          "secondId": 3582,
+          "a": 0.0010374557906332104,
+          "b": -0.010665446314479765
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451557.5224071513,
+        "pageJdTdb": 2451557.5223192237,
+        "deltaSeconds": -7.596941292285919,
+        "bracket": {
+          "pageJdTdb": 2451557.5223192237,
+          "firstId": 3606,
+          "secondId": 3607,
+          "a": -0.005028993408911744,
+          "b": 0.006722737141326008
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451559.2043041363,
+        "pageJdTdb": 2451559.2042052415,
+        "deltaSeconds": -8.54451209306717,
+        "bracket": {
+          "pageJdTdb": 2451559.2042052415,
+          "firstId": 4090,
+          "secondId": 4091,
+          "a": 0.009550400086026553,
+          "b": -0.0022240882764891718
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451559.2922841455,
+        "pageJdTdb": 2451559.29218431,
+        "deltaSeconds": -8.625783026218414,
+        "bracket": {
+          "pageJdTdb": 2451559.29218431,
+          "firstId": 4116,
+          "secondId": 4117,
+          "a": -0.0017558422601019418,
+          "b": 0.010021907273178931
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451560.9741860316,
+        "pageJdTdb": 2451560.9740748345,
+        "deltaSeconds": -9.607431292533875,
+        "bracket": {
+          "pageJdTdb": 2451560.9740748345,
+          "firstId": 4600,
+          "secondId": 4601,
+          "a": 0.006267745677930866,
+          "b": -0.005479453934615503
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451561.0621626964,
+        "pageJdTdb": 2451561.06204995,
+        "deltaSeconds": -9.741286933422089,
+        "bracket": {
+          "pageJdTdb": 2451561.06204995,
+          "firstId": 4625,
+          "secondId": 4626,
+          "a": -0.010188442481836283,
+          "b": 0.0015172221587836797
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451562.7440494453,
+        "pageJdTdb": 2451562.743925402,
+        "deltaSeconds": -10.717342793941498,
+        "bracket": {
+          "pageJdTdb": 2451562.743925402,
+          "firstId": 5110,
+          "secondId": 5111,
+          "a": 0.0029357111173586485,
+          "b": -0.008782954912185746
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451562.832021045,
+        "pageJdTdb": 2451562.8318956853,
+        "deltaSeconds": -10.831081867218018,
+        "bracket": {
+          "pageJdTdb": 2451562.8318956853,
+          "firstId": 5135,
+          "secondId": 5136,
+          "a": -0.006875689954340517,
+          "b": 0.004858424221599998
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451564.513910977,
+        "pageJdTdb": 2451564.513774419,
+        "deltaSeconds": -11.798608303070068,
+        "bracket": {
+          "pageJdTdb": 2451564.513774419,
+          "firstId": 5619,
+          "secondId": 5620,
+          "a": 0.011398011285969631,
+          "b": -0.0003885718181426423
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451564.6018823073,
+        "pageJdTdb": 2451564.6017448646,
+        "deltaSeconds": -11.875051259994507,
+        "bracket": {
+          "pageJdTdb": 2451564.6017448646,
+          "firstId": 5645,
+          "secondId": 5646,
+          "a": -0.0035577163861115293,
+          "b": 0.008202511874944347
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451566.283792585,
+        "pageJdTdb": 2451566.2836441738,
+        "deltaSeconds": -12.822742760181427,
+        "bracket": {
+          "pageJdTdb": 2451566.2836441738,
+          "firstId": 6129,
+          "secondId": 6130,
+          "a": 0.008109652146085566,
+          "b": -0.0036516140969703333
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451566.371759246,
+        "pageJdTdb": 2451566.3716102308,
+        "deltaSeconds": -12.874925136566162,
+        "bracket": {
+          "pageJdTdb": 2451566.3716102308,
+          "firstId": 6155,
+          "secondId": 6156,
+          "a": -0.000279863496588724,
+          "b": 0.01150562688311111
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451568.0536760166,
+        "pageJdTdb": 2451568.053514963,
+        "deltaSeconds": -13.915032148361206,
+        "bracket": {
+          "pageJdTdb": 2451568.053514963,
+          "firstId": 6639,
+          "secondId": 6640,
+          "a": 0.004837657790388589,
+          "b": -0.006895420093746489
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451568.141639131,
+        "pageJdTdb": 2451568.1414764086,
+        "deltaSeconds": -14.059227705001831,
+        "bracket": {
+          "pageJdTdb": 2451568.1414764086,
+          "firstId": 6664,
+          "secondId": 6665,
+          "a": -0.00872999537348526,
+          "b": 0.0029848840753544797
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451569.823539303,
+        "pageJdTdb": 2451569.823365063,
+        "deltaSeconds": -15.054354071617126,
+        "bracket": {
+          "pageJdTdb": 2451569.823365063,
+          "firstId": 7149,
+          "secondId": 7150,
+          "a": 0.0015113568775839176,
+          "b": -0.010192059673039353
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451569.911500042,
+        "pageJdTdb": 2451569.911325049,
+        "deltaSeconds": -15.119370818138123,
+        "bracket": {
+          "pageJdTdb": 2451569.911325049,
+          "firstId": 7174,
+          "secondId": 7175,
+          "a": -0.005420430352172519,
+          "b": 0.006321910340821675
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451571.593403505,
+        "pageJdTdb": 2451571.5932177585,
+        "deltaSeconds": -16.04851484298706,
+        "bracket": {
+          "pageJdTdb": 2451571.5932177585,
+          "firstId": 7658,
+          "secondId": 7659,
+          "a": 0.009968439727191232,
+          "b": -0.0018046431511832195
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451571.681364789,
+        "pageJdTdb": 2451571.6811780287,
+        "deltaSeconds": -16.136102378368378,
+        "bracket": {
+          "pageJdTdb": 2451571.6811780287,
+          "firstId": 7684,
+          "secondId": 7685,
+          "a": -0.0021095622869872176,
+          "b": 0.009657799047994528
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451573.3632824556,
+        "pageJdTdb": 2451573.3630844075,
+        "deltaSeconds": -17.11135357618332,
+        "bracket": {
+          "pageJdTdb": 2451573.3630844075,
+          "firstId": 8168,
+          "secondId": 8169,
+          "a": 0.006675745194148065,
+          "b": -0.0050709289914561695
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451573.4512402443,
+        "pageJdTdb": 2451573.451040341,
+        "deltaSeconds": -17.2716423869133,
+        "bracket": {
+          "pageJdTdb": 2451573.451040341,
+          "firstId": 8193,
+          "secondId": 8194,
+          "a": -0.010521739419331067,
+          "b": 0.0011740440518185043
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451546.7588964105,
+        "pageJdTdb": 2451546.758883977,
+        "deltaSeconds": -1.074264943599701,
+        "bracket": {
+          "pageJdTdb": 2451546.758883977,
+          "firstId": 506,
+          "secondId": 507,
+          "a": 0.002962983416566829,
+          "b": -0.0023414587426838947
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451546.8630860928,
+        "pageJdTdb": 2451546.863072664,
+        "deltaSeconds": -1.1602431535720825,
+        "bracket": {
+          "pageJdTdb": 2451546.863072664,
+          "firstId": 536,
+          "secondId": 537,
+          "a": -0.002990236708948629,
+          "b": 0.0023028992481393708
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451550.313519813,
+        "pageJdTdb": 2451550.313484637,
+        "deltaSeconds": -3.0392110347747803,
+        "bracket": {
+          "pageJdTdb": 2451550.313484637,
+          "firstId": 1530,
+          "secondId": 1531,
+          "a": 0.0014977401845911913,
+          "b": -0.0037838874317643804
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451550.4177069934,
+        "pageJdTdb": 2451550.417671138,
+        "deltaSeconds": -3.0979111790657043,
+        "bracket": {
+          "pageJdTdb": 2451550.417671138,
+          "firstId": 1560,
+          "secondId": 1561,
+          "a": -0.001537348329234551,
+          "b": 0.003776904685728404
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451553.868787145,
+        "pageJdTdb": 2451553.868727333,
+        "deltaSeconds": -5.167745053768158,
+        "bracket": {
+          "pageJdTdb": 2451553.868727333,
+          "firstId": 2554,
+          "secondId": 2555,
+          "a": 0.0010201419773455045,
+          "b": -0.004252676680386475
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451553.9729772867,
+        "pageJdTdb": 2451553.9729171814,
+        "deltaSeconds": -5.193091928958893,
+        "bracket": {
+          "pageJdTdb": 2451553.9729171814,
+          "firstId": 2584,
+          "secondId": 2585,
+          "a": -0.0010648696864819151,
+          "b": 0.004255536189038719
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451557.423395471,
+        "pageJdTdb": 2451557.4233137323,
+        "deltaSeconds": -7.062242925167084,
+        "bracket": {
+          "pageJdTdb": 2451557.4233137323,
+          "firstId": 3577,
+          "secondId": 3578,
+          "a": 0.004872590092706834,
+          "b": -0.0004564023186500628
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451557.527588577,
+        "pageJdTdb": 2451557.5275051836,
+        "deltaSeconds": -7.205191254615784,
+        "bracket": {
+          "pageJdTdb": 2451557.5275051836,
+          "firstId": 3607,
+          "secondId": 3608,
+          "a": -0.0048492541950542825,
+          "b": 0.000413135413656008
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451560.9786510426,
+        "pageJdTdb": 2451560.9785449747,
+        "deltaSeconds": -9.164263308048248,
+        "bracket": {
+          "pageJdTdb": 2451560.9785449747,
+          "firstId": 4601,
+          "secondId": 4602,
+          "a": 0.004368827823617148,
+          "b": -0.0009528282056195171
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451561.082836188,
+        "pageJdTdb": 2451561.082728326,
+        "deltaSeconds": -9.319281578063965,
+        "bracket": {
+          "pageJdTdb": 2451561.082728326,
+          "firstId": 4631,
+          "secondId": 4632,
+          "a": -0.004352414607968803,
+          "b": 0.0009183978218079375
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451564.533260094,
+        "pageJdTdb": 2451564.5331311566,
+        "deltaSeconds": -11.140193045139313,
+        "bracket": {
+          "pageJdTdb": 2451564.5331311566,
+          "firstId": 5625,
+          "secondId": 5626,
+          "a": 0.0028714056231622727,
+          "b": -0.002428609982132782
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451564.637435879,
+        "pageJdTdb": 2451564.6373057854,
+        "deltaSeconds": -11.240091919898987,
+        "bracket": {
+          "pageJdTdb": 2451564.6373057854,
+          "firstId": 5655,
+          "secondId": 5656,
+          "a": -0.0028802562520445028,
+          "b": 0.0024136876057045077
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451568.0885136696,
+        "pageJdTdb": 2451568.088360132,
+        "deltaSeconds": -13.26562911272049,
+        "bracket": {
+          "pageJdTdb": 2451568.088360132,
+          "firstId": 6649,
+          "secondId": 6650,
+          "a": 0.0023699389206116553,
+          "b": -0.002923434419587061
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451568.192679884,
+        "pageJdTdb": 2451568.1925255936,
+        "deltaSeconds": -13.330686092376709,
+        "bracket": {
+          "pageJdTdb": 2451568.1925255936,
+          "firstId": 6679,
+          "secondId": 6680,
+          "a": -0.0023724726598739108,
+          "b": 0.002930671479439295
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451571.6431327653,
+        "pageJdTdb": 2451571.642955789,
+        "deltaSeconds": -15.290763974189758,
+        "bracket": {
+          "pageJdTdb": 2451571.642955789,
+          "firstId": 7673,
+          "secondId": 7674,
+          "a": 0.0009027687565260734,
+          "b": -0.004368342469085408
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451571.747299844,
+        "pageJdTdb": 2451571.747123761,
+        "deltaSeconds": -15.213556587696075,
+        "bracket": {
+          "pageJdTdb": 2451571.747123761,
+          "firstId": 7703,
+          "secondId": 7704,
+          "a": -0.0009139995081425662,
+          "b": 0.004410997806591793
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451548.460773294,
+        "pageJdTdb": 2451548.460752619,
+        "deltaSeconds": -1.7863109707832336,
+        "bracket": {
+          "pageJdTdb": 2451548.460752619,
+          "firstId": 996,
+          "secondId": 997,
+          "a": 0.0012875622532910972,
+          "b": -0.0005603809585345747
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451548.549489818,
+        "pageJdTdb": 2451548.5494695376,
+        "deltaSeconds": -1.7522335052490234,
+        "bracket": {
+          "pageJdTdb": 2451548.5494695376,
+          "firstId": 1022,
+          "secondId": 1023,
+          "a": -0.00045806360047565616,
+          "b": 0.0013947430093928339
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451555.628895328,
+        "pageJdTdb": 2451555.628829001,
+        "deltaSeconds": -5.730646848678589,
+        "bracket": {
+          "pageJdTdb": 2451555.628829001,
+          "firstId": 3061,
+          "secondId": 3062,
+          "a": 0.0001832346165182091,
+          "b": -0.0016000308908924944
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451555.717158249,
+        "pageJdTdb": 2451555.7170935343,
+        "deltaSeconds": -5.591359734535217,
+        "bracket": {
+          "pageJdTdb": 2451555.7170935343,
+          "firstId": 3086,
+          "secondId": 3087,
+          "a": -0.0009505441207498333,
+          "b": 0.0008671557714760777
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451562.796589524,
+        "pageJdTdb": 2451562.796480235,
+        "deltaSeconds": -9.442555904388428,
+        "bracket": {
+          "pageJdTdb": 2451562.796480235,
+          "firstId": 5125,
+          "secondId": 5126,
+          "a": 0.0006956096817675383,
+          "b": -0.0011050521397986846
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451562.884414592,
+        "pageJdTdb": 2451562.8843051167,
+        "deltaSeconds": -9.458649158477783,
+        "bracket": {
+          "pageJdTdb": 2451562.8843051167,
+          "firstId": 5150,
+          "secondId": 5151,
+          "a": -0.001219927945235541,
+          "b": 0.0005744173989696588
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-ingress",
+        "referenceJdTdb": 2451569.9644360384,
+        "pageJdTdb": 2451569.9642848615,
+        "deltaSeconds": -13.061687350273132,
+        "bracket": {
+          "pageJdTdb": 2451569.9642848615,
+          "firstId": 7189,
+          "secondId": 7190,
+          "a": 0.0013021382997491183,
+          "b": -0.0005214822550218725
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "umbra-egress",
+        "referenceJdTdb": 2451570.051877247,
+        "pageJdTdb": 2451570.051721224,
+        "deltaSeconds": -13.480393588542938,
+        "bracket": {
+          "pageJdTdb": 2451570.051721224,
+          "firstId": 7214,
+          "secondId": 7215,
+          "a": -0.0015824395052938276,
+          "b": 0.0001842427276275739
+        }
+      }
+    ],
+    "penumbraRows": [
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451545.044760887,
+        "pageJdTdb": 2451545.044761219,
+        "deltaSeconds": 0.028686225414276123,
+        "bracket": {
+          "pageJdTdb": 2451545.044761219,
+          "firstId": 12,
+          "secondId": 13,
+          "a": 0.0105136439461998,
+          "b": -0.0012831204522775947
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451545.1338872323,
+        "pageJdTdb": 2451545.1338863675,
+        "deltaSeconds": -0.07471293210983276,
+        "bracket": {
+          "pageJdTdb": 2451545.1338863675,
+          "firstId": 38,
+          "secondId": 39,
+          "a": -0.0065764046385428255,
+          "b": 0.005182422971483224
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451546.8146417076,
+        "pageJdTdb": 2451546.8146300516,
+        "deltaSeconds": -1.0070756077766418,
+        "bracket": {
+          "pageJdTdb": 2451546.8146300516,
+          "firstId": 522,
+          "secondId": 523,
+          "a": 0.007221183389108602,
+          "b": -0.004550152873994704
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451546.9037626763,
+        "pageJdTdb": 2451546.903749499,
+        "deltaSeconds": -1.1385172605514526,
+        "bracket": {
+          "pageJdTdb": 2451546.903749499,
+          "firstId": 548,
+          "secondId": 549,
+          "a": -0.0032977124892736727,
+          "b": 0.008485906129412467
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451548.5845097443,
+        "pageJdTdb": 2451548.584485554,
+        "deltaSeconds": -2.0900309085845947,
+        "bracket": {
+          "pageJdTdb": 2451548.584485554,
+          "firstId": 1032,
+          "secondId": 1033,
+          "a": 0.003897527840008062,
+          "b": -0.00784769004260833
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451548.673625917,
+        "pageJdTdb": 2451548.6736009954,
+        "deltaSeconds": -2.1532371640205383,
+        "bracket": {
+          "pageJdTdb": 2451548.6736009954,
+          "firstId": 1057,
+          "secondId": 1058,
+          "a": -0.011679963995555646,
+          "b": 0.00003412641131194012
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451550.3543738974,
+        "pageJdTdb": 2451550.3543366063,
+        "deltaSeconds": -3.2219499349594116,
+        "bracket": {
+          "pageJdTdb": 2451550.3543366063,
+          "firstId": 1542,
+          "secondId": 1543,
+          "a": 0.0005734435075164374,
+          "b": -0.011143207879581016
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451550.443484224,
+        "pageJdTdb": 2451550.4434461454,
+        "deltaSeconds": -3.289984166622162,
+        "bracket": {
+          "pageJdTdb": 2451550.4434461454,
+          "firstId": 1567,
+          "secondId": 1568,
+          "a": -0.008366184630542197,
+          "b": 0.003375995187340407
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451552.1242600675,
+        "pageJdTdb": 2451552.1242109197,
+        "deltaSeconds": -4.246366024017334,
+        "bracket": {
+          "pageJdTdb": 2451552.1242109197,
+          "firstId": 2051,
+          "secondId": 2052,
+          "a": 0.009107895481519168,
+          "b": -0.0026785244136195777
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451552.2133624693,
+        "pageJdTdb": 2451552.2133118217,
+        "deltaSeconds": -4.375956952571869,
+        "bracket": {
+          "pageJdTdb": 2451552.2133118217,
+          "firstId": 2077,
+          "secondId": 2078,
+          "a": -0.0051054133972401414,
+          "b": 0.006663509982706288
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451553.894141733,
+        "pageJdTdb": 2451553.8940802794,
+        "deltaSeconds": -5.309607088565826,
+        "bracket": {
+          "pageJdTdb": 2451553.8940802794,
+          "firstId": 2561,
+          "secondId": 2562,
+          "a": 0.005822647829499304,
+          "b": -0.005937416000237179
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451553.983240942,
+        "pageJdTdb": 2451553.983178298,
+        "deltaSeconds": -5.412442982196808,
+        "bracket": {
+          "pageJdTdb": 2451553.983178298,
+          "firstId": 2587,
+          "secondId": 2588,
+          "a": -0.0018320135112741775,
+          "b": 0.009960808835936266
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451555.6640067357,
+        "pageJdTdb": 2451555.663932437,
+        "deltaSeconds": -6.4193978905677795,
+        "bracket": {
+          "pageJdTdb": 2451555.663932437,
+          "firstId": 3071,
+          "secondId": 3072,
+          "a": 0.002493688499774827,
+          "b": -0.009239000657919601
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451555.753101825,
+        "pageJdTdb": 2451555.7530265474,
+        "deltaSeconds": -6.5039679408073425,
+        "bracket": {
+          "pageJdTdb": 2451555.7530265474,
+          "firstId": 3096,
+          "secondId": 3097,
+          "a": -0.010219728253143245,
+          "b": 0.0015049075037359377
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451557.4338690424,
+        "pageJdTdb": 2451557.433782335,
+        "deltaSeconds": -7.491530478000641,
+        "bracket": {
+          "pageJdTdb": 2451557.433782335,
+          "firstId": 3580,
+          "secondId": 3581,
+          "a": 0.010964788785283779,
+          "b": -0.0008340302996694615
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451557.5229601804,
+        "pageJdTdb": 2451557.5228721807,
+        "deltaSeconds": -7.603177428245544,
+        "bracket": {
+          "pageJdTdb": 2451557.5228721807,
+          "firstId": 3606,
+          "secondId": 3607,
+          "a": -0.0069004739575100095,
+          "b": 0.004851254713404285
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451559.2037521144,
+        "pageJdTdb": 2451559.2036533793,
+        "deltaSeconds": -8.530712127685547,
+        "bracket": {
+          "pageJdTdb": 2451559.2036533793,
+          "firstId": 4090,
+          "secondId": 4091,
+          "a": 0.007679004281554639,
+          "b": -0.0040954818014804
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451559.2928362386,
+        "pageJdTdb": 2451559.292736018,
+        "deltaSeconds": -8.659055829048157,
+        "bracket": {
+          "pageJdTdb": 2451559.292736018,
+          "firstId": 4116,
+          "secondId": 4117,
+          "a": -0.0036272313172087734,
+          "b": 0.008150516294135813
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451560.973633083,
+        "pageJdTdb": 2451560.9735217174,
+        "deltaSeconds": -9.621995687484741,
+        "bracket": {
+          "pageJdTdb": 2451560.9735217174,
+          "firstId": 4600,
+          "secondId": 4601,
+          "a": 0.004396442715079,
+          "b": -0.007350754660996345
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451561.0627160813,
+        "pageJdTdb": 2451561.0626041815,
+        "deltaSeconds": -9.668143093585968,
+        "bracket": {
+          "pageJdTdb": 2451561.0626041815,
+          "firstId": 4626,
+          "secondId": 4627,
+          "a": -0.0003540751724363942,
+          "b": 0.01144677532228072
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451562.743495504,
+        "pageJdTdb": 2451562.7433709656,
+        "deltaSeconds": -10.76011061668396,
+        "bracket": {
+          "pageJdTdb": 2451562.7433709656,
+          "firstId": 5110,
+          "secondId": 5111,
+          "a": 0.0010645018193773763,
+          "b": -0.01065416201560896
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451562.8325746977,
+        "pageJdTdb": 2451562.83244939,
+        "deltaSeconds": -10.826575756072998,
+        "bracket": {
+          "pageJdTdb": 2451562.83244939,
+          "firstId": 5135,
+          "secondId": 5136,
+          "a": -0.00874689287252622,
+          "b": 0.0029872194579895666
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451564.5133593106,
+        "pageJdTdb": 2451564.513223205,
+        "deltaSeconds": -11.759501695632935,
+        "bracket": {
+          "pageJdTdb": 2451564.513223205,
+          "firstId": 5619,
+          "secondId": 5620,
+          "a": 0.009526894288510881,
+          "b": -0.0022596865030242433
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451564.602435009,
+        "pageJdTdb": 2451564.6022973126,
+        "deltaSeconds": -11.896978318691254,
+        "bracket": {
+          "pageJdTdb": 2451564.6022973126,
+          "firstId": 5645,
+          "secondId": 5646,
+          "a": -0.0054288257471426975,
+          "b": 0.006331400627052968
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451566.283240239,
+        "pageJdTdb": 2451566.283091801,
+        "deltaSeconds": -12.82503604888916,
+        "bracket": {
+          "pageJdTdb": 2451566.283091801,
+          "firstId": 6129,
+          "secondId": 6130,
+          "a": 0.0062386305569222976,
+          "b": -0.005522633416372337
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451566.3723110473,
+        "pageJdTdb": 2451566.372161466,
+        "deltaSeconds": -12.92380839586258,
+        "bracket": {
+          "pageJdTdb": 2451566.372161466,
+          "firstId": 6155,
+          "secondId": 6156,
+          "a": -0.0021508785742968923,
+          "b": 0.0096346098756512
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451568.053122702,
+        "pageJdTdb": 2451568.0529612917,
+        "deltaSeconds": -13.945850729942322,
+        "bracket": {
+          "pageJdTdb": 2451568.0529612917,
+          "firstId": 6639,
+          "secondId": 6640,
+          "a": 0.00296673164142363,
+          "b": -0.008766344016358403
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451568.1421934934,
+        "pageJdTdb": 2451568.142030939,
+        "deltaSeconds": -14.044703543186188,
+        "bracket": {
+          "pageJdTdb": 2451568.142030939,
+          "firstId": 6664,
+          "secondId": 6665,
+          "a": -0.010600914323720042,
+          "b": 0.0011139633131896226
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451569.8229849422,
+        "pageJdTdb": 2451569.8228108827,
+        "deltaSeconds": -15.038743615150452,
+        "bracket": {
+          "pageJdTdb": 2451569.8228108827,
+          "firstId": 7148,
+          "secondId": 7149,
+          "a": 0.011439772182257491,
+          "b": -0.0003594732533277507
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451569.912053374,
+        "pageJdTdb": 2451569.911878254,
+        "deltaSeconds": -15.130394697189331,
+        "bracket": {
+          "pageJdTdb": 2451569.911878254,
+          "firstId": 7174,
+          "secondId": 7175,
+          "a": -0.007291254350612701,
+          "b": 0.0044510844883690216
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451571.592851646,
+        "pageJdTdb": 2451571.5926660253,
+        "deltaSeconds": -16.037611663341522,
+        "bracket": {
+          "pageJdTdb": 2451571.5926660253,
+          "firstId": 7658,
+          "secondId": 7659,
+          "a": 0.0080977041149541,
+          "b": -0.003675376461613652
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451571.681917221,
+        "pageJdTdb": 2451571.681730029,
+        "deltaSeconds": -16.173358261585236,
+        "bracket": {
+          "pageJdTdb": 2451571.681730029,
+          "firstId": 7684,
+          "secondId": 7685,
+          "a": -0.003980290521846789,
+          "b": 0.007787068917732112
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451573.3627297264,
+        "pageJdTdb": 2451573.362531462,
+        "deltaSeconds": -17.13002175092697,
+        "bracket": {
+          "pageJdTdb": 2451573.362531462,
+          "firstId": 8168,
+          "secondId": 8169,
+          "a": 0.004805107214155867,
+          "b": -0.006941564712421633
+        }
+      },
+      {
+        "moon": "io",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451573.451792752,
+        "pageJdTdb": 2451573.4515940063,
+        "deltaSeconds": -17.171622812747955,
+        "bracket": {
+          "pageJdTdb": 2451573.4515940063,
+          "firstId": 8194,
+          "secondId": 8195,
+          "a": -0.000696587672790708,
+          "b": 0.011095223200513694
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451546.757671564,
+        "pageJdTdb": 2451546.757658999,
+        "deltaSeconds": -1.0856106877326965,
+        "bracket": {
+          "pageJdTdb": 2451546.757658999,
+          "firstId": 506,
+          "secondId": 507,
+          "a": 0.001091610182907664,
+          "b": -0.004212830851373427
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451546.864313608,
+        "pageJdTdb": 2451546.8643002543,
+        "deltaSeconds": -1.153765618801117,
+        "bracket": {
+          "pageJdTdb": 2451546.8643002543,
+          "firstId": 536,
+          "secondId": 537,
+          "a": -0.00486160327193061,
+          "b": 0.00043153194279224247
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451550.312292958,
+        "pageJdTdb": 2451550.312257969,
+        "deltaSeconds": -3.0230775475502014,
+        "bracket": {
+          "pageJdTdb": 2451550.312257969,
+          "firstId": 1529,
+          "secondId": 1530,
+          "a": 0.004984197146541646,
+          "b": -0.00037345521110950387
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451550.418929804,
+        "pageJdTdb": 2451550.4188937345,
+        "deltaSeconds": -3.116418421268463,
+        "bracket": {
+          "pageJdTdb": 2451550.4188937345,
+          "firstId": 1560,
+          "secondId": 1561,
+          "a": -0.0034085375525952635,
+          "b": 0.001905714703639828
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451553.867562589,
+        "pageJdTdb": 2451553.8675033133,
+        "deltaSeconds": -5.121396481990814,
+        "bracket": {
+          "pageJdTdb": 2451553.8675033133,
+          "firstId": 2553,
+          "secondId": 2554,
+          "a": 0.004498990620516973,
+          "b": -0.0008508734339651913
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451553.974198743,
+        "pageJdTdb": 2451553.9741382464,
+        "deltaSeconds": -5.226887762546539,
+        "bracket": {
+          "pageJdTdb": 2451553.9741382464,
+          "firstId": 2584,
+          "secondId": 2585,
+          "a": -0.002935879288593354,
+          "b": 0.0023845258163675423
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451557.422176689,
+        "pageJdTdb": 2451557.4220947493,
+        "deltaSeconds": -7.079583406448364,
+        "bracket": {
+          "pageJdTdb": 2451557.4220947493,
+          "firstId": 3577,
+          "secondId": 3578,
+          "a": 0.003001755875936892,
+          "b": -0.002327235394239024
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451557.5288082263,
+        "pageJdTdb": 2451557.5287254746,
+        "deltaSeconds": -7.149749994277954,
+        "bracket": {
+          "pageJdTdb": 2451557.5287254746,
+          "firstId": 3608,
+          "secondId": 3609,
+          "a": -0.0014576923464451339,
+          "b": 0.0038830783829966447
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451560.977430891,
+        "pageJdTdb": 2451560.977324432,
+        "deltaSeconds": -9.198018908500671,
+        "bracket": {
+          "pageJdTdb": 2451560.977324432,
+          "firstId": 4601,
+          "secondId": 4602,
+          "a": 0.0024981786472654715,
+          "b": -0.002823476252553407
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451561.0840584813,
+        "pageJdTdb": 2451561.0839515706,
+        "deltaSeconds": -9.237085282802582,
+        "bracket": {
+          "pageJdTdb": 2451561.0839515706,
+          "firstId": 4632,
+          "secondId": 4633,
+          "a": -0.0009522452569413148,
+          "b": 0.0043958742042913826
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451564.5320354146,
+        "pageJdTdb": 2451564.531905753,
+        "deltaSeconds": -11.202755570411682,
+        "bracket": {
+          "pageJdTdb": 2451564.531905753,
+          "firstId": 5625,
+          "secondId": 5626,
+          "a": 0.0010009444685379824,
+          "b": -0.004299070023867571
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451564.638663216,
+        "pageJdTdb": 2451564.6385325906,
+        "deltaSeconds": -11.286038160324097,
+        "bracket": {
+          "pageJdTdb": 2451564.6385325906,
+          "firstId": 5655,
+          "secondId": 5656,
+          "a": -0.00475071106539259,
+          "b": 0.000543232039963791
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451568.0872877743,
+        "pageJdTdb": 2451568.0871333163,
+        "deltaSeconds": -13.345170021057129,
+        "bracket": {
+          "pageJdTdb": 2451568.0871333163,
+          "firstId": 6649,
+          "secondId": 6650,
+          "a": 0.0004996680761147095,
+          "b": -0.004793704163485208
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451568.193905143,
+        "pageJdTdb": 2451568.193750146,
+        "deltaSeconds": -13.391759991645813,
+        "bracket": {
+          "pageJdTdb": 2451568.193750146,
+          "firstId": 6679,
+          "secondId": 6680,
+          "a": -0.004242737530538147,
+          "b": 0.0010604058441389067
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451571.641908482,
+        "pageJdTdb": 2451571.6417331174,
+        "deltaSeconds": -15.15151709318161,
+        "bracket": {
+          "pageJdTdb": 2451571.6417331174,
+          "firstId": 7672,
+          "secondId": 7673,
+          "a": 0.004381014681895159,
+          "b": -0.0009673095247733466
+        }
+      },
+      {
+        "moon": "europa",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451571.7485202164,
+        "pageJdTdb": 2451571.7483431627,
+        "deltaSeconds": -15.29744267463684,
+        "bracket": {
+          "pageJdTdb": 2451571.7483431627,
+          "firstId": 7703,
+          "secondId": 7704,
+          "a": -0.0027840723233081726,
+          "b": 0.0025409242100443985
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451548.457307722,
+        "pageJdTdb": 2451548.457287102,
+        "deltaSeconds": -1.7815634608268738,
+        "bracket": {
+          "pageJdTdb": 2451548.457287102,
+          "firstId": 995,
+          "secondId": 996,
+          "a": 0.0013512379664223076,
+          "b": -0.000582733890784443
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451548.552955575,
+        "pageJdTdb": 2451548.5529351863,
+        "deltaSeconds": -1.7615675926208496,
+        "bracket": {
+          "pageJdTdb": 2451548.5529351863,
+          "firstId": 1023,
+          "secondId": 1024,
+          "a": -0.0004755481518702411,
+          "b": 0.0014628246821525139
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451555.6254136,
+        "pageJdTdb": 2451555.6253475114,
+        "deltaSeconds": -5.710047483444214,
+        "bracket": {
+          "pageJdTdb": 2451555.6253475114,
+          "firstId": 3060,
+          "secondId": 3061,
+          "a": 0.0001875845618568915,
+          "b": -0.0016866990934900422
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451555.7206417215,
+        "pageJdTdb": 2451555.7205769266,
+        "deltaSeconds": -5.59827983379364,
+        "bracket": {
+          "pageJdTdb": 2451555.7205769266,
+          "firstId": 3087,
+          "secondId": 3088,
+          "a": -0.001002773158496942,
+          "b": 0.0009030785417966247
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451562.7930913763,
+        "pageJdTdb": 2451562.792982198,
+        "deltaSeconds": -9.433020651340485,
+        "bracket": {
+          "pageJdTdb": 2451562.792982198,
+          "firstId": 5124,
+          "secondId": 5125,
+          "a": 0.0007160833184321024,
+          "b": -0.0011739519304614576
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451562.8879128466,
+        "pageJdTdb": 2451562.887803386,
+        "deltaSeconds": -9.457401931285858,
+        "bracket": {
+          "pageJdTdb": 2451562.887803386,
+          "firstId": 5151,
+          "secondId": 5152,
+          "a": -0.001295139151727328,
+          "b": 0.0005890416168293853
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-ingress",
+        "referenceJdTdb": 2451569.960926662,
+        "pageJdTdb": 2451569.9607752687,
+        "deltaSeconds": -13.080395758152008,
+        "bracket": {
+          "pageJdTdb": 2451569.9607752687,
+          "firstId": 7188,
+          "secondId": 7189,
+          "a": 0.0013439726742287754,
+          "b": -0.0005670408481314959
+        }
+      },
+      {
+        "moon": "ganymede",
+        "kind": "penumbra-egress",
+        "referenceJdTdb": 2451570.0553867803,
+        "pageJdTdb": 2451570.0552310296,
+        "deltaSeconds": -13.456857204437256,
+        "bracket": {
+          "pageJdTdb": 2451570.0552310296,
+          "firstId": 7215,
+          "secondId": 7216,
+          "a": -0.0016849310719007395,
+          "b": 0.00017371546566853494
+        }
+      }
+    ],
+    "missing": 0,
+    "penumbraMissing": 0,
+    "maxAbsDeltaSeconds": {
+      "umbra": 17.2716423869133,
+      "penumbra": 17.171622812747955
+    },
+    "passed": true
+  },
+  "callistoMinimumGapKm": {
+    "horizons": {
+      "umbra": 26465.346887692445,
+      "penumbra": 22963.687169543904
+    },
+    "integrated": {
+      "umbra": 26464.772201596585,
+      "penumbra": 22963.114349746582
+    }
+  }
+}

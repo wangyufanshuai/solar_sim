@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
 import {
   mapOrbitAtlasPositionAu,
+  orbitAtlasBodyDisplayRadius,
   ORBIT_ATLAS_DEFAULT_LABEL_IDS,
   ORBIT_ATLAS_LABELS,
   type OrbitAtlasScaleMode,
@@ -33,6 +34,20 @@ const BODY_INDEX_BY_ID = new Map(
   SOLAR_SYSTEM_BODIES.map((body, index) => [body.id, index]),
 );
 
+/** A label is hidden once its body's disc is larger than this on screen (the body is then self-evident). */
+const LABEL_HIDE_DISC_RADIUS_PX = 14;
+const _bodyPos = new THREE.Vector3();
+const _otherPos = new THREE.Vector3();
+const _ndc = new THREE.Vector3();
+const _otherNdc = new THREE.Vector3();
+
+/** Projected disc radius in pixels of a sphere of radius `r` at world point `p`. */
+function discRadiusPx(camera: THREE.Camera, p: THREE.Vector3, r: number, heightPx: number) {
+  const d = camera.position.distanceTo(p);
+  const fov = (camera as THREE.PerspectiveCamera).fov ?? 50;
+  return d > r ? (r / (d * Math.tan(THREE.MathUtils.degToRad(fov) / 2))) * (heightPx / 2) : Infinity;
+}
+
 function AtlasBodyLabel({
   bodyId,
   physicsRef,
@@ -43,6 +58,9 @@ function AtlasBodyLabel({
   scaleMode: OrbitAtlasScaleMode;
 }) {
   const rootRef = useRef<THREE.Group>(null);
+  const spanRef = useRef<HTMLSpanElement>(null);
+  const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
   const bodyIndex = BODY_INDEX_BY_ID.get(bodyId) ?? -1;
   const offset = LABEL_OFFSET[bodyId] ?? [10, -10];
 
@@ -53,7 +71,6 @@ function AtlasBodyLabel({
       if (root) root.visible = false;
       return;
     }
-    root.visible = true;
     mapOrbitAtlasPositionAu(
       physics.posAu[bodyIndex * 3]!,
       physics.posAu[bodyIndex * 3 + 1]!,
@@ -61,6 +78,29 @@ function AtlasBodyLabel({
       scaleMode,
       root.position,
     );
+    // hide when the body itself fills the view, or when a nearer body's disc covers it
+    const own = SOLAR_SYSTEM_BODIES[bodyIndex]!;
+    _bodyPos.copy(root.position);
+    let visible = discRadiusPx(camera, _bodyPos, orbitAtlasBodyDisplayRadius(own.id, own.radiusScene, false, own.showRings), size.height) < LABEL_HIDE_DISC_RADIUS_PX;
+    if (visible) {
+      const myDist = camera.position.distanceTo(_bodyPos);
+      _ndc.copy(_bodyPos).project(camera);
+      for (let j = 0; j < physics.n && j < SOLAR_SYSTEM_BODIES.length && visible; j++) {
+        if (j === bodyIndex) continue;
+        const other = SOLAR_SYSTEM_BODIES[j]!;
+        mapOrbitAtlasPositionAu(physics.posAu[j * 3]!, physics.posAu[j * 3 + 1]!, physics.posAu[j * 3 + 2]!, scaleMode, _otherPos);
+        if (camera.position.distanceTo(_otherPos) >= myDist) continue;
+        const rPx = discRadiusPx(camera, _otherPos, orbitAtlasBodyDisplayRadius(other.id, other.radiusScene, false, other.showRings), size.height);
+        if (rPx < 4) continue;
+        _otherNdc.copy(_otherPos).project(camera);
+        const dx = (_ndc.x - _otherNdc.x) * size.width / 2, dy = (_ndc.y - _otherNdc.y) * size.height / 2;
+        if (dx * dx + dy * dy < rPx * rPx) visible = false;
+      }
+    }
+    root.visible = visible;
+    // drei Html does not follow group visibility, so toggle the DOM label directly
+    const span = spanRef.current;
+    if (span && span.style.visibility !== (visible ? "visible" : "hidden")) span.style.visibility = visible ? "visible" : "hidden";
   });
 
   if (bodyIndex < 0) return null;
@@ -69,6 +109,7 @@ function AtlasBodyLabel({
     <group ref={rootRef} frustumCulled={false}>
       <Html center={false} style={{ pointerEvents: "none" }} zIndexRange={[8, 0]}>
         <span
+          ref={spanRef}
           data-orbit-atlas-label={bodyId}
           className="whitespace-nowrap"
           style={{

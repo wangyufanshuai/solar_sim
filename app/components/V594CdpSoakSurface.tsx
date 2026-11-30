@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
 import { ATLAS_V594_BUILD_IDENTITY } from "../lib/atlasV594BuildIdentity";
+import { sceneSkyDirection } from "../lib/skyFrame";
 import {
   ATLAS_V595_BUILD_IDENTITY,
   createAtlasV595BuildIdentity,
@@ -93,9 +94,7 @@ type CdpSoakExactReceipt =
 
 function stellarDirection(heroId: StellarHeroIdV592): [number, number, number] {
   const hero = STELLAR_HERO_BY_ID_V592[heroId];
-  const ra = hero.raDeg * Math.PI / 180;
-  const dec = hero.decDeg * Math.PI / 180;
-  return [Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra)];
+  return sceneSkyDirection(hero.raDeg, hero.decDeg);
 }
 
 function profileMatchesReceipt(

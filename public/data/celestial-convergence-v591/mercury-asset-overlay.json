@@ -1,0 +1,463 @@
+{
+  "version": "v591-mercury-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "mercury-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "feb59a465bc38bd1288215f40161195b502ea83659affac8a5bdea1ce90fc40e",
+  "metadataReceiptSha256": "1db99d85d855fc6ee4d4f8483842d105af64cd464191400743203ea6020a413f",
+  "inheritedV589ManifestSha256": "55b7d584969502b83444523726fa983cd11695b5d6abe6245e9faa42f2212671",
+  "inheritedV589AcquisitionReceiptSha256": "c1f3126fca8e977853600a9d572997d0a19afe84389873fe1d1963d2bd18b0a6",
+  "noNetworkRequestsPerformed": true,
+  "exactByteV589AlbedoSourceReuse": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "mercury-albedo",
+      "body": "mercury",
+      "role": "nasa-photojournal-global-albedo",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-albedo.ktx2",
+          "bytes": 7854375,
+          "sha256": "5ebc9e2526ef940b4371d38650a4d807c5dd64052765ec9effd8e9e307991878",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.65-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-albedo.webp",
+          "bytes": 2497226,
+          "sha256": "acbd075cd215310c49b9635126fee1a8d2649fda31c2a910cef960025ad3c274",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-93"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-albedo.ktx2",
+          "bytes": 2033238,
+          "sha256": "8a629db51d8351b53b5ba5ef7743d10021d48ab17f2fbc077169f8a2788c9d92",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.65-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-albedo.webp",
+          "bytes": 618534,
+          "sha256": "3966f71b39f76a18b30ab0b7e41d1354c908d8ff84d72832be65f800e6fd48cf",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-93"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mercury/lite/desktop/mercury-albedo.webp",
+          "bytes": 107068,
+          "sha256": "93385662887f9f486a11c23b4812aed73b22c46ae4e7ec27e61cbf023beb4a88",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-89"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mercury/lite/mobile/mercury-albedo.webp",
+          "bytes": 20498,
+          "sha256": "ab28f18f28235a837e4879045b35da321005183dd0c1ff0941acf7515a090f11",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-87"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "feb59a465bc38bd1288215f40161195b502ea83659affac8a5bdea1ce90fc40e",
+        "inheritedManifestSha256": "55b7d584969502b83444523726fa983cd11695b5d6abe6245e9faa42f2212671",
+        "inheritedAcquisitionReceiptSha256": "c1f3126fca8e977853600a9d572997d0a19afe84389873fe1d1963d2bd18b0a6",
+        "path": "public/vendor/celestial-art-v589/sources/mercury-albedo.jpg",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia15/pia15063/PIA15063.jpg",
+        "finalUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia15/pia15063/PIA15063.jpg",
+        "host": "assets.science.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 3091704,
+        "sha256": "f633fe2fc51656a9c5198cd34eaaf1fa5e5ae77c05461e012e19f4e14faa9f1f",
+        "width": 6132,
+        "height": 3066,
+        "bitDepth": 8,
+        "observationIdentity": "NASA Photojournal PIA15063 global Mercury color mosaic",
+        "observationLimit": "6132x3066 source is the albedo detail ceiling; the 4K delivery derivative adds no observed detail",
+        "exactByteV589SourceReuse": true
+      },
+      "derivation": {
+        "tool": "v591-signed-int16-geotiff-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "exact admitted PIA15063 bytes; Lanczos3 4096x2048 delivery resample; duplicated longitude seam",
+        "seamMeanAbsoluteDelta": 0
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "mercury-normal",
+      "body": "mercury",
+      "role": "messenger-height-derived-normal",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-normal.ktx2",
+          "bytes": 8713035,
+          "sha256": "cdee6ad486a34f5b488c4d49af614737c3340894259c95f218c3cdaa89d79d50",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.42-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-normal.webp",
+          "bytes": 10537942,
+          "sha256": "2b28dc47022d4e6536fde9fee1ac39d53af13abc2f5bbcc662c6090c6020eaed",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-normal.ktx2",
+          "bytes": 2402146,
+          "sha256": "825758530b5beedd709f0f022526378ecff8fbef3bb4c262bf9959cca5d06edb",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.42-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-normal.webp",
+          "bytes": 3189150,
+          "sha256": "612694f5f658016e4a60b663c2f25ffcf5bec5d57e13eaaf5f619ed5d2458c48",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mercury/lite/desktop/mercury-normal.webp",
+          "bytes": 111468,
+          "sha256": "ff43734603b3b0e4e3bbea2e14c1a51f059aec21f92d33352372cdca73b6a9d0",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-86"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mercury/lite/mobile/mercury-normal.webp",
+          "bytes": 18172,
+          "sha256": "78dd0e51ef7175b35c7d165f4b725465ce6ec2080b95a2a5aa65e345597362fe",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-84"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "feb59a465bc38bd1288215f40161195b502ea83659affac8a5bdea1ce90fc40e",
+        "metadataReceiptSha256": "1db99d85d855fc6ee4d4f8483842d105af64cd464191400743203ea6020a413f",
+        "path": "source-cache/celestial-convergence-v591/mercury/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "finalUrl": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "host": "asc-pds-services.s3.us-west-2.amazonaws.com",
+        "license": {
+          "id": "USGS-public-domain",
+          "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+        },
+        "bytes": 530934581,
+        "sha256": "defce776241dcaf44cb0f081ee508c17dbea28aa5a22880bf7a5e8c25f96cbea",
+        "width": 23040,
+        "height": 11520,
+        "bitDepth": 16,
+        "units": "meter",
+        "observationIdentity": "Mercury MESSENGER USGS DEM Global 665m v2",
+        "observationLimit": "global topography product used for presentation normal, height and roughness derivation; not measured photometry"
+      },
+      "derivation": {
+        "tool": "v591-signed-int16-geotiff-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "MESSENGER signed int16 metres; source range -10764..8994; mean -478.08443944860386; spherical gradient gain 1.7; duplicated longitude seam",
+        "seamMeanAbsoluteDelta": 0,
+        "sourceRangeMeters": {
+          "minimum": -10764,
+          "maximum": 8994,
+          "mean": -478.08443944860386
+        },
+        "mercuryRadiusMeters": 2439700,
+        "normalReliefGain": 1.7,
+        "vertexReliefGain": 1
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "mercury-roughness",
+      "body": "mercury",
+      "role": "messenger-height-derived-regolith-roughness",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-roughness.ktx2",
+          "bytes": 1618474,
+          "sha256": "8d73b93528c8b346bd8963efae78ae1b7b3db44418dda6ebfeae2c7d93b00ba6",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.52-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-roughness.webp",
+          "bytes": 1046634,
+          "sha256": "ccc91320742ecac9e18446ce7f35cd29c5b53aa18ac83dd8491681b0cab95821",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-roughness.ktx2",
+          "bytes": 1618474,
+          "sha256": "8d73b93528c8b346bd8963efae78ae1b7b3db44418dda6ebfeae2c7d93b00ba6",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.52-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-roughness.webp",
+          "bytes": 1046634,
+          "sha256": "ccc91320742ecac9e18446ce7f35cd29c5b53aa18ac83dd8491681b0cab95821",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mercury/lite/desktop/mercury-roughness.webp",
+          "bytes": 42680,
+          "sha256": "13a9048b0653ac2a4e4d3bda00c9d31cd03dba3ba8a8b2d925f8c5ec73cb3ce4",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-86"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mercury/lite/mobile/mercury-roughness.webp",
+          "bytes": 5188,
+          "sha256": "c4f028efd1c7846ce0637eb791339d0f56bc5be516e202f433cb20f23f9ce887",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-84"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "feb59a465bc38bd1288215f40161195b502ea83659affac8a5bdea1ce90fc40e",
+        "metadataReceiptSha256": "1db99d85d855fc6ee4d4f8483842d105af64cd464191400743203ea6020a413f",
+        "path": "source-cache/celestial-convergence-v591/mercury/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "finalUrl": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "host": "asc-pds-services.s3.us-west-2.amazonaws.com",
+        "license": {
+          "id": "USGS-public-domain",
+          "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+        },
+        "bytes": 530934581,
+        "sha256": "defce776241dcaf44cb0f081ee508c17dbea28aa5a22880bf7a5e8c25f96cbea",
+        "width": 23040,
+        "height": 11520,
+        "bitDepth": 16,
+        "units": "meter",
+        "observationIdentity": "Mercury MESSENGER USGS DEM Global 665m v2",
+        "observationLimit": "global topography product used for presentation normal, height and roughness derivation; not measured photometry"
+      },
+      "derivation": {
+        "tool": "v591-signed-int16-geotiff-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "MESSENGER signed int16 metres; source range -10764..8994; mean -478.08443944860386; spherical gradient gain 1.7; duplicated longitude seam",
+        "seamMeanAbsoluteDelta": 0,
+        "sourceRangeMeters": {
+          "minimum": -10764,
+          "maximum": 8994,
+          "mean": -478.08443944860386
+        },
+        "mercuryRadiusMeters": 2439700,
+        "normalReliefGain": 1.7,
+        "vertexReliefGain": 1
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "mercury-height",
+      "body": "mercury",
+      "role": "messenger-height-presentation-relief",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-height.ktx2",
+          "bytes": 6215342,
+          "sha256": "d8f17b868d4dbed77777abfee0d7454f7d78e2652090dd3542c0a59776a7dfa7",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.34-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/mercury/full/desktop/mercury-height.webp",
+          "bytes": 2481310,
+          "sha256": "33dd07068e0b96c39e0a223a9b932f77876a6c2684dc41945b7f17c888cacaaf",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-height.ktx2",
+          "bytes": 1902963,
+          "sha256": "b053098738eca0748b823286ad83a1a8e1aea35c0f6e4c74eb166f6908787875",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.34-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/mercury/full/mobile/mercury-height.webp",
+          "bytes": 872240,
+          "sha256": "f49af9f7a02969e63fa63461df76aeeb123919a99912348de5ba210a36340aa0",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/mercury/lite/desktop/mercury-height.webp",
+          "bytes": 75494,
+          "sha256": "cb5e37689d577c0b7946bbefad44ddca4c0aafff4380274231d84ea931d87fa7",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-86"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/mercury/lite/mobile/mercury-height.webp",
+          "bytes": 23722,
+          "sha256": "8a8ace7399068048713a7c9569227d9cafaebf4508c0012d8a08ee0c6d1a332c",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-quality-84"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "feb59a465bc38bd1288215f40161195b502ea83659affac8a5bdea1ce90fc40e",
+        "metadataReceiptSha256": "1db99d85d855fc6ee4d4f8483842d105af64cd464191400743203ea6020a413f",
+        "path": "source-cache/celestial-convergence-v591/mercury/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "finalUrl": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+        "host": "asc-pds-services.s3.us-west-2.amazonaws.com",
+        "license": {
+          "id": "USGS-public-domain",
+          "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+        },
+        "bytes": 530934581,
+        "sha256": "defce776241dcaf44cb0f081ee508c17dbea28aa5a22880bf7a5e8c25f96cbea",
+        "width": 23040,
+        "height": 11520,
+        "bitDepth": 16,
+        "units": "meter",
+        "observationIdentity": "Mercury MESSENGER USGS DEM Global 665m v2",
+        "observationLimit": "global topography product used for presentation normal, height and roughness derivation; not measured photometry"
+      },
+      "derivation": {
+        "tool": "v591-signed-int16-geotiff-reader+sharp+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "MESSENGER signed int16 metres; source range -10764..8994; mean -478.08443944860386; spherical gradient gain 1.7; duplicated longitude seam",
+        "seamMeanAbsoluteDelta": 0,
+        "sourceRangeMeters": {
+          "minimum": -10764,
+          "maximum": 8994,
+          "mean": -478.08443944860386
+        },
+        "mercuryRadiusMeters": 2439700,
+        "normalReliefGain": 1.7,
+        "vertexReliefGain": 1
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "receiptSha256": "98475a0b86460da379f741115ded14d912d8771817b835513593b7b945a76bc6"
+}

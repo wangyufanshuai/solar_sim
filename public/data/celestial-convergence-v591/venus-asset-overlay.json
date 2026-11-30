@@ -1,0 +1,739 @@
+{
+  "version": "v591-venus-asset-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "venus-assets-derived-awaiting-runtime-admission",
+  "acquisitionReceiptSha256": "92e260e672b80628a78a89ad5539ceea540af648d639484ebac7ac209faa133c",
+  "sourceReceiptSha256s": [
+    "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+    "34dbad98e79dc32eda90220f15012ce176b9c4e68e15b397368bbc85a58f5831",
+    "966f8c03afe6762166eef798a9b1d5a4cbab257856a730dc618eb94109114150"
+  ],
+  "metadataReceiptSha256": "911d9d3877c961f56e4630dafb3e32d0ab24dbdc5e4c7e8f4b65138f0b732dc8",
+  "noNetworkRequestsPerformed": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "surfaceCoverage": {
+    "projectionCentersEastDeg": [
+      0,
+      90,
+      270
+    ],
+    "normalizedLongitudeCoverage": "three-clean-view-overlap-with-observed-limb-dateline-crossfade",
+    "polarPolicy": "observed-latitude-clamped-at-84deg-no-synthetic-feature-injection",
+    "gridReferencePolicy": "PIA00478-excluded-after-visual-qa-grid-and-label-contamination",
+    "datelineBlendWidthDeg": 16,
+    "measuredTopographyClaim": false
+  },
+  "cloudModel": {
+    "id": "venus-physical-inspired-cloud-primary-v591",
+    "observationTextureClaim": false,
+    "resourceMissingFallback": false,
+    "presentationOnly": true
+  },
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false
+  },
+  "assets": [
+    {
+      "id": "venus-surface",
+      "body": "venus",
+      "role": "magellan-multiview-radar-surface",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-surface.ktx2",
+          "bytes": 6784613,
+          "sha256": "4e5462bd47fabf361cede2fedd1eb81eea97f68ad8739b8f9c861ed829103d54",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.72-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-surface.webp",
+          "bytes": 2265776,
+          "sha256": "408ac7c25664687ad5489f7f8ebe0241692b3592ab2abc8e5d66592cf242fa28",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-93"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-surface.ktx2",
+          "bytes": 1904778,
+          "sha256": "7b9404a8ec9baf75f523ba3aaf1144a094300aa5cba2d316cea8cd48abee4e2f",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.72-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-surface.webp",
+          "bytes": 511688,
+          "sha256": "eec330321e315af56972f264587c1462ff01a8897d44c1505ab9e9cc271b653f",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-91"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/venus/lite/desktop/venus-surface.webp",
+          "bytes": 127652,
+          "sha256": "94be10c73af88455747a1aae08be70aa56918b780dee4590e1bece106cc6a78f",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-88"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/venus/lite/mobile/venus-surface.webp",
+          "bytes": 33940,
+          "sha256": "4c720f0ab9623fc5cefe271129f50bbf21f266df1b9f1aa8821d4ffb1afffe44",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-86"
+        }
+      },
+      "source": {
+        "id": "venus-magellan-0e",
+        "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+        "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 1371811,
+        "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+        "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+        "longitudeEastDeg": 0,
+        "gridReference": false
+      },
+      "sourceComponents": [
+        {
+          "id": "venus-magellan-0e",
+          "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1371811,
+          "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+          "longitudeEastDeg": 0,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-90e",
+          "acquisitionReceiptSha256": "34dbad98e79dc32eda90220f15012ce176b9c4e68e15b397368bbc85a58f5831",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00270~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1619751,
+          "sha256": "98c77004dd66ad924e38ceec76aaeb2504d2b4a27c5c1d84d95fd9e5bd3a0b8d",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 90 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-90-east",
+          "longitudeEastDeg": 90,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-270e",
+          "acquisitionReceiptSha256": "966f8c03afe6762166eef798a9b1d5a4cbab257856a730dc618eb94109114150",
+          "path": "source-cache/celestial-convergence-v591/venus/S91-50688~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 4906040,
+          "sha256": "22b1457c717bb776078854d1a4025824419f1f313b6aed6f566bd3068c751d59",
+          "width": 6000,
+          "height": 6000,
+          "observationIdentity": "NASA/JPL Magellan-Pioneer-Venus-Venera composite global Venus view centered at 270 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-270-east",
+          "longitudeEastDeg": 270,
+          "gridReference": false
+        }
+      ],
+      "derivation": {
+        "tool": "sharp+v591-clean-three-view-orthographic-to-equirectangular+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "NASA/JPL 0E,90E,270E clean orthographic Magellan views; fixed audited disk calibration; cos^8 overlap; 16deg 90E/270E observed-limb dateline crossfade; PIA00478 excluded after grid/label QA failure; source-derived luminance/color LUT; latitude bounded at 84deg; exact duplicated longitude seam; UASTC RDO single-thread",
+        "terrainMode": "radar-luminance-bounded-presentation-relief-not-measured-topography",
+        "sourceLuminancePercentiles": {
+          "low": 38,
+          "high": 187
+        },
+        "reliefScaleRadiusFraction": 0.0014,
+        "normalReliefGain": 1.15,
+        "gridReferenceWeightFraction": 0,
+        "observationLimit": "The derived map is a presentation-only blend of three clean NASA/JPL computer-projected Magellan radar globes. A 16-degree band around 180E crossfades observed limb samples because the independent 180E source contains visible grid and labels and is excluded. Radar brightness is not physical elevation; derived normal, roughness and relief make no topography claim."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "venus-normal",
+      "body": "venus",
+      "role": "magellan-radar-derived-normal",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-normal.ktx2",
+          "bytes": 6956033,
+          "sha256": "4d54492c1925eb7e28d74a104e3a34f6c768760939faa368acbb89aa1c57f2cc",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-normal.webp",
+          "bytes": 8671824,
+          "sha256": "381e2e369fdc377f2817b5de027c6edafbaf182d1cbc1ac2f190e7e4b0dc7289",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-normal.ktx2",
+          "bytes": 1722498,
+          "sha256": "413dbed84512d8713400b5e25fdb0cb5dab0fa863a6685723fd555b11b4098f2",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.45-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-normal.webp",
+          "bytes": 2168254,
+          "sha256": "9929a98fd7a5870a75794b31cc9f9cd1ee35133f93194040f09029674966d4c1",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/venus/lite/desktop/venus-normal.webp",
+          "bytes": 464188,
+          "sha256": "9fc34a2d0fb3e8d86678fce847af2050bf9ec70675d2b14828c4c89367fd9650",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/venus/lite/mobile/venus-normal.webp",
+          "bytes": 101686,
+          "sha256": "765bafe2630ffd985c9ff59bc0c01ebe9a20151997a536cf6ace97441fbbce4c",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "id": "venus-magellan-0e",
+        "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+        "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 1371811,
+        "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+        "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+        "longitudeEastDeg": 0,
+        "gridReference": false
+      },
+      "sourceComponents": [
+        {
+          "id": "venus-magellan-0e",
+          "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1371811,
+          "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+          "longitudeEastDeg": 0,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-90e",
+          "acquisitionReceiptSha256": "34dbad98e79dc32eda90220f15012ce176b9c4e68e15b397368bbc85a58f5831",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00270~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1619751,
+          "sha256": "98c77004dd66ad924e38ceec76aaeb2504d2b4a27c5c1d84d95fd9e5bd3a0b8d",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 90 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-90-east",
+          "longitudeEastDeg": 90,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-270e",
+          "acquisitionReceiptSha256": "966f8c03afe6762166eef798a9b1d5a4cbab257856a730dc618eb94109114150",
+          "path": "source-cache/celestial-convergence-v591/venus/S91-50688~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 4906040,
+          "sha256": "22b1457c717bb776078854d1a4025824419f1f313b6aed6f566bd3068c751d59",
+          "width": 6000,
+          "height": 6000,
+          "observationIdentity": "NASA/JPL Magellan-Pioneer-Venus-Venera composite global Venus view centered at 270 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-270-east",
+          "longitudeEastDeg": 270,
+          "gridReference": false
+        }
+      ],
+      "derivation": {
+        "tool": "sharp+v591-clean-three-view-orthographic-to-equirectangular+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "NASA/JPL 0E,90E,270E clean orthographic Magellan views; fixed audited disk calibration; cos^8 overlap; 16deg 90E/270E observed-limb dateline crossfade; PIA00478 excluded after grid/label QA failure; source-derived luminance/color LUT; latitude bounded at 84deg; exact duplicated longitude seam; UASTC RDO single-thread",
+        "terrainMode": "radar-luminance-bounded-presentation-relief-not-measured-topography",
+        "sourceLuminancePercentiles": {
+          "low": 38,
+          "high": 187
+        },
+        "reliefScaleRadiusFraction": 0.0014,
+        "normalReliefGain": 1.15,
+        "gridReferenceWeightFraction": 0,
+        "observationLimit": "The derived map is a presentation-only blend of three clean NASA/JPL computer-projected Magellan radar globes. A 16-degree band around 180E crossfades observed limb samples because the independent 180E source contains visible grid and labels and is excluded. Radar brightness is not physical elevation; derived normal, roughness and relief make no topography claim."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "venus-roughness",
+      "body": "venus",
+      "role": "magellan-radar-derived-roughness",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-roughness.ktx2",
+          "bytes": 958619,
+          "sha256": "012d8f642ad13e81ef99ebfd6b6100a12b3b6b848c13af2001f06b02dd705967",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-roughness.webp",
+          "bytes": 501682,
+          "sha256": "86ce4337ad7b4d24ae35e5d3eaa0ccedb010ca11dbc4a9d49ddfe3c72d2909fb",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-roughness.ktx2",
+          "bytes": 958619,
+          "sha256": "012d8f642ad13e81ef99ebfd6b6100a12b3b6b848c13af2001f06b02dd705967",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-roughness.webp",
+          "bytes": 501682,
+          "sha256": "86ce4337ad7b4d24ae35e5d3eaa0ccedb010ca11dbc4a9d49ddfe3c72d2909fb",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/venus/lite/desktop/venus-roughness.webp",
+          "bytes": 122184,
+          "sha256": "5b727e760914a50e9081f11235873737d3fa336000f602fa58ccd7ed38e23099",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/venus/lite/mobile/venus-roughness.webp",
+          "bytes": 29938,
+          "sha256": "34c98c4ec36ecc905dd78dd865a0c3dd13547ae10304ecfe1ff90902e94e5edf",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "id": "venus-magellan-0e",
+        "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+        "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 1371811,
+        "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+        "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+        "longitudeEastDeg": 0,
+        "gridReference": false
+      },
+      "sourceComponents": [
+        {
+          "id": "venus-magellan-0e",
+          "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1371811,
+          "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+          "longitudeEastDeg": 0,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-90e",
+          "acquisitionReceiptSha256": "34dbad98e79dc32eda90220f15012ce176b9c4e68e15b397368bbc85a58f5831",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00270~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1619751,
+          "sha256": "98c77004dd66ad924e38ceec76aaeb2504d2b4a27c5c1d84d95fd9e5bd3a0b8d",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 90 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-90-east",
+          "longitudeEastDeg": 90,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-270e",
+          "acquisitionReceiptSha256": "966f8c03afe6762166eef798a9b1d5a4cbab257856a730dc618eb94109114150",
+          "path": "source-cache/celestial-convergence-v591/venus/S91-50688~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 4906040,
+          "sha256": "22b1457c717bb776078854d1a4025824419f1f313b6aed6f566bd3068c751d59",
+          "width": 6000,
+          "height": 6000,
+          "observationIdentity": "NASA/JPL Magellan-Pioneer-Venus-Venera composite global Venus view centered at 270 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-270-east",
+          "longitudeEastDeg": 270,
+          "gridReference": false
+        }
+      ],
+      "derivation": {
+        "tool": "sharp+v591-clean-three-view-orthographic-to-equirectangular+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "NASA/JPL 0E,90E,270E clean orthographic Magellan views; fixed audited disk calibration; cos^8 overlap; 16deg 90E/270E observed-limb dateline crossfade; PIA00478 excluded after grid/label QA failure; source-derived luminance/color LUT; latitude bounded at 84deg; exact duplicated longitude seam; UASTC RDO single-thread",
+        "terrainMode": "radar-luminance-bounded-presentation-relief-not-measured-topography",
+        "sourceLuminancePercentiles": {
+          "low": 38,
+          "high": 187
+        },
+        "reliefScaleRadiusFraction": 0.0014,
+        "normalReliefGain": 1.15,
+        "gridReferenceWeightFraction": 0,
+        "observationLimit": "The derived map is a presentation-only blend of three clean NASA/JPL computer-projected Magellan radar globes. A 16-degree band around 180E crossfades observed limb samples because the independent 180E source contains visible grid and labels and is excluded. Radar brightness is not physical elevation; derived normal, roughness and relief make no topography claim."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2048,
+          "height": 1024
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "venus-height",
+      "body": "venus",
+      "role": "magellan-radar-presentation-relief",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-height.ktx2",
+          "bytes": 7259937,
+          "sha256": "14e3ef191d4124a75c8f361f4c3f4b2747dcca39ab10d9858df02acf9706b0b2",
+          "width": 4096,
+          "height": 2048,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.35-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/venus/full/desktop/venus-height.webp",
+          "bytes": 4232708,
+          "sha256": "d793033660ccd01fdb26e23696bf4ba8d3ea865b9cd08f0f48764a74c5b8d77f",
+          "width": 4096,
+          "height": 2048,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-height.ktx2",
+          "bytes": 2027405,
+          "sha256": "7cca1164117064ccfa1f84c915de6d3bc235522d331f0bbe246576a582e8436c",
+          "width": 2048,
+          "height": 1024,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.35-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/venus/full/mobile/venus-height.webp",
+          "bytes": 1137352,
+          "sha256": "3b6a8b0e66c5f65e16f008e8c2ddfd3f3f68cd95b714ef82252c050747a2f5c4",
+          "width": 2048,
+          "height": 1024,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/venus/lite/desktop/venus-height.webp",
+          "bytes": 306110,
+          "sha256": "b3cc22e3022ddf9d3398d7ca0065858b998c595a16639b3852b67c58c14c82fd",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/venus/lite/mobile/venus-height.webp",
+          "bytes": 82822,
+          "sha256": "1aad17dc0ff2ba7385275dbbd3af6949a4f0bb0e9b3146bb4c6b7d83f1b092bc",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "id": "venus-magellan-0e",
+        "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+        "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+        "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+        "host": "images-assets.nasa.gov",
+        "license": {
+          "id": "NASA-public-domain",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        "bytes": 1371811,
+        "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+        "width": 4096,
+        "height": 4096,
+        "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+        "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+        "longitudeEastDeg": 0,
+        "gridReference": false
+      },
+      "sourceComponents": [
+        {
+          "id": "venus-magellan-0e",
+          "acquisitionReceiptSha256": "bd8281ea2d55e5cd487c12f3919003e9965088dcf0b9debb6f50fe61488f0538",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00257~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00257/PIA00257~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1371811,
+          "sha256": "031816fb0d5ed9c04f18753b1d896ced4cfddfaf3f3073950253859f9abd0379",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 0 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-0-east",
+          "longitudeEastDeg": 0,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-90e",
+          "acquisitionReceiptSha256": "34dbad98e79dc32eda90220f15012ce176b9c4e68e15b397368bbc85a58f5831",
+          "path": "source-cache/celestial-convergence-v591/venus/PIA00270~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/PIA00270/PIA00270~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 1619751,
+          "sha256": "98c77004dd66ad924e38ceec76aaeb2504d2b4a27c5c1d84d95fd9e5bd3a0b8d",
+          "width": 4096,
+          "height": 4096,
+          "observationIdentity": "NASA/JPL Magellan radar-mosaic global Venus view centered at 90 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-90-east",
+          "longitudeEastDeg": 90,
+          "gridReference": false
+        },
+        {
+          "id": "venus-magellan-270e",
+          "acquisitionReceiptSha256": "966f8c03afe6762166eef798a9b1d5a4cbab257856a730dc618eb94109114150",
+          "path": "source-cache/celestial-convergence-v591/venus/S91-50688~orig.jpg",
+          "url": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "finalUrl": "https://images-assets.nasa.gov/image/S91-50688/S91-50688~orig.jpg",
+          "host": "images-assets.nasa.gov",
+          "license": {
+            "id": "NASA-public-domain",
+            "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+          },
+          "bytes": 4906040,
+          "sha256": "22b1457c717bb776078854d1a4025824419f1f313b6aed6f566bd3068c751d59",
+          "width": 6000,
+          "height": 6000,
+          "observationIdentity": "NASA/JPL Magellan-Pioneer-Venus-Venera composite global Venus view centered at 270 degrees east",
+          "fieldCoverage": "computer-projected-global-hemisphere-centered-270-east",
+          "longitudeEastDeg": 270,
+          "gridReference": false
+        }
+      ],
+      "derivation": {
+        "tool": "sharp+v591-clean-three-view-orthographic-to-equirectangular+KTX-Software",
+        "version": "node-24.14.0;sharp-0.35.3;ktx-4.4.2",
+        "parameters": "NASA/JPL 0E,90E,270E clean orthographic Magellan views; fixed audited disk calibration; cos^8 overlap; 16deg 90E/270E observed-limb dateline crossfade; PIA00478 excluded after grid/label QA failure; source-derived luminance/color LUT; latitude bounded at 84deg; exact duplicated longitude seam; UASTC RDO single-thread",
+        "terrainMode": "radar-luminance-bounded-presentation-relief-not-measured-topography",
+        "sourceLuminancePercentiles": {
+          "low": 38,
+          "high": 187
+        },
+        "reliefScaleRadiusFraction": 0.0014,
+        "normalReliefGain": 1.15,
+        "gridReferenceWeightFraction": 0,
+        "observationLimit": "The derived map is a presentation-only blend of three clean NASA/JPL computer-projected Magellan radar globes. A 16-degree band around 180E crossfades observed limb samples because the independent 180E source contains visible grid and labels and is excluded. Radar brightness is not physical elevation; derived normal, roughness and relief make no topography claim."
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 4096,
+          "height": 2048
+        },
+        "mobile": {
+          "width": 2048,
+          "height": 1024
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "blockers": [],
+  "receiptSha256": "38db2523d5f9859d267eff471394275026173075c6906bd54927e100066eb425"
+}

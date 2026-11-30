@@ -1,0 +1,147 @@
+{
+  "ready": {
+    "atShot": {
+      "source": "DE440 · de440s-2020-12-21",
+      "phase": null,
+      "text": "轨迹：fixture（月球距离上的合成二体圆轨道，不是真实任务解。） 星历：DE440 · de440s-2020-12-21（F2 DE440s：日、水、金、地、月为天体中心，Horizons 对照误差 ≤ 1.31 m；火星至海王星只有系统质心，标记按质心画；天体自转朝向仍用临时模型）。"
+    },
+    "settled": true,
+    "steps": [
+      {
+        "ms": 231,
+        "phase": null,
+        "source": ""
+      },
+      {
+        "ms": 1437,
+        "phase": null,
+        "source": "加载中"
+      },
+      {
+        "ms": 1505,
+        "phase": "downloading",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      },
+      {
+        "ms": 2225,
+        "phase": "verifying",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      },
+      {
+        "ms": 2377,
+        "phase": "ready",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      },
+      {
+        "ms": 2505,
+        "phase": null,
+        "source": "DE440 · de440s-2020-12-21"
+      }
+    ]
+  },
+  "downloading": {
+    "atShot": {
+      "source": "fixture · provisional:standish-table1+aa-moon",
+      "phase": "downloading",
+      "text": "轨迹：fixture（月球距离上的合成二体圆轨道，不是真实任务解。） 星历：fixture · provisional:standish-table1+aa-moon（低精度临时星历，行星角误差 ≤ 10′；DE440 下载中 9.0 / 32.7 MB，完成后自动切换）。"
+    },
+    "settled": false,
+    "steps": [
+      {
+        "ms": 196,
+        "phase": null,
+        "source": ""
+      },
+      {
+        "ms": 2625,
+        "phase": null,
+        "source": "加载中"
+      },
+      {
+        "ms": 2693,
+        "phase": "downloading",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      },
+      {
+        "ms": 19553,
+        "phase": "ready",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      }
+    ]
+  },
+  "http-error": {
+    "atShot": {
+      "source": "fixture · provisional:standish-table1+aa-moon",
+      "phase": "failed",
+      "text": "轨迹：fixture（月球距离上的合成二体圆轨道，不是真实任务解。） 星历：fixture · provisional:standish-table1+aa-moon（低精度临时星历，行星角误差 ≤ 10′；DE440 未加载：服务器返回 HTTP 404（SOLAR_SIM_EPHEMERIS_DIR is not set）；继续使用临时星历）。"
+    },
+    "settled": true,
+    "steps": [
+      {
+        "ms": 130,
+        "phase": null,
+        "source": ""
+      },
+      {
+        "ms": 1055,
+        "phase": "downloading",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      },
+      {
+        "ms": 1135,
+        "phase": "failed",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      }
+    ]
+  },
+  "hash-mismatch": {
+    "atShot": {
+      "source": "fixture · provisional:standish-table1+aa-moon",
+      "phase": "failed",
+      "text": "轨迹：fixture（月球距离上的合成二体圆轨道，不是真实任务解。） 星历：fixture · provisional:standish-table1+aa-moon（低精度临时星历，行星角误差 ≤ 10′；DE440 未加载：文件内容与清单不符（SHA-256 校验失败），可能是文件损坏或版本不对；继续使用临时星历）。"
+    },
+    "settled": true,
+    "steps": [
+      {
+        "ms": 127,
+        "phase": null,
+        "source": ""
+      },
+      {
+        "ms": 1200,
+        "phase": null,
+        "source": "加载中"
+      },
+      {
+        "ms": 1787,
+        "phase": "verifying",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      },
+      {
+        "ms": 1882,
+        "phase": "failed",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      }
+    ]
+  },
+  "provisional": {
+    "atShot": {
+      "source": "fixture · provisional:standish-table1+aa-moon",
+      "phase": "skipped",
+      "text": "轨迹：fixture（月球距离上的合成二体圆轨道，不是真实任务解。） 星历：fixture · provisional:standish-table1+aa-moon（低精度临时星历，行星角误差 ≤ 10′；页面参数 ?ephemeris=provisional，不加载 DE440）。"
+    },
+    "settled": true,
+    "steps": [
+      {
+        "ms": 105,
+        "phase": null,
+        "source": ""
+      },
+      {
+        "ms": 1071,
+        "phase": "skipped",
+        "source": "fixture · provisional:standish-table1+aa-moon"
+      }
+    ]
+  }
+}

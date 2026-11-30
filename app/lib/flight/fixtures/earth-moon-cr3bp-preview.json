@@ -1,0 +1,144 @@
+{
+  "schema": "earth-moon-cr3bp-v1",
+  "frame": {
+    "rotating": "earth-moon-synodic",
+    "inertial": "ICRF",
+    "origin": "Earth-Moon barycenter (circular model)",
+    "epochTdbSeconds": 0,
+    "epochIcrfAxes": [
+      [
+        -0.724585340169313,
+        -0.6627350845785057,
+        -0.18909863161969678
+      ],
+      [
+        0.685008897778717,
+        -0.6623945699643995,
+        -0.3033088255321056
+      ],
+      [
+        0.07575549336984176,
+        -0.34930737374180776,
+        0.9339408246103674
+      ]
+    ],
+    "orientationSource": "DE440s"
+  },
+  "units": {
+    "timeS": "s",
+    "positionRotatingNormalized": "DU",
+    "velocityRotatingNormalized": "DU/TU",
+    "positionIcrfKm": "km",
+    "velocityIcrfKmPerSec": "km/s"
+  },
+  "parameters": {
+    "massParameter": 0.012150584270024219,
+    "distanceKm": 384400,
+    "earthMuKm3PerSec2": 398600.436233,
+    "moonMuKm3PerSec2": 4902.800076,
+    "timeUnitS": 375190.26157665637,
+    "velocityUnitKmPerSec": 1.0245468482701061
+  },
+  "primaryPositionsNormalized": {
+    "earth": [
+      -0.012150584270024219,
+      0,
+      0
+    ],
+    "moon": [
+      0.9878494157299758,
+      0,
+      0
+    ]
+  },
+  "lagrangePoints": [
+    {
+      "id": "L1",
+      "positionNormalized": [
+        0.8369151323638895,
+        0,
+        0
+      ],
+      "positionKm": [
+        321710.1768806791,
+        0,
+        0
+      ],
+      "jacobiConstant": 3.188341105396202,
+      "equilibriumResidual": 1.2212453270876722e-15
+    },
+    {
+      "id": "L2",
+      "positionNormalized": [
+        1.1556821602926632,
+        0,
+        0
+      ],
+      "positionKm": [
+        444244.22241649975,
+        0,
+        0
+      ],
+      "jacobiConstant": 3.1721604503954848,
+      "equilibriumResidual": 1.3322676295501878e-15
+    },
+    {
+      "id": "L3",
+      "positionNormalized": [
+        -1.0050626452521438,
+        0,
+        0
+      ],
+      "positionKm": [
+        -386346.08083492407,
+        0,
+        0
+      ],
+      "jacobiConstant": 3.0121471493417022,
+      "equilibriumResidual": 3.0357660829594124e-18
+    },
+    {
+      "id": "L4",
+      "positionNormalized": [
+        0.48784941572997575,
+        0.8660254037844386,
+        0
+      ],
+      "positionKm": [
+        187529.3154066027,
+        332900.16521473817,
+        0
+      ],
+      "jacobiConstant": 2.987997052428079,
+      "equilibriumResidual": 1.3010426069826053e-17
+    },
+    {
+      "id": "L5",
+      "positionNormalized": [
+        0.48784941572997575,
+        -0.8660254037844386,
+        0
+      ],
+      "positionKm": [
+        187529.3154066027,
+        -332900.16521473817,
+        0
+      ],
+      "jacobiConstant": 2.987997052428079,
+      "equilibriumResidual": 1.3010426069826053e-17
+    }
+  ],
+  "nrho": {
+    "family": "L2-southern",
+    "resonance": "9:2",
+    "periodDays": 6.5622362557374405,
+    "periodNormalized": 1.5111725184793312,
+    "samples": [
+      {"timeNormalized":0,"timeS":0,"positionRotatingNormalized":[0.9873801151006952,0,0.00843909429135791],"velocityRotatingNormalized":[0,1.6673727330658723,0],"positionIcrfKm":[-274769.8306883362,-252673.53198391243,-68742.48801106925],"velocityIcrfKmPerSec":[1.86316848574912,-1.801659353463882,-0.8249753353766658],"jacobiConstant":3.0464957801593653},
+      {"timeNormalized":0.3777931296198328,"timeS":141744.30312392872,"positionRotatingNormalized":[1.0127086567287353,0.03473020406535563,-0.14490723510170458],"velocityRotatingNormalized":[0.04868923145353244,-0.0675228788222062,-0.20478190602404814],"positionIcrfKm":[-155966.05422992804,-320415.2020846615,-166831.1786221639],"velocityIcrfKmPerSec":[0.8534907324145384,-0.2985011770463151,-0.40552240586680216],"jacobiConstant":3.0464957801593227},
+      {"timeNormalized":0.7555862592396656,"timeS":283488.60624785745,"positionRotatingNormalized":[1.0220261714415286,-1.4304936358719433e-14,-0.1820999874973702],"velocityRotatingNormalized":[1.9542500213562408e-14,-0.10326649903813037,-2.425316891763174e-14],"positionIcrfKm":[-27964.35457112161,-343507.4554514783,-201158.85706093805],"velocityIcrfKmPerSec":[0.9370355664804858,-0.026064172905785506,-0.08575489722673647],"jacobiConstant":3.0464957801593218},
+      {"timeNormalized":1.1333793888594985,"timeS":425232.90937178617,"positionRotatingNormalized":[1.0127086567287493,-0.034730204065386454,-0.1449072351017265],"velocityRotatingNormalized":[-0.048689231453488274,-0.06752287882221938,0.20478190602397076],"positionIcrfKm":[105215.56215776919,-327680.11608884356,-190733.796059586],"velocityIcrfKmPerSec":[0.9280220088647217,0.24894739511575095,0.24248329881308286],"jacobiConstant":3.0464957801593218},
+      {"timeNormalized":1.5111725184793312,"timeS":566977.2124957149,"positionRotatingNormalized":[0.9873801151006966,-3.2517267043342003e-13,0.00843909429136918],"velocityRotatingNormalized":[-3.397380128416193e-12,1.6673727330647306,3.301657905407929e-11],"positionIcrfKm":[243390.36924896654,-267086.45026283484,-116163.07297297429],"velocityIcrfKmPerSec":[2.0783345007620246,1.6920242243037795,0.46425990942306156],"jacobiConstant":3.0464957801593715}
+    ]
+  }
+}

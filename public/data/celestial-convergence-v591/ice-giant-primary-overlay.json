@@ -1,0 +1,74 @@
+{
+  "version": "v591-ice-giant-primary-overlay-v1",
+  "generatedAt": "2026-08-10T00:00:00Z",
+  "status": "ice-giant-registered-primary-ready-for-runtime-admission",
+  "baseline": {
+    "candidate": "v590-readonly",
+    "manifestPath": "public/data/celestial-rendering-v590/manifest.json",
+    "manifestSha256": "c090d15cfb853de04865f5fe98faf8534a0400dddba2c9f866f710fac6038355",
+    "sourceManifestPath": "docs/release/v590/source-manifest-v590.json",
+    "sourceManifestSha256": "0629d7c08b570c8d26ee90f1117863eda31301ebbf5aa7d2afd8f7d4eb69710d"
+  },
+  "noNetworkRequestsPerformed": true,
+  "noAssetBytesCopied": true,
+  "noTextureAssetsRequired": true,
+  "deterministicEpoch": 591.271828,
+  "modelPolicy": "registered-analytical-primary-not-observational-texture",
+  "inheritedSources": [
+    {
+      "path": "app/lib/celestialRenderingV590.ts",
+      "bytes": 30274,
+      "sha256": "d7ad6ad42170d5adf14e2b7bd2af6a3c9a8c130e5b7aae21d2233fb8630b42c0"
+    },
+    {
+      "path": "app/lib/celestialMaterialsV590.ts",
+      "bytes": 30618,
+      "sha256": "b93af3b841d448f5a7ad422525dad731a8cb05e6311c625bd92f460ba1e566fa"
+    },
+    {
+      "path": "app/components/CelestialBodiesV590.tsx",
+      "bytes": 37196,
+      "sha256": "e52e5195814eb1debfce63e0d841e1f65beb22d290d281c84de1f82f2056fb52"
+    }
+  ],
+  "bodies": [
+    {
+      "body": "uranus",
+      "registeredMaterial": "ice-giant-flow-primary",
+      "paletteIdentity": "v590-voyager-calibrated-qualitative-palette-readonly",
+      "v591ShaderProfile": "subtle-zonal-clouds-polar-haze-methane-limb-faint-rings",
+      "stormPolicy": "low-amplitude-fixed-epoch",
+      "baselineAdmission": "admitted",
+      "v591Admission": "admitted-registered-procedural-primary",
+      "proceduralPrimary": true,
+      "proceduralFallback": false,
+      "observationTextureClaim": false,
+      "measuredPhotometryClaim": false,
+      "scientificGeometryMutation": false,
+      "scientificPayloadWriteback": false
+    },
+    {
+      "body": "neptune",
+      "registeredMaterial": "ice-giant-flow-primary",
+      "paletteIdentity": "v590-voyager-calibrated-qualitative-palette-readonly",
+      "v591ShaderProfile": "zonal-clouds-methane-limb-bounded-dark-storm-faint-rings",
+      "stormPolicy": "bounded-fixed-epoch",
+      "baselineAdmission": "admitted",
+      "v591Admission": "admitted-registered-procedural-primary",
+      "proceduralPrimary": true,
+      "proceduralFallback": false,
+      "observationTextureClaim": false,
+      "measuredPhotometryClaim": false,
+      "scientificGeometryMutation": false,
+      "scientificPayloadWriteback": false
+    }
+  ],
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredAuthorityGranted": false,
+    "gpuAuthorityGranted": false
+  },
+  "receiptSha256": "71fa5a03e4afc063f208b63f17cb87f3096bfd2cf40560a932a26114bae28bf5"
+}

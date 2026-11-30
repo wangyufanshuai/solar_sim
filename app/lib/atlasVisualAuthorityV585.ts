@@ -1,4 +1,3 @@
-import { ORBIT_ATLAS_SKY, ORBIT_ATLAS_V9_SKY } from "./orbitAtlasPresentation";
 
 export const ATLAS_VISUAL_FREEZE_VERSION_V585 = "v585-stable-preview-visual-authority-v1" as const;
 
@@ -38,7 +37,3 @@ export const ATLAS_VISUAL_LANES_V585 = Object.freeze({
   }),
 });
 
-export function stableVisualManifestV585() {
-  if (ORBIT_ATLAS_SKY !== ORBIT_ATLAS_V9_SKY) throw new Error("v585-stable-sky-identity-drift");
-  return ORBIT_ATLAS_SKY;
-}

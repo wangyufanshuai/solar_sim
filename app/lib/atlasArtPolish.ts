@@ -1,7 +1,6 @@
 import {
   ATLAS_GAIA_STARFIELD_ENHANCEMENT_VERSION,
   ATLAS_GAIA_STARFIELD_RENDER_BUDGET,
-  orbitAtlasV9SkyBoundaryPreserved,
 } from "./atlasGaiaStarfieldEnhancement";
 import { ATLAS_RELATIVITY_SIMULATION_OPTIMIZATION_VERSION } from "./atlasRelativitySimulationOptimization";
 import type {
@@ -122,10 +121,6 @@ export function createAtlasArtPolishSummary(
     certificationClaimMutation: "not-applied",
     trustedBoundary: ATLAS_ART_POLISH_BOUNDARY,
   };
-}
-
-export function artPolishV9SkyBoundaryPreserved(): boolean {
-  return orbitAtlasV9SkyBoundaryPreserved();
 }
 
 function classifyArtPolish(args: {

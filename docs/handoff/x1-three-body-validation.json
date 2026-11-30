@@ -1,0 +1,1371 @@
+{
+  "passed": true,
+  "checks": {
+    "burrauEnergy": true,
+    "burrauClosestEncounter": true,
+    "burrauOutgoingMass3": true,
+    "figureEightEnergy": true,
+    "figureEightPeriodicReturn": true
+  },
+  "thresholds": {
+    "burrauEnergy": 1e-10,
+    "figureEightEnergy": 1e-12,
+    "closestEncounterTime": 0.000001,
+    "periodReturnPosition": 0.00001,
+    "referenceConvergence": 1e-10
+  },
+  "units": "normalized Newtonian G = 1, benchmark length, mass, and physical time",
+  "implementation": "chain-coordinate logarithmic-Hamiltonian drift-kick-drift with even-power extrapolation",
+  "reference": {
+    "algorithm": "adaptive physical-time Cartesian Taylor of degree 28",
+    "gcc": "16.2.0"
+  },
+  "burrau": {
+    "reference": {
+      "coarse": {
+        "degree": 28,
+        "precisionBits": 113,
+        "tailTolerance": 1e-25,
+        "steps": 6003,
+        "maxRelativeEnergyError": 1.6868542022089577e-20
+      },
+      "fine": {
+        "degree": 28,
+        "precisionBits": 113,
+        "tailTolerance": 1e-29,
+        "steps": 8392,
+        "maxRelativeEnergyError": 1.0624892241347965e-24
+      },
+      "maximumPositionDifference": 1.5489505699106177e-12,
+      "maximumVelocityDifference": 7.299025041842236e-12
+    },
+    "referencePericenters": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "time": 59.42034492879708,
+        "distance": 0.47295463014988975
+      },
+      {
+        "pair": [
+          0,
+          2
+        ],
+        "time": 33.67176770188789,
+        "distance": 0.0713221190937866
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "time": 15.829920271580903,
+        "distance": 0.0004138248362587011
+      }
+    ],
+    "timeChangeWhenHalved": 1.170619157164765e-12,
+    "maxClosestTimeDifference": 3.959499395023158e-12,
+    "referenceOutcome": {
+      "escaperMass": 3,
+      "binaryMasses": [
+        4,
+        5
+      ],
+      "escaperDistance": 51.59840864483304,
+      "escaperRadialSpeed": 2.271809190117308,
+      "escaperSpecificEnergy": 2.3480136433374943,
+      "binarySpecificEnergy": -8.144876621457797,
+      "outgoingEscaperAndBoundBinary": true
+    },
+    "runs": [
+      {
+        "relativeTolerance": 2e-14,
+        "initialEnergy": -12.816666666666666,
+        "initialAngularMomentum": [
+          0,
+          0,
+          0
+        ],
+        "maxRelativeEnergyError": 8.014672584031075e-11,
+        "maxAngularMomentumDrift": 1.2846612662542611e-11,
+        "acceptedSteps": 6731,
+        "rejectedSteps": 112,
+        "chainChanges": 113,
+        "checkpoints": [
+          {
+            "time": 0,
+            "maxPositionDifference": 0,
+            "maxVelocityDifference": 0
+          },
+          {
+            "time": 5,
+            "maxPositionDifference": 3.436530341670842e-14,
+            "maxVelocityDifference": 1.6814290138457355e-14
+          },
+          {
+            "time": 10,
+            "maxPositionDifference": 1.2126090798901458e-13,
+            "maxVelocityDifference": 5.262432777343116e-13
+          },
+          {
+            "time": 15,
+            "maxPositionDifference": 3.4657643861944354e-13,
+            "maxVelocityDifference": 4.997483812262591e-13
+          },
+          {
+            "time": 20,
+            "maxPositionDifference": 6.264146532577604e-13,
+            "maxVelocityDifference": 1.7949113781243784e-12
+          },
+          {
+            "time": 30,
+            "maxPositionDifference": 1.1001346948979871e-12,
+            "maxVelocityDifference": 1.7685219950802173e-12
+          },
+          {
+            "time": 40,
+            "maxPositionDifference": 1.6662826478166862e-10,
+            "maxVelocityDifference": 3.082828430655471e-10
+          },
+          {
+            "time": 50,
+            "maxPositionDifference": 3.964816225657134e-8,
+            "maxVelocityDifference": 1.0479226708699402e-7
+          },
+          {
+            "time": 60,
+            "maxPositionDifference": 0.000001910851801775807,
+            "maxVelocityDifference": 0.000006677739049778644
+          },
+          {
+            "time": 70,
+            "maxPositionDifference": 0.00004756761341016486,
+            "maxVelocityDifference": 0.0003011418271051251
+          },
+          {
+            "time": 80,
+            "maxPositionDifference": 0.00006394983459454603,
+            "maxVelocityDifference": 0.00017094432255875946
+          }
+        ],
+        "pericenters": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "time": 59.42034460212747,
+            "distance": 0.47295401238248996
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "time": 33.67176770189374,
+            "distance": 0.07132211909574013
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "time": 15.829920271576944,
+            "distance": 0.000413824836257057
+          }
+        ],
+        "outcome": {
+          "escaperMass": 3,
+          "binaryMasses": [
+            4,
+            5
+          ],
+          "escaperDistance": 51.59849354707417,
+          "escaperRadialSpeed": 2.271813732600224,
+          "escaperSpecificEnergy": 2.348024345519002,
+          "binarySpecificEnergy": -8.144887457272732,
+          "outgoingEscaperAndBoundBinary": true
+        }
+      },
+      {
+        "relativeTolerance": 1e-14,
+        "initialEnergy": -12.816666666666666,
+        "initialAngularMomentum": [
+          0,
+          0,
+          0
+        ],
+        "maxRelativeEnergyError": 2.7138204990554393e-11,
+        "maxAngularMomentumDrift": 4.774847184307873e-12,
+        "acceptedSteps": 7523,
+        "rejectedSteps": 119,
+        "chainChanges": 113,
+        "checkpoints": [
+          {
+            "time": 0,
+            "maxPositionDifference": 0,
+            "maxVelocityDifference": 0
+          },
+          {
+            "time": 5,
+            "maxPositionDifference": 5.051661162959212e-13,
+            "maxVelocityDifference": 6.4849861509233e-14
+          },
+          {
+            "time": 10,
+            "maxPositionDifference": 5.879623427601302e-13,
+            "maxVelocityDifference": 3.522042714238395e-12
+          },
+          {
+            "time": 15,
+            "maxPositionDifference": 3.756628724164427e-13,
+            "maxVelocityDifference": 7.729904667644555e-13
+          },
+          {
+            "time": 20,
+            "maxPositionDifference": 1.3099850100830686e-12,
+            "maxVelocityDifference": 3.4399928191526936e-12
+          },
+          {
+            "time": 30,
+            "maxPositionDifference": 5.399049726841609e-13,
+            "maxVelocityDifference": 1.406839291083439e-12
+          },
+          {
+            "time": 40,
+            "maxPositionDifference": 1.4163519687927348e-10,
+            "maxVelocityDifference": 2.607323634557059e-10
+          },
+          {
+            "time": 50,
+            "maxPositionDifference": 3.375897311847068e-8,
+            "maxVelocityDifference": 8.922518674889896e-8
+          },
+          {
+            "time": 60,
+            "maxPositionDifference": 0.0000016269569448873428,
+            "maxVelocityDifference": 0.000005685634871731955
+          },
+          {
+            "time": 70,
+            "maxPositionDifference": 0.000040495879976233555,
+            "maxVelocityDifference": 0.00025633853355417355
+          },
+          {
+            "time": 80,
+            "maxPositionDifference": 0.00005444890272255226,
+            "maxVelocityDifference": 0.00014554555068202967
+          }
+        ],
+        "pericenters": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "time": 59.420345206935245,
+            "distance": 0.47295515613686406
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "time": 33.67176770188132,
+            "distance": 0.0713221190920652
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "time": 15.829920271578114,
+            "distance": 0.00041382483627103883
+          }
+        ],
+        "outcome": {
+          "escaperMass": 3,
+          "binaryMasses": [
+            4,
+            5
+          ],
+          "escaperDistance": 51.59833635639015,
+          "escaperRadialSpeed": 2.2718053225029142,
+          "escaperSpecificEnergy": 2.348004531175241,
+          "binarySpecificEnergy": -8.144867395519128,
+          "outgoingEscaperAndBoundBinary": true
+        }
+      }
+    ]
+  },
+  "figureEight": {
+    "period": 6.32591398,
+    "periods": 100,
+    "reference": {
+      "coarse": {
+        "degree": 28,
+        "precisionBits": 113,
+        "tailTolerance": 1e-25,
+        "steps": 9600,
+        "maxRelativeEnergyError": 4.612425542656814e-25
+      },
+      "fine": {
+        "degree": 28,
+        "precisionBits": 113,
+        "tailTolerance": 1e-29,
+        "steps": 13600,
+        "maxRelativeEnergyError": 4.9925310588483747e-29
+      },
+      "maximumPositionDifference": 4.735058123106524e-22,
+      "maximumVelocityDifference": 0
+    },
+    "runs": [
+      {
+        "relativeTolerance": 2e-14,
+        "initialEnergy": -1.2871419917663258,
+        "initialAngularMomentum": [
+          0,
+          0,
+          0
+        ],
+        "maxRelativeEnergyError": 1.6733450400581923e-14,
+        "maxAngularMomentumDrift": 1.9317880628477724e-14,
+        "acceptedSteps": 52918,
+        "rejectedSteps": 470,
+        "chainChanges": 600,
+        "checkpoints": [
+          {
+            "time": 0,
+            "maxPositionDifference": 1.1102230246251565e-16,
+            "maxVelocityDifference": 1.1102230246251565e-16
+          },
+          {
+            "time": 6.32591398,
+            "maxPositionDifference": 3.245314076738685e-14,
+            "maxVelocityDifference": 3.825777638503998e-14
+          },
+          {
+            "time": 12.65182796,
+            "maxPositionDifference": 4.3244576347093065e-14,
+            "maxVelocityDifference": 5.0101082049775403e-14
+          },
+          {
+            "time": 18.97774194,
+            "maxPositionDifference": 5.583938967370776e-14,
+            "maxVelocityDifference": 7.214613288333346e-14
+          },
+          {
+            "time": 25.30365592,
+            "maxPositionDifference": 9.270362255620057e-15,
+            "maxVelocityDifference": 7.021886360816747e-15
+          },
+          {
+            "time": 31.6295699,
+            "maxPositionDifference": 6.767410413559289e-14,
+            "maxVelocityDifference": 7.961622882606103e-14
+          },
+          {
+            "time": 37.95548388,
+            "maxPositionDifference": 1.0844285255523705e-13,
+            "maxVelocityDifference": 1.1973146664070984e-13
+          },
+          {
+            "time": 44.28139786,
+            "maxPositionDifference": 1.6996148428194997e-13,
+            "maxVelocityDifference": 1.7763086134329796e-13
+          },
+          {
+            "time": 50.60731184,
+            "maxPositionDifference": 2.0149836026496272e-13,
+            "maxVelocityDifference": 2.1821602298865572e-13
+          },
+          {
+            "time": 56.933225820000004,
+            "maxPositionDifference": 1.8082397731283054e-13,
+            "maxVelocityDifference": 1.8809733866907495e-13
+          },
+          {
+            "time": 63.2591398,
+            "maxPositionDifference": 1.959763547780981e-13,
+            "maxVelocityDifference": 2.276164139353379e-13
+          },
+          {
+            "time": 69.58505378,
+            "maxPositionDifference": 2.30897831138972e-13,
+            "maxVelocityDifference": 2.8196682036088814e-13
+          },
+          {
+            "time": 75.91096776,
+            "maxPositionDifference": 3.1304965659462475e-13,
+            "maxVelocityDifference": 3.8363017236568855e-13
+          },
+          {
+            "time": 82.23688174,
+            "maxPositionDifference": 2.5837495986000746e-13,
+            "maxVelocityDifference": 3.142436456878354e-13
+          },
+          {
+            "time": 88.56279572,
+            "maxPositionDifference": 3.168448486980074e-13,
+            "maxVelocityDifference": 3.826989050893343e-13
+          },
+          {
+            "time": 94.8887097,
+            "maxPositionDifference": 1.3768001020695988e-13,
+            "maxVelocityDifference": 1.827078097018952e-13
+          },
+          {
+            "time": 101.21462368,
+            "maxPositionDifference": 1.2971419969247823e-13,
+            "maxVelocityDifference": 1.2795709292196369e-13
+          },
+          {
+            "time": 107.54053766,
+            "maxPositionDifference": 1.4609468822044434e-13,
+            "maxVelocityDifference": 1.7398566579273242e-13
+          },
+          {
+            "time": 113.86645164000001,
+            "maxPositionDifference": 2.0148660735282004e-13,
+            "maxVelocityDifference": 2.2141277317496376e-13
+          },
+          {
+            "time": 120.19236562,
+            "maxPositionDifference": 3.4968897126474953e-13,
+            "maxVelocityDifference": 4.1358821179656017e-13
+          },
+          {
+            "time": 126.5182796,
+            "maxPositionDifference": 5.543521228421534e-13,
+            "maxVelocityDifference": 6.473528074517579e-13
+          },
+          {
+            "time": 132.84419358,
+            "maxPositionDifference": 5.887330038844088e-13,
+            "maxVelocityDifference": 6.188157465485394e-13
+          },
+          {
+            "time": 139.17010756,
+            "maxPositionDifference": 6.961566253673991e-13,
+            "maxVelocityDifference": 7.736582834033703e-13
+          },
+          {
+            "time": 145.49602154000002,
+            "maxPositionDifference": 5.626976690995534e-13,
+            "maxVelocityDifference": 6.690844882483994e-13
+          },
+          {
+            "time": 151.82193552,
+            "maxPositionDifference": 1.0157537618164662e-12,
+            "maxVelocityDifference": 1.1832225232677993e-12
+          },
+          {
+            "time": 158.1478495,
+            "maxPositionDifference": 1.0420195431714138e-12,
+            "maxVelocityDifference": 1.1262380707599551e-12
+          },
+          {
+            "time": 164.47376348,
+            "maxPositionDifference": 9.553526351435336e-13,
+            "maxVelocityDifference": 1.0660347376295929e-12
+          },
+          {
+            "time": 170.79967746,
+            "maxPositionDifference": 1.161203625276657e-12,
+            "maxVelocityDifference": 1.1604972166275565e-12
+          },
+          {
+            "time": 177.12559144,
+            "maxPositionDifference": 1.25423162476284e-12,
+            "maxVelocityDifference": 1.2358847575133212e-12
+          },
+          {
+            "time": 183.45150542000002,
+            "maxPositionDifference": 1.4305360588914317e-12,
+            "maxVelocityDifference": 1.4533390193947562e-12
+          },
+          {
+            "time": 189.7774194,
+            "maxPositionDifference": 1.5398287499377518e-12,
+            "maxVelocityDifference": 1.5462496009059102e-12
+          },
+          {
+            "time": 196.10333338,
+            "maxPositionDifference": 1.4629854958980974e-12,
+            "maxVelocityDifference": 1.4982345568349102e-12
+          },
+          {
+            "time": 202.42924736,
+            "maxPositionDifference": 1.5899849846971907e-12,
+            "maxVelocityDifference": 1.5893906599949442e-12
+          },
+          {
+            "time": 208.75516134,
+            "maxPositionDifference": 1.6752195081866913e-12,
+            "maxVelocityDifference": 1.672973842261547e-12
+          },
+          {
+            "time": 215.08107532,
+            "maxPositionDifference": 1.4410015005734842e-12,
+            "maxVelocityDifference": 1.7910691310834934e-12
+          },
+          {
+            "time": 221.4069893,
+            "maxPositionDifference": 1.5169836216814125e-12,
+            "maxVelocityDifference": 1.894731711751347e-12
+          },
+          {
+            "time": 227.73290328000002,
+            "maxPositionDifference": 1.6894286111799135e-12,
+            "maxVelocityDifference": 2.009699006059007e-12
+          },
+          {
+            "time": 234.05881726,
+            "maxPositionDifference": 1.955193627016465e-12,
+            "maxVelocityDifference": 2.1311556277851053e-12
+          },
+          {
+            "time": 240.38473124,
+            "maxPositionDifference": 2.0512510439520467e-12,
+            "maxVelocityDifference": 2.1815965545078136e-12
+          },
+          {
+            "time": 246.71064522,
+            "maxPositionDifference": 2.0834573735780476e-12,
+            "maxVelocityDifference": 2.2016178644029694e-12
+          },
+          {
+            "time": 253.0365592,
+            "maxPositionDifference": 2.104636716690979e-12,
+            "maxVelocityDifference": 2.2520044122204992e-12
+          },
+          {
+            "time": 259.36247318,
+            "maxPositionDifference": 2.24807690978028e-12,
+            "maxVelocityDifference": 2.336204853647243e-12
+          },
+          {
+            "time": 265.68838716,
+            "maxPositionDifference": 2.1638223287996833e-12,
+            "maxVelocityDifference": 2.4338034373958673e-12
+          },
+          {
+            "time": 272.01430114,
+            "maxPositionDifference": 2.29123210963503e-12,
+            "maxVelocityDifference": 2.5287494654566426e-12
+          },
+          {
+            "time": 278.34021512,
+            "maxPositionDifference": 2.4510817625635405e-12,
+            "maxVelocityDifference": 2.6466287922041843e-12
+          },
+          {
+            "time": 284.66612910000003,
+            "maxPositionDifference": 2.2294976121787074e-12,
+            "maxVelocityDifference": 2.7294027600574403e-12
+          },
+          {
+            "time": 290.99204308000003,
+            "maxPositionDifference": 2.2117428855907234e-12,
+            "maxVelocityDifference": 2.7580059821971325e-12
+          },
+          {
+            "time": 297.31795706,
+            "maxPositionDifference": 2.1860963640182933e-12,
+            "maxVelocityDifference": 2.7001993648104416e-12
+          },
+          {
+            "time": 303.64387104,
+            "maxPositionDifference": 2.293666544271725e-12,
+            "maxVelocityDifference": 2.611049318243576e-12
+          },
+          {
+            "time": 309.96978502,
+            "maxPositionDifference": 2.081808643692028e-12,
+            "maxVelocityDifference": 2.5392794478741767e-12
+          },
+          {
+            "time": 316.295699,
+            "maxPositionDifference": 1.9689837129152027e-12,
+            "maxVelocityDifference": 2.443191248250453e-12
+          },
+          {
+            "time": 322.62161298,
+            "maxPositionDifference": 1.9755995841934747e-12,
+            "maxVelocityDifference": 2.278221302981855e-12
+          },
+          {
+            "time": 328.94752696,
+            "maxPositionDifference": 1.7215179159918894e-12,
+            "maxVelocityDifference": 2.072092083974423e-12
+          },
+          {
+            "time": 335.27344094,
+            "maxPositionDifference": 1.6213080733190105e-12,
+            "maxVelocityDifference": 1.9443836384600723e-12
+          },
+          {
+            "time": 341.59935492,
+            "maxPositionDifference": 1.483452387805387e-12,
+            "maxVelocityDifference": 1.852973403468211e-12
+          },
+          {
+            "time": 347.9252689,
+            "maxPositionDifference": 1.5957633187963703e-12,
+            "maxVelocityDifference": 1.7645234422019997e-12
+          },
+          {
+            "time": 354.25118288,
+            "maxPositionDifference": 1.859532325424959e-12,
+            "maxVelocityDifference": 1.886177799444381e-12
+          },
+          {
+            "time": 360.57709686,
+            "maxPositionDifference": 1.4326921450150779e-12,
+            "maxVelocityDifference": 1.5629374201821266e-12
+          },
+          {
+            "time": 366.90301084000004,
+            "maxPositionDifference": 1.3669392947858695e-12,
+            "maxVelocityDifference": 1.3718856824687826e-12
+          },
+          {
+            "time": 373.22892482000003,
+            "maxPositionDifference": 1.5721713646069679e-12,
+            "maxVelocityDifference": 1.8526359183574753e-12
+          },
+          {
+            "time": 379.5548388,
+            "maxPositionDifference": 1.5136557199628423e-12,
+            "maxVelocityDifference": 1.9315404201833248e-12
+          },
+          {
+            "time": 385.88075278,
+            "maxPositionDifference": 2.3372104998726e-12,
+            "maxVelocityDifference": 2.698845060019604e-12
+          },
+          {
+            "time": 392.20666676,
+            "maxPositionDifference": 2.06562704268944e-12,
+            "maxVelocityDifference": 2.385551872055267e-12
+          },
+          {
+            "time": 398.53258074,
+            "maxPositionDifference": 2.755647185768653e-12,
+            "maxVelocityDifference": 3.0288884873711084e-12
+          },
+          {
+            "time": 404.85849472,
+            "maxPositionDifference": 3.0879414816480784e-12,
+            "maxVelocityDifference": 3.2880369314616377e-12
+          },
+          {
+            "time": 411.1844087,
+            "maxPositionDifference": 5.073717773968595e-12,
+            "maxVelocityDifference": 5.138465177808224e-12
+          },
+          {
+            "time": 417.51032268,
+            "maxPositionDifference": 4.8275237729210566e-12,
+            "maxVelocityDifference": 4.876430139232638e-12
+          },
+          {
+            "time": 423.83623666,
+            "maxPositionDifference": 4.283958548931899e-12,
+            "maxVelocityDifference": 4.323427597716731e-12
+          },
+          {
+            "time": 430.16215064,
+            "maxPositionDifference": 3.433897336244361e-12,
+            "maxVelocityDifference": 3.4344257432842655e-12
+          },
+          {
+            "time": 436.48806462,
+            "maxPositionDifference": 4.001129152211129e-12,
+            "maxVelocityDifference": 3.955862074696302e-12
+          },
+          {
+            "time": 442.8139786,
+            "maxPositionDifference": 4.020187772168194e-12,
+            "maxVelocityDifference": 3.979588316555403e-12
+          },
+          {
+            "time": 449.13989258000004,
+            "maxPositionDifference": 4.083856906027178e-12,
+            "maxVelocityDifference": 4.015141412228653e-12
+          },
+          {
+            "time": 455.46580656000003,
+            "maxPositionDifference": 3.2040759892464157e-12,
+            "maxVelocityDifference": 3.1476735842158976e-12
+          },
+          {
+            "time": 461.79172054000003,
+            "maxPositionDifference": 3.6138251843867234e-12,
+            "maxVelocityDifference": 3.5948981631200128e-12
+          },
+          {
+            "time": 468.11763452,
+            "maxPositionDifference": 3.7249632002266606e-12,
+            "maxVelocityDifference": 3.750294796077899e-12
+          },
+          {
+            "time": 474.4435485,
+            "maxPositionDifference": 4.309428134666114e-12,
+            "maxVelocityDifference": 4.3282035804564554e-12
+          },
+          {
+            "time": 480.76946248,
+            "maxPositionDifference": 3.6156192164081592e-12,
+            "maxVelocityDifference": 3.69853983175354e-12
+          },
+          {
+            "time": 487.09537646,
+            "maxPositionDifference": 4.049588761382038e-12,
+            "maxVelocityDifference": 4.176231770454567e-12
+          },
+          {
+            "time": 493.42129044,
+            "maxPositionDifference": 4.314757056439184e-12,
+            "maxVelocityDifference": 4.443867119344098e-12
+          },
+          {
+            "time": 499.74720442,
+            "maxPositionDifference": 4.768930788230959e-12,
+            "maxVelocityDifference": 4.930549986532947e-12
+          },
+          {
+            "time": 506.0731184,
+            "maxPositionDifference": 4.261056766182257e-12,
+            "maxVelocityDifference": 4.507996414168573e-12
+          },
+          {
+            "time": 512.39903238,
+            "maxPositionDifference": 4.266228202614922e-12,
+            "maxVelocityDifference": 4.5366058839250365e-12
+          },
+          {
+            "time": 518.72494636,
+            "maxPositionDifference": 5.753172859461211e-12,
+            "maxVelocityDifference": 6.027904875364024e-12
+          },
+          {
+            "time": 525.05086034,
+            "maxPositionDifference": 5.558972702174575e-12,
+            "maxVelocityDifference": 5.936822161882721e-12
+          },
+          {
+            "time": 531.37677432,
+            "maxPositionDifference": 5.673483850339528e-12,
+            "maxVelocityDifference": 6.123684948545395e-12
+          },
+          {
+            "time": 537.7026883,
+            "maxPositionDifference": 6.672998702362724e-12,
+            "maxVelocityDifference": 7.1624166849248735e-12
+          },
+          {
+            "time": 544.02860228,
+            "maxPositionDifference": 8.579416082646235e-12,
+            "maxVelocityDifference": 9.145329759260724e-12
+          },
+          {
+            "time": 550.35451626,
+            "maxPositionDifference": 9.514720957660309e-12,
+            "maxVelocityDifference": 1.013647521093972e-11
+          },
+          {
+            "time": 556.68043024,
+            "maxPositionDifference": 9.688025374972675e-12,
+            "maxVelocityDifference": 1.0328364827356114e-11
+          },
+          {
+            "time": 563.00634422,
+            "maxPositionDifference": 8.296377511887905e-12,
+            "maxVelocityDifference": 8.997030305339305e-12
+          },
+          {
+            "time": 569.3322582000001,
+            "maxPositionDifference": 8.483021531953643e-12,
+            "maxVelocityDifference": 9.215078983039852e-12
+          },
+          {
+            "time": 575.6581721800001,
+            "maxPositionDifference": 1.020255760892272e-11,
+            "maxVelocityDifference": 1.0877344430121749e-11
+          },
+          {
+            "time": 581.9840861600001,
+            "maxPositionDifference": 1.030616065988345e-11,
+            "maxVelocityDifference": 1.0934902868050541e-11
+          },
+          {
+            "time": 588.31000014,
+            "maxPositionDifference": 9.706217390943182e-12,
+            "maxVelocityDifference": 1.0333084531057987e-11
+          },
+          {
+            "time": 594.63591412,
+            "maxPositionDifference": 9.344938040448984e-12,
+            "maxVelocityDifference": 9.928937867947539e-12
+          },
+          {
+            "time": 600.9618281,
+            "maxPositionDifference": 9.94786556512746e-12,
+            "maxVelocityDifference": 1.0430171570565513e-11
+          },
+          {
+            "time": 607.28774208,
+            "maxPositionDifference": 1.23948177007375e-11,
+            "maxVelocityDifference": 1.273694432549458e-11
+          },
+          {
+            "time": 613.61365606,
+            "maxPositionDifference": 1.2935655823952243e-11,
+            "maxVelocityDifference": 1.3136626469642682e-11
+          },
+          {
+            "time": 619.93957004,
+            "maxPositionDifference": 1.2906566871603223e-11,
+            "maxVelocityDifference": 1.2934836841573496e-11
+          },
+          {
+            "time": 626.26548402,
+            "maxPositionDifference": 1.2902285635592074e-11,
+            "maxVelocityDifference": 1.2816481582270465e-11
+          },
+          {
+            "time": 632.591398,
+            "maxPositionDifference": 1.3985503230823198e-11,
+            "maxVelocityDifference": 1.3778718439422312e-11
+          }
+        ],
+        "maxPeriodReturnDistance": 0.000003998395111890743
+      },
+      {
+        "relativeTolerance": 1e-14,
+        "initialEnergy": -1.2871419917663258,
+        "initialAngularMomentum": [
+          0,
+          0,
+          0
+        ],
+        "maxRelativeEnergyError": 3.1741802821722405e-14,
+        "maxAngularMomentumDrift": 3.042011087472929e-14,
+        "acceptedSteps": 60976,
+        "rejectedSteps": 457,
+        "chainChanges": 600,
+        "checkpoints": [
+          {
+            "time": 0,
+            "maxPositionDifference": 1.1102230246251565e-16,
+            "maxVelocityDifference": 1.1102230246251565e-16
+          },
+          {
+            "time": 6.32591398,
+            "maxPositionDifference": 4.469134663115325e-14,
+            "maxVelocityDifference": 5.033144378809595e-14
+          },
+          {
+            "time": 12.65182796,
+            "maxPositionDifference": 8.054123338803465e-14,
+            "maxVelocityDifference": 9.12779567259068e-14
+          },
+          {
+            "time": 18.97774194,
+            "maxPositionDifference": 1.3637707092083896e-13,
+            "maxVelocityDifference": 1.5378528652981678e-13
+          },
+          {
+            "time": 25.30365592,
+            "maxPositionDifference": 1.9856150433722897e-13,
+            "maxVelocityDifference": 2.284324545008542e-13
+          },
+          {
+            "time": 31.6295699,
+            "maxPositionDifference": 2.672668471592174e-13,
+            "maxVelocityDifference": 3.1424513130042103e-13
+          },
+          {
+            "time": 37.95548388,
+            "maxPositionDifference": 3.794625453760584e-13,
+            "maxVelocityDifference": 4.323924597918045e-13
+          },
+          {
+            "time": 44.28139786,
+            "maxPositionDifference": 5.029530510877164e-13,
+            "maxVelocityDifference": 5.400771279953298e-13
+          },
+          {
+            "time": 50.60731184,
+            "maxPositionDifference": 5.911126201545457e-13,
+            "maxVelocityDifference": 6.509925599889446e-13
+          },
+          {
+            "time": 56.933225820000004,
+            "maxPositionDifference": 6.057581857095029e-13,
+            "maxVelocityDifference": 6.927151486638884e-13
+          },
+          {
+            "time": 63.2591398,
+            "maxPositionDifference": 7.275771606758732e-13,
+            "maxVelocityDifference": 7.521327132022756e-13
+          },
+          {
+            "time": 69.58505378,
+            "maxPositionDifference": 7.372052263838242e-13,
+            "maxVelocityDifference": 7.463312908791807e-13
+          },
+          {
+            "time": 75.91096776,
+            "maxPositionDifference": 7.739398990943862e-13,
+            "maxVelocityDifference": 7.547136661934748e-13
+          },
+          {
+            "time": 82.23688174,
+            "maxPositionDifference": 7.923867625566929e-13,
+            "maxVelocityDifference": 8.827150724206048e-13
+          },
+          {
+            "time": 88.56279572,
+            "maxPositionDifference": 7.455554575969321e-13,
+            "maxVelocityDifference": 8.181669338788115e-13
+          },
+          {
+            "time": 94.8887097,
+            "maxPositionDifference": 6.23547399485205e-13,
+            "maxVelocityDifference": 5.979764945293342e-13
+          },
+          {
+            "time": 101.21462368,
+            "maxPositionDifference": 5.43731576835253e-13,
+            "maxVelocityDifference": 5.679168538094408e-13
+          },
+          {
+            "time": 107.54053766,
+            "maxPositionDifference": 5.411231926511865e-13,
+            "maxVelocityDifference": 5.585076431856716e-13
+          },
+          {
+            "time": 113.86645164000001,
+            "maxPositionDifference": 4.2021525329693446e-13,
+            "maxVelocityDifference": 5.097771059216218e-13
+          },
+          {
+            "time": 120.19236562,
+            "maxPositionDifference": 3.894727248898271e-13,
+            "maxVelocityDifference": 4.60020397811605e-13
+          },
+          {
+            "time": 126.5182796,
+            "maxPositionDifference": 3.7781959607321563e-13,
+            "maxVelocityDifference": 3.8381108460888257e-13
+          },
+          {
+            "time": 132.84419358,
+            "maxPositionDifference": 2.8593901227898665e-13,
+            "maxVelocityDifference": 2.949039561554366e-13
+          },
+          {
+            "time": 139.17010756,
+            "maxPositionDifference": 1.6030164395021552e-13,
+            "maxVelocityDifference": 1.6821080605721768e-13
+          },
+          {
+            "time": 145.49602154000002,
+            "maxPositionDifference": 2.3863940129592236e-13,
+            "maxVelocityDifference": 2.5611481425065957e-13
+          },
+          {
+            "time": 151.82193552,
+            "maxPositionDifference": 7.482936130204437e-14,
+            "maxVelocityDifference": 8.165220506746078e-14
+          },
+          {
+            "time": 158.1478495,
+            "maxPositionDifference": 2.6171284910432696e-13,
+            "maxVelocityDifference": 3.157993094957867e-13
+          },
+          {
+            "time": 164.47376348,
+            "maxPositionDifference": 2.9622490170946135e-13,
+            "maxVelocityDifference": 3.5540500319041587e-13
+          },
+          {
+            "time": 170.79967746,
+            "maxPositionDifference": 4.612439727671131e-13,
+            "maxVelocityDifference": 5.001184555748984e-13
+          },
+          {
+            "time": 177.12559144,
+            "maxPositionDifference": 7.171751668170473e-13,
+            "maxVelocityDifference": 7.110219563156008e-13
+          },
+          {
+            "time": 183.45150542000002,
+            "maxPositionDifference": 7.949877866013983e-13,
+            "maxVelocityDifference": 9.035069052628939e-13
+          },
+          {
+            "time": 189.7774194,
+            "maxPositionDifference": 8.468309836953117e-13,
+            "maxVelocityDifference": 1.049667796201445e-12
+          },
+          {
+            "time": 196.10333338,
+            "maxPositionDifference": 1.1190667850339068e-12,
+            "maxVelocityDifference": 1.2704677962987604e-12
+          },
+          {
+            "time": 202.42924736,
+            "maxPositionDifference": 1.2670597699293452e-12,
+            "maxVelocityDifference": 1.5161526021374624e-12
+          },
+          {
+            "time": 208.75516134,
+            "maxPositionDifference": 1.5166313064782729e-12,
+            "maxVelocityDifference": 1.7819708176316369e-12
+          },
+          {
+            "time": 215.08107532,
+            "maxPositionDifference": 1.839455585283447e-12,
+            "maxVelocityDifference": 2.077726789706872e-12
+          },
+          {
+            "time": 221.4069893,
+            "maxPositionDifference": 2.101909786619625e-12,
+            "maxVelocityDifference": 2.3428928401735543e-12
+          },
+          {
+            "time": 227.73290328000002,
+            "maxPositionDifference": 2.2306511910454684e-12,
+            "maxVelocityDifference": 2.5371298037855472e-12
+          },
+          {
+            "time": 234.05881726,
+            "maxPositionDifference": 2.486380256247019e-12,
+            "maxVelocityDifference": 2.755090392241745e-12
+          },
+          {
+            "time": 240.38473124,
+            "maxPositionDifference": 2.743616281776897e-12,
+            "maxVelocityDifference": 2.9733874921890876e-12
+          },
+          {
+            "time": 246.71064522,
+            "maxPositionDifference": 3.0333879209797967e-12,
+            "maxVelocityDifference": 3.1900326163281743e-12
+          },
+          {
+            "time": 253.0365592,
+            "maxPositionDifference": 3.2806888161714136e-12,
+            "maxVelocityDifference": 3.482211800025489e-12
+          },
+          {
+            "time": 259.36247318,
+            "maxPositionDifference": 3.5601590563411843e-12,
+            "maxVelocityDifference": 3.8088366566444396e-12
+          },
+          {
+            "time": 265.68838716,
+            "maxPositionDifference": 3.848325433584445e-12,
+            "maxVelocityDifference": 4.135428314650028e-12
+          },
+          {
+            "time": 272.01430114,
+            "maxPositionDifference": 4.384569250019927e-12,
+            "maxVelocityDifference": 4.42051864962695e-12
+          },
+          {
+            "time": 278.34021512,
+            "maxPositionDifference": 4.492037009290068e-12,
+            "maxVelocityDifference": 4.652811965572096e-12
+          },
+          {
+            "time": 284.66612910000003,
+            "maxPositionDifference": 4.260268144620257e-12,
+            "maxVelocityDifference": 4.844636033177798e-12
+          },
+          {
+            "time": 290.99204308000003,
+            "maxPositionDifference": 4.708882944553453e-12,
+            "maxVelocityDifference": 5.01623947713062e-12
+          },
+          {
+            "time": 297.31795706,
+            "maxPositionDifference": 4.7274145279950196e-12,
+            "maxVelocityDifference": 5.1847876323329065e-12
+          },
+          {
+            "time": 303.64387104,
+            "maxPositionDifference": 4.671129725247232e-12,
+            "maxVelocityDifference": 5.321363620814633e-12
+          },
+          {
+            "time": 309.96978502,
+            "maxPositionDifference": 4.68910448540703e-12,
+            "maxVelocityDifference": 5.435166988228168e-12
+          },
+          {
+            "time": 316.295699,
+            "maxPositionDifference": 4.374317310575695e-12,
+            "maxVelocityDifference": 5.5230501994701735e-12
+          },
+          {
+            "time": 322.62161298,
+            "maxPositionDifference": 4.570667465241548e-12,
+            "maxVelocityDifference": 5.5568005791565085e-12
+          },
+          {
+            "time": 328.94752696,
+            "maxPositionDifference": 4.591984458641589e-12,
+            "maxVelocityDifference": 5.538897370200871e-12
+          },
+          {
+            "time": 335.27344094,
+            "maxPositionDifference": 4.729078789420129e-12,
+            "maxVelocityDifference": 5.528819251285887e-12
+          },
+          {
+            "time": 341.59935492,
+            "maxPositionDifference": 4.749355717114621e-12,
+            "maxVelocityDifference": 5.5335352162975045e-12
+          },
+          {
+            "time": 347.9252689,
+            "maxPositionDifference": 4.570066652350023e-12,
+            "maxVelocityDifference": 5.484010254907615e-12
+          },
+          {
+            "time": 354.25118288,
+            "maxPositionDifference": 4.5752516223596355e-12,
+            "maxVelocityDifference": 5.428001954640538e-12
+          },
+          {
+            "time": 360.57709686,
+            "maxPositionDifference": 4.704023524052299e-12,
+            "maxVelocityDifference": 5.3889825130709264e-12
+          },
+          {
+            "time": 366.90301084000004,
+            "maxPositionDifference": 4.333721219675285e-12,
+            "maxVelocityDifference": 5.333986806763694e-12
+          },
+          {
+            "time": 373.22892482000003,
+            "maxPositionDifference": 4.188820080378006e-12,
+            "maxVelocityDifference": 5.2650809760551e-12
+          },
+          {
+            "time": 379.5548388,
+            "maxPositionDifference": 4.616309851698036e-12,
+            "maxVelocityDifference": 5.2813878848198286e-12
+          },
+          {
+            "time": 385.88075278,
+            "maxPositionDifference": 4.579927376908456e-12,
+            "maxVelocityDifference": 5.292954223727758e-12
+          },
+          {
+            "time": 392.20666676,
+            "maxPositionDifference": 4.597201156447463e-12,
+            "maxVelocityDifference": 5.3109846237630494e-12
+          },
+          {
+            "time": 398.53258074,
+            "maxPositionDifference": 4.551700797249611e-12,
+            "maxVelocityDifference": 5.350283546370422e-12
+          },
+          {
+            "time": 404.85849472,
+            "maxPositionDifference": 4.869541838941526e-12,
+            "maxVelocityDifference": 5.384392274643324e-12
+          },
+          {
+            "time": 411.1844087,
+            "maxPositionDifference": 4.640574331024508e-12,
+            "maxVelocityDifference": 5.427452320820219e-12
+          },
+          {
+            "time": 417.51032268,
+            "maxPositionDifference": 4.8931731355695136e-12,
+            "maxVelocityDifference": 5.48548201356213e-12
+          },
+          {
+            "time": 423.83623666,
+            "maxPositionDifference": 4.70714132200259e-12,
+            "maxVelocityDifference": 5.5315636341712645e-12
+          },
+          {
+            "time": 430.16215064,
+            "maxPositionDifference": 5.4570815379516435e-12,
+            "maxVelocityDifference": 5.478959260836416e-12
+          },
+          {
+            "time": 436.48806462,
+            "maxPositionDifference": 5.191398188814748e-12,
+            "maxVelocityDifference": 5.425073374058242e-12
+          },
+          {
+            "time": 442.8139786,
+            "maxPositionDifference": 4.9503462512577355e-12,
+            "maxVelocityDifference": 5.388516716154148e-12
+          },
+          {
+            "time": 449.13989258000004,
+            "maxPositionDifference": 4.73351692665134e-12,
+            "maxVelocityDifference": 5.328835456829082e-12
+          },
+          {
+            "time": 455.46580656000003,
+            "maxPositionDifference": 4.426473418756043e-12,
+            "maxVelocityDifference": 5.235170335616395e-12
+          },
+          {
+            "time": 461.79172054000003,
+            "maxPositionDifference": 4.3541480577693295e-12,
+            "maxVelocityDifference": 5.202750318726897e-12
+          },
+          {
+            "time": 468.11763452,
+            "maxPositionDifference": 4.194471444147776e-12,
+            "maxVelocityDifference": 5.118026582394634e-12
+          },
+          {
+            "time": 474.4435485,
+            "maxPositionDifference": 4.169484334888512e-12,
+            "maxVelocityDifference": 5.016359426838809e-12
+          },
+          {
+            "time": 480.76946248,
+            "maxPositionDifference": 3.9429998348682635e-12,
+            "maxVelocityDifference": 4.962440997133505e-12
+          },
+          {
+            "time": 487.09537646,
+            "maxPositionDifference": 3.934536914284861e-12,
+            "maxVelocityDifference": 4.847769360727906e-12
+          },
+          {
+            "time": 493.42129044,
+            "maxPositionDifference": 4.1629956069685716e-12,
+            "maxVelocityDifference": 4.685738974300338e-12
+          },
+          {
+            "time": 499.74720442,
+            "maxPositionDifference": 4.300813441549435e-12,
+            "maxVelocityDifference": 4.520562737835297e-12
+          },
+          {
+            "time": 506.0731184,
+            "maxPositionDifference": 4.197045940350282e-12,
+            "maxVelocityDifference": 4.293728516766618e-12
+          },
+          {
+            "time": 512.39903238,
+            "maxPositionDifference": 3.930936251839117e-12,
+            "maxVelocityDifference": 3.970804587191218e-12
+          },
+          {
+            "time": 518.72494636,
+            "maxPositionDifference": 3.962948027911639e-12,
+            "maxVelocityDifference": 4.195905805205347e-12
+          },
+          {
+            "time": 525.05086034,
+            "maxPositionDifference": 3.0265261922224293e-12,
+            "maxVelocityDifference": 3.1353541505737418e-12
+          },
+          {
+            "time": 531.37677432,
+            "maxPositionDifference": 2.5950357489917413e-12,
+            "maxVelocityDifference": 2.6885628235856226e-12
+          },
+          {
+            "time": 537.7026883,
+            "maxPositionDifference": 2.2932962105063075e-12,
+            "maxVelocityDifference": 2.2550766038618193e-12
+          },
+          {
+            "time": 544.02860228,
+            "maxPositionDifference": 1.6725274186041176e-12,
+            "maxVelocityDifference": 1.8525050112508637e-12
+          },
+          {
+            "time": 550.35451626,
+            "maxPositionDifference": 1.6160919216284887e-12,
+            "maxVelocityDifference": 1.8420608726878246e-12
+          },
+          {
+            "time": 556.68043024,
+            "maxPositionDifference": 1.162995004689077e-12,
+            "maxVelocityDifference": 1.3287605802907203e-12
+          },
+          {
+            "time": 563.00634422,
+            "maxPositionDifference": 6.202451211188982e-13,
+            "maxVelocityDifference": 7.147054706415626e-13
+          },
+          {
+            "time": 569.3322582000001,
+            "maxPositionDifference": 2.905340277902632e-12,
+            "maxVelocityDifference": 2.9246824127034147e-12
+          },
+          {
+            "time": 575.6581721800001,
+            "maxPositionDifference": 2.8984315582550823e-12,
+            "maxVelocityDifference": 3.1077880735038182e-12
+          },
+          {
+            "time": 581.9840861600001,
+            "maxPositionDifference": 3.769973173209965e-12,
+            "maxVelocityDifference": 4.195967629774155e-12
+          },
+          {
+            "time": 588.31000014,
+            "maxPositionDifference": 2.6358397566193586e-12,
+            "maxVelocityDifference": 3.341615050870729e-12
+          },
+          {
+            "time": 594.63591412,
+            "maxPositionDifference": 3.0142181796101843e-12,
+            "maxVelocityDifference": 3.8111215597035674e-12
+          },
+          {
+            "time": 600.9618281,
+            "maxPositionDifference": 3.6180145932905875e-12,
+            "maxVelocityDifference": 4.52981049787296e-12
+          },
+          {
+            "time": 607.28774208,
+            "maxPositionDifference": 4.412783920208048e-12,
+            "maxVelocityDifference": 5.548657470402637e-12
+          },
+          {
+            "time": 613.61365606,
+            "maxPositionDifference": 5.074559467361879e-12,
+            "maxVelocityDifference": 6.359743649182479e-12
+          },
+          {
+            "time": 619.93957004,
+            "maxPositionDifference": 5.015660495656195e-12,
+            "maxVelocityDifference": 5.707137176033143e-12
+          },
+          {
+            "time": 626.26548402,
+            "maxPositionDifference": 4.6182743884345335e-12,
+            "maxVelocityDifference": 4.709893195394863e-12
+          },
+          {
+            "time": 632.591398,
+            "maxPositionDifference": 5.9182869500550185e-12,
+            "maxVelocityDifference": 6.369824363665969e-12
+          }
+        ],
+        "maxPeriodReturnDistance": 0.0000039984050439536866
+      }
+    ]
+  }
+}

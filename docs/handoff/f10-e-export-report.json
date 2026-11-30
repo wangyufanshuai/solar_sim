@@ -1,0 +1,192 @@
+{
+  "oem": {
+    "status": "passed",
+    "segments": 4,
+    "samples": 16,
+    "events": 4,
+    "sourceHash": "6f2cef567d9e6b375c7aec63518a16ae1d123bcdba9b868cd076d5f55d3a17a6",
+    "oemSha256": "d3d51c96b34f858219ccd5c8f1dda1e17ea17e82539b42cc93282d6a766d57f8"
+  },
+  "gmatScript": {
+    "status": "generated",
+    "sha256": "c027780320e1e1c49179c9ce631733550c9c5fd704aea11a675f7cd5a0b95ad9"
+  },
+  "gmat": {
+    "status": "passed",
+    "cases": {
+      "mixedPointMass": {
+        "status": "passed",
+        "clock": "native",
+        "rows": 16,
+        "burnEventsChecked": 4,
+        "max": {
+          "epochS": 4.76837158203125e-7,
+          "positionM": 0.008153153374186713,
+          "velocityMPerSec": 0.000009760381532327444,
+          "massKg": 1.918152747748536e-9,
+          "burnEventEpochS": 3.5762786865234375e-7
+        },
+        "limits": {
+          "epochS": 0.001,
+          "positionM": 1,
+          "velocityMPerSec": 0.001,
+          "massKg": 0.00001
+        },
+        "segmentErrors": [
+          {
+            "id": "coast",
+            "startPositionM": 1.4211288389453755e-11,
+            "endPositionM": 0.002269676280320234,
+            "maxPositionM": 0.002872397005513547,
+            "maxVelocityMPerSec": 0.000003094740842338271
+          },
+          {
+            "id": "impulse",
+            "startPositionM": 0.002269676280320234,
+            "endPositionM": 0.002269676280320234,
+            "maxPositionM": 0.002269676280320234,
+            "maxVelocityMPerSec": 0.000002495639197097615
+          },
+          {
+            "id": "finite",
+            "startPositionM": 0.002269676280320234,
+            "endPositionM": 0.006822349043931743,
+            "maxPositionM": 0.006822349043931743,
+            "maxVelocityMPerSec": 0.000008468385815314181
+          },
+          {
+            "id": "coast-after",
+            "startPositionM": 0.006822349043931743,
+            "endPositionM": 0.008153153374186713,
+            "maxPositionM": 0.008153153374186713,
+            "maxVelocityMPerSec": 0.000009760381532327444
+          }
+        ],
+        "scriptSha256": "490ca9bfc7bc88bd20c181340d95a6d8e4487337bb5206033686a49a6df2ddc9",
+        "csvSha256": "b048bc92e210f95d94f7bee919c3f8f7799827b58a00c4de67e39045ad82af88"
+      },
+      "artemisOpf": {
+        "oem": {
+          "status": "passed",
+          "segments": 3,
+          "samples": 305,
+          "events": 2,
+          "sourceHash": "5754e1f34161348f85b82f511c59052e328a3d6f25c8bf570ee2cff0fcf3b833",
+          "oemSha256": "f6a5e3262e9e0b46d794e1465d99380350c3037845a58ea9c55eb57fee65ce64"
+        },
+        "ephemerisSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+        "status": "passed",
+        "clock": "native",
+        "rows": 305,
+        "burnEventsChecked": 2,
+        "max": {
+          "epochS": 8.344650268554688e-7,
+          "positionM": 0.09241856718972441,
+          "velocityMPerSec": 0.00004622380350796529,
+          "massKg": 0.000009946710633812472,
+          "burnEventEpochS": 7.152557373046875e-7
+        },
+        "limits": {
+          "epochS": 0.001,
+          "positionM": 1,
+          "velocityMPerSec": 0.01,
+          "massKg": 0.02
+        },
+        "segmentErrors": [
+          {
+            "id": "before-opf",
+            "startPositionM": 2.9999541770795336e-8,
+            "endPositionM": 0.0007932525011065005,
+            "maxPositionM": 0.0011042066553370142,
+            "maxVelocityMPerSec": 7.216597347915573e-7
+          },
+          {
+            "id": "opf",
+            "startPositionM": 0.0007932525011065005,
+            "endPositionM": 0.0024933719483713123,
+            "maxPositionM": 0.0024933719483713123,
+            "maxVelocityMPerSec": 0.000023909573206522786
+          },
+          {
+            "id": "after-opf",
+            "startPositionM": 0.0024933719483713123,
+            "endPositionM": 0.09239263383961527,
+            "maxPositionM": 0.09241856718972441,
+            "maxVelocityMPerSec": 0.00004622380350796529
+          }
+        ],
+        "scriptSha256": "8e63cfcd63d4959366d5b0346456c8af1981d7bc08864976ef55e0a27ecd3b7e",
+        "csvSha256": "62e8b766fcc9934b78d3624c4217e38e8142c9985c72ec0544b21343781c2632"
+      },
+      "earthMars2028": {
+        "oem": {
+          "status": "passed",
+          "segments": 5,
+          "samples": 2198,
+          "events": 7,
+          "sourceHash": "e402bdcf0272b14ad61a824e1875a027830456e777a035b91408aaa900a4616d",
+          "oemSha256": "9dcd8b9873fbf7cd8064db169f81830927f1a1cb6aa363119bab12753e0e0ec0"
+        },
+        "ephemerisSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+        "status": "passed",
+        "clock": "tdb",
+        "rows": 2198,
+        "burnEventsChecked": 4,
+        "max": {
+          "epochS": 4.76837158203125e-7,
+          "positionM": 12.741590713573935,
+          "velocityMPerSec": 0.009325110930663556,
+          "massKg": 6.730260793119669e-11,
+          "burnEventEpochS": 2.384185791015625e-7
+        },
+        "limits": {
+          "epochS": 0.001,
+          "positionM": 20,
+          "velocityMPerSec": 0.02,
+          "massKg": 0.00001
+        },
+        "segmentErrors": [
+          {
+            "id": "earth-departure",
+            "startPositionM": 0,
+            "endPositionM": 0.0000656157217659967,
+            "maxPositionM": 0.0000656157217659967,
+            "maxVelocityMPerSec": 2.200436897802621e-10
+          },
+          {
+            "id": "cruise",
+            "startPositionM": 0.0036721688915746214,
+            "endPositionM": 0.3760503110205278,
+            "maxPositionM": 0.3760503110205278,
+            "maxVelocityMPerSec": 4.127183226892008e-8
+          },
+          {
+            "id": "mars-approach",
+            "startPositionM": 0.37607550296298636,
+            "endPositionM": 0.7666391627578965,
+            "maxPositionM": 0.7666391627578965,
+            "maxVelocityMPerSec": 0.0004808146449234953
+          },
+          {
+            "id": "mars-capture",
+            "startPositionM": 0.7666391627578965,
+            "endPositionM": 0.8066997617680944,
+            "maxPositionM": 0.8066997617680944,
+            "maxVelocityMPerSec": 0.0004808146449234953
+          },
+          {
+            "id": "mars-orbit",
+            "startPositionM": 0.8066997617680944,
+            "endPositionM": 12.741430511179257,
+            "maxPositionM": 12.741590713573935,
+            "maxVelocityMPerSec": 0.009325110930663556
+          }
+        ],
+        "scriptSha256": "7a146bf7470a0872b7cc6e4bedd3d39573009447c72525dbba5370d2696c7184",
+        "csvSha256": "692a313f4b6c2e0c3c65b744478e2c12579835f30d12fb9b31a0e09169d09be9"
+      }
+    },
+    "tool": "NASA GSFC GMAT R2026a"
+  },
+  "sourceCommit": "da299165a1569335b6a30f5704db41f3cb4ea63d"
+}

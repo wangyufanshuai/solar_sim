@@ -12,6 +12,7 @@ import {
   LazyExoplanetSystemScene,
   LazyLaunchSceneView,
 } from "./AtlasSceneLazyModules";
+import AtmosphereBench from "./AtmosphereBench";
 import StableGaiaOverlay from "./StableGaiaOverlay";
 
 /*
@@ -286,6 +287,7 @@ export default function UniverseScene({
   return (
     <>
       <AtlasRenderMetricsProbe />
+      <AtmosphereBench />
       <StableGaiaOverlay simulationGroups={simulationGroups} selectionEpochRef={selectionEpochRef} />
       {interactiveState.sceneMode === "launch" ? (
         <LaunchRuntimeScene simulationGroups={simulationGroups} />

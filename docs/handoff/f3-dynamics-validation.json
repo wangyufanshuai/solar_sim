@@ -1,0 +1,2796 @@
+{
+  "generatedAt": "2026-11-16T15:37:01.621Z",
+  "numericalPassed": true,
+  "analytic": {
+    "source": "Kepler equation, three eccentric orbits",
+    "samples": 141,
+    "maxPositionErrorM": 0.0000016443360699366075,
+    "maxVelocityErrorMPerSec": 5.292611090136494e-10,
+    "maxRelativeEnergyError": 1.5140400387554968e-14,
+    "periapsisCount": 3,
+    "maxPeriapsisTimeErrorS": 2.9642251320183277e-8,
+    "diagnostics": {
+      "acceptedSteps": 1541,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.00012335269223777044,
+      "minStepS": 1,
+      "maxStepS": 60
+    }
+  },
+  "independent": {
+    "source": "SciPy Radau independent force implementation",
+    "solver": {
+      "method": "Radau",
+      "rtol": 2e-12,
+      "maxStepS": 20,
+      "forceEvaluations": 34658
+    },
+    "samples": 181,
+    "maxPositionErrorM": 0.0009657636287759885,
+    "maxVelocityErrorMPerSec": 0.0000010770572995879,
+    "diagnostics": {
+      "acceptedSteps": 722,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.000008304945001554131,
+      "minStepS": 1,
+      "maxStepS": 30
+    }
+  },
+  "missionReference": {
+    "source": "JPL Horizons API",
+    "retrievedAt": "2026-11-16T15:30:06.797242+00:00",
+    "frame": "ICRF",
+    "correction": "NONE"
+  },
+  "missionModelAcceptance": "Residuals are reported, not fitted. GMAT and the Vallado SGP4 vectors remain separate roadmap checks.",
+  "missions": [
+    {
+      "name": "Juno-cruise",
+      "targetNaifId": -61,
+      "centerNaifId": 10,
+      "durationDays": 30,
+      "samples": 31,
+      "maxPositionErrorKm": 83.42919577379911,
+      "maxVelocityErrorKmPerSec": 0.00006421870330264208,
+      "maxRefinementDifferenceKm": 9.243525516552223e-7,
+      "model": "Sun point mass + static-centre Schwarzschild 1PN + DE440 planetary tides; no spacecraft SRP or manoeuvres",
+      "diagnostics": {
+        "acceptedSteps": 724,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 2.4531391159649076e-8,
+        "minStepS": 1,
+        "maxStepS": 3600
+      },
+      "rows": [
+        {
+          "elapsedS": 0,
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 0
+        },
+        {
+          "elapsedS": 86400,
+          "positionErrorKm": 0.09305086740828201,
+          "velocityErrorKmPerSec": 0.0000021536439537603464
+        },
+        {
+          "elapsedS": 172800,
+          "positionErrorKm": 0.3737673213050101,
+          "velocityErrorKmPerSec": 0.000004345405100427567
+        },
+        {
+          "elapsedS": 259200,
+          "positionErrorKm": 0.8422021605261133,
+          "velocityErrorKmPerSec": 0.000006495855795045923
+        },
+        {
+          "elapsedS": 345600,
+          "positionErrorKm": 1.495792940002025,
+          "velocityErrorKmPerSec": 0.00000863080815265963
+        },
+        {
+          "elapsedS": 432000,
+          "positionErrorKm": 2.336686575943099,
+          "velocityErrorKmPerSec": 0.000010830741334609895
+        },
+        {
+          "elapsedS": 518400,
+          "positionErrorKm": 3.364664963489562,
+          "velocityErrorKmPerSec": 0.000012963127103461119
+        },
+        {
+          "elapsedS": 604800,
+          "positionErrorKm": 4.576265990787921,
+          "velocityErrorKmPerSec": 0.00001508027758870602
+        },
+        {
+          "elapsedS": 691200,
+          "positionErrorKm": 5.974492075646466,
+          "velocityErrorKmPerSec": 0.000017266609994828317
+        },
+        {
+          "elapsedS": 777600,
+          "positionErrorKm": 7.557861646896741,
+          "velocityErrorKmPerSec": 0.000019383454078975484
+        },
+        {
+          "elapsedS": 864000,
+          "positionErrorKm": 9.323649761611247,
+          "velocityErrorKmPerSec": 0.00002149140692731427
+        },
+        {
+          "elapsedS": 950400,
+          "positionErrorKm": 11.277539848567558,
+          "velocityErrorKmPerSec": 0.000023704305580442588
+        },
+        {
+          "elapsedS": 1036800,
+          "positionErrorKm": 13.417033055060566,
+          "velocityErrorKmPerSec": 0.000025819550486062426
+        },
+        {
+          "elapsedS": 1123200,
+          "positionErrorKm": 15.738795726054619,
+          "velocityErrorKmPerSec": 0.00002792598815039662
+        },
+        {
+          "elapsedS": 1209600,
+          "positionErrorKm": 18.2467151192124,
+          "velocityErrorKmPerSec": 0.00003010765314101648
+        },
+        {
+          "elapsedS": 1296000,
+          "positionErrorKm": 20.93933022469899,
+          "velocityErrorKmPerSec": 0.00003222198080304727
+        },
+        {
+          "elapsedS": 1382400,
+          "positionErrorKm": 23.81622532248456,
+          "velocityErrorKmPerSec": 0.000034380733285738126
+        },
+        {
+          "elapsedS": 1468800,
+          "positionErrorKm": 26.878109820327605,
+          "velocityErrorKmPerSec": 0.00003649887212947915
+        },
+        {
+          "elapsedS": 1555200,
+          "positionErrorKm": 30.122446251578854,
+          "velocityErrorKmPerSec": 0.00003860614183388379
+        },
+        {
+          "elapsedS": 1641600,
+          "positionErrorKm": 33.5527664419854,
+          "velocityErrorKmPerSec": 0.00004078897779971264
+        },
+        {
+          "elapsedS": 1728000,
+          "positionErrorKm": 37.168316816653466,
+          "velocityErrorKmPerSec": 0.00004291270843552018
+        },
+        {
+          "elapsedS": 1814400,
+          "positionErrorKm": 40.96680162634848,
+          "velocityErrorKmPerSec": 0.00004502628971380699
+        },
+        {
+          "elapsedS": 1900800,
+          "positionErrorKm": 44.950472489983625,
+          "velocityErrorKmPerSec": 0.000047194552320779826
+        },
+        {
+          "elapsedS": 1987200,
+          "positionErrorKm": 49.119474776666706,
+          "velocityErrorKmPerSec": 0.00004932686613816403
+        },
+        {
+          "elapsedS": 2073600,
+          "positionErrorKm": 53.472150576015046,
+          "velocityErrorKmPerSec": 0.00005144973843552321
+        },
+        {
+          "elapsedS": 2160000,
+          "positionErrorKm": 58.005367328645676,
+          "velocityErrorKmPerSec": 0.00005352785786261793
+        },
+        {
+          "elapsedS": 2246400,
+          "positionErrorKm": 62.72039534833503,
+          "velocityErrorKmPerSec": 0.00005564248779052004
+        },
+        {
+          "elapsedS": 2332800,
+          "positionErrorKm": 67.617545973851,
+          "velocityErrorKmPerSec": 0.0000577484089956867
+        },
+        {
+          "elapsedS": 2419200,
+          "positionErrorKm": 72.7028646759408,
+          "velocityErrorKmPerSec": 0.00005995994466010579
+        },
+        {
+          "elapsedS": 2505600,
+          "positionErrorKm": 77.97334384472782,
+          "velocityErrorKmPerSec": 0.00006211648369660045
+        },
+        {
+          "elapsedS": 2592000,
+          "positionErrorKm": 83.42919577379911,
+          "velocityErrorKmPerSec": 0.00006421870330264208
+        }
+      ]
+    },
+    {
+      "name": "New-Horizons-cruise",
+      "targetNaifId": -98,
+      "centerNaifId": 10,
+      "durationDays": 30,
+      "samples": 31,
+      "maxPositionErrorKm": 4.012743388148753,
+      "maxVelocityErrorKmPerSec": 0.0000030978160524294267,
+      "maxRefinementDifferenceKm": 0.000017539977016216644,
+      "model": "Sun point mass + static-centre Schwarzschild 1PN + DE440 planetary tides; no spacecraft SRP or manoeuvres",
+      "diagnostics": {
+        "acceptedSteps": 724,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 1.1423491400412775e-8,
+        "minStepS": 1,
+        "maxStepS": 3600
+      },
+      "rows": [
+        {
+          "elapsedS": 0,
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 0
+        },
+        {
+          "elapsedS": 86400,
+          "positionErrorKm": 0.0044571216109760715,
+          "velocityErrorKmPerSec": 1.0310702987624037e-7
+        },
+        {
+          "elapsedS": 172800,
+          "positionErrorKm": 0.017821199513025833,
+          "velocityErrorKmPerSec": 2.0622492796683534e-7
+        },
+        {
+          "elapsedS": 259200,
+          "positionErrorKm": 0.040096991307941296,
+          "velocityErrorKmPerSec": 3.0935367086490336e-7
+        },
+        {
+          "elapsedS": 345600,
+          "positionErrorKm": 0.07128306681932658,
+          "velocityErrorKmPerSec": 4.124932482751021e-7
+        },
+        {
+          "elapsedS": 432000,
+          "positionErrorKm": 0.11137682578375438,
+          "velocityErrorKmPerSec": 5.156435996600337e-7
+        },
+        {
+          "elapsedS": 518400,
+          "positionErrorKm": 0.160383494039412,
+          "velocityErrorKmPerSec": 6.188047091136549e-7
+        },
+        {
+          "elapsedS": 604800,
+          "positionErrorKm": 0.21830250290096032,
+          "velocityErrorKmPerSec": 7.219765104999601e-7
+        },
+        {
+          "elapsedS": 691200,
+          "positionErrorKm": 0.28513774514333085,
+          "velocityErrorKmPerSec": 8.251590087693848e-7
+        },
+        {
+          "elapsedS": 777600,
+          "positionErrorKm": 0.36089008993422367,
+          "velocityErrorKmPerSec": 9.283521449659874e-7
+        },
+        {
+          "elapsedS": 864000,
+          "positionErrorKm": 0.44555820847470795,
+          "velocityErrorKmPerSec": 0.0000010315558845958022
+        },
+        {
+          "elapsedS": 950400,
+          "positionErrorKm": 0.539144860576849,
+          "velocityErrorKmPerSec": 0.0000011347702098026742
+        },
+        {
+          "elapsedS": 1036800,
+          "positionErrorKm": 0.6416485969201681,
+          "velocityErrorKmPerSec": 0.0000012379950619810338
+        },
+        {
+          "elapsedS": 1123200,
+          "positionErrorKm": 0.7530705075503061,
+          "velocityErrorKmPerSec": 0.0000013412304254764947
+        },
+        {
+          "elapsedS": 1209600,
+          "positionErrorKm": 0.873409814177213,
+          "velocityErrorKmPerSec": 0.000001444476259173272
+        },
+        {
+          "elapsedS": 1296000,
+          "positionErrorKm": 1.0026696577645984,
+          "velocityErrorKmPerSec": 0.0000015477325267650605
+        },
+        {
+          "elapsedS": 1382400,
+          "positionErrorKm": 1.1408554323639395,
+          "velocityErrorKmPerSec": 0.0000016509992315341504
+        },
+        {
+          "elapsedS": 1468800,
+          "positionErrorKm": 1.287963909835079,
+          "velocityErrorKmPerSec": 0.0000017542763417721757
+        },
+        {
+          "elapsedS": 1555200,
+          "positionErrorKm": 1.4439955201793473,
+          "velocityErrorKmPerSec": 0.0000018575638179797087
+        },
+        {
+          "elapsedS": 1641600,
+          "positionErrorKm": 1.6089505346846882,
+          "velocityErrorKmPerSec": 0.000001960861650711586
+        },
+        {
+          "elapsedS": 1728000,
+          "positionErrorKm": 1.7828358629520393,
+          "velocityErrorKmPerSec": 0.0000020641698208419764
+        },
+        {
+          "elapsedS": 1814400,
+          "positionErrorKm": 1.965646266075631,
+          "velocityErrorKmPerSec": 0.0000021674883062388037
+        },
+        {
+          "elapsedS": 1900800,
+          "positionErrorKm": 2.1573795970762197,
+          "velocityErrorKmPerSec": 0.000002270817079908088
+        },
+        {
+          "elapsedS": 1987200,
+          "positionErrorKm": 2.358041940308276,
+          "velocityErrorKmPerSec": 0.0000023741561338057076
+        },
+        {
+          "elapsedS": 2073600,
+          "positionErrorKm": 2.5676319850198572,
+          "velocityErrorKmPerSec": 0.0000024775054265924826
+        },
+        {
+          "elapsedS": 2160000,
+          "positionErrorKm": 2.786152400333337,
+          "velocityErrorKmPerSec": 0.0000025808650002262372
+        },
+        {
+          "elapsedS": 2246400,
+          "positionErrorKm": 3.0136072021762446,
+          "velocityErrorKmPerSec": 0.000002684234802447241
+        },
+        {
+          "elapsedS": 2332800,
+          "positionErrorKm": 3.2499939036662413,
+          "velocityErrorKmPerSec": 0.000002787614824414911
+        },
+        {
+          "elapsedS": 2419200,
+          "positionErrorKm": 3.4953098798941884,
+          "velocityErrorKmPerSec": 0.0000028910050423987893
+        },
+        {
+          "elapsedS": 2505600,
+          "positionErrorKm": 3.749559747376996,
+          "velocityErrorKmPerSec": 0.0000029944054552703357
+        },
+        {
+          "elapsedS": 2592000,
+          "positionErrorKm": 4.012743388148753,
+          "velocityErrorKmPerSec": 0.0000030978160524294267
+        }
+      ]
+    },
+    {
+      "name": "ISS-short-arc",
+      "targetNaifId": -125544,
+      "centerNaifId": 399,
+      "durationDays": 0.08333333302289248,
+      "samples": 121,
+      "maxPositionErrorKm": 0.8376840549510639,
+      "maxVelocityErrorKmPerSec": 0.0009166893439678382,
+      "maxRefinementDifferenceKm": 1.5632502409700036e-10,
+      "model": "Earth point mass + J2(PCK pole) + DE440 Sun/Moon tides; no fitted drag, reboost or J3+",
+      "diagnostics": {
+        "acceptedSteps": 560,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 4.1248146670503525e-7,
+        "minStepS": 0.000036656856536865234,
+        "maxStepS": 30
+      },
+      "rows": [
+        {
+          "elapsedS": 0,
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 0
+        },
+        {
+          "elapsedS": 59.99995619058609,
+          "positionErrorKm": 0.0016375178020047627,
+          "velocityErrorKmPerSec": 0.000007878361641063089
+        },
+        {
+          "elapsedS": 119.99999284744263,
+          "positionErrorKm": 0.003806287653289795,
+          "velocityErrorKmPerSec": 0.00001631496376632596
+        },
+        {
+          "elapsedS": 179.99998927116394,
+          "positionErrorKm": 0.006334267326506217,
+          "velocityErrorKmPerSec": 0.000024536836134692618
+        },
+        {
+          "elapsedS": 240.00002592802048,
+          "positionErrorKm": 0.00939160083585578,
+          "velocityErrorKmPerSec": 0.00003307340551122184
+        },
+        {
+          "elapsedS": 299.99998211860657,
+          "positionErrorKm": 0.01256925828469516,
+          "velocityErrorKmPerSec": 0.000041106112619431503
+        },
+        {
+          "elapsedS": 360.0000187754631,
+          "positionErrorKm": 0.01625405316650021,
+          "velocityErrorKmPerSec": 0.0000494503257493869
+        },
+        {
+          "elapsedS": 419.9999749660492,
+          "positionErrorKm": 0.020139230725740736,
+          "velocityErrorKmPerSec": 0.00005755233593233041
+        },
+        {
+          "elapsedS": 480.00005185604095,
+          "positionErrorKm": 0.024903512035811263,
+          "velocityErrorKmPerSec": 0.00006653230804569257
+        },
+        {
+          "elapsedS": 540.000008046627,
+          "positionErrorKm": 0.02949689600236611,
+          "velocityErrorKmPerSec": 0.00007470297106353617
+        },
+        {
+          "elapsedS": 599.9999642372131,
+          "positionErrorKm": 0.03443106456448719,
+          "velocityErrorKmPerSec": 0.00008290633882582267
+        },
+        {
+          "elapsedS": 660.0000008940697,
+          "positionErrorKm": 0.040134137613348726,
+          "velocityErrorKmPerSec": 0.00009171849841606804
+        },
+        {
+          "elapsedS": 719.9999570846558,
+          "positionErrorKm": 0.04578073711847074,
+          "velocityErrorKmPerSec": 0.000099996205824289
+        },
+        {
+          "elapsedS": 780.0000339746475,
+          "positionErrorKm": 0.05247833155729647,
+          "velocityErrorKmPerSec": 0.00010918498610436146
+        },
+        {
+          "elapsedS": 839.9999901652336,
+          "positionErrorKm": 0.05887029714439824,
+          "velocityErrorKmPerSec": 0.00011755376674102288
+        },
+        {
+          "elapsedS": 900.0000268220901,
+          "positionErrorKm": 0.06612808511058035,
+          "velocityErrorKmPerSec": 0.00012655961897586068
+        },
+        {
+          "elapsedS": 959.9999830126762,
+          "positionErrorKm": 0.07328354896275001,
+          "velocityErrorKmPerSec": 0.00013504373668568763
+        },
+        {
+          "elapsedS": 1020.0000196695328,
+          "positionErrorKm": 0.08108088053980815,
+          "velocityErrorKmPerSec": 0.000143889982335451
+        },
+        {
+          "elapsedS": 1080.000016093254,
+          "positionErrorKm": 0.08927329187884453,
+          "velocityErrorKmPerSec": 0.00015281489198164607
+        },
+        {
+          "elapsedS": 1140.0000527501106,
+          "positionErrorKm": 0.0981269256290363,
+          "velocityErrorKmPerSec": 0.00016212254901018812
+        },
+        {
+          "elapsedS": 1200.0000089406967,
+          "positionErrorKm": 0.10682704104404346,
+          "velocityErrorKmPerSec": 0.00017093530566790563
+        },
+        {
+          "elapsedS": 1259.9999651312828,
+          "positionErrorKm": 0.11589343453856756,
+          "velocityErrorKmPerSec": 0.0001798497446910854
+        },
+        {
+          "elapsedS": 1320.0000017881393,
+          "positionErrorKm": 0.12587148100649997,
+          "velocityErrorKmPerSec": 0.0001894689899331028
+        },
+        {
+          "elapsedS": 1379.9999982118607,
+          "positionErrorKm": 0.13591101089623772,
+          "velocityErrorKmPerSec": 0.00019890577402730794
+        },
+        {
+          "elapsedS": 1440.0000348687172,
+          "positionErrorKm": 0.14654965546483273,
+          "velocityErrorKmPerSec": 0.00020876147919219037
+        },
+        {
+          "elapsedS": 1499.9999910593033,
+          "positionErrorKm": 0.15690392792838656,
+          "velocityErrorKmPerSec": 0.00021813009445154996
+        },
+        {
+          "elapsedS": 1559.9999472498894,
+          "positionErrorKm": 0.16750841230182248,
+          "velocityErrorKmPerSec": 0.0002276075012790289
+        },
+        {
+          "elapsedS": 1619.999983906746,
+          "positionErrorKm": 0.17890945062718266,
+          "velocityErrorKmPerSec": 0.00023779969642075097
+        },
+        {
+          "elapsedS": 1679.9999803304672,
+          "positionErrorKm": 0.1902025614991871,
+          "velocityErrorKmPerSec": 0.0002477787127398458
+        },
+        {
+          "elapsedS": 1740.0000169873238,
+          "positionErrorKm": 0.20163635179878422,
+          "velocityErrorKmPerSec": 0.0002578334474006313
+        },
+        {
+          "elapsedS": 1799.9999731779099,
+          "positionErrorKm": 0.21287477253878478,
+          "velocityErrorKmPerSec": 0.00026762925208204433
+        },
+        {
+          "elapsedS": 1860.0000098347664,
+          "positionErrorKm": 0.22475641909432448,
+          "velocityErrorKmPerSec": 0.0002780841261096284
+        },
+        {
+          "elapsedS": 1919.9999660253525,
+          "positionErrorKm": 0.23605963731924054,
+          "velocityErrorKmPerSec": 0.00028790886655389794
+        },
+        {
+          "elapsedS": 1980.0000429153442,
+          "positionErrorKm": 0.24821786276948607,
+          "velocityErrorKmPerSec": 0.0002986655571652357
+        },
+        {
+          "elapsedS": 2039.9999991059303,
+          "positionErrorKm": 0.25941087724355677,
+          "velocityErrorKmPerSec": 0.0003083996553477986
+        },
+        {
+          "elapsedS": 2100.000035762787,
+          "positionErrorKm": 0.27107902936089806,
+          "velocityErrorKmPerSec": 0.0003186871369342555
+        },
+        {
+          "elapsedS": 2159.999991953373,
+          "positionErrorKm": 0.28199164255665454,
+          "velocityErrorKmPerSec": 0.0003281924692416091
+        },
+        {
+          "elapsedS": 2219.999948143959,
+          "positionErrorKm": 0.2927045120107349,
+          "velocityErrorKmPerSec": 0.00033752960908204656
+        },
+        {
+          "elapsedS": 2280.000025033951,
+          "positionErrorKm": 0.3040801082080542,
+          "velocityErrorKmPerSec": 0.000347665248433094
+        },
+        {
+          "elapsedS": 2339.999981224537,
+          "positionErrorKm": 0.3142907880198181,
+          "velocityErrorKmPerSec": 0.00035657556109879626
+        },
+        {
+          "elapsedS": 2400.0000178813934,
+          "positionErrorKm": 0.3245046768202777,
+          "velocityErrorKmPerSec": 0.00036556282685014184
+        },
+        {
+          "elapsedS": 2459.9999740719795,
+          "positionErrorKm": 0.33409609911184784,
+          "velocityErrorKmPerSec": 0.00037393004959366464
+        },
+        {
+          "elapsedS": 2520.000010728836,
+          "positionErrorKm": 0.34394653370530487,
+          "velocityErrorKmPerSec": 0.00038267300072826634
+        },
+        {
+          "elapsedS": 2580.0000071525574,
+          "positionErrorKm": 0.3531357486714202,
+          "velocityErrorKmPerSec": 0.00039075895177362926
+        },
+        {
+          "elapsedS": 2640.000043809414,
+          "positionErrorKm": 0.3622534983490627,
+          "velocityErrorKmPerSec": 0.00039885890045495104
+        },
+        {
+          "elapsedS": 2700,
+          "positionErrorKm": 0.3703826112969578,
+          "velocityErrorKmPerSec": 0.00040593798395938905
+        },
+        {
+          "elapsedS": 2759.999956190586,
+          "positionErrorKm": 0.3781203186884495,
+          "velocityErrorKmPerSec": 0.00041268082749291806
+        },
+        {
+          "elapsedS": 2819.9999928474426,
+          "positionErrorKm": 0.3860704808318276,
+          "velocityErrorKmPerSec": 0.0004197861611500081
+        },
+        {
+          "elapsedS": 2879.999989271164,
+          "positionErrorKm": 0.39332211108146553,
+          "velocityErrorKmPerSec": 0.0004262309052952994
+        },
+        {
+          "elapsedS": 2940.0000259280205,
+          "positionErrorKm": 0.40048434298168334,
+          "velocityErrorKmPerSec": 0.00043272566244193303
+        },
+        {
+          "elapsedS": 2999.9999821186066,
+          "positionErrorKm": 0.4066465201581724,
+          "velocityErrorKmPerSec": 0.0004382527460737721
+        },
+        {
+          "elapsedS": 3060.000018775463,
+          "positionErrorKm": 0.41272734161901675,
+          "velocityErrorKmPerSec": 0.0004438824538071037
+        },
+        {
+          "elapsedS": 3119.999974966049,
+          "positionErrorKm": 0.41812284405773653,
+          "velocityErrorKmPerSec": 0.0004489524303643475
+        },
+        {
+          "elapsedS": 3180.000051856041,
+          "positionErrorKm": 0.4240640798097948,
+          "velocityErrorKmPerSec": 0.00045489203405352615
+        },
+        {
+          "elapsedS": 3240.000008046627,
+          "positionErrorKm": 0.4287248252012051,
+          "velocityErrorKmPerSec": 0.00045964977685732474
+        },
+        {
+          "elapsedS": 3299.999964237213,
+          "positionErrorKm": 0.43303292103346513,
+          "velocityErrorKmPerSec": 0.0004643096445074301
+        },
+        {
+          "elapsedS": 3360.0000008940697,
+          "positionErrorKm": 0.437614303777491,
+          "velocityErrorKmPerSec": 0.0004696079173570121
+        },
+        {
+          "elapsedS": 3419.9999570846558,
+          "positionErrorKm": 0.44125552286321607,
+          "velocityErrorKmPerSec": 0.0004741861180003017
+        },
+        {
+          "elapsedS": 3480.0000339746475,
+          "positionErrorKm": 0.4455073691930414,
+          "velocityErrorKmPerSec": 0.00047982151498354134
+        },
+        {
+          "elapsedS": 3539.9999901652336,
+          "positionErrorKm": 0.44854356693786746,
+          "velocityErrorKmPerSec": 0.0004844487088333206
+        },
+        {
+          "elapsedS": 3600.00002682209,
+          "positionErrorKm": 0.4519201544435031,
+          "velocityErrorKmPerSec": 0.000489834569053024
+        },
+        {
+          "elapsedS": 3659.9999830126762,
+          "positionErrorKm": 0.4544278133421993,
+          "velocityErrorKmPerSec": 0.0004945980135837131
+        },
+        {
+          "elapsedS": 3720.000019669533,
+          "positionErrorKm": 0.4570127907151234,
+          "velocityErrorKmPerSec": 0.0004997938734707819
+        },
+        {
+          "elapsedS": 3780.000016093254,
+          "positionErrorKm": 0.45939248601217336,
+          "velocityErrorKmPerSec": 0.0005050729255705599
+        },
+        {
+          "elapsedS": 3840.0000527501106,
+          "positionErrorKm": 0.46190202035981925,
+          "velocityErrorKmPerSec": 0.0005107768547643462
+        },
+        {
+          "elapsedS": 3900.0000089406967,
+          "positionErrorKm": 0.46364556236825,
+          "velocityErrorKmPerSec": 0.0005158430866022874
+        },
+        {
+          "elapsedS": 3959.999965131283,
+          "positionErrorKm": 0.4652694137257999,
+          "velocityErrorKmPerSec": 0.0005209496983308795
+        },
+        {
+          "elapsedS": 4020.0000017881393,
+          "positionErrorKm": 0.4674215906736492,
+          "velocityErrorKmPerSec": 0.0005267707017726638
+        },
+        {
+          "elapsedS": 4079.9999982118607,
+          "positionErrorKm": 0.4692093860689267,
+          "velocityErrorKmPerSec": 0.0005322296946817304
+        },
+        {
+          "elapsedS": 4140.000034868717,
+          "positionErrorKm": 0.4712821680139769,
+          "velocityErrorKmPerSec": 0.0005379965778090994
+        },
+        {
+          "elapsedS": 4199.999991059303,
+          "positionErrorKm": 0.4727475617657853,
+          "velocityErrorKmPerSec": 0.0005429939092283059
+        },
+        {
+          "elapsedS": 4259.999947249889,
+          "positionErrorKm": 0.47425491406782067,
+          "velocityErrorKmPerSec": 0.0005478948314350705
+        },
+        {
+          "elapsedS": 4319.999983906746,
+          "positionErrorKm": 0.47645300243693683,
+          "velocityErrorKmPerSec": 0.0005533770653495618
+        },
+        {
+          "elapsedS": 4379.999980330467,
+          "positionErrorKm": 0.478447549220213,
+          "velocityErrorKmPerSec": 0.0005583752465470263
+        },
+        {
+          "elapsedS": 4440.000016987324,
+          "positionErrorKm": 0.4805766040088208,
+          "velocityErrorKmPerSec": 0.000563229794270894
+        },
+        {
+          "elapsedS": 4499.99997317791,
+          "positionErrorKm": 0.4825598796180326,
+          "velocityErrorKmPerSec": 0.0005675891684012003
+        },
+        {
+          "elapsedS": 4560.000009834766,
+          "positionErrorKm": 0.4853484447488445,
+          "velocityErrorKmPerSec": 0.0005725094974461912
+        },
+        {
+          "elapsedS": 4619.9999660253525,
+          "positionErrorKm": 0.48773325781718685,
+          "velocityErrorKmPerSec": 0.0005766057307900293
+        },
+        {
+          "elapsedS": 4680.000042915344,
+          "positionErrorKm": 0.4912770061693509,
+          "velocityErrorKmPerSec": 0.0005816499693097687
+        },
+        {
+          "elapsedS": 4739.99999910593,
+          "positionErrorKm": 0.4941502309695063,
+          "velocityErrorKmPerSec": 0.0005855716419176967
+        },
+        {
+          "elapsedS": 4800.000035762787,
+          "positionErrorKm": 0.49790997264861364,
+          "velocityErrorKmPerSec": 0.0005901560318682588
+        },
+        {
+          "elapsedS": 4859.999991953373,
+          "positionErrorKm": 0.5013386208425868,
+          "velocityErrorKmPerSec": 0.000594042656491933
+        },
+        {
+          "elapsedS": 4919.999948143959,
+          "positionErrorKm": 0.5050668573106136,
+          "velocityErrorKmPerSec": 0.000598031235952351
+        },
+        {
+          "elapsedS": 4980.000025033951,
+          "positionErrorKm": 0.5100459313635372,
+          "velocityErrorKmPerSec": 0.000603291125957565
+        },
+        {
+          "elapsedS": 5039.999981224537,
+          "positionErrorKm": 0.5144430526655329,
+          "velocityErrorKmPerSec": 0.0006077359025468542
+        },
+        {
+          "elapsedS": 5100.000017881393,
+          "positionErrorKm": 0.5194949580445,
+          "velocityErrorKmPerSec": 0.0006128083592427091
+        },
+        {
+          "elapsedS": 5159.9999740719795,
+          "positionErrorKm": 0.5245924611401761,
+          "velocityErrorKmPerSec": 0.0006178457148568098
+        },
+        {
+          "elapsedS": 5220.000010728836,
+          "positionErrorKm": 0.5306585753748224,
+          "velocityErrorKmPerSec": 0.0006239313803356809
+        },
+        {
+          "elapsedS": 5280.000007152557,
+          "positionErrorKm": 0.5367734884791282,
+          "velocityErrorKmPerSec": 0.0006300395448508684
+        },
+        {
+          "elapsedS": 5340.000043809414,
+          "positionErrorKm": 0.5435480653163773,
+          "velocityErrorKmPerSec": 0.0006368885071919349
+        },
+        {
+          "elapsedS": 5400,
+          "positionErrorKm": 0.5500597680502392,
+          "velocityErrorKmPerSec": 0.0006434355272213563
+        },
+        {
+          "elapsedS": 5459.999956190586,
+          "positionErrorKm": 0.5569143200492883,
+          "velocityErrorKmPerSec": 0.0006503814465826904
+        },
+        {
+          "elapsedS": 5519.999992847443,
+          "positionErrorKm": 0.5647130801584689,
+          "velocityErrorKmPerSec": 0.0006584183981911047
+        },
+        {
+          "elapsedS": 5579.999989271164,
+          "positionErrorKm": 0.5725275932462923,
+          "velocityErrorKmPerSec": 0.0006664773001123655
+        },
+        {
+          "elapsedS": 5640.0000259280205,
+          "positionErrorKm": 0.5809543845195272,
+          "velocityErrorKmPerSec": 0.0006752341166810274
+        },
+        {
+          "elapsedS": 5699.999982118607,
+          "positionErrorKm": 0.5890623505936273,
+          "velocityErrorKmPerSec": 0.0006836055653158367
+        },
+        {
+          "elapsedS": 5760.000018775463,
+          "positionErrorKm": 0.5977483402079183,
+          "velocityErrorKmPerSec": 0.0006926061367312101
+        },
+        {
+          "elapsedS": 5819.999974966049,
+          "positionErrorKm": 0.6063830521769801,
+          "velocityErrorKmPerSec": 0.0007014939851450166
+        },
+        {
+          "elapsedS": 5880.000051856041,
+          "positionErrorKm": 0.6161637684136471,
+          "velocityErrorKmPerSec": 0.0007116268966661237
+        },
+        {
+          "elapsedS": 5940.000008046627,
+          "positionErrorKm": 0.6252412279951942,
+          "velocityErrorKmPerSec": 0.0007208589898549746
+        },
+        {
+          "elapsedS": 5999.999964237213,
+          "positionErrorKm": 0.6345067197456941,
+          "velocityErrorKmPerSec": 0.0007301976380788863
+        },
+        {
+          "elapsedS": 6060.00000089407,
+          "positionErrorKm": 0.6445467905201153,
+          "velocityErrorKmPerSec": 0.0007403007263114398
+        },
+        {
+          "elapsedS": 6119.999957084656,
+          "positionErrorKm": 0.6541213259861507,
+          "velocityErrorKmPerSec": 0.0007497304891781267
+        },
+        {
+          "elapsedS": 6180.0000339746475,
+          "positionErrorKm": 0.6647321404799235,
+          "velocityErrorKmPerSec": 0.0007602006508111209
+        },
+        {
+          "elapsedS": 6239.999990165234,
+          "positionErrorKm": 0.6745311667758215,
+          "velocityErrorKmPerSec": 0.0007695855577423832
+        },
+        {
+          "elapsedS": 6300.00002682209,
+          "positionErrorKm": 0.6850234296252297,
+          "velocityErrorKmPerSec": 0.0007796082794905954
+        },
+        {
+          "elapsedS": 6359.999983012676,
+          "positionErrorKm": 0.6949719848216684,
+          "velocityErrorKmPerSec": 0.0007888558139270039
+        },
+        {
+          "elapsedS": 6420.000019669533,
+          "positionErrorKm": 0.7052761475122922,
+          "velocityErrorKmPerSec": 0.0007983637530902862
+        },
+        {
+          "elapsedS": 6480.000016093254,
+          "positionErrorKm": 0.7156166431667071,
+          "velocityErrorKmPerSec": 0.0008077784652074895
+        },
+        {
+          "elapsedS": 6540.000052750111,
+          "positionErrorKm": 0.7262862328099491,
+          "velocityErrorKmPerSec": 0.0008174486936028422
+        },
+        {
+          "elapsedS": 6600.000008940697,
+          "positionErrorKm": 0.7363555048532195,
+          "velocityErrorKmPerSec": 0.0008263373907194215
+        },
+        {
+          "elapsedS": 6659.999965131283,
+          "positionErrorKm": 0.7464241070191292,
+          "velocityErrorKmPerSec": 0.000835151155836724
+        },
+        {
+          "elapsedS": 6720.000001788139,
+          "positionErrorKm": 0.7570935203332323,
+          "velocityErrorKmPerSec": 0.0008445978636002298
+        },
+        {
+          "elapsedS": 6779.999998211861,
+          "positionErrorKm": 0.7674336341255683,
+          "velocityErrorKmPerSec": 0.000853652160343856
+        },
+        {
+          "elapsedS": 6840.000034868717,
+          "positionErrorKm": 0.7780452231287592,
+          "velocityErrorKmPerSec": 0.0008630251094054491
+        },
+        {
+          "elapsedS": 6899.999991059303,
+          "positionErrorKm": 0.787994887826226,
+          "velocityErrorKmPerSec": 0.000871694201503056
+        },
+        {
+          "elapsedS": 6959.999947249889,
+          "positionErrorKm": 0.7978814140343742,
+          "velocityErrorKmPerSec": 0.0008803683813765411
+        },
+        {
+          "elapsedS": 7019.999983906746,
+          "positionErrorKm": 0.80830327266779,
+          "velocityErrorKmPerSec": 0.0008897524799772596
+        },
+        {
+          "elapsedS": 7079.999980330467,
+          "positionErrorKm": 0.8183217877749758,
+          "velocityErrorKmPerSec": 0.0008988168000688922
+        },
+        {
+          "elapsedS": 7140.000016987324,
+          "positionErrorKm": 0.8282248012671479,
+          "velocityErrorKmPerSec": 0.0009079115793138639
+        },
+        {
+          "elapsedS": 7199.99997317791,
+          "positionErrorKm": 0.8376840549510639,
+          "velocityErrorKmPerSec": 0.0009166893439678382
+        }
+      ]
+    }
+  ],
+  "sampling": [
+    {
+      "name": "synthetic-finite-thrust",
+      "samples": 241,
+      "intervalS": 30,
+      "maxHermiteMidpointErrorM": 0.02960539865738884,
+      "maxStoredSampleDifferenceM": 5.389690465649682e-7,
+      "reference": "Same force model with half-spacing integration; sampling check only"
+    },
+    {
+      "name": "synthetic-lunar-perturbation",
+      "samples": 2881,
+      "intervalS": 60,
+      "maxHermiteMidpointErrorM": 0.3829490149420927,
+      "maxStoredSampleDifferenceM": 0.00006496329521865164,
+      "reference": "Same force model with half-spacing integration; sampling check only"
+    }
+  ],
+  "analyticRows": [
+    {
+      "timeS": 0,
+      "positionErrorM": 1.9594348786357653e-9,
+      "velocityErrorMPerSec": 3.4169982714035957e-13,
+      "relativeEnergyError": 1.8691852330314773e-16
+    },
+    {
+      "timeS": 603.1831389913817,
+      "positionErrorM": 4.393039798390401e-9,
+      "velocityErrorMPerSec": 9.713407672867936e-13,
+      "relativeEnergyError": 1.8691852330314773e-16
+    },
+    {
+      "timeS": 1206.3662779827634,
+      "positionErrorM": 1.4901161193847656e-8,
+      "velocityErrorMPerSec": 7.389644451905042e-13,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 1809.5494169741448,
+      "positionErrorM": 2.634178031930877e-8,
+      "velocityErrorMPerSec": 1.8331451766013172e-12,
+      "relativeEnergyError": 7.476740932125909e-16
+    },
+    {
+      "timeS": 2412.732555965527,
+      "positionErrorM": 3.725290298461914e-8,
+      "velocityErrorMPerSec": 6.431098710768743e-13,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 3015.9156949569083,
+      "positionErrorM": 4.9148778624679e-8,
+      "velocityErrorMPerSec": 1.6553053431563328e-12,
+      "relativeEnergyError": 1.4953481864251818e-15
+    },
+    {
+      "timeS": 3619.0988339482897,
+      "positionErrorM": 3.7438704152110554e-8,
+      "velocityErrorMPerSec": 1.2862197421537486e-12,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 4222.2819729396715,
+      "positionErrorM": 3.373393840393952e-8,
+      "velocityErrorMPerSec": 7.190186943645084e-13,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 4825.465111931054,
+      "positionErrorM": 3.434547952299151e-8,
+      "velocityErrorMPerSec": 7.190186943645084e-13,
+      "relativeEnergyError": 9.345926165157386e-16
+    },
+    {
+      "timeS": 5428.648250922435,
+      "positionErrorM": 3.7299440045842505e-8,
+      "velocityErrorMPerSec": 8.198074455012806e-13,
+      "relativeEnergyError": 1.4953481864251818e-15
+    },
+    {
+      "timeS": 6031.831389913817,
+      "positionErrorM": 3.7299440045842505e-8,
+      "velocityErrorMPerSec": 2.2850771577215914e-12,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 6635.014528905199,
+      "positionErrorM": 1.7172739761495752e-8,
+      "velocityErrorMPerSec": 2.318765615924706e-12,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 7238.197667896579,
+      "positionErrorM": 1.7172739761495752e-8,
+      "velocityErrorMPerSec": 3.637978807091713e-12,
+      "relativeEnergyError": 2.2430222796377727e-15
+    },
+    {
+      "timeS": 7841.380806887962,
+      "positionErrorM": 2.499000702984396e-8,
+      "velocityErrorMPerSec": 1.8331451766013172e-12,
+      "relativeEnergyError": 2.056103756334625e-15
+    },
+    {
+      "timeS": 8444.563945879343,
+      "positionErrorM": 2.3853496601554932e-8,
+      "velocityErrorMPerSec": 1.9057386696477137e-12,
+      "relativeEnergyError": 2.056103756334625e-15
+    },
+    {
+      "timeS": 9047.747084870725,
+      "positionErrorM": 3.054965188141302e-8,
+      "velocityErrorMPerSec": 1.4380373887290168e-12,
+      "relativeEnergyError": 2.4299408029409204e-15
+    },
+    {
+      "timeS": 9650.930223862108,
+      "positionErrorM": 3.5341206865404316e-8,
+      "velocityErrorMPerSec": 5.292589546839228e-12,
+      "relativeEnergyError": 9.345926165157386e-16
+    },
+    {
+      "timeS": 10254.113362853488,
+      "positionErrorM": 3.5973653040505883e-8,
+      "velocityErrorMPerSec": 8.497092974286073e-12,
+      "relativeEnergyError": 0
+    },
+    {
+      "timeS": 10857.29650184487,
+      "positionErrorM": 2.5334713065503992e-8,
+      "velocityErrorMPerSec": 5.303219854654617e-12,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 11460.479640836253,
+      "positionErrorM": 3.6264820904354634e-8,
+      "velocityErrorMPerSec": 1.0369835082193621e-11,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 12063.662779827633,
+      "positionErrorM": 3.808294878436404e-8,
+      "velocityErrorMPerSec": 1.1691518131722151e-11,
+      "relativeEnergyError": 1.6822667097283295e-15
+    },
+    {
+      "timeS": 12666.845918819015,
+      "positionErrorM": 5.449828833373385e-8,
+      "velocityErrorMPerSec": 2.604396479596535e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 13270.029057810398,
+      "positionErrorM": 2.1237422248332536e-8,
+      "velocityErrorMPerSec": 1.590965956396385e-11,
+      "relativeEnergyError": 6.915985362216466e-15
+    },
+    {
+      "timeS": 13873.21219680178,
+      "positionErrorM": 2.5334713065503992e-8,
+      "velocityErrorMPerSec": 1.2751183833470306e-11,
+      "relativeEnergyError": 8.411333548641648e-15
+    },
+    {
+      "timeS": 14476.395335793159,
+      "positionErrorM": 6.953961841799139e-8,
+      "velocityErrorMPerSec": 2.2737367544323206e-11,
+      "relativeEnergyError": 3.925288989366103e-15
+    },
+    {
+      "timeS": 15079.578474784543,
+      "positionErrorM": 4.4019156314792015e-8,
+      "velocityErrorMPerSec": 2.21476432887101e-11,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 15682.761613775923,
+      "positionErrorM": 4.965137359426766e-8,
+      "velocityErrorMPerSec": 3.2867885237633615e-11,
+      "relativeEnergyError": 2.4299408029409204e-15
+    },
+    {
+      "timeS": 16285.944752767306,
+      "positionErrorM": 6.531594689204611e-8,
+      "velocityErrorMPerSec": 3.7322542136613616e-11,
+      "relativeEnergyError": 4.6729630825786936e-15
+    },
+    {
+      "timeS": 16889.127891758686,
+      "positionErrorM": 8.011539715381923e-8,
+      "velocityErrorMPerSec": 4.002357998726779e-11,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 17492.31103075007,
+      "positionErrorM": 1.008110980200599e-7,
+      "velocityErrorMPerSec": 4.182207945500138e-11,
+      "relativeEnergyError": 9.345926165157386e-16
+    },
+    {
+      "timeS": 18095.49416974145,
+      "positionErrorM": 1.2405831966807477e-7,
+      "velocityErrorMPerSec": 3.771268474141603e-11,
+      "relativeEnergyError": 7.476740932125909e-16
+    },
+    {
+      "timeS": 18698.677308732833,
+      "positionErrorM": 1.5678339087604705e-7,
+      "velocityErrorMPerSec": 3.7360626235229474e-11,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 19301.860447724215,
+      "positionErrorM": 1.6846387169651707e-7,
+      "velocityErrorMPerSec": 3.34363020780364e-11,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 19905.043586715594,
+      "positionErrorM": 1.927185243318956e-7,
+      "velocityErrorMPerSec": 3.323566209939364e-11,
+      "relativeEnergyError": 0
+    },
+    {
+      "timeS": 20508.226725706976,
+      "positionErrorM": 2.1403405699466506e-7,
+      "velocityErrorMPerSec": 3.170619715754873e-11,
+      "relativeEnergyError": 5.607555699094432e-16
+    },
+    {
+      "timeS": 21111.40986469836,
+      "positionErrorM": 2.1843832981008179e-7,
+      "velocityErrorMPerSec": 2.92712148405235e-11,
+      "relativeEnergyError": 1.8691852330314773e-16
+    },
+    {
+      "timeS": 21714.59300368974,
+      "positionErrorM": 2.3383430878036045e-7,
+      "velocityErrorMPerSec": 2.8271244523001864e-11,
+      "relativeEnergyError": 9.345926165157386e-16
+    },
+    {
+      "timeS": 22317.77614268112,
+      "positionErrorM": 2.5389431731982137e-7,
+      "velocityErrorMPerSec": 2.8693260592544817e-11,
+      "relativeEnergyError": 9.345926165157386e-16
+    },
+    {
+      "timeS": 22920.959281672505,
+      "positionErrorM": 2.7395451532081125e-7,
+      "velocityErrorMPerSec": 2.649269238396211e-11,
+      "relativeEnergyError": 1.8691852330314773e-16
+    },
+    {
+      "timeS": 23524.142420663884,
+      "positionErrorM": 2.90315819072625e-7,
+      "velocityErrorMPerSec": 2.492517480010137e-11,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 24127.325559655266,
+      "positionErrorM": 2.89160286938027e-7,
+      "velocityErrorMPerSec": 2.269754227346394e-11,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 24730.50869864665,
+      "positionErrorM": 2.815737944945232e-7,
+      "velocityErrorMPerSec": 1.928391516603593e-11,
+      "relativeEnergyError": 9.345926165157386e-16
+    },
+    {
+      "timeS": 25333.69183763803,
+      "positionErrorM": 2.737660687847199e-7,
+      "velocityErrorMPerSec": 1.6553053431563324e-11,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 25936.87497662941,
+      "positionErrorM": 3.100954558202141e-7,
+      "velocityErrorMPerSec": 2.115430715932781e-11,
+      "relativeEnergyError": 1.6822667097283295e-15
+    },
+    {
+      "timeS": 26540.058115620795,
+      "positionErrorM": 2.932117192573398e-7,
+      "velocityErrorMPerSec": 1.5706897137688923e-11,
+      "relativeEnergyError": 2.056103756334625e-15
+    },
+    {
+      "timeS": 27143.241254612174,
+      "positionErrorM": 2.909544734622037e-7,
+      "velocityErrorMPerSec": 1.462467498126061e-11,
+      "relativeEnergyError": 2.056103756334625e-15
+    },
+    {
+      "timeS": 27746.42439360356,
+      "positionErrorM": 3.1218934301356194e-7,
+      "velocityErrorMPerSec": 1.7263773049526112e-11,
+      "relativeEnergyError": 2.2430222796377727e-15
+    },
+    {
+      "timeS": 28349.60753259494,
+      "positionErrorM": 2.925139694115935e-7,
+      "velocityErrorMPerSec": 1.2962325012064797e-11,
+      "relativeEnergyError": 2.616859326244068e-15
+    },
+    {
+      "timeS": 28952.790671586317,
+      "positionErrorM": 2.657217909241235e-7,
+      "velocityErrorMPerSec": 7.105427357601002e-12,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 29555.973810577703,
+      "positionErrorM": 2.892626297686927e-7,
+      "velocityErrorMPerSec": 1.0241915906185756e-11,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 30159.156949569086,
+      "positionErrorM": 2.911705223398765e-7,
+      "velocityErrorMPerSec": 8.86757334228605e-12,
+      "relativeEnergyError": 3.925288989366103e-15
+    },
+    {
+      "timeS": 30762.340088560464,
+      "positionErrorM": 2.958162578086472e-7,
+      "velocityErrorMPerSec": 8.607227405603997e-12,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 31365.523227551847,
+      "positionErrorM": 2.9997840854438327e-7,
+      "velocityErrorMPerSec": 9.017881900514085e-12,
+      "relativeEnergyError": 3.364533419456659e-15
+    },
+    {
+      "timeS": 31968.706366543225,
+      "positionErrorM": 3.082902806829228e-7,
+      "velocityErrorMPerSec": 9.374856803373543e-12,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 32571.88950553461,
+      "positionErrorM": 2.869440974541264e-7,
+      "velocityErrorMPerSec": 7.813851096870887e-12,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 33175.07264452599,
+      "positionErrorM": 2.909544734622037e-7,
+      "velocityErrorMPerSec": 9.097788744721837e-12,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 33778.25578351737,
+      "positionErrorM": 2.7569665181753623e-7,
+      "velocityErrorMPerSec": 9.79555772052573e-12,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 34381.43892250875,
+      "positionErrorM": 2.8373411334052107e-7,
+      "velocityErrorMPerSec": 1.2263432436304174e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 34984.62206150014,
+      "positionErrorM": 2.795519497208975e-7,
+      "velocityErrorMPerSec": 1.5029038758858172e-11,
+      "relativeEnergyError": 3.364533419456659e-15
+    },
+    {
+      "timeS": 35587.80520049152,
+      "positionErrorM": 2.626593852113372e-7,
+      "velocityErrorMPerSec": 1.7828184158054372e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 36190.9883394829,
+      "positionErrorM": 2.590148561567986e-7,
+      "velocityErrorMPerSec": 2.267617853553255e-11,
+      "relativeEnergyError": 2.616859326244068e-15
+    },
+    {
+      "timeS": 36794.17147847428,
+      "positionErrorM": 2.5771901840609273e-7,
+      "velocityErrorMPerSec": 2.8555997401814413e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 37397.354617465666,
+      "positionErrorM": 2.546584034072251e-7,
+      "velocityErrorMPerSec": 3.636455262080085e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 38000.537756457044,
+      "positionErrorM": 2.465807328908467e-7,
+      "velocityErrorMPerSec": 4.278314407275981e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 38603.72089544843,
+      "positionErrorM": 2.4896814905445887e-7,
+      "velocityErrorMPerSec": 5.323470393741045e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 39206.90403443981,
+      "positionErrorM": 2.753267401015973e-7,
+      "velocityErrorMPerSec": 8.012849627090603e-11,
+      "relativeEnergyError": 7.476740932125909e-16
+    },
+    {
+      "timeS": 39810.08717343119,
+      "positionErrorM": 3.572714723096205e-7,
+      "velocityErrorMPerSec": 1.1918545489854516e-10,
+      "relativeEnergyError": 2.056103756334625e-15
+    },
+    {
+      "timeS": 40413.27031242257,
+      "positionErrorM": 3.917227333089113e-7,
+      "velocityErrorMPerSec": 1.509925562509177e-10,
+      "relativeEnergyError": 3.925288989366103e-15
+    },
+    {
+      "timeS": 41016.45345141395,
+      "positionErrorM": 5.003005579284112e-7,
+      "velocityErrorMPerSec": 2.2886942191983725e-10,
+      "relativeEnergyError": 5.79447422239758e-15
+    },
+    {
+      "timeS": 41619.63659040533,
+      "positionErrorM": 6.752056551314308e-7,
+      "velocityErrorMPerSec": 3.7564140606266566e-10,
+      "relativeEnergyError": 5.4206371757912845e-15
+    },
+    {
+      "timeS": 42222.81972939672,
+      "positionErrorM": 7.197424694068594e-7,
+      "velocityErrorMPerSec": 4.280518878096618e-10,
+      "relativeEnergyError": 8.411333548641648e-15
+    },
+    {
+      "timeS": 42826.0028683881,
+      "positionErrorM": 7.511484638417924e-7,
+      "velocityErrorMPerSec": 3.878387104001591e-10,
+      "relativeEnergyError": 7.663659455429057e-15
+    },
+    {
+      "timeS": 43429.18600737948,
+      "positionErrorM": 6.178937511761399e-7,
+      "velocityErrorMPerSec": 2.4704293710765124e-10,
+      "relativeEnergyError": 1.308429663122034e-15
+    },
+    {
+      "timeS": 44032.36914637086,
+      "positionErrorM": 4.939180395453849e-7,
+      "velocityErrorMPerSec": 1.525926402481729e-10,
+      "relativeEnergyError": 5.79447422239758e-15
+    },
+    {
+      "timeS": 44635.55228536224,
+      "positionErrorM": 4.104259443224683e-7,
+      "velocityErrorMPerSec": 1.085961048710704e-10,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 45238.735424353625,
+      "positionErrorM": 3.7852047603112355e-7,
+      "velocityErrorMPerSec": 9.198494706094536e-11,
+      "relativeEnergyError": 3.7383704660629545e-15
+    },
+    {
+      "timeS": 45841.91856334501,
+      "positionErrorM": 3.5539445168132737e-7,
+      "velocityErrorMPerSec": 8.22857132365096e-11,
+      "relativeEnergyError": 4.299126035972398e-15
+    },
+    {
+      "timeS": 46445.10170233639,
+      "positionErrorM": 3.2159095788094745e-7,
+      "velocityErrorMPerSec": 7.50757948246631e-11,
+      "relativeEnergyError": 2.9906963728503636e-15
+    },
+    {
+      "timeS": 47048.28484132777,
+      "positionErrorM": 3.318489350622654e-7,
+      "velocityErrorMPerSec": 7.301229032270113e-11,
+      "relativeEnergyError": 1.8691852330314773e-15
+    },
+    {
+      "timeS": 47651.467980319154,
+      "positionErrorM": 3.5811744802364115e-7,
+      "velocityErrorMPerSec": 6.839763355970211e-11,
+      "relativeEnergyError": 1.8691852330314773e-15
+    },
+    {
+      "timeS": 48254.65111931053,
+      "positionErrorM": 3.955128622051179e-7,
+      "velocityErrorMPerSec": 6.419683428012158e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 48857.83425830192,
+      "positionErrorM": 4.3829192130670134e-7,
+      "velocityErrorMPerSec": 6.110263000515096e-11,
+      "relativeEnergyError": 4.859881605881841e-15
+    },
+    {
+      "timeS": 49461.0173972933,
+      "positionErrorM": 4.73126534174577e-7,
+      "velocityErrorMPerSec": 5.942984199235747e-11,
+      "relativeEnergyError": 4.6729630825786936e-15
+    },
+    {
+      "timeS": 50064.200536284676,
+      "positionErrorM": 5.029693767503641e-7,
+      "velocityErrorMPerSec": 5.761354616590135e-11,
+      "relativeEnergyError": 3.925288989366103e-15
+    },
+    {
+      "timeS": 50667.38367527606,
+      "positionErrorM": 5.235225886850343e-7,
+      "velocityErrorMPerSec": 5.443688588146113e-11,
+      "relativeEnergyError": 3.364533419456659e-15
+    },
+    {
+      "timeS": 51270.56681426744,
+      "positionErrorM": 5.496823315322117e-7,
+      "velocityErrorMPerSec": 5.068036305664868e-11,
+      "relativeEnergyError": 2.2430222796377727e-15
+    },
+    {
+      "timeS": 51873.74995325882,
+      "positionErrorM": 5.981991541881748e-7,
+      "velocityErrorMPerSec": 5.1484951907583416e-11,
+      "relativeEnergyError": 2.9906963728503636e-15
+    },
+    {
+      "timeS": 52476.933092250205,
+      "positionErrorM": 6.347665386374923e-7,
+      "velocityErrorMPerSec": 5.155569611666882e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 53080.11623124159,
+      "positionErrorM": 6.624106693792587e-7,
+      "velocityErrorMPerSec": 4.981922749265949e-11,
+      "relativeEnergyError": 4.11220751266925e-15
+    },
+    {
+      "timeS": 53683.29937023297,
+      "positionErrorM": 6.825012437858941e-7,
+      "velocityErrorMPerSec": 4.9083230680759935e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 54286.48250922435,
+      "positionErrorM": 7.134295659975152e-7,
+      "velocityErrorMPerSec": 4.8943999161833605e-11,
+      "relativeEnergyError": 3.364533419456659e-15
+    },
+    {
+      "timeS": 54889.66564821573,
+      "positionErrorM": 7.282884474469405e-7,
+      "velocityErrorMPerSec": 4.766950246181312e-11,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 55492.84878720712,
+      "positionErrorM": 7.582725012083086e-7,
+      "velocityErrorMPerSec": 5.008830999218613e-11,
+      "relativeEnergyError": 2.2430222796377727e-15
+    },
+    {
+      "timeS": 56096.0319261985,
+      "positionErrorM": 7.5051945864129e-7,
+      "velocityErrorMPerSec": 4.534649893522904e-11,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 56699.21506518988,
+      "positionErrorM": 7.757833979647348e-7,
+      "velocityErrorMPerSec": 4.693284029705868e-11,
+      "relativeEnergyError": 2.803777849547216e-15
+    },
+    {
+      "timeS": 57302.398204181256,
+      "positionErrorM": 7.949917005872641e-7,
+      "velocityErrorMPerSec": 4.845833945435183e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 57905.581343172635,
+      "positionErrorM": 8.312575711410537e-7,
+      "velocityErrorMPerSec": 5.457157685411003e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 58508.76448216402,
+      "positionErrorM": 8.511254032372367e-7,
+      "velocityErrorMPerSec": 5.8102761336979884e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 59111.94762115541,
+      "positionErrorM": 8.167698979377747e-7,
+      "velocityErrorMPerSec": 5.2713437306997517e-11,
+      "relativeEnergyError": 3.364533419456659e-15
+    },
+    {
+      "timeS": 59715.130760146785,
+      "positionErrorM": 8.023791251322297e-7,
+      "velocityErrorMPerSec": 5.192290834943143e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 60318.31389913817,
+      "positionErrorM": 7.963521450342489e-7,
+      "velocityErrorMPerSec": 5.5645265088122326e-11,
+      "relativeEnergyError": 2.4299408029409204e-15
+    },
+    {
+      "timeS": 60921.49703812954,
+      "positionErrorM": 8.428134840775764e-7,
+      "velocityErrorMPerSec": 6.492742791387669e-11,
+      "relativeEnergyError": 2.9906963728503636e-15
+    },
+    {
+      "timeS": 61524.68017712093,
+      "positionErrorM": 8.375795609491557e-7,
+      "velocityErrorMPerSec": 6.682968368259136e-11,
+      "relativeEnergyError": 3.5514519427598068e-15
+    },
+    {
+      "timeS": 62127.863316112314,
+      "positionErrorM": 8.316851383570828e-7,
+      "velocityErrorMPerSec": 7.091762702678857e-11,
+      "relativeEnergyError": 4.299126035972398e-15
+    },
+    {
+      "timeS": 62731.04645510369,
+      "positionErrorM": 8.287766280530121e-7,
+      "velocityErrorMPerSec": 7.908061661900666e-11,
+      "relativeEnergyError": 3.925288989366103e-15
+    },
+    {
+      "timeS": 63334.22959409508,
+      "positionErrorM": 8.240662960264403e-7,
+      "velocityErrorMPerSec": 9.00813066576257e-11,
+      "relativeEnergyError": 3.1776148961535113e-15
+    },
+    {
+      "timeS": 63937.41273308645,
+      "positionErrorM": 7.797166974515396e-7,
+      "velocityErrorMPerSec": 9.193238174003602e-11,
+      "relativeEnergyError": 3.7383704660629545e-15
+    },
+    {
+      "timeS": 64540.595872077836,
+      "positionErrorM": 7.908239422015234e-7,
+      "velocityErrorMPerSec": 1.0517968059978352e-10,
+      "relativeEnergyError": 4.859881605881841e-15
+    },
+    {
+      "timeS": 65143.77901106922,
+      "positionErrorM": 7.692747016474205e-7,
+      "velocityErrorMPerSec": 1.1747916165891896e-10,
+      "relativeEnergyError": 6.542148315610171e-15
+    },
+    {
+      "timeS": 65746.9621500606,
+      "positionErrorM": 8.380682015208795e-7,
+      "velocityErrorMPerSec": 1.5285060039930578e-10,
+      "relativeEnergyError": 7.1029038855196136e-15
+    },
+    {
+      "timeS": 66350.14528905199,
+      "positionErrorM": 7.753259035291488e-7,
+      "velocityErrorMPerSec": 1.67865266424977e-10,
+      "relativeEnergyError": 8.598252071944796e-15
+    },
+    {
+      "timeS": 66953.32842804337,
+      "positionErrorM": 6.903261713815278e-7,
+      "velocityErrorMPerSec": 1.801626133152514e-10,
+      "relativeEnergyError": 6.729066838913318e-15
+    },
+    {
+      "timeS": 67556.51156703474,
+      "positionErrorM": 6.521519413489726e-7,
+      "velocityErrorMPerSec": 2.0948458810212353e-10,
+      "relativeEnergyError": 4.859881605881841e-15
+    },
+    {
+      "timeS": 68159.69470602613,
+      "positionErrorM": 7.463477347568466e-7,
+      "velocityErrorMPerSec": 2.9363160045921443e-10,
+      "relativeEnergyError": 6.542148315610171e-15
+    },
+    {
+      "timeS": 68762.8778450175,
+      "positionErrorM": 6.407830953072531e-7,
+      "velocityErrorMPerSec": 3.2808941993418595e-10,
+      "relativeEnergyError": 7.663659455429057e-15
+    },
+    {
+      "timeS": 69366.06098400889,
+      "positionErrorM": 6.830252712770829e-7,
+      "velocityErrorMPerSec": 4.463256638360553e-10,
+      "relativeEnergyError": 6.168311269003875e-15
+    },
+    {
+      "timeS": 69969.24412300027,
+      "positionErrorM": 5.975327099621166e-7,
+      "velocityErrorMPerSec": 4.959206990278448e-10,
+      "relativeEnergyError": 6.168311269003875e-15
+    },
+    {
+      "timeS": 70572.42726199166,
+      "positionErrorM": 5.849797523767275e-7,
+      "velocityErrorMPerSec": 5.292611090136494e-10,
+      "relativeEnergyError": 1.5140400387554968e-14
+    },
+    {
+      "timeS": 71175.61040098305,
+      "positionErrorM": 6.537061886445062e-7,
+      "velocityErrorMPerSec": 5.029606434968173e-10,
+      "relativeEnergyError": 6.168311269003875e-15
+    },
+    {
+      "timeS": 71778.79353997442,
+      "positionErrorM": 7.257250115960621e-7,
+      "velocityErrorMPerSec": 4.406921829557028e-10,
+      "relativeEnergyError": 8.411333548641648e-15
+    },
+    {
+      "timeS": 72381.9766789658,
+      "positionErrorM": 7.000443914975105e-7,
+      "velocityErrorMPerSec": 3.40384391591444e-10,
+      "relativeEnergyError": 4.299126035972398e-15
+    },
+    {
+      "timeS": 72985.15981795719,
+      "positionErrorM": 7.448554694890535e-7,
+      "velocityErrorMPerSec": 2.9029020741041244e-10,
+      "relativeEnergyError": 5.79447422239758e-15
+    },
+    {
+      "timeS": 73588.34295694856,
+      "positionErrorM": 7.958030147396759e-7,
+      "velocityErrorMPerSec": 2.539331358270494e-10,
+      "relativeEnergyError": 5.046800129184989e-15
+    },
+    {
+      "timeS": 74191.52609593995,
+      "positionErrorM": 8.617607850318552e-7,
+      "velocityErrorMPerSec": 2.2971145763934403e-10,
+      "relativeEnergyError": 7.663659455429057e-15
+    },
+    {
+      "timeS": 74794.70923493133,
+      "positionErrorM": 9.686345789603382e-7,
+      "velocityErrorMPerSec": 2.2400403999310447e-10,
+      "relativeEnergyError": 7.663659455429057e-15
+    },
+    {
+      "timeS": 75397.8923739227,
+      "positionErrorM": 9.893644462222083e-7,
+      "velocityErrorMPerSec": 2.0404529343170732e-10,
+      "relativeEnergyError": 8.037496502035352e-15
+    },
+    {
+      "timeS": 76001.07551291409,
+      "positionErrorM": 0.0000010433556550283923,
+      "velocityErrorMPerSec": 1.9469298318066426e-10,
+      "relativeEnergyError": 9.159007641854239e-15
+    },
+    {
+      "timeS": 76604.25865190546,
+      "positionErrorM": 0.0000011160975329586466,
+      "velocityErrorMPerSec": 1.883149631066406e-10,
+      "relativeEnergyError": 8.411333548641648e-15
+    },
+    {
+      "timeS": 77207.44179089686,
+      "positionErrorM": 0.0000011685363390901833,
+      "velocityErrorMPerSec": 1.8111922492177113e-10,
+      "relativeEnergyError": 9.159007641854239e-15
+    },
+    {
+      "timeS": 77810.62492988825,
+      "positionErrorM": 0.0000011930529353337552,
+      "velocityErrorMPerSec": 1.7329633383124474e-10,
+      "relativeEnergyError": 9.90668173506683e-15
+    },
+    {
+      "timeS": 78413.80806887962,
+      "positionErrorM": 0.0000012252354633027536,
+      "velocityErrorMPerSec": 1.6663620849861107e-10,
+      "relativeEnergyError": 9.719763211763682e-15
+    },
+    {
+      "timeS": 79016.991207871,
+      "positionErrorM": 0.0000012865256471158276,
+      "velocityErrorMPerSec": 1.6697651488118167e-10,
+      "relativeEnergyError": 9.90668173506683e-15
+    },
+    {
+      "timeS": 79620.17434686238,
+      "positionErrorM": 0.0000013562167349399787,
+      "velocityErrorMPerSec": 1.694506034608522e-10,
+      "relativeEnergyError": 1.0280518781673125e-14
+    },
+    {
+      "timeS": 80223.35748585376,
+      "positionErrorM": 0.0000013547974813460278,
+      "velocityErrorMPerSec": 1.6037373095761172e-10,
+      "relativeEnergyError": 9.90668173506683e-15
+    },
+    {
+      "timeS": 80826.54062484515,
+      "positionErrorM": 0.0000014413049592017577,
+      "velocityErrorMPerSec": 1.6624809987145555e-10,
+      "relativeEnergyError": 9.159007641854239e-15
+    },
+    {
+      "timeS": 81429.72376383652,
+      "positionErrorM": 0.000001475727566911076,
+      "velocityErrorMPerSec": 1.646241938605258e-10,
+      "relativeEnergyError": 9.159007641854239e-15
+    },
+    {
+      "timeS": 82032.9069028279,
+      "positionErrorM": 0.0000014866195573832777,
+      "velocityErrorMPerSec": 1.5978158255764312e-10,
+      "relativeEnergyError": 9.159007641854239e-15
+    },
+    {
+      "timeS": 82636.09004181929,
+      "positionErrorM": 0.0000015480746839902474,
+      "velocityErrorMPerSec": 1.6409071550324454e-10,
+      "relativeEnergyError": 9.719763211763682e-15
+    },
+    {
+      "timeS": 83239.27318081066,
+      "positionErrorM": 0.0000015208041385518651,
+      "velocityErrorMPerSec": 1.5404781507949618e-10,
+      "relativeEnergyError": 9.532844688460534e-15
+    },
+    {
+      "timeS": 83842.45631980205,
+      "positionErrorM": 0.0000016177526343630418,
+      "velocityErrorMPerSec": 1.6814648415062276e-10,
+      "relativeEnergyError": 9.719763211763682e-15
+    },
+    {
+      "timeS": 84445.63945879343,
+      "positionErrorM": 0.0000016443360699366075,
+      "velocityErrorMPerSec": 1.7067832595061445e-10,
+      "relativeEnergyError": 9.532844688460534e-15
+    }
+  ],
+  "radauRows": [
+    {
+      "timeS": 0,
+      "positionErrorM": 0,
+      "velocityErrorMPerSec": 0
+    },
+    {
+      "timeS": 120,
+      "positionErrorM": 5.084891327926033e-7,
+      "velocityErrorMPerSec": 5.846616852592973e-10
+    },
+    {
+      "timeS": 240,
+      "positionErrorM": 5.739546916682497e-8,
+      "velocityErrorMPerSec": 6.0589005260941e-11
+    },
+    {
+      "timeS": 360,
+      "positionErrorM": 0.000001104106602544129,
+      "velocityErrorMPerSec": 1.2681771181173543e-9
+    },
+    {
+      "timeS": 480,
+      "positionErrorM": 0.0000012091982760593125,
+      "velocityErrorMPerSec": 1.362410692736035e-9
+    },
+    {
+      "timeS": 600,
+      "positionErrorM": 0.0000017603004948188954,
+      "velocityErrorMPerSec": 2.007758324323518e-9
+    },
+    {
+      "timeS": 720,
+      "positionErrorM": 0.0000023490061976143185,
+      "velocityErrorMPerSec": 2.632319525155341e-9
+    },
+    {
+      "timeS": 840,
+      "positionErrorM": 0.0000023796657742746924,
+      "velocityErrorMPerSec": 2.685911555122652e-9
+    },
+    {
+      "timeS": 960,
+      "positionErrorM": 0.000003365447395652861,
+      "velocityErrorMPerSec": 3.747189831958452e-9
+    },
+    {
+      "timeS": 1080,
+      "positionErrorM": 0.000002888101730351779,
+      "velocityErrorMPerSec": 3.2332118434459192e-9
+    },
+    {
+      "timeS": 1200,
+      "positionErrorM": 0.000004131643322302866,
+      "velocityErrorMPerSec": 4.588236677911604e-9
+    },
+    {
+      "timeS": 1320,
+      "positionErrorM": 0.0000032301846725822393,
+      "velocityErrorMPerSec": 3.6000290471141978e-9
+    },
+    {
+      "timeS": 1440,
+      "positionErrorM": 0.000004524325432959617,
+      "velocityErrorMPerSec": 5.036000530088983e-9
+    },
+    {
+      "timeS": 1560,
+      "positionErrorM": 0.0000033578518678435445,
+      "velocityErrorMPerSec": 3.7402591729349645e-9
+    },
+    {
+      "timeS": 1680,
+      "positionErrorM": 0.0000043729113975483935,
+      "velocityErrorMPerSec": 4.9124071002973726e-9
+    },
+    {
+      "timeS": 1800,
+      "positionErrorM": 0.000004328675042678391,
+      "velocityErrorMPerSec": 1.9033568602037526e-8
+    },
+    {
+      "timeS": 1920,
+      "positionErrorM": 0.0000033136630616733064,
+      "velocityErrorMPerSec": 1.2608937770368052e-8
+    },
+    {
+      "timeS": 2040,
+      "positionErrorM": 0.00000779570843177079,
+      "velocityErrorMPerSec": 1.8239961083835735e-8
+    },
+    {
+      "timeS": 2160,
+      "positionErrorM": 0.0000062120738706830995,
+      "velocityErrorMPerSec": 1.58744116354885e-8
+    },
+    {
+      "timeS": 2280,
+      "positionErrorM": 0.000011602635941460165,
+      "velocityErrorMPerSec": 1.9507977629996005e-8
+    },
+    {
+      "timeS": 2400,
+      "positionErrorM": 0.000011958419373786967,
+      "velocityErrorMPerSec": 2.1542812099800482e-8
+    },
+    {
+      "timeS": 2520,
+      "positionErrorM": 0.00001604762571674745,
+      "velocityErrorMPerSec": 2.5509611354043308e-8
+    },
+    {
+      "timeS": 2640,
+      "positionErrorM": 0.000018371217341485118,
+      "velocityErrorMPerSec": 3.04840694039796e-8
+    },
+    {
+      "timeS": 2760,
+      "positionErrorM": 0.00002231470164844388,
+      "velocityErrorMPerSec": 3.6286684811094535e-8
+    },
+    {
+      "timeS": 2880,
+      "positionErrorM": 0.000027613115878074116,
+      "velocityErrorMPerSec": 4.264065891072452e-8
+    },
+    {
+      "timeS": 3000,
+      "positionErrorM": 0.000031578258417535215,
+      "velocityErrorMPerSec": 5.052827574855653e-8
+    },
+    {
+      "timeS": 3120,
+      "positionErrorM": 0.00004002576166252333,
+      "velocityErrorMPerSec": 5.722778358788372e-8
+    },
+    {
+      "timeS": 3240,
+      "positionErrorM": 0.0000444038073269922,
+      "velocityErrorMPerSec": 6.712377914921435e-8
+    },
+    {
+      "timeS": 3360,
+      "positionErrorM": 0.00005556127827407104,
+      "velocityErrorMPerSec": 7.371999300380918e-8
+    },
+    {
+      "timeS": 3480,
+      "positionErrorM": 0.00006072405102527462,
+      "velocityErrorMPerSec": 8.524996833953226e-8
+    },
+    {
+      "timeS": 3600,
+      "positionErrorM": 0.00007388508607076334,
+      "velocityErrorMPerSec": 9.165866447049659e-8
+    },
+    {
+      "timeS": 3720,
+      "positionErrorM": 0.00008005961842684986,
+      "velocityErrorMPerSec": 1.0424521416357457e-7
+    },
+    {
+      "timeS": 3840,
+      "positionErrorM": 0.000094466374359447,
+      "velocityErrorMPerSec": 1.1061133880752163e-7
+    },
+    {
+      "timeS": 3960,
+      "positionErrorM": 0.00010164219644593522,
+      "velocityErrorMPerSec": 1.232493267483279e-7
+    },
+    {
+      "timeS": 4080,
+      "positionErrorM": 0.0001164733174407827,
+      "velocityErrorMPerSec": 1.2990282138695854e-7
+    },
+    {
+      "timeS": 4200,
+      "positionErrorM": 0.0001246180174868991,
+      "velocityErrorMPerSec": 1.4266862380904114e-7
+    },
+    {
+      "timeS": 4320,
+      "positionErrorM": 0.00013921805337504148,
+      "velocityErrorMPerSec": 1.4971861712077775e-7
+    },
+    {
+      "timeS": 4440,
+      "positionErrorM": 0.00014815184934112945,
+      "velocityErrorMPerSec": 1.6168869344147493e-7
+    },
+    {
+      "timeS": 4560,
+      "positionErrorM": 0.00016184210831628887,
+      "velocityErrorMPerSec": 1.69233889627189e-7
+    },
+    {
+      "timeS": 4680,
+      "positionErrorM": 0.00017131553367602303,
+      "velocityErrorMPerSec": 1.8001115165701447e-7
+    },
+    {
+      "timeS": 4800,
+      "positionErrorM": 0.00018348194579440957,
+      "velocityErrorMPerSec": 1.880180259489886e-7
+    },
+    {
+      "timeS": 4920,
+      "positionErrorM": 0.00019314917840718897,
+      "velocityErrorMPerSec": 1.9742355057796284e-7
+    },
+    {
+      "timeS": 5040,
+      "positionErrorM": 0.000203327330045316,
+      "velocityErrorMPerSec": 2.0568030937586866e-7
+    },
+    {
+      "timeS": 5160,
+      "positionErrorM": 0.00021215712365496827,
+      "velocityErrorMPerSec": 2.1414623197950626e-7
+    },
+    {
+      "timeS": 5280,
+      "positionErrorM": 0.00022069519996336992,
+      "velocityErrorMPerSec": 2.2188486371174816e-7
+    },
+    {
+      "timeS": 5400,
+      "positionErrorM": 0.00022836995779908732,
+      "velocityErrorMPerSec": 2.2930783066793143e-7
+    },
+    {
+      "timeS": 5520,
+      "positionErrorM": 0.0002350662090448577,
+      "velocityErrorMPerSec": 2.363747171321284e-7
+    },
+    {
+      "timeS": 5640,
+      "positionErrorM": 0.00024130099044649358,
+      "velocityErrorMPerSec": 2.4273179876984555e-7
+    },
+    {
+      "timeS": 5760,
+      "positionErrorM": 0.0002461257848740916,
+      "velocityErrorMPerSec": 2.4897967024669376e-7
+    },
+    {
+      "timeS": 5880,
+      "positionErrorM": 0.00025072410739641405,
+      "velocityErrorMPerSec": 2.54313173597292e-7
+    },
+    {
+      "timeS": 6000,
+      "positionErrorM": 0.000253788331766794,
+      "velocityErrorMPerSec": 2.5963396186805077e-7
+    },
+    {
+      "timeS": 6120,
+      "positionErrorM": 0.00025669267826994486,
+      "velocityErrorMPerSec": 2.6408543026115315e-7
+    },
+    {
+      "timeS": 6240,
+      "positionErrorM": 0.0002581964208121275,
+      "velocityErrorMPerSec": 2.6843516254703374e-7
+    },
+    {
+      "timeS": 6360,
+      "positionErrorM": 0.0002595142904952369,
+      "velocityErrorMPerSec": 2.721917465305309e-7
+    },
+    {
+      "timeS": 6480,
+      "positionErrorM": 0.0002597312446172751,
+      "velocityErrorMPerSec": 2.7560076730668367e-7
+    },
+    {
+      "timeS": 6600,
+      "positionErrorM": 0.0002597357682201873,
+      "velocityErrorMPerSec": 2.7888848880587535e-7
+    },
+    {
+      "timeS": 6720,
+      "positionErrorM": 0.000258993608112237,
+      "velocityErrorMPerSec": 2.814959960137124e-7
+    },
+    {
+      "timeS": 6840,
+      "positionErrorM": 0.0002580970029151194,
+      "velocityErrorMPerSec": 2.8452855770595524e-7
+    },
+    {
+      "timeS": 6960,
+      "positionErrorM": 0.0002567726262597681,
+      "velocityErrorMPerSec": 2.8661269664966144e-7
+    },
+    {
+      "timeS": 7080,
+      "positionErrorM": 0.00025548722751799803,
+      "velocityErrorMPerSec": 2.8954865816746074e-7
+    },
+    {
+      "timeS": 7200,
+      "positionErrorM": 0.0002540237632329853,
+      "velocityErrorMPerSec": 2.9152326854703077e-7
+    },
+    {
+      "timeS": 7320,
+      "positionErrorM": 0.0002529471587367879,
+      "velocityErrorMPerSec": 2.9407303358678745e-7
+    },
+    {
+      "timeS": 7440,
+      "positionErrorM": 0.0002519478819008056,
+      "velocityErrorMPerSec": 2.9632145938295524e-7
+    },
+    {
+      "timeS": 7560,
+      "positionErrorM": 0.00025149061784291365,
+      "velocityErrorMPerSec": 2.99230928482711e-7
+    },
+    {
+      "timeS": 7680,
+      "positionErrorM": 0.0002513474717995318,
+      "velocityErrorMPerSec": 3.0208301094260296e-7
+    },
+    {
+      "timeS": 7800,
+      "positionErrorM": 0.0002519046839462424,
+      "velocityErrorMPerSec": 3.054078392642536e-7
+    },
+    {
+      "timeS": 7920,
+      "positionErrorM": 0.0002530629467253896,
+      "velocityErrorMPerSec": 3.0905935778998087e-7
+    },
+    {
+      "timeS": 8040,
+      "positionErrorM": 0.00025497278948224305,
+      "velocityErrorMPerSec": 3.1310589186126273e-7
+    },
+    {
+      "timeS": 8160,
+      "positionErrorM": 0.00025782129452341595,
+      "velocityErrorMPerSec": 3.176699030195248e-7
+    },
+    {
+      "timeS": 8280,
+      "positionErrorM": 0.00026128352248750385,
+      "velocityErrorMPerSec": 3.227314303605197e-7
+    },
+    {
+      "timeS": 8400,
+      "positionErrorM": 0.00026608270843439356,
+      "velocityErrorMPerSec": 3.2816404971252154e-7
+    },
+    {
+      "timeS": 8520,
+      "positionErrorM": 0.00027116344442526866,
+      "velocityErrorMPerSec": 3.3447719748703946e-7
+    },
+    {
+      "timeS": 8640,
+      "positionErrorM": 0.0002780013725088541,
+      "velocityErrorMPerSec": 3.4065914641180297e-7
+    },
+    {
+      "timeS": 8760,
+      "positionErrorM": 0.0002846426204642733,
+      "velocityErrorMPerSec": 3.483239622239428e-7
+    },
+    {
+      "timeS": 8880,
+      "positionErrorM": 0.00029341943475579945,
+      "velocityErrorMPerSec": 3.5511595768927107e-7
+    },
+    {
+      "timeS": 9000,
+      "positionErrorM": 0.00030147078457731737,
+      "velocityErrorMPerSec": 3.640176055586254e-7
+    },
+    {
+      "timeS": 9120,
+      "positionErrorM": 0.00031191355410485063,
+      "velocityErrorMPerSec": 3.7135066106997944e-7
+    },
+    {
+      "timeS": 9240,
+      "positionErrorM": 0.00032114935456997094,
+      "velocityErrorMPerSec": 3.811887282576345e-7
+    },
+    {
+      "timeS": 9360,
+      "positionErrorM": 0.00033283837443402113,
+      "velocityErrorMPerSec": 3.890498278876033e-7
+    },
+    {
+      "timeS": 9480,
+      "positionErrorM": 0.0003428216115234813,
+      "velocityErrorMPerSec": 3.98595862326337e-7
+    },
+    {
+      "timeS": 9600,
+      "positionErrorM": 0.0003549685624820155,
+      "velocityErrorMPerSec": 4.073033306720697e-7
+    },
+    {
+      "timeS": 9720,
+      "positionErrorM": 0.0003655091644206421,
+      "velocityErrorMPerSec": 4.179685532064962e-7
+    },
+    {
+      "timeS": 9840,
+      "positionErrorM": 0.00037784005464759846,
+      "velocityErrorMPerSec": 4.271656804895646e-7
+    },
+    {
+      "timeS": 9960,
+      "positionErrorM": 0.00038881695459857195,
+      "velocityErrorMPerSec": 4.3758673358128155e-7
+    },
+    {
+      "timeS": 10080,
+      "positionErrorM": 0.0004007795435263178,
+      "velocityErrorMPerSec": 4.47150710861362e-7
+    },
+    {
+      "timeS": 10200,
+      "positionErrorM": 0.000411815898646606,
+      "velocityErrorMPerSec": 4.5719383045719085e-7
+    },
+    {
+      "timeS": 10320,
+      "positionErrorM": 0.00042302263544058264,
+      "velocityErrorMPerSec": 4.6679254683863253e-7
+    },
+    {
+      "timeS": 10440,
+      "positionErrorM": 0.0004336011571399611,
+      "velocityErrorMPerSec": 4.763932958621088e-7
+    },
+    {
+      "timeS": 10560,
+      "positionErrorM": 0.00044385801935637636,
+      "velocityErrorMPerSec": 4.856539237957973e-7
+    },
+    {
+      "timeS": 10680,
+      "positionErrorM": 0.00045366334900907363,
+      "velocityErrorMPerSec": 4.946146445646887e-7
+    },
+    {
+      "timeS": 10800,
+      "positionErrorM": 0.000462667788491744,
+      "velocityErrorMPerSec": 5.03334305437327e-7
+    },
+    {
+      "timeS": 10920,
+      "positionErrorM": 0.00047140539205711853,
+      "velocityErrorMPerSec": 5.114966490491349e-7
+    },
+    {
+      "timeS": 11040,
+      "positionErrorM": 0.0004789742666267587,
+      "velocityErrorMPerSec": 5.195385449472346e-7
+    },
+    {
+      "timeS": 11160,
+      "positionErrorM": 0.0004863995803058845,
+      "velocityErrorMPerSec": 5.267908097089195e-7
+    },
+    {
+      "timeS": 11280,
+      "positionErrorM": 0.0004924682709178392,
+      "velocityErrorMPerSec": 5.340628854973576e-7
+    },
+    {
+      "timeS": 11400,
+      "positionErrorM": 0.0004984298796230404,
+      "velocityErrorMPerSec": 5.403826498133686e-7
+    },
+    {
+      "timeS": 11520,
+      "positionErrorM": 0.0005030315054721347,
+      "velocityErrorMPerSec": 5.468369744745379e-7
+    },
+    {
+      "timeS": 11640,
+      "positionErrorM": 0.000507505430789703,
+      "velocityErrorMPerSec": 5.523063250652716e-7
+    },
+    {
+      "timeS": 11760,
+      "positionErrorM": 0.0005107559122268021,
+      "velocityErrorMPerSec": 5.57937993953876e-7
+    },
+    {
+      "timeS": 11880,
+      "positionErrorM": 0.0005138554682044663,
+      "velocityErrorMPerSec": 5.627305738165194e-7
+    },
+    {
+      "timeS": 12000,
+      "positionErrorM": 0.0005159368318684329,
+      "velocityErrorMPerSec": 5.675936542980091e-7
+    },
+    {
+      "timeS": 12120,
+      "positionErrorM": 0.0005178931988141792,
+      "velocityErrorMPerSec": 5.719375826713717e-7
+    },
+    {
+      "timeS": 12240,
+      "positionErrorM": 0.0005190715142310252,
+      "velocityErrorMPerSec": 5.761722946486241e-7
+    },
+    {
+      "timeS": 12360,
+      "positionErrorM": 0.0005202103837786908,
+      "velocityErrorMPerSec": 5.802741265281422e-7
+    },
+    {
+      "timeS": 12480,
+      "positionErrorM": 0.0005208137160989915,
+      "velocityErrorMPerSec": 5.841252142278049e-7
+    },
+    {
+      "timeS": 12600,
+      "positionErrorM": 0.0005215011482077029,
+      "velocityErrorMPerSec": 5.881360384662087e-7
+    },
+    {
+      "timeS": 12720,
+      "positionErrorM": 0.000521940872871124,
+      "velocityErrorMPerSec": 5.919411881276775e-7
+    },
+    {
+      "timeS": 12840,
+      "positionErrorM": 0.0005225420502098453,
+      "velocityErrorMPerSec": 5.959546881759319e-7
+    },
+    {
+      "timeS": 12960,
+      "positionErrorM": 0.0005231821787043502,
+      "velocityErrorMPerSec": 5.999376913489061e-7
+    },
+    {
+      "timeS": 13080,
+      "positionErrorM": 0.0005241308988042653,
+      "velocityErrorMPerSec": 6.041145139128848e-7
+    },
+    {
+      "timeS": 13200,
+      "positionErrorM": 0.0005254029605168039,
+      "velocityErrorMPerSec": 6.08496010876269e-7
+    },
+    {
+      "timeS": 13320,
+      "positionErrorM": 0.0005270577115591645,
+      "velocityErrorMPerSec": 6.130169862985434e-7
+    },
+    {
+      "timeS": 13440,
+      "positionErrorM": 0.0005293318017084328,
+      "velocityErrorMPerSec": 6.179450817294797e-7
+    },
+    {
+      "timeS": 13560,
+      "positionErrorM": 0.0005319985380934304,
+      "velocityErrorMPerSec": 6.230189762778787e-7
+    },
+    {
+      "timeS": 13680,
+      "positionErrorM": 0.0005355815490487358,
+      "velocityErrorMPerSec": 6.2854323997266e-7
+    },
+    {
+      "timeS": 13800,
+      "positionErrorM": 0.0005394959723815486,
+      "velocityErrorMPerSec": 6.343922394581208e-7
+    },
+    {
+      "timeS": 13920,
+      "positionErrorM": 0.0005445873901493839,
+      "velocityErrorMPerSec": 6.404886105043931e-7
+    },
+    {
+      "timeS": 14040,
+      "positionErrorM": 0.000549898003709251,
+      "velocityErrorMPerSec": 6.47298941378352e-7
+    },
+    {
+      "timeS": 14160,
+      "positionErrorM": 0.0005565816459656611,
+      "velocityErrorMPerSec": 6.539177548877799e-7
+    },
+    {
+      "timeS": 14280,
+      "positionErrorM": 0.0005633320160000169,
+      "velocityErrorMPerSec": 6.61755517518235e-7
+    },
+    {
+      "timeS": 14400,
+      "positionErrorM": 0.0005715742501199364,
+      "velocityErrorMPerSec": 6.689009474087164e-7
+    },
+    {
+      "timeS": 14520,
+      "positionErrorM": 0.0005797009579881843,
+      "velocityErrorMPerSec": 6.776742433305253e-7
+    },
+    {
+      "timeS": 14640,
+      "positionErrorM": 0.0005893409459293297,
+      "velocityErrorMPerSec": 6.854108778982914e-7
+    },
+    {
+      "timeS": 14760,
+      "positionErrorM": 0.0005986995317297867,
+      "velocityErrorMPerSec": 6.949002052098988e-7
+    },
+    {
+      "timeS": 14880,
+      "positionErrorM": 0.0006094677748175323,
+      "velocityErrorMPerSec": 7.033102965057323e-7
+    },
+    {
+      "timeS": 15000,
+      "positionErrorM": 0.0006199416867424219,
+      "velocityErrorMPerSec": 7.137787104215865e-7
+    },
+    {
+      "timeS": 15120,
+      "positionErrorM": 0.0006316531047032983,
+      "velocityErrorMPerSec": 7.226683786758059e-7
+    },
+    {
+      "timeS": 15240,
+      "positionErrorM": 0.0006430184738892052,
+      "velocityErrorMPerSec": 7.325119440431761e-7
+    },
+    {
+      "timeS": 15360,
+      "positionErrorM": 0.0006549668941494965,
+      "velocityErrorMPerSec": 7.420034786791854e-7
+    },
+    {
+      "timeS": 15480,
+      "positionErrorM": 0.0006666245981554761,
+      "velocityErrorMPerSec": 7.518846733197028e-7
+    },
+    {
+      "timeS": 15600,
+      "positionErrorM": 0.0006784133951510861,
+      "velocityErrorMPerSec": 7.615688840182289e-7
+    },
+    {
+      "timeS": 15720,
+      "positionErrorM": 0.0006899051591941344,
+      "velocityErrorMPerSec": 7.712792414222229e-7
+    },
+    {
+      "timeS": 15840,
+      "positionErrorM": 0.0007010914108868161,
+      "velocityErrorMPerSec": 7.808149682498986e-7
+    },
+    {
+      "timeS": 15960,
+      "positionErrorM": 0.0007120009273551789,
+      "velocityErrorMPerSec": 7.901109842261494e-7
+    },
+    {
+      "timeS": 16080,
+      "positionErrorM": 0.0007221677493721548,
+      "velocityErrorMPerSec": 7.992105553321736e-7
+    },
+    {
+      "timeS": 16200,
+      "positionErrorM": 0.0007320892291855523,
+      "velocityErrorMPerSec": 8.078472963355021e-7
+    },
+    {
+      "timeS": 16320,
+      "positionErrorM": 0.0007409108994282596,
+      "velocityErrorMPerSec": 8.162714329510998e-7
+    },
+    {
+      "timeS": 16440,
+      "positionErrorM": 0.0007494918719415157,
+      "velocityErrorMPerSec": 8.240361694539512e-7
+    },
+    {
+      "timeS": 16560,
+      "positionErrorM": 0.0007567623810363263,
+      "velocityErrorMPerSec": 8.316044219084429e-7
+    },
+    {
+      "timeS": 16680,
+      "positionErrorM": 0.0007637345813491646,
+      "velocityErrorMPerSec": 8.38341560565598e-7
+    },
+    {
+      "timeS": 16800,
+      "positionErrorM": 0.0007693579715344687,
+      "velocityErrorMPerSec": 8.449642656364738e-7
+    },
+    {
+      "timeS": 16920,
+      "positionErrorM": 0.0007745847754031282,
+      "velocityErrorMPerSec": 8.506347218173611e-7
+    },
+    {
+      "timeS": 17040,
+      "positionErrorM": 0.0007785721846829304,
+      "velocityErrorMPerSec": 8.562759937386594e-7
+    },
+    {
+      "timeS": 17160,
+      "positionErrorM": 0.0007820675044156283,
+      "velocityErrorMPerSec": 8.609706484830849e-7
+    },
+    {
+      "timeS": 17280,
+      "positionErrorM": 0.0007845278976377997,
+      "velocityErrorMPerSec": 8.656619150495789e-7
+    },
+    {
+      "timeS": 17400,
+      "positionErrorM": 0.0007864655633195308,
+      "velocityErrorMPerSec": 8.695810426978575e-7
+    },
+    {
+      "timeS": 17520,
+      "positionErrorM": 0.0007875965407360539,
+      "velocityErrorMPerSec": 8.734313433931023e-7
+    },
+    {
+      "timeS": 17640,
+      "positionErrorM": 0.0007882723662647193,
+      "velocityErrorMPerSec": 8.76830727010641e-7
+    },
+    {
+      "timeS": 17760,
+      "positionErrorM": 0.0007883706039803964,
+      "velocityErrorMPerSec": 8.800684041356548e-7
+    },
+    {
+      "timeS": 17880,
+      "positionErrorM": 0.0007881646110418489,
+      "velocityErrorMPerSec": 8.831640969297566e-7
+    },
+    {
+      "timeS": 18000,
+      "positionErrorM": 0.0007876182546078824,
+      "velocityErrorMPerSec": 8.861032653069226e-7
+    },
+    {
+      "timeS": 18120,
+      "positionErrorM": 0.0007869546246867477,
+      "velocityErrorMPerSec": 8.890453221541106e-7
+    },
+    {
+      "timeS": 18240,
+      "positionErrorM": 0.0007862002610997868,
+      "velocityErrorMPerSec": 8.919682056274407e-7
+    },
+    {
+      "timeS": 18360,
+      "positionErrorM": 0.0007855491856805421,
+      "velocityErrorMPerSec": 8.946701331769419e-7
+    },
+    {
+      "timeS": 18480,
+      "positionErrorM": 0.0007851280265103528,
+      "velocityErrorMPerSec": 8.977566346583252e-7
+    },
+    {
+      "timeS": 18600,
+      "positionErrorM": 0.0007849355681982534,
+      "velocityErrorMPerSec": 9.008547474548734e-7
+    },
+    {
+      "timeS": 18720,
+      "positionErrorM": 0.000785192624719486,
+      "velocityErrorMPerSec": 9.044023748184201e-7
+    },
+    {
+      "timeS": 18840,
+      "positionErrorM": 0.0007857771179103563,
+      "velocityErrorMPerSec": 9.078851688038412e-7
+    },
+    {
+      "timeS": 18960,
+      "positionErrorM": 0.0007870860165329539,
+      "velocityErrorMPerSec": 9.119906720762937e-7
+    },
+    {
+      "timeS": 19080,
+      "positionErrorM": 0.0007887843944997021,
+      "velocityErrorMPerSec": 9.160735454443488e-7
+    },
+    {
+      "timeS": 19200,
+      "positionErrorM": 0.0007914373173187268,
+      "velocityErrorMPerSec": 9.207490889515812e-7
+    },
+    {
+      "timeS": 19320,
+      "positionErrorM": 0.0007945078885596701,
+      "velocityErrorMPerSec": 9.256406040005571e-7
+    },
+    {
+      "timeS": 19440,
+      "positionErrorM": 0.000798698507889621,
+      "velocityErrorMPerSec": 9.308536013946489e-7
+    },
+    {
+      "timeS": 19560,
+      "positionErrorM": 0.0008032995595472256,
+      "velocityErrorMPerSec": 9.367059863728111e-7
+    },
+    {
+      "timeS": 19680,
+      "positionErrorM": 0.0008091067224492849,
+      "velocityErrorMPerSec": 9.424413613230655e-7
+    },
+    {
+      "timeS": 19800,
+      "positionErrorM": 0.0008152871974184896,
+      "velocityErrorMPerSec": 9.492720945545023e-7
+    },
+    {
+      "timeS": 19920,
+      "positionErrorM": 0.0008226773345126295,
+      "velocityErrorMPerSec": 9.556005743672603e-7
+    },
+    {
+      "timeS": 20040,
+      "positionErrorM": 0.0008303709684241182,
+      "velocityErrorMPerSec": 9.632818860194185e-7
+    },
+    {
+      "timeS": 20160,
+      "positionErrorM": 0.0008391880220990778,
+      "velocityErrorMPerSec": 9.703207655403106e-7
+    },
+    {
+      "timeS": 20280,
+      "positionErrorM": 0.0008482445395745508,
+      "velocityErrorMPerSec": 9.786242037987024e-7
+    },
+    {
+      "timeS": 20400,
+      "positionErrorM": 0.0008582182955807647,
+      "velocityErrorMPerSec": 9.864775495635314e-7
+    },
+    {
+      "timeS": 20520,
+      "positionErrorM": 0.0008683888439669635,
+      "velocityErrorMPerSec": 9.951284555265123e-7
+    },
+    {
+      "timeS": 20640,
+      "positionErrorM": 0.0008791082613929589,
+      "velocityErrorMPerSec": 0.0000010038086422662811
+    },
+    {
+      "timeS": 20760,
+      "positionErrorM": 0.0008899763754662044,
+      "velocityErrorMPerSec": 0.0000010129234193284807
+    },
+    {
+      "timeS": 20880,
+      "positionErrorM": 0.0009011181023332147,
+      "velocityErrorMPerSec": 0.000001022063141977571
+    },
+    {
+      "timeS": 21000,
+      "positionErrorM": 0.0009123220026954658,
+      "velocityErrorMPerSec": 0.0000010313582523342696
+    },
+    {
+      "timeS": 21120,
+      "positionErrorM": 0.0009234366040107236,
+      "velocityErrorMPerSec": 0.0000010407094860587338
+    },
+    {
+      "timeS": 21240,
+      "positionErrorM": 0.0009345726469549073,
+      "velocityErrorMPerSec": 0.0000010499685456464873
+    },
+    {
+      "timeS": 21360,
+      "positionErrorM": 0.0009452161778235529,
+      "velocityErrorMPerSec": 0.0000010592299964260215
+    },
+    {
+      "timeS": 21480,
+      "positionErrorM": 0.0009558578328085574,
+      "velocityErrorMPerSec": 0.0000010682140897653076
+    },
+    {
+      "timeS": 21600,
+      "positionErrorM": 0.0009657636287759885,
+      "velocityErrorMPerSec": 0.0000010770572995879
+    }
+  ]
+}

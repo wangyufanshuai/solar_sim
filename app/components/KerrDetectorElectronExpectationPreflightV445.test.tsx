@@ -1,0 +1,3 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+describe("v445 detector electron preflight surface", () => { it("declares the scientific boundary in the rendered contract", () => { const source = readFileSync("app/components/KerrDetectorElectronExpectationPreflightV445.tsx", "utf8"); expect(source).toContain("data-atlas-v445-electron-expectation=\"blocked\""); expect(source).toContain("data-atlas-v445-observed-counts=\"unavailable\""); expect(source).toContain("data-atlas-v445-science-raster=\"blocked\""); expect(source).toContain("No collecting area"); }); });

@@ -36,13 +36,12 @@ import {
   publishMainlineAConstellationDrawStateV638,
   updateMainlineAConstellationPresentationV638,
 } from "../lib/mainlineAConstellationPresentationV638";
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 const CONSTELLATION_DISTANCE_SCENE = 9500;
 
 function raDecToSceneDir(raDeg: number, decDeg: number): THREE.Vector3 {
-  const ra = (raDeg * Math.PI) / 180;
-  const dec = (decDeg * Math.PI) / 180;
-  return new THREE.Vector3(Math.cos(dec) * Math.cos(ra), Math.sin(dec), Math.cos(dec) * Math.sin(ra));
+  return new THREE.Vector3(...sceneSkyDirection(raDeg, decDeg));
 }
 
 type GuideDefinition = { name: string; waypoints: readonly [number, number][]; coordinateSegments?: readonly MainlineACoordinateSegmentV607[] };
@@ -106,10 +105,15 @@ export default function ConstellationLines({
   cinematicCameraProfile = "overview-atlas",
   qualityTier = "balanced",
   asterismEnabled = true,
+  linesEnabled = true,
+  boundariesEnabled = true,
 }: {
   floatingOriginRef: MutableRefObject<FloatingOriginState>;
   selectedCatalogId?: string;
   enabled?: boolean;
+  /** A4: figure lines/anchors and the selected IAU boundary can be switched separately. */
+  linesEnabled?: boolean;
+  boundariesEnabled?: boolean;
   orbitAtlas?: boolean;
   cinematicCameraProfile?: AtlasCinematicCameraProfile;
   qualityTier?: AtlasGaiaStarfieldEnhancementQualityTier;
@@ -224,9 +228,10 @@ export default function ConstellationLines({
     if (!line || !asterismLine || !boundaryLine) return;
     const tier = floatingOriginRef.current.lodTier;
     const scaleBand = atlasRuntimeStore.getSnapshot().scaleBand;
-    const visible = enabled
+    const overlay = enabled
       && cinematicCameraProfile !== "selected-body-cinematic"
       && (scaleBand === "solar" || scaleBand === "stellar" || scaleBand === "galactic");
+    const visible = overlay && linesEnabled;
     const layer = resolveMainlineAConstellationLayerV607({
       enabled: visible,
       orbitAtlas,
@@ -252,7 +257,7 @@ export default function ConstellationLines({
       viewport.height, state.camera.projectionMatrix.elements[5],
       state.camera.position.distanceTo(boundaryGeometry.boundingSphere.center),
     ) : 0;
-    const boundaryVisible = visible && appearance !== null && selectedFigure.status === "selected"
+    const boundaryVisible = overlay && boundariesEnabled && appearance !== null && selectedFigure.status === "selected"
       && (scaleBand === "stellar" || scaleBand === "galactic") && boundaryScale > 0;
     boundaryLine.visible = boundaryVisible;
     asterismLine.visible = layer.showAsterisms;

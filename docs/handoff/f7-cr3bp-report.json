@@ -1,0 +1,124 @@
+{
+  "fixture": "app/lib/flight/fixtures/earth-moon-cr3bp.json",
+  "fixtureSha256": "530da1d795cf29fa8a54382238a86e2de68ea3aafefd9d649866cd35e0bb9859",
+  "orientationDe440sSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "lagrangePoints": [
+    {
+      "id": "L1",
+      "positionNormalized": [
+        0.8369151323638895,
+        0,
+        0
+      ],
+      "positionKm": [
+        321710.1768806791,
+        0,
+        0
+      ],
+      "jacobiConstant": 3.188341105396202,
+      "equilibriumResidual": 1.2212453270876722e-15
+    },
+    {
+      "id": "L2",
+      "positionNormalized": [
+        1.1556821602926632,
+        0,
+        0
+      ],
+      "positionKm": [
+        444244.22241649975,
+        0,
+        0
+      ],
+      "jacobiConstant": 3.1721604503954848,
+      "equilibriumResidual": 1.3322676295501878e-15
+    },
+    {
+      "id": "L3",
+      "positionNormalized": [
+        -1.0050626452521438,
+        0,
+        0
+      ],
+      "positionKm": [
+        -386346.08083492407,
+        0,
+        0
+      ],
+      "jacobiConstant": 3.0121471493417022,
+      "equilibriumResidual": 3.0357660829594124e-18
+    },
+    {
+      "id": "L4",
+      "positionNormalized": [
+        0.48784941572997575,
+        0.8660254037844386,
+        0
+      ],
+      "positionKm": [
+        187529.3154066027,
+        332900.16521473817,
+        0
+      ],
+      "jacobiConstant": 2.987997052428079,
+      "equilibriumResidual": 1.3010426069826053e-17
+    },
+    {
+      "id": "L5",
+      "positionNormalized": [
+        0.48784941572997575,
+        -0.8660254037844386,
+        0
+      ],
+      "positionKm": [
+        187529.3154066027,
+        -332900.16521473817,
+        0
+      ],
+      "jacobiConstant": 2.987997052428079,
+      "equilibriumResidual": 1.3010426069826053e-17
+    }
+  ],
+  "nrho": {
+    "sampleCount": 513,
+    "periodDays": 6.5622362557374405,
+    "publishedPeriodDays": 6.5624,
+    "periodDifferenceS": -14.147504285159584,
+    "periluneRadiusKm": 3249.0000000000005,
+    "apoluneRadiusKm": 71221.4013736407,
+    "jacobiConstant": 3.0464957801593653,
+    "jacobiDrift": 1.5276668818842154e-13,
+    "closurePositionKm": 1.2507248068780893e-7,
+    "closureVelocityKmPerSec": 3.402575898859573e-11,
+    "correction": {
+      "initialState": [
+        0.9873801151006952,
+        0,
+        0.00843909429135791,
+        0,
+        1.6673727330658723,
+        0
+      ],
+      "periodNormalized": 1.5111725184793312,
+      "halfPeriodResidual": [
+        -1.4304550111695485e-14,
+        1.954273060652406e-14,
+        -2.4253040168623757e-14
+      ],
+      "iterations": 5
+    }
+  },
+  "reference": {
+    "scipyVersion": "1.17.1",
+    "lagrangePolynomialAndAnalyticMaxErrorNormalized": 2.220446049250313e-16,
+    "independentPeriodDays": 6.5622362558199505,
+    "periodDifferenceS": 0.000007128832163111567,
+    "maxRotatingPositionErrorKm": 1.785107274074807e-7,
+    "maxRotatingPositionErrorSampleIndex": 512,
+    "maxRotatingVelocityErrorKmPerSec": 4.8631529949430264e-11,
+    "maxIcrfProjectionPositionErrorKm": 2.4175457257422604e-10,
+    "maxIcrfProjectionVelocityErrorKmPerSec": 1.1957467920563633e-15,
+    "icrfBasisMaxError": 2.220446049250313e-16,
+    "apoluneDifferenceFromRoundedNasaEstimateKm": 221.40137364072143
+  }
+}

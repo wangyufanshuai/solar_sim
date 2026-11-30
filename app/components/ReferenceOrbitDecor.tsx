@@ -3,6 +3,7 @@
 import { PostV594CdpSoakHtml as Html } from "../lib/v594CdpSoakSurface";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import DisplayOverlay from "../effects/DisplayOverlay";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { AU_TO_SCENE } from "../data/planetsJ2000";
 import { useOptionalBloomSceneActions } from "../context/BloomSceneContext";
@@ -292,23 +293,21 @@ function DecorOrbit({
 
   return (
     <group renderOrder={-38}>
-      <primitive object={bundle.root} />
+      <DisplayOverlay renderOrder={-38}>
+        <primitive object={bundle.root} />
+        {majorTicks && !closeupOrbitBudgetActive ? <>
+          <MajorOrbitTick position={majorTicks.perihelion} color={atlasColor} />
+          <MajorOrbitTick position={majorTicks.aphelion} color={atlasColor} />
+        </> : null}
+      </DisplayOverlay>
       {markerPos != null && def.markerRadiusScene != null && !closeupOrbitBudgetActive ? (
-        <mesh position={markerPos}>
-          <sphereGeometry args={[def.markerRadiusScene, 18, 18]} />
-          <meshStandardMaterial
-            color={atlasColor}
-            emissive={atlasColor}
-            emissiveIntensity={orbitAtlas ? 0.2 : 0.22}
-            roughness={0.88}
-            metalness={0.04}
-          />
-        </mesh>
+        <DisplayOverlay>
+          <mesh position={markerPos}>
+            <sphereGeometry args={[def.markerRadiusScene, 18, 18]} />
+            <meshBasicMaterial color={atlasColor} toneMapped />
+          </mesh>
+        </DisplayOverlay>
       ) : null}
-      {majorTicks && !closeupOrbitBudgetActive ? <>
-        <MajorOrbitTick position={majorTicks.perihelion} color={atlasColor} />
-        <MajorOrbitTick position={majorTicks.aphelion} color={atlasColor} />
-      </> : null}
       {showLabel ? (
         <Html
           position={[labelAnchor.x, labelAnchor.y, labelAnchor.z]}

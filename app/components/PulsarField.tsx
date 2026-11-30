@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { MutableRefObject } from "react";
 import type { FloatingOriginState } from "../lib/floatingOrigin";
 import { PULSARS } from "../data/pulsarCatalog";
+import { sceneFromGalactic } from "../lib/skyFrame";
 
 const GALAXY_VISUAL_SCALE = 36;
 
@@ -72,14 +73,11 @@ void main() {
 }
 `;
 
+/** Galactic (l, b, distance) to scene XYZ: true sky direction via skyFrame, distance × GALAXY_VISUAL_SCALE. */
 function galacticToScene(lonDeg: number, latDeg: number, distPc: number): [number, number, number] {
-  const l = (lonDeg * Math.PI) / 180;
-  const b = (latDeg * Math.PI) / 180;
-  const s = GALAXY_VISUAL_SCALE;
-  const x = -distPc * Math.cos(b) * Math.cos(l) * s;
-  const y = distPc * Math.sin(b) * s;
-  const z = distPc * Math.cos(b) * Math.sin(l) * s;
-  return [x, y, z];
+  const [x, y, z] = sceneFromGalactic(lonDeg, latDeg);
+  const r = distPc * GALAXY_VISUAL_SCALE;
+  return [x * r, y * r, z * r];
 }
 
 export default function PulsarField({

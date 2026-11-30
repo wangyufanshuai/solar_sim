@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import type { MutableRefObject } from "react";
 import { C_LIGHT, DAY_SECONDS } from "../lib/physicalConstants";
-import { isPhysicsRuntime } from "../lib/physicsRuntime";
+import { isPhysicsRuntime, type PhysicsRuntime } from "../lib/physicsRuntime";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
 import { SolarSystemPhysics } from "../lib/solarSystemPhysics";
 import { mainThreadLastAcceptedSubsteps } from "../lib/solarIntegrationMetrics";
@@ -38,7 +38,20 @@ export type SolarSystemIntegratorProps = {
  *
  * When `localLaunchActiveRef` is true, global integration is skipped entirely —
  * the launch physics runs independently in LaunchSceneView.
+ *
+ * Clock (`simDaysRef`, what the time display shows): with worker physics the bodies are drawn
+ * from the worker's last completed step, so the clock is taken from the worker as well — in
+ * scientific mode from its accepted steps, in display mode from its calendar (`getSimDays()`,
+ * the sum of the requested `simDeltaDays` it has completed) whenever its completed-step count
+ * changes. The main thread no longer adds a requested step to the clock before the worker has
+ * taken it, which made the display run one or more steps ahead of the drawn positions while
+ * the worker had requests queued. Writes made elsewhere (time-travel scrub, file import) are
+ * kept, since they do not change the completed-step count. Main-thread physics integrates
+ * synchronously, so its clock is still advanced here in the same frame.
  */
+/** worker completed-step count last seen by the integrator, per runtime (absent before its first frame) */
+const seenWorkerSeq = new WeakMap<PhysicsRuntime, number>();
+
 export default function SolarSystemIntegrator({
   physicsRef,
   simDaysRef,
@@ -55,7 +68,13 @@ export default function SolarSystemIntegrator({
     if (!p) return;
     const fixed = scientificFrameStep(p.getExecutionPolicy());
     // A completed worker step must be acknowledged even if playback was just paused.
-    if (fixed && isPhysicsRuntime(p)) simDaysRef.current = p.getSimDays();
+    if (isPhysicsRuntime(p)) {
+      const seq = p.getCompletedStepSeq();
+      const seen = seenWorkerSeq.get(p);
+      if (fixed) simDaysRef.current = p.getSimDays();
+      else if (seen !== undefined && seq !== seen) simDaysRef.current = p.getSimDays();
+      seenWorkerSeq.set(p, seq);
+    }
     // Pause global physics during local launch mode
     if (localLaunchActiveRef?.current) return;
     if (integrationSuspendedRef?.current) return;
@@ -74,7 +93,8 @@ export default function SolarSystemIntegrator({
     const invC2 = fixed?.invC2 ?? (relativityEnabledRef.current ? INV_C2 : 0);
     const precisionTier = fixed?.tier ?? precisionTierRef.current;
     const simDeltaDays = fixed?.simDeltaDays ?? dt * daysPerSecond;
-    if (!fixed) simDaysRef.current += simDeltaDays;
+    // main-thread physics only; the worker's steps reach the clock when it completes them (above)
+    if (!fixed && !isPhysicsRuntime(p)) simDaysRef.current += simDeltaDays;
 
     if (isPhysicsRuntime(p)) {
       p.integrateOneFrame(dtSimS, invC2, precisionTier, simDeltaDays, wantGalactic);

@@ -2,8 +2,8 @@ import { PostV594CdpSoakHtml as Html } from "../lib/v594CdpSoakSurface";
 import * as THREE from "three";
 import { Suspense } from "react";
 import { EARTH_SCENE_RADIUS } from "../lib/localLaunchPhysics";
-import EarthAtmosphereGlow from "./EarthAtmosphereGlow";
-import GalaxyEnvironmentSphere from "./GalaxyEnvironmentSphere";
+import AtmosphereShell from "./AtmosphereShell";
+import IcrsSkySphere from "./IcrsSkySphere";
 import BrightStarCatalog from "./BrightStarCatalog";
 import LaunchSpacecraftAsset from "./LaunchSpacecraftAsset";
 import LaunchPadEnvironmentV3 from "./LaunchPadEnvironmentV3";
@@ -33,8 +33,9 @@ export default function LaunchScenePresentation({
 
   return (
     <>
-      <GalaxyEnvironmentSphere visible />
-      <BrightStarCatalog opacity={runtimeQuality.starOpacity} />
+      {/* Same physical ICRS sky as the overview (美 4, A8). */}
+      <IcrsSkySphere />
+      <BrightStarCatalog />
 
       <directionalLight
         position={[sunDir.x * 100, sunDir.y * 100, sunDir.z * 100]}
@@ -69,13 +70,8 @@ export default function LaunchScenePresentation({
         </mesh>
       ) : null}
 
-      <EarthAtmosphereGlow
-        radius={EARTH_SCENE_RADIUS}
-        sunDirection={sunDir}
-        atmosphereColor="#66a3ff"
-        atmospherePower={3.2}
-        atmosphereIntensity={0.46}
-      />
+      {/* single scattering (美 5) at this scene's key-light irradiance */}
+      <AtmosphereShell radius={EARTH_SCENE_RADIUS} sunDirection={sunDir} sunIrradiance={1.65} />
 
       <LaunchPadEnvironmentV3
         ref={launchPadRef}

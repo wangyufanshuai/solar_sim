@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "checks": {
+    "energyBelowX0Threshold": true,
+    "planetBoundAtAcceptedSteps": true,
+    "moonBoundAtAcceptedSteps": true
+  },
+  "durationJulianYears": 100000,
+  "options": {
+    "gravitationalConstant": 39.47841760435743,
+    "relativeTolerance": 1e-10,
+    "minimumOrder": 14
+  },
+  "bodies": 5,
+  "initialEnergy": -1.4919606660558413,
+  "maxRelativeEnergyError": 2.2526513041594374e-12,
+  "maximumErrorTimeYears": 93469.53757958874,
+  "checkedSteps": 3528381,
+  "maxAngularMomentumDrift": 5.7791500153901317e-11,
+  "angularMomentumSampleStride": 16,
+  "lunarDistanceAu": [
+    0.002371370531940268,
+    0.0026265492080522067
+  ],
+  "planetaryDistanceAu": [
+    0.7580946301275241,
+    0.8412359505576131
+  ],
+  "minimumOuterStarToInnerStarDistanceAu": 30.7472729369005,
+  "maximumLunarSpecificEnergy": -0.01865033601224268,
+  "maximumPlanetSpecificEnergy": -23.389199974715094,
+  "outerOrbit": {
+    "maxDistanceAu": 94.11653080898016,
+    "maxSpecificEnergyAu2PerYear2": -0.5781602948816531,
+    "atEnd": {
+      "distanceAu": 54.93083323489802,
+      "radialVelocityAuPerYear": -0.49728864589493377,
+      "specificEnergyAu2PerYear2": -0.6103333457176102
+    }
+  },
+  "statistics": {
+    "acceptedSteps": 3528381,
+    "rejectedSteps": 75,
+    "chainChanges": 2209936
+  }
+}

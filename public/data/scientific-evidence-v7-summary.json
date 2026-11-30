@@ -1,0 +1,60 @@
+{
+  "version": "v188-relativity-promotion-evidence-v7",
+  "generatedAt": "2026-07-14T14:47:06.232105+00:00",
+  "artifactSha256": "e2ac521d930f7d6778f17cadad0f1d14b75d1026e9e263d1ce79985e50f1c208",
+  "fixtureSha256": "0610a69d32b0beab829c70aec7034ca0e45adf420631a5fc13b9e0e2ee58d62d",
+  "checkpointCount": 3,
+  "bodyCount": 12,
+  "effectCount": 2,
+  "promotionEvaluation": {
+    "absoluteErrorGatePassed": true,
+    "aggregateImprovementBeyondUncertainty": true,
+    "perBodyNoRegression": false,
+    "effectIsolationComplete": true,
+    "promotionQualified": false,
+    "legacyTenYear": {
+      "positionRmsKm": 56.66491927394823,
+      "velocityRmsMS": 0.1603763239995811
+    },
+    "candidateTenYear": {
+      "positionRmsKm": 56.66258973654782,
+      "velocityRmsMS": 0.16036424592186993
+    },
+    "candidateUncertainty": {
+      "positionRmsKm": 0.000001,
+      "velocityRmsMS": 1e-9
+    }
+  },
+  "decision": {
+    "version": "v187-scientific-promotion-decision-v7",
+    "status": "shadow-retained",
+    "absoluteErrorGatePassed": true,
+    "comparativeAggregateImprovementDemonstrated": true,
+    "independentPerBodyComparisonComplete": true,
+    "perBodyNoRegression": false,
+    "effectIsolationComplete": true,
+    "supportingGatesPassed": true,
+    "legacy": {
+      "positionRmsKm": 56.66491927394823,
+      "velocityRmsMS": 0.1603763239995811
+    },
+    "candidate": {
+      "positionRmsKm": 56.66258973654782,
+      "velocityRmsMS": 0.16036424592186993
+    },
+    "deltaVsLegacy": {
+      "positionKm": -0.002329537400406423,
+      "velocityMS": -0.000012078077711169533
+    },
+    "promotionQualified": false,
+    "promotionApplied": false,
+    "defaultKernel": "legacy-eih-1pn",
+    "shadowKernel": "eih-1pn-2pn-lt",
+    "blockers": [
+      "candidate-per-body-regression-detected-or-pending"
+    ],
+    "boundary": "decision-only-no-live-or-worker-physics-mutation"
+  },
+  "capability": "summary-only-full-per-body-evidence-available-in-standalone-and-desktop",
+  "boundary": "checksummed-offline-research-evidence-no-runtime-promotion"
+}

@@ -1,0 +1,549 @@
+{
+  "version": "v591-tempel-1-asset-overlay-v1",
+  "generatedAt": "2026-08-14T00:00:00Z",
+  "status": "tempel-1-assets-derived-awaiting-runtime-admission",
+  "body": "tempel-1",
+  "acquisitionReceiptSha256": "4f2c35ca750e975295f7b7560df87bd8913bbad3b07378c97addf287a3cda012",
+  "modelLodReceiptSha256": "f4ff2207798b2bd848c670f4d13903a9bfd3548cea4099d39c8705c1a3833708",
+  "noNetworkRequestsPerformedDuringDerivation": true,
+  "noTextureBytesCopiedForCc0Reuse": true,
+  "derivationDeterministic": true,
+  "proceduralFallback": false,
+  "model": {
+    "candidate": "v591-owned",
+    "sourcePath": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/data/tempel1_2012_cart.wrl",
+    "sourceSha256": "0a2baed9f6c3f6c243968310b949b07c57b5a249925903b6926a84be2b168d35",
+    "sourceUrl": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/DOWNLOAD/dimodl_0001.tgz",
+    "sourceDatasetId": "DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0",
+    "sourceDetailCeiling": "pds-deep-impact-stardust-next-32040-triangles",
+    "license": {
+      "id": "NASA-PDS-SBN-public-data",
+      "url": "https://pds.nasa.gov/datastandards/documents/policy/"
+    },
+    "units": "normalized-diameter-2",
+    "sourceUnits": "kilometer",
+    "pivot": "bounds-midpoint",
+    "rotationAxis": "positive-y",
+    "normals": true,
+    "watertight": true,
+    "lods": [
+      {
+        "lod": 0,
+        "path": "public/models/candidate-v591/tempel-1/tempel-1-lod0.glb",
+        "bytes": 124676,
+        "sha256": "2c3b9103ec2aecd1a5721f383115f4b3b346353bcda5a56dd2bbc9163371c8a2",
+        "triangleCount": 32040,
+        "vertexCount": 16022,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "positive-y"
+      },
+      {
+        "lod": 1,
+        "path": "public/models/candidate-v591/tempel-1/tempel-1-lod1.glb",
+        "bytes": 36732,
+        "sha256": "20a1b46e28c4b5a81490f7d50f4fccd51aa9622fe04ee99600de00aa1447aad5",
+        "triangleCount": 8010,
+        "vertexCount": 4007,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "positive-y"
+      },
+      {
+        "lod": 2,
+        "path": "public/models/candidate-v591/tempel-1/tempel-1-lod2.glb",
+        "bytes": 11612,
+        "sha256": "55ccfb91a2d74204cdd92ab30765ca47d2d74c2b65a02cc0bc6d15c59d89f9c5",
+        "triangleCount": 2002,
+        "vertexCount": 1003,
+        "normals": true,
+        "meshopt": true,
+        "pivot": "bounds-midpoint",
+        "units": "normalized-diameter-2",
+        "rotationAxis": "positive-y"
+      }
+    ]
+  },
+  "observationMapping": {
+    "projection": "simple-cylindrical",
+    "sourceLongitudeDomain": "minus-180-to-plus-180-east",
+    "sourceLatitudeDomain": "plus-90-to-minus-90",
+    "runtimePositiveYSpinAxis": true,
+    "shaderUv": "u=atan(localZ,localX)/(2*pi)+0.5;v=asin(clamp(localY/r,-1,1))/pi+0.5",
+    "observedPixelFraction": 0.8043214699074074,
+    "unobservedPixelsAreMeasuredDarkTerrain": false
+  },
+  "assets": [
+    {
+      "id": "tempel-1-observation",
+      "body": "tempel-1",
+      "role": "pds-simple-cylindrical-surface-mosaic",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/tempel-1/full/desktop/tempel-1-observation.ktx2",
+          "bytes": 2635069,
+          "sha256": "bc133a0ab2c9d34bbb747efec2c57cf6f56cd8ddbd2ed9d3c389b8a25a12a76e",
+          "width": 2880,
+          "height": 1440,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.72-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/tempel-1/full/desktop/tempel-1-observation.webp",
+          "bytes": 550868,
+          "sha256": "943947bb5b692cd2649a8d98a8d4bad7d04311cd4035ccfb72297365a45cd6f8",
+          "width": 2880,
+          "height": 1440,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-94"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/tempel-1/full/mobile/tempel-1-observation.ktx2",
+          "bytes": 824212,
+          "sha256": "4cd98acfd0b59ee5c674112142fa38bf9a90552d5635915760afa7d6f9aaf8c4",
+          "width": 1440,
+          "height": 720,
+          "format": "ktx2",
+          "colorSpace": "srgb",
+          "compression": "uastc-q2-rdo-0.72-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/tempel-1/full/mobile/tempel-1-observation.webp",
+          "bytes": 142162,
+          "sha256": "d0e75df8c8c59d3a0def2c8f12dbbe172d926f0d6d4768fd64f55b340c50342f",
+          "width": 1440,
+          "height": 720,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-91"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/tempel-1/lite/desktop/tempel-1-observation.webp",
+          "bytes": 48334,
+          "sha256": "04d0f06c3db648db3a6d7310ec72d6364ef51aff748d3fe9a102669d5448a0a7",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-80-presentation-lite"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/tempel-1/lite/mobile/tempel-1-observation.webp",
+          "bytes": 12584,
+          "sha256": "a6bb14a1ab89a20b8e8a555223910ba4b7f3fddc57fc4352fd7d014320e14940",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "srgb",
+          "compression": "webp-quality-76-presentation-lite"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "4f2c35ca750e975295f7b7560df87bd8913bbad3b07378c97addf287a3cda012",
+        "datasetId": "DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0",
+        "packageSha256": "84869fab1db7ce72d1d03982b9de44fdac15c30651ac2039326a2020760b76ab",
+        "path": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_8ppd_imagemosaic.png",
+        "sha256": "e41d08c437f804fb2cb6da292d38ef10e603abc9eb819171ebe3644b3ba37d4a",
+        "bytes": 1444564,
+        "width": 2880,
+        "height": 1440,
+        "sourceUrl": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/DOWNLOAD/dimodl_0001.tgz",
+        "license": {
+          "id": "NASA-PDS-SBN-public-data",
+          "url": "https://pds.nasa.gov/datastandards/documents/policy/"
+        },
+        "observationIdentity": "Deep Impact MRI/ITS + Stardust-NExT Navcam map-projected Tempel 1 surface mosaic",
+        "observationLimit": "PDS documentation states the mosaic was moderately high-pass filtered and manually stretched. Exact-zero pixels are unobserved coverage and never presented as measured dark terrain."
+      },
+      "derivation": {
+        "tool": "sharp-0.35.3+KTX-Software-4.4.2",
+        "parameters": "native 2880x1440 simple-cylindrical grayscale; exact-zero texels neutralized only beneath independently sealed coverage mask to prevent mip-edge black bleed; UASTC RDO single-thread",
+        "projection": "simple-cylindrical",
+        "longitudeEastDeg": [
+          -180,
+          180
+        ],
+        "latitudeDeg": [
+          90,
+          -90
+        ],
+        "observedPixelFraction": 0.8043214699074074,
+        "unobservedPixelFraction": 0.19567853009259262,
+        "sourceDocumentationPath": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_shape_description.asc",
+        "sourceDocumentationSha256": "36d0bf4f95a710fb9c91f872c7a16de1fa9e0603c79c181854e6881e2c15630e",
+        "sourceLabelPath": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_mosaic.lbl",
+        "sourceLabelSha256": "3ca111a2dec93c0f746c5a728ab223bd032213b969ab532a5f955308b6be9b3e"
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2880,
+          "height": 1440
+        },
+        "mobile": {
+          "width": 1440,
+          "height": 720
+        }
+      },
+      "presentationOnly": true
+    },
+    {
+      "id": "tempel-1-observation-mask",
+      "body": "tempel-1",
+      "role": "pds-observed-coverage-mask",
+      "variants": {
+        "desktopKtx2": {
+          "url": "/textures/candidate-v591/tempel-1/full/desktop/tempel-1-observation-mask.ktx2",
+          "bytes": 84092,
+          "sha256": "4b92a4b7ff6a577c6088c830b2085dd6e1506bed382f478f6ce7fce383474e44",
+          "width": 2880,
+          "height": 1440,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.42-single-thread-zstd10-mipmapped"
+        },
+        "desktopFallback": {
+          "url": "/textures/candidate-v591/tempel-1/full/desktop/tempel-1-observation-mask.webp",
+          "bytes": 20390,
+          "sha256": "3b9a368f57df121821fec8825fbfdfd2eae42823f499c9e7da1365cf4b29bca6",
+          "width": 2880,
+          "height": 1440,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "mobileKtx2": {
+          "url": "/textures/candidate-v591/tempel-1/full/mobile/tempel-1-observation-mask.ktx2",
+          "bytes": 50570,
+          "sha256": "e01fe3469ef529efe9fcbdf2735bf6c0c65cc88e5661d9e4158b602551d74385",
+          "width": 1440,
+          "height": 720,
+          "format": "ktx2",
+          "colorSpace": "linear",
+          "compression": "uastc-q2-rdo-0.42-single-thread-zstd10-mipmapped"
+        },
+        "mobileFallback": {
+          "url": "/textures/candidate-v591/tempel-1/full/mobile/tempel-1-observation-mask.webp",
+          "bytes": 19924,
+          "sha256": "6bffe5cc2979b1942ae692b5ac4a62989ff16a9f48474fc4cfb7fc5990885549",
+          "width": 1440,
+          "height": 720,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteDesktop": {
+          "url": "/textures/candidate-v591/tempel-1/lite/desktop/tempel-1-observation-mask.webp",
+          "bytes": 15856,
+          "sha256": "46b573480e527a35b7f677ac0505b514afbf8332e65eb3f12dc82091ed7dda69",
+          "width": 1024,
+          "height": 512,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        },
+        "liteMobile": {
+          "url": "/textures/candidate-v591/tempel-1/lite/mobile/tempel-1-observation-mask.webp",
+          "bytes": 7260,
+          "sha256": "ce29a1d7ed5a6bb21aca10e4659e8e2b9130e849957eb52b68df51fe143f0275",
+          "width": 512,
+          "height": 256,
+          "format": "webp",
+          "colorSpace": "linear",
+          "compression": "webp-lossless"
+        }
+      },
+      "source": {
+        "acquisitionReceiptSha256": "4f2c35ca750e975295f7b7560df87bd8913bbad3b07378c97addf287a3cda012",
+        "datasetId": "DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0",
+        "packageSha256": "84869fab1db7ce72d1d03982b9de44fdac15c30651ac2039326a2020760b76ab",
+        "path": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_8ppd_imagemosaic.png",
+        "sha256": "e41d08c437f804fb2cb6da292d38ef10e603abc9eb819171ebe3644b3ba37d4a",
+        "bytes": 1444564,
+        "width": 2880,
+        "height": 1440,
+        "sourceUrl": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/DOWNLOAD/dimodl_0001.tgz",
+        "license": {
+          "id": "NASA-PDS-SBN-public-data",
+          "url": "https://pds.nasa.gov/datastandards/documents/policy/"
+        },
+        "observationIdentity": "Deep Impact MRI/ITS + Stardust-NExT Navcam map-projected Tempel 1 surface mosaic",
+        "observationLimit": "PDS documentation states the mosaic was moderately high-pass filtered and manually stretched. Exact-zero pixels are unobserved coverage and never presented as measured dark terrain."
+      },
+      "derivation": {
+        "tool": "sharp-0.35.3+KTX-Software-4.4.2",
+        "parameters": "exact source value > 0 coverage; 0.72px presentation feather; UASTC RDO single-thread",
+        "projection": "simple-cylindrical",
+        "longitudeEastDeg": [
+          -180,
+          180
+        ],
+        "latitudeDeg": [
+          90,
+          -90
+        ],
+        "observedPixelFraction": 0.8043214699074074,
+        "unobservedPixelFraction": 0.19567853009259262,
+        "sourceDocumentationPath": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_shape_description.asc",
+        "sourceDocumentationSha256": "36d0bf4f95a710fb9c91f872c7a16de1fa9e0603c79c181854e6881e2c15630e",
+        "sourceLabelPath": "source-cache/celestial-convergence-v591/tempel-1/pds-shape-v2/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_mosaic.lbl",
+        "sourceLabelSha256": "3ca111a2dec93c0f746c5a728ab223bd032213b969ab532a5f955308b6be9b3e"
+      },
+      "fullQualityMinimum": {
+        "desktop": {
+          "width": 2880,
+          "height": 1440
+        },
+        "mobile": {
+          "width": 1440,
+          "height": 720
+        }
+      },
+      "presentationOnly": true
+    }
+  ],
+  "microtextureReuse": {
+    "candidate": "v591-readonly-exact-byte-reuse",
+    "sourceOverlayPath": "public/data/celestial-convergence-v591/bennu-asset-overlay.json",
+    "sourceOverlaySha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed",
+    "noTextureBytesCopied": true,
+    "assets": [
+      {
+        "id": "tempel-1-regolith-albedo",
+        "inheritedAssetId": "bennu-regolith-albedo",
+        "body": "tempel-1",
+        "sourceSha256": "b345b2512fd23098be99a9ec36df2ebf5b665c500e9ef419da1b5515961bfe51",
+        "sourceOverlaySha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed",
+        "variants": {
+          "desktopKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-albedo.ktx2",
+            "bytes": 20683842,
+            "sha256": "bd82e260b2ce0d652b2baa8d08572a89368f6409fd35c13655feefeb0a810bcc",
+            "width": 4096,
+            "height": 4096,
+            "format": "ktx2",
+            "colorSpace": "srgb",
+            "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+          },
+          "desktopFallback": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-albedo.webp",
+            "bytes": 7080428,
+            "sha256": "eaa46d04149d9a00e627d4477ceaa318c1fc4aa2e7cc098a5aedde50ee104a93",
+            "width": 4096,
+            "height": 4096,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-94"
+          },
+          "mobileKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-albedo.ktx2",
+            "bytes": 5344308,
+            "sha256": "4e8b705b6b57224a4c4c5d1c142286f03462e9025a540100e587ae98c3800363",
+            "width": 2048,
+            "height": 2048,
+            "format": "ktx2",
+            "colorSpace": "srgb",
+            "compression": "uastc-q2-rdo-0.75-single-thread-zstd10-mipmapped"
+          },
+          "mobileFallback": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-albedo.webp",
+            "bytes": 2021804,
+            "sha256": "3e31e9d802e91df2ad64d14f9c881a79997af9c34c54bc533eb95ab9159c4ba3",
+            "width": 2048,
+            "height": 2048,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-92"
+          },
+          "liteDesktop": {
+            "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-albedo.webp",
+            "bytes": 387738,
+            "sha256": "351b3931d2097d453b83dd646a14e9f20784859da89237a98fdad1445a1a70db",
+            "width": 1024,
+            "height": 1024,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-88"
+          },
+          "liteMobile": {
+            "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-albedo.webp",
+            "bytes": 75744,
+            "sha256": "e39dc0da5f5785947422183890191d49960f869751e86ec885c95ec8b54162f1",
+            "width": 512,
+            "height": 512,
+            "format": "webp",
+            "colorSpace": "srgb",
+            "compression": "webp-quality-86"
+          }
+        },
+        "exactByteReuse": true,
+        "presentationOnly": true,
+        "observationLimit": "Poly Haven CC0 regolith supplies bounded presentation microstructure and unobserved-area substrate only; it is not Tempel 1 observation data."
+      },
+      {
+        "id": "tempel-1-regolith-normal",
+        "inheritedAssetId": "bennu-regolith-normal",
+        "body": "tempel-1",
+        "sourceSha256": "ce9b7df42a7cf68603b279e173e9f9bd57403306974220d94677c6d4f373e776",
+        "sourceOverlaySha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed",
+        "variants": {
+          "desktopKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-normal.ktx2",
+            "bytes": 18313570,
+            "sha256": "95f582bd6e67cffccb2beb877533095929788e46a794d53ac3bfe16e0677328b",
+            "width": 4096,
+            "height": 4096,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+          },
+          "desktopFallback": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-normal.webp",
+            "bytes": 24310922,
+            "sha256": "d5160322dc9030e7c914a82eb570d2c9c3113ffd84ac86d2c8603bb6e65f1573",
+            "width": 4096,
+            "height": 4096,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "mobileKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-normal.ktx2",
+            "bytes": 4945918,
+            "sha256": "7a739a367a4ee5f543b32018b7b3f0ad1fafbece13904d1d3414348fe4e05c71",
+            "width": 2048,
+            "height": 2048,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.55-single-thread-zstd10-mipmapped"
+          },
+          "mobileFallback": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-normal.webp",
+            "bytes": 6740914,
+            "sha256": "08e4f40f0f84742d18b0343153eebf6b4071f3f1039c1930e3cfa9232ac5fb5a",
+            "width": 2048,
+            "height": 2048,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "liteDesktop": {
+            "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-normal.webp",
+            "bytes": 273696,
+            "sha256": "1bef8acf392af3832abb83872e7e252b5027a58a2e1fc7a39f447e457288f13e",
+            "width": 1024,
+            "height": 1024,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          },
+          "liteMobile": {
+            "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-normal.webp",
+            "bytes": 64812,
+            "sha256": "f3592ef2cd2f616f00cd7487e6c394c84d61b29fc699cf1662f963bc852c358b",
+            "width": 512,
+            "height": 512,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          }
+        },
+        "exactByteReuse": true,
+        "presentationOnly": true,
+        "observationLimit": "Poly Haven CC0 regolith supplies bounded presentation microstructure and unobserved-area substrate only; it is not Tempel 1 observation data."
+      },
+      {
+        "id": "tempel-1-regolith-roughness",
+        "inheritedAssetId": "bennu-regolith-roughness",
+        "body": "tempel-1",
+        "sourceSha256": "dc181549c164c6639fd2e1093144709094614bb6723749175c2e21442a2e1587",
+        "sourceOverlaySha256": "b8814014981066ccce219d9674aad66416d3a1f8dd8c44948a289a810ae89bed",
+        "variants": {
+          "desktopKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-roughness.ktx2",
+            "bytes": 14750661,
+            "sha256": "f37ce03f50447a534bc3545051911d73a4dbd37d97f0fc85dce059f236d65237",
+            "width": 4096,
+            "height": 4096,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.7-single-thread-zstd10-mipmapped"
+          },
+          "desktopFallback": {
+            "url": "/textures/candidate-v591/bennu/full/desktop/bennu-regolith-roughness.webp",
+            "bytes": 8915362,
+            "sha256": "9b1ebaab0af919012c748d2793fd96ab13ba483c24e90257cf0af912d53618bb",
+            "width": 4096,
+            "height": 4096,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "mobileKtx2": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-roughness.ktx2",
+            "bytes": 3905202,
+            "sha256": "2471dd744a4c8e237205f9ce0bbcd7a8b482f7a45432ff9e0991e2ce09b7aac6",
+            "width": 2048,
+            "height": 2048,
+            "format": "ktx2",
+            "colorSpace": "linear",
+            "compression": "uastc-q2-rdo-0.7-single-thread-zstd10-mipmapped"
+          },
+          "mobileFallback": {
+            "url": "/textures/candidate-v591/bennu/full/mobile/bennu-regolith-roughness.webp",
+            "bytes": 2600690,
+            "sha256": "49c4fdec856a8a8d581cf1aeab2b72e6eb7a97199915a7cafcc9678e5c71a70e",
+            "width": 2048,
+            "height": 2048,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-lossless"
+          },
+          "liteDesktop": {
+            "url": "/textures/candidate-v591/bennu/lite/desktop/bennu-regolith-roughness.webp",
+            "bytes": 284148,
+            "sha256": "32774091124ea9ee604186e3386c3a996150f1d6a10ed1dfa900a7ca5edc05b5",
+            "width": 1024,
+            "height": 1024,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          },
+          "liteMobile": {
+            "url": "/textures/candidate-v591/bennu/lite/mobile/bennu-regolith-roughness.webp",
+            "bytes": 61832,
+            "sha256": "1b3214fab30b58a23810a0f079cd36b2ebd76cf1c50e85eec5e083ebd00c1ae2",
+            "width": 512,
+            "height": 512,
+            "format": "webp",
+            "colorSpace": "linear",
+            "compression": "webp-quality-90-linear-lite"
+          }
+        },
+        "exactByteReuse": true,
+        "presentationOnly": true,
+        "observationLimit": "Poly Haven CC0 regolith supplies bounded presentation microstructure and unobserved-area substrate only; it is not Tempel 1 observation data."
+      }
+    ]
+  },
+  "materialPolicy": {
+    "observedSurface": "pds-filtered-manually-stretched-grayscale-mosaic",
+    "unobservedSurface": "poly-haven-cc0-regolith-presentation-substrate-never-observation",
+    "reflectance": "rough-oren-nayar-plus-bounded-opposition-no-glossy-specular",
+    "tails": "fixed-seed-presentation-only-dust-anti-solar-ion-velocity"
+  },
+  "authorityState": {
+    "presentationOnly": true,
+    "scientificAuthorityChanged": false,
+    "scientificPayloadWriteback": false,
+    "measuredPhotometryClaim": false,
+    "measuredAuthorityGranted": false
+  },
+  "blockers": [],
+  "receiptSha256": "f0f83dd5d679ffa79ed3340f68c85de35f7877bcbe27a6af2a68259b9c1538e4"
+}

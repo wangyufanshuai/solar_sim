@@ -1,5 +1,7 @@
 "use client";
 
+import RelativisticCameraControl from "./RelativisticCameraControl";
+import ExposureControl from "./ExposureControl";
 import { ChevronDown, ChevronLeft, Menu } from "lucide-react";
 import {
   useEffect,
@@ -57,6 +59,7 @@ const DEEP_SKY_CATALOG_ENTRIES = celestialEntriesForKinds([
   "star-cluster",
   "galaxy",
   "pulsar",
+  "black-hole",
 ]);
 
 const KIND_LABELS: Record<CelestialCatalogEntry["kind"], string> = {
@@ -66,6 +69,7 @@ const KIND_LABELS: Record<CelestialCatalogEntry["kind"], string> = {
   "star-cluster": "星团",
   galaxy: "星系",
   pulsar: "脉冲星",
+  "black-hole": "黑洞",
   constellation: "星座",
 };
 
@@ -482,9 +486,14 @@ export default function UniverseSandboxHud({
                   onChange={(v) => patch({ showReferenceOrbits: v })}
                 />
                 <ToggleRow
-                  label="星座"
+                  label="星座连线"
                   checked={viewSettings.showConstellationLines}
                   onChange={(v) => patch({ showConstellationLines: v })}
+                />
+                <ToggleRow
+                  label="星座边界"
+                  checked={viewSettings.showConstellationBoundaries !== false}
+                  onChange={(v) => patch({ showConstellationBoundaries: v })}
                 />
                 <ToggleRow
                   label="深空天体"
@@ -501,10 +510,16 @@ export default function UniverseSandboxHud({
                   checked={viewSettings.showLagrangePoints}
                   onChange={(v) => patch({ showLagrangePoints: v })}
                 />
-                <ToggleRow
-                  label="相对论光学"
-                  checked={viewSettings.showRelativisticOptics}
-                  onChange={(v) => patch({ showRelativisticOptics: v })}
+                <ExposureControl
+                  auto={viewSettings.exposureAuto ?? false}
+                  ev100={viewSettings.exposureEv100 ?? null}
+                  compensation={viewSettings.exposureCompensation ?? 0}
+                  onChange={(next) => patch(next)}
+                />
+                <RelativisticCameraControl
+                  beta={viewSettings.relativisticCameraBeta ?? 0}
+                  doppler={viewSettings.relativisticCameraDoppler ?? true}
+                  onChange={(next) => patch(next)}
                 />
                 <ToggleRow
                   label="Kerr 相对论实验室"

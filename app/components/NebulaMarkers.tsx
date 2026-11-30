@@ -12,9 +12,9 @@ import type {
 import { NEBULAE } from "../data/nebulaCatalog";
 import type { NebulaDef } from "../data/nebulaCatalog";
 import { getNebulaeV255Sync, loadNebulaeV255 } from "../lib/deepSkyCatalogRuntimeV255";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
-import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
+import { sceneFromGalactic } from "../lib/skyFrame";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 const GALAXY_VISUAL_SCALE = 36;
 
 const NEBULA_VERTEX = /* glsl */ `
@@ -70,16 +70,11 @@ void main() {
 }
 `;
 
-/** Convert galactic (l, b, distance) to scene XYZ */
+/** Galactic (l, b, distance) to scene XYZ: true sky direction via skyFrame, distance × GALAXY_VISUAL_SCALE. */
 function galacticToScene(lonDeg: number, latDeg: number, distPc: number): [number, number, number] {
-  const l = (lonDeg * Math.PI) / 180;
-  const b = (latDeg * Math.PI) / 180;
-  const s = GALAXY_VISUAL_SCALE;
-  // Sun at origin, X toward GC, Y up, Z toward galactic rotation
-  const x = -distPc * Math.cos(b) * Math.cos(l) * s;
-  const y = distPc * Math.sin(b) * s;
-  const z = distPc * Math.cos(b) * Math.sin(l) * s;
-  return [x, y, z];
+  const [x, y, z] = sceneFromGalactic(lonDeg, latDeg);
+  const r = distPc * GALAXY_VISUAL_SCALE;
+  return [x * r, y * r, z * r];
 }
 
 export default function NebulaMarkers({
@@ -96,7 +91,7 @@ export default function NebulaMarkers({
   qualityTier?: AtlasGaiaStarfieldEnhancementQualityTier;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
-  const profileOpacity = useAtlasRuntimeStore((snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile).groups.sky.nebulaOpacity);
+  const profileOpacity = ATLAS_RENDER_STYLE.groups.sky.nebulaOpacity;
   const [nebulae, setNebulae] = useState<readonly NebulaDef[]>(() => getNebulaeV255Sync());
 
   useEffect(() => {

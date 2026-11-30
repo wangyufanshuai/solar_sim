@@ -1,0 +1,440 @@
+{
+  "schema": "x4-civilization-ensemble-report-v2",
+  "seedRanges": [
+    {
+      "startInclusive": 20261119,
+      "endExclusive": 20261619
+    },
+    {
+      "startInclusive": 20261119,
+      "endExclusive": 20262119
+    },
+    {
+      "startInclusive": 20261119,
+      "endExclusive": 20263119
+    }
+  ],
+  "window": {
+    "startJulianYears": 0,
+    "endJulianYears": 10000
+  },
+  "checkpointCount": 201,
+  "climateSha256": "e7f3a8a31fac7d0c213c6943e32fe8ef5e1151d96e03a7a013e24a8dbca7991a",
+  "comparisons": {
+    "500-to-1000": {
+      "smallerSeedCount": 500,
+      "largerSeedCount": 1000,
+      "thresholdFraction": 0.05,
+      "countDifferenceLimit": 1,
+      "comparedQuantiles": 9054,
+      "comparedContinuousQuantiles": 3627,
+      "comparedCountQuantiles": 5427,
+      "continuousPassed": true,
+      "continuousBreachCount": 0,
+      "maxFiniteRelativeChange": 0.005878469432105327,
+      "countPassed": false,
+      "countBreachCount": 286,
+      "maxCountDifference": 4,
+      "worstContinuousBreaches": [],
+      "worstCountBreaches": [
+        {
+          "path": "6350/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 2703,
+          "larger": 2707,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0014798372179060304
+        },
+        {
+          "path": "8800/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3749,
+          "larger": 3753,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0010669511869831954
+        },
+        {
+          "path": "8850/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3770,
+          "larger": 3774,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0010610079575596816
+        },
+        {
+          "path": "8850/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 635,
+          "larger": 631,
+          "absoluteDifference": 4,
+          "relativeChange": 0.006299212598425197
+        },
+        {
+          "path": "9150/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3898,
+          "larger": 3902,
+          "absoluteDifference": 4,
+          "relativeChange": 0.001026167265264238
+        },
+        {
+          "path": "9200/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3919,
+          "larger": 3923,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0010206685378923194
+        },
+        {
+          "path": "9200/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 660,
+          "larger": 656,
+          "absoluteDifference": 4,
+          "relativeChange": 0.006060606060606061
+        },
+        {
+          "path": "9250/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 664,
+          "larger": 660,
+          "absoluteDifference": 4,
+          "relativeChange": 0.006024096385542169
+        },
+        {
+          "path": "9800/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 4175,
+          "larger": 4179,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0009580838323353293
+        },
+        {
+          "path": "9800/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 705,
+          "larger": 701,
+          "absoluteDifference": 4,
+          "relativeChange": 0.005673758865248227
+        }
+      ],
+      "contactComparisons": [
+        {
+          "id": "fiction:civ/receiver",
+          "smallerObserved": 500,
+          "largerObserved": 1000,
+          "observedCountDifference": 500,
+          "hasComparableQuantiles": true
+        },
+        {
+          "id": "fiction:civ/source-a",
+          "smallerObserved": 500,
+          "largerObserved": 1000,
+          "observedCountDifference": 500,
+          "hasComparableQuantiles": true
+        },
+        {
+          "id": "fiction:civ/source-b",
+          "smallerObserved": 500,
+          "largerObserved": 1000,
+          "observedCountDifference": 500,
+          "hasComparableQuantiles": true
+        }
+      ]
+    },
+    "1000-to-2000": {
+      "smallerSeedCount": 1000,
+      "largerSeedCount": 2000,
+      "thresholdFraction": 0.05,
+      "countDifferenceLimit": 1,
+      "comparedQuantiles": 9054,
+      "comparedContinuousQuantiles": 3627,
+      "comparedCountQuantiles": 5427,
+      "continuousPassed": true,
+      "continuousBreachCount": 0,
+      "maxFiniteRelativeChange": 0.045454545454545456,
+      "countPassed": false,
+      "countBreachCount": 6,
+      "maxCountDifference": 2,
+      "worstContinuousBreaches": [],
+      "worstCountBreaches": [
+        {
+          "path": "8200/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3495,
+          "larger": 3497,
+          "absoluteDifference": 2,
+          "relativeChange": 0.0005722460658082976
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research.p10",
+          "kind": "count",
+          "smaller": 3673.9,
+          "larger": 3672,
+          "absoluteDifference": 1.900000000000091,
+          "relativeChange": 0.0005171615993903184
+        },
+        {
+          "path": "10000/fiction:civ/receiver/research.p10",
+          "kind": "count",
+          "smaller": 4203.9,
+          "larger": 4202,
+          "absoluteDifference": 1.8999999999996362,
+          "relativeChange": 0.0004519612740549576
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent.p90",
+          "kind": "count",
+          "smaller": 776,
+          "larger": 777.1000000000001,
+          "absoluteDifference": 1.1000000000001364,
+          "relativeChange": 0.001417525773196052
+        },
+        {
+          "path": "8250/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 588,
+          "larger": 586.9,
+          "absoluteDifference": 1.1000000000000227,
+          "relativeChange": 0.0018707482993197667
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 716,
+          "larger": 714.9,
+          "absoluteDifference": 1.1000000000000227,
+          "relativeChange": 0.001536312849162043
+        }
+      ],
+      "contactComparisons": [
+        {
+          "id": "fiction:civ/receiver",
+          "smallerObserved": 1000,
+          "largerObserved": 2000,
+          "observedCountDifference": 1000,
+          "hasComparableQuantiles": true
+        },
+        {
+          "id": "fiction:civ/source-a",
+          "smallerObserved": 1000,
+          "largerObserved": 2000,
+          "observedCountDifference": 1000,
+          "hasComparableQuantiles": true
+        },
+        {
+          "id": "fiction:civ/source-b",
+          "smallerObserved": 1000,
+          "largerObserved": 2000,
+          "observedCountDifference": 1000,
+          "hasComparableQuantiles": true
+        }
+      ]
+    },
+    "500-to-2000": {
+      "smallerSeedCount": 500,
+      "largerSeedCount": 2000,
+      "thresholdFraction": 0.05,
+      "countDifferenceLimit": 1,
+      "comparedQuantiles": 9054,
+      "comparedContinuousQuantiles": 3627,
+      "comparedCountQuantiles": 5427,
+      "continuousPassed": true,
+      "continuousBreachCount": 0,
+      "maxFiniteRelativeChange": 0.045454545454545456,
+      "countPassed": false,
+      "countBreachCount": 306,
+      "maxCountDifference": 5,
+      "worstContinuousBreaches": [],
+      "worstCountBreaches": [
+        {
+          "path": "9800/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 4175,
+          "larger": 4180,
+          "absoluteDifference": 5,
+          "relativeChange": 0.0011976047904191617
+        },
+        {
+          "path": "9800/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 705,
+          "larger": 700,
+          "absoluteDifference": 5,
+          "relativeChange": 0.0070921985815602835
+        },
+        {
+          "path": "8000/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3407.1,
+          "larger": 3412,
+          "absoluteDifference": 4.900000000000091,
+          "relativeChange": 0.0014381732264976347
+        },
+        {
+          "path": "6350/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 2703,
+          "larger": 2707,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0014798372179060304
+        },
+        {
+          "path": "8000/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 572,
+          "larger": 568,
+          "absoluteDifference": 4,
+          "relativeChange": 0.006993006993006993
+        },
+        {
+          "path": "8050/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3429,
+          "larger": 3433,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0011665208515602217
+        },
+        {
+          "path": "8150/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 583,
+          "larger": 579,
+          "absoluteDifference": 4,
+          "relativeChange": 0.00686106346483705
+        },
+        {
+          "path": "8850/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3770,
+          "larger": 3774,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0010610079575596816
+        },
+        {
+          "path": "8850/fiction:civ/receiver/go-silent.p10",
+          "kind": "count",
+          "smaller": 635,
+          "larger": 631,
+          "absoluteDifference": 4,
+          "relativeChange": 0.006299212598425197
+        },
+        {
+          "path": "9200/fiction:civ/receiver/research.p90",
+          "kind": "count",
+          "smaller": 3919,
+          "larger": 3923,
+          "absoluteDifference": 4,
+          "relativeChange": 0.0010206685378923194
+        }
+      ],
+      "contactComparisons": [
+        {
+          "id": "fiction:civ/receiver",
+          "smallerObserved": 500,
+          "largerObserved": 2000,
+          "observedCountDifference": 1500,
+          "hasComparableQuantiles": true
+        },
+        {
+          "id": "fiction:civ/source-a",
+          "smallerObserved": 500,
+          "largerObserved": 2000,
+          "observedCountDifference": 1500,
+          "hasComparableQuantiles": true
+        },
+        {
+          "id": "fiction:civ/source-b",
+          "smallerObserved": 500,
+          "largerObserved": 2000,
+          "observedCountDifference": 1500,
+          "hasComparableQuantiles": true
+        }
+      ]
+    }
+  },
+  "fixtureSha256": {
+    "500": "886fa55d10206dd7c4295632eb455585381a0d4a58f9c07c9444d0a599f1ae18",
+    "1000": "6cdb768f283b186cb5a149ed9affda89661c1fcef82b568257853c7624e822bd",
+    "2000": "ebec34feac60f14e590cb586332326a5c893e46ca44be64f1666a853d3062609"
+  },
+  "metrics": {
+    "500": {
+      "workers": 2,
+      "wallSeconds": 38.0995837,
+      "cpuUserSeconds": 57.094,
+      "cpuSystemSeconds": 8.469,
+      "peakProcessRssMiB": 445.7421875,
+      "memoryAvailableAtStartMiB": 911.73046875
+    },
+    "1000": {
+      "workers": 2,
+      "wallSeconds": 93.89757300000001,
+      "cpuUserSeconds": 148.578,
+      "cpuSystemSeconds": 15.703,
+      "peakProcessRssMiB": 575.1796875,
+      "memoryAvailableAtStartMiB": 4155.1328125
+    },
+    "2000": {
+      "workers": 2,
+      "wallSeconds": 170.7487596,
+      "cpuUserSeconds": 284.187,
+      "cpuSystemSeconds": 26.422,
+      "peakProcessRssMiB": 595.6171875,
+      "memoryAvailableAtStartMiB": 1660.43359375
+    }
+  },
+  "verification": {
+    "500": [
+      {
+        "seed": 20261119,
+        "frames": 5001,
+        "sha256": "10252436906336d7180a48240ed64f55438b79daebbfea1ae9b661fad965fde4"
+      },
+      {
+        "seed": 20261368,
+        "frames": 5001,
+        "sha256": "9bb5b2971f79c2e631fc0b48684ad31ec5f7229e5ea3491648170e3298a7a281"
+      },
+      {
+        "seed": 20261618,
+        "frames": 5001,
+        "sha256": "961c1ff284e6d50c257836eae2d291d6ed6618944be3e3bd412830642e8b4d84"
+      }
+    ],
+    "1000": [
+      {
+        "seed": 20261119,
+        "frames": 5001,
+        "sha256": "10252436906336d7180a48240ed64f55438b79daebbfea1ae9b661fad965fde4"
+      },
+      {
+        "seed": 20261618,
+        "frames": 5001,
+        "sha256": "961c1ff284e6d50c257836eae2d291d6ed6618944be3e3bd412830642e8b4d84"
+      },
+      {
+        "seed": 20262118,
+        "frames": 5001,
+        "sha256": "e908fe4219986a71d90f33fea63a260f79220738efa5d9da1a7e4203803254c8"
+      }
+    ],
+    "2000": [
+      {
+        "seed": 20261119,
+        "frames": 5001,
+        "sha256": "10252436906336d7180a48240ed64f55438b79daebbfea1ae9b661fad965fde4"
+      },
+      {
+        "seed": 20262118,
+        "frames": 5001,
+        "sha256": "e908fe4219986a71d90f33fea63a260f79220738efa5d9da1a7e4203803254c8"
+      },
+      {
+        "seed": 20263118,
+        "frames": 5001,
+        "sha256": "10b777c90d0ed6e43eda4f17a62e95e4c518b1c312b96ce160939a7c20ec45f1"
+      }
+    ]
+  }
+}

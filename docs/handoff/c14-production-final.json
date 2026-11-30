@@ -1,0 +1,381 @@
+{
+  "sourceCommit": "26a30ce3c88df0094506de277bf48d97bfecc093",
+  "build": {
+    "profile": "standalone-full",
+    "buildId": "OOmIvga247lSxIwn8DiT7",
+    "heapMb": 5120,
+    "lowMemoryMode": true,
+    "standaloneTopologyQualified": true
+  },
+  "artifactsBeforeRuntimeMounts": {
+    "buildId": "OOmIvga247lSxIwn8DiT7",
+    "matchingCredentialFiles": 0,
+    "environmentFiles": 0,
+    "sizes": {
+      "standalone": {
+        "files": 4200,
+        "bytes": 934571691
+      },
+      "server": {
+        "files": 227,
+        "bytes": 8669980
+      },
+      "static": {
+        "files": 188,
+        "bytes": 17428782
+      }
+    }
+  },
+  "standaloneAudit": {
+    "tracedOutputBytes": 758271232,
+    "tracedDocsBytes": 116074533,
+    "releasePacksBytes": 898949140
+  },
+  "missingData": {
+    "mode": "missing",
+    "checked": [
+      {
+        "route": "/",
+        "status": 200,
+        "bodyBytes": 8697,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/flight",
+        "status": 200,
+        "bodyBytes": 8798,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/flight/windows",
+        "status": 200,
+        "bodyBytes": 9649,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/flight/relativistic",
+        "status": 200,
+        "bodyBytes": 10177,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/lab",
+        "status": 200,
+        "bodyBytes": 48879,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/fiction/hourglass",
+        "status": 200,
+        "bodyBytes": 9405,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/fiction/signals",
+        "status": 200,
+        "bodyBytes": 9402,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/fiction/agents",
+        "status": 200,
+        "bodyBytes": 118763,
+        "cache": "s-maxage=31536000"
+      }
+    ],
+    "agentStatus": 404,
+    "offlineModelRequests": 0,
+    "ephemeris": "fixture · provisional:standish-table1+aa-moon",
+    "gpPhase": "failed",
+    "orion": "机组舱：模型加载中，暂用占位几何体",
+    "modelStatus": 404,
+    "modelBytes": 66,
+    "packStatus": 404,
+    "packs": [],
+    "assets": [
+      {
+        "path": "/api/ephemeris/de440s",
+        "status": 404,
+        "bytes": 63,
+        "sha256": null
+      },
+      {
+        "path": "/data/flight-rc/manifest.json",
+        "status": 404,
+        "bytes": 9396,
+        "sha256": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    ],
+    "pageErrors": []
+  },
+  "configuredData": {
+    "mode": "configured",
+    "checked": [
+      {
+        "route": "/",
+        "status": 200,
+        "bodyBytes": 8697,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/flight",
+        "status": 200,
+        "bodyBytes": 8798,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/flight/windows",
+        "status": 200,
+        "bodyBytes": 9649,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/flight/relativistic",
+        "status": 200,
+        "bodyBytes": 10177,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/lab",
+        "status": 200,
+        "bodyBytes": 48879,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/fiction/hourglass",
+        "status": 200,
+        "bodyBytes": 9405,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/fiction/signals",
+        "status": 200,
+        "bodyBytes": 9402,
+        "cache": "s-maxage=31536000"
+      },
+      {
+        "route": "/fiction/agents",
+        "status": 200,
+        "bodyBytes": 118763,
+        "cache": "s-maxage=31536000"
+      }
+    ],
+    "agentStatus": 404,
+    "offlineModelRequests": 0,
+    "ephemeris": "DE440 · de440s-2020-12-21",
+    "gpPhase": "ready",
+    "orion": "机组舱：NASA Orion 网格（SHA-256 已校验）；其余为示意几何",
+    "modelStatus": 200,
+    "modelBytes": 932056,
+    "packStatus": 200,
+    "packs": [
+      "core",
+      "deep-sky",
+      "gaia-presentation",
+      "planet-hd",
+      "science-fixtures",
+      "spacecraft",
+      "visual-candidate-v562"
+    ],
+    "assets": [
+      {
+        "path": "/api/ephemeris/de440s",
+        "status": 200,
+        "bytes": 32726016,
+        "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+        "cache": "private, max-age=3600"
+      },
+      {
+        "path": "/data/flight-rc/manifest.json",
+        "status": 200,
+        "bytes": 538,
+        "sha256": "98b7b93a79334e04b82551f45d58821c6cd5597c2a3b4bd6d25268bea6de21b0",
+        "cache": "public, max-age=0"
+      },
+      {
+        "path": "/data/flight-rc/starlink.json",
+        "status": 200,
+        "bytes": 4496877,
+        "sha256": "013e3c5628943c4d89db9543cf6f849c5829c324e3db78e513f5e339fb9b1e60",
+        "cache": "public, max-age=0"
+      }
+    ],
+    "pageErrors": [],
+    "starlinkObjectsDisplayed": 10605,
+    "deepSkyPreview": {
+      "status": 200,
+      "bytes": 90791,
+      "cache": "public, max-age=31536000, immutable"
+    }
+  },
+  "slots": {
+    "current": {
+      "slot": ".next-atlas-standalone-current",
+      "buildId": "OOmIvga247lSxIwn8DiT7",
+      "distDir": ".next-atlas-standalone-current",
+      "homepageStatus": 200,
+      "files": [
+        {
+          "path": "css/68bc275f73364418.css",
+          "status": 200,
+          "equal": true,
+          "sha256": "d5bb7fa7923e030b6b12315040a78659747d25b8a362a794d5de38264f205a90",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "css/95fcd3629af95b8e.css",
+          "status": 200,
+          "equal": true,
+          "sha256": "de42dff2f482af6ae0e107d1b21a045c70ebbf32dda4f744caca9f77a3938473",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/webpack-cc0bb7c3f98e1d32.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "4553a11cd92a8c66a38cac3b55e9446dcf669ebe49a58604fc7094240fac5896",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/3794-d7cddff008311ab3.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "d78327e82c49581b944261ed444120543dbfb0100e75e9b0d56d07e2a32f8b4c",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/main-app-ae8206ba1151efc9.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "5120335ecda05d318c1f82999b5c07a9241ed029a5ac1358c5806db581a4427c",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/app/page-9abaa685cdeea6e9.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "cd9f1d7722e68609d23979ffe01a9f04f2ef861b92f81ac36dd6166b1a278298",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/polyfills-42372ed130431b0a.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "cache": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    "previous": {
+      "slot": ".next-atlas-standalone-previous",
+      "buildId": "w95OpmRw0TGTlu1j94er3",
+      "distDir": ".next-atlas-standalone-current",
+      "homepageStatus": 200,
+      "files": [
+        {
+          "path": "css/68bc275f73364418.css",
+          "status": 200,
+          "equal": true,
+          "sha256": "d5bb7fa7923e030b6b12315040a78659747d25b8a362a794d5de38264f205a90",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "css/abb088bd5052fe4c.css",
+          "status": 200,
+          "equal": true,
+          "sha256": "2380a008ced55d5e9ad79854202dfe1e4af06906e8ec64fa54068617269f6782",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/webpack-77cab4e5cf08b08a.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "4f72f44d1fa605292573bea23c6e0d6a5223e899d08e91593e49a37cd022f18e",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/3794-d7cddff008311ab3.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "d78327e82c49581b944261ed444120543dbfb0100e75e9b0d56d07e2a32f8b4c",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/main-app-ae8206ba1151efc9.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "5120335ecda05d318c1f82999b5c07a9241ed029a5ac1358c5806db581a4427c",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/app/page-9abaa685cdeea6e9.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "cd9f1d7722e68609d23979ffe01a9f04f2ef861b92f81ac36dd6166b1a278298",
+          "cache": "public, max-age=31536000, immutable"
+        },
+        {
+          "path": "chunks/polyfills-42372ed130431b0a.js",
+          "status": 200,
+          "equal": true,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "cache": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    "rollbackBeforeFix": {
+      "slot": ".next-atlas-standalone-previous",
+      "buildId": "w95OpmRw0TGTlu1j94er3",
+      "files": 8,
+      "failed": [
+        {
+          "path": "/_next/static/css/68bc275f73364418.css",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/css/abb088bd5052fe4c.css",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/chunks/webpack-77cab4e5cf08b08a.js",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/chunks/3794-d7cddff008311ab3.js",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/chunks/main-app-ae8206ba1151efc9.js",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/chunks/app/page-9abaa685cdeea6e9.js",
+          "status": 404
+        },
+        {
+          "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+          "status": 404
+        }
+      ]
+    }
+  }
+}

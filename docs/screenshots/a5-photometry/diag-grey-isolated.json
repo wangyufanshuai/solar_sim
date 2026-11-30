@@ -1,0 +1,138 @@
+{
+  "label": "diag-grey-iso",
+  "query": "",
+  "desktop": {
+    "bodies": [
+      {
+        "id": "sun",
+        "x": 637,
+        "y": 490,
+        "radiusPx": 13.39,
+        "peakLuminance": 0.366,
+        "phaseDeg": null,
+        "meanSceneLuminance": 0.0002564039397734971
+      },
+      {
+        "id": "mercury",
+        "x": 259,
+        "y": 593,
+        "radiusPx": 3.7,
+        "peakLuminance": 0,
+        "phaseDeg": 102.8,
+        "meanSceneLuminance": 2.7755575615628914e-17
+      },
+      {
+        "id": "venus",
+        "x": 335,
+        "y": 426,
+        "radiusPx": 3.17,
+        "peakLuminance": 0,
+        "phaseDeg": 39.5,
+        "meanSceneLuminance": 2.7755575615628914e-17
+      },
+      {
+        "id": "earth",
+        "x": 794,
+        "y": 413,
+        "radiusPx": 6.81,
+        "peakLuminance": 0.3687,
+        "phaseDeg": 19.7,
+        "meanSceneLuminance": 0.20639240883771706
+      },
+      {
+        "id": "moon",
+        "x": 793,
+        "y": 413,
+        "radiusPx": 1.47,
+        "peakLuminance": 0.3015,
+        "phaseDeg": 19.6,
+        "meanSceneLuminance": 0.19904921623217214
+      },
+      {
+        "id": "mars",
+        "x": 1365,
+        "y": 635,
+        "radiusPx": 4.55,
+        "peakLuminance": 0,
+        "phaseDeg": 86.3,
+        "meanSceneLuminance": 2.7755575615628914e-17
+      }
+    ],
+    "albedoCheck": [],
+    "absoluteCheck": [
+      {
+        "id": "mercury",
+        "phaseDeg": 102.8,
+        "expected": 0.0331,
+        "measured": 0,
+        "ratio": 0
+      },
+      {
+        "id": "venus",
+        "phaseDeg": 39.5,
+        "expected": 0.6001,
+        "measured": 0,
+        "ratio": 0
+      },
+      {
+        "id": "earth",
+        "phaseDeg": 19.7,
+        "expected": 0.4442,
+        "measured": 0.2064,
+        "ratio": 0.465
+      },
+      {
+        "id": "mars",
+        "phaseDeg": 86.3,
+        "expected": 0.0646,
+        "measured": 0,
+        "ratio": 0
+      }
+    ],
+    "toneMapping": 4,
+    "exposure": 0.96
+  },
+  "phone": {
+    "bodies": [
+      {
+        "id": "sun",
+        "x": 117,
+        "y": 460,
+        "radiusPx": 12.55,
+        "peakLuminance": 0.251,
+        "phaseDeg": null,
+        "meanSceneLuminance": 2.7755575615628914e-17
+      },
+      {
+        "id": "earth",
+        "x": 256,
+        "y": 386,
+        "radiusPx": 6.37,
+        "peakLuminance": 0.2953,
+        "phaseDeg": 18.8,
+        "meanSceneLuminance": 0.20322887773096668
+      },
+      {
+        "id": "moon",
+        "x": 256,
+        "y": 386,
+        "radiusPx": 1.38,
+        "peakLuminance": 0.2737,
+        "phaseDeg": 18.8,
+        "meanSceneLuminance": 0.21197486097639298
+      }
+    ],
+    "albedoCheck": [],
+    "absoluteCheck": [
+      {
+        "id": "earth",
+        "phaseDeg": 18.8,
+        "expected": 0.4464,
+        "measured": 0.2032,
+        "ratio": 0.455
+      }
+    ],
+    "toneMapping": 4,
+    "exposure": 0.96
+  }
+}

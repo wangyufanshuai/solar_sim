@@ -145,6 +145,7 @@ export default function AtlasRuntimeDockLayer({
             onZoomIn={handleZoomIn}
             onZoomOut={handleZoomOut}
             onResetView={clearFocusLock}
+            onMapView={() => clearFocusLock("map")}
             onOpenSandbox={() => presentation.setPresentationMode("sandbox")}
             onOpenLaunch={() => {
               void preloadAtlasSceneModule("launch");

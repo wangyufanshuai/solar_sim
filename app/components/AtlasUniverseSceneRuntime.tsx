@@ -46,6 +46,7 @@ import type {
 } from "./AtlasCanvasSimulationContract";
 import { LazyKerrBlackHole } from "./AtlasSceneLazyModules";
 import KerrCameraFramingBridge from "./KerrCameraFramingBridge";
+import AtlasBodyScreenProbe from "./AtlasBodyScreenProbe";
 import ObservationFovOverlayV266 from "./ObservationFovOverlayV266";
 import AtlasScaleTransitionBridgeV268 from "./AtlasScaleTransitionBridgeV268";
 import AtlasScaleLayerGroupV273 from "./AtlasScaleLayerGroupV273";
@@ -249,16 +250,6 @@ function AtlasRuntimeScene({
   const captureRequestActive = Boolean(exactAbRequest || visualCheckpointRequest);
   const selectedBodyLightingProfile = simulation.selectedBodyLightingProfile ?? "overview";
   const cinematicCameraProfile = simulation.cinematicCameraProfile ?? "overview-atlas";
-  const cinematicBackgroundNoiseProfile =
-    simulation.cinematicBackgroundNoiseProfile ?? "atlas-balanced-low-noise";
-  const backgroundDepthProfile =
-    simulation.backgroundDepthProfile ?? "overview-sparse-layered-milky-way";
-  const referenceGradeSkyLayerProfile =
-    simulation.referenceGradeSkyLayerProfile ?? "v48-local-generated-layered-sky";
-  const referenceGradeStarfieldProfile =
-    simulation.referenceGradeStarfieldProfile ?? "sparse-primary-stars";
-  const referenceGradeSubjectMatteProfile =
-    simulation.referenceGradeSubjectMatteProfile ?? "overview-no-subject-matte";
   const referenceGradePlanetMaterialProfile =
     simulation.referenceGradePlanetMaterialProfile ?? "overview-local-hd";
   const selectedBodyMaterialProfile =
@@ -287,18 +278,8 @@ function AtlasRuntimeScene({
     simulation.globalColorGradeProfile ?? "overview-neutral-grade";
   const backgroundArtGradeProfile =
     simulation.backgroundArtGradeProfile ?? "overview-balanced-starfield";
-  const cinematicBackdropStarfieldProfile =
-    simulation.cinematicBackdropStarfieldProfile ?? "sparse-primary-stars-faint-distant-field";
-  const cinematicBackdropNebulaProfile =
-    simulation.cinematicBackdropNebulaProfile ?? "soft-local-nebula-haze-layer";
-  const cinematicBackdropNegativeSpaceProfile =
-    simulation.cinematicBackdropNegativeSpaceProfile ?? "layered-milky-way-negative-space";
   const sparseDeepSpaceStarfieldProfile =
     simulation.sparseDeepSpaceStarfieldProfile ?? "sparse-primary-stars-ultrafaint-distant-field";
-  const sparseDeepSpaceMilkyWayProfile =
-    simulation.sparseDeepSpaceMilkyWayProfile ?? "deep-cold-gray-blue-dark-lanes";
-  const sparseDeepSpaceNebulaProfile =
-    simulation.sparseDeepSpaceNebulaProfile ?? "barely-visible-local-haze";
   const sparseDeepSpaceNegativeSpaceProfile =
     simulation.sparseDeepSpaceNegativeSpaceProfile ?? "overview-wide-negative-space";
   const closeupCompositionProfile =
@@ -347,7 +328,7 @@ function AtlasRuntimeScene({
     [simulation.viewSettings, solarAnnotationsSuppressed],
   );
   const showConstellationOverlay =
-    simulation.viewSettings.showConstellationLines &&
+    (simulation.viewSettings.showConstellationLines || simulation.viewSettings.showConstellationBoundaries !== false) &&
     !launchRuntimeActive &&
     !showKerrSceneVisual &&
     !gaiaOverlayCloseupSuppressed &&
@@ -393,7 +374,7 @@ function AtlasRuntimeScene({
         <ObservationFovOverlayV266 />
         <ambientLight intensity={TRUE_VOID_CINEMATIC_AMBIENT_INTENSITY} />
         <hemisphereLight intensity={TRUE_VOID_CINEMATIC_HEMISPHERE_INTENSITY} groundColor="#020204" color="#17223a" />
-        <RelativisticOpticsBridge daysPerSecond={simulation.daysPerSecond} relativityEnabledRef={simulation.relativityEnabledRef} viewSettings={simulation.viewSettings} />
+        <RelativisticOpticsBridge viewSettings={simulation.viewSettings} />
         <FloatingOriginBridge floatingOriginRef={simulation.floatingOriginRef} />
         <BrightStarTierBridge floatingOriginRef={simulation.floatingOriginRef}>
           {(tier2) => (
@@ -401,26 +382,11 @@ function AtlasRuntimeScene({
               floatingOriginRef={simulation.floatingOriginRef}
               brightStarTier2={tier2}
               presentationMode={simulation.presentationMode}
-              renderBudget={simulation.atlasRenderBudget}
               closeupActive={!!simulation.selectedBodyCloseupActive}
-              skyCloseupProfile={simulation.skyCloseupProfile}
-              selectedBodyLightingProfile={selectedBodyLightingProfile}
               cinematicCameraProfile={cinematicCameraProfile}
-              cinematicBackgroundNoiseProfile={cinematicBackgroundNoiseProfile}
-              backgroundDepthProfile={backgroundDepthProfile}
-              referenceGradeSkyLayerProfile={referenceGradeSkyLayerProfile}
-              referenceGradeStarfieldProfile={referenceGradeStarfieldProfile}
-              referenceGradeSubjectMatteProfile={referenceGradeSubjectMatteProfile}
               backgroundArtGradeProfile={backgroundArtGradeProfile}
-              globalColorGradeProfile={globalColorGradeProfile}
-              cinematicBackdropStarfieldProfile={cinematicBackdropStarfieldProfile}
-              cinematicBackdropNebulaProfile={cinematicBackdropNebulaProfile}
-              cinematicBackdropNegativeSpaceProfile={cinematicBackdropNegativeSpaceProfile}
               sparseDeepSpaceStarfieldProfile={sparseDeepSpaceStarfieldProfile}
-              sparseDeepSpaceMilkyWayProfile={sparseDeepSpaceMilkyWayProfile}
-              sparseDeepSpaceNebulaProfile={sparseDeepSpaceNebulaProfile}
               sparseDeepSpaceNegativeSpaceProfile={sparseDeepSpaceNegativeSpaceProfile}
-              subjectMatteRef={subjectMatteRef}
               onSkyReady={simulation.onSkyReady}
             />
           )}
@@ -475,6 +441,7 @@ function AtlasRuntimeScene({
             selectedBodyId={simulation.selectedBodyIndex != null ? SOLAR_SYSTEM_BODIES[simulation.selectedBodyIndex]?.id : undefined}
           />
         ) : null}
+        <AtlasBodyScreenProbe simDaysRef={simulation.simDaysRef} physicsRef={simulation.physicsRef} />
         {showKerrSceneVisual ? (
           <>
             <KerrCameraFramingBridge controlsRef={controlsRef} />
@@ -491,6 +458,9 @@ function AtlasRuntimeScene({
                 daysPerSecond={simulation.daysPerSecond}
                 rayTraceQuality={simulation.kerrBlackHole.rayTraceQuality ?? "interactive"}
                 strongGravityRenderMode={simulation.kerrBlackHole.strongGravityRenderMode ?? "cinematic"}
+                showGuideTracks={simulation.kerrBlackHole.showGuideTracks ?? false}
+                observer={simulation.kerrBlackHole.observer ?? "static"}
+                geodesic={simulation.kerrBlackHole.geodesic}
               />
             </Suspense>
           </>

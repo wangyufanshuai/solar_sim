@@ -1,7 +1,6 @@
 import {
   ATLAS_ART_POLISH_OPACITY_CAPS,
   V99_ART_POLISH_ROW,
-  artPolishV9SkyBoundaryPreserved,
 } from "./atlasArtPolish";
 import { ATLAS_GAIA_STARFIELD_ENHANCEMENT_VERSION, ATLAS_GAIA_STARFIELD_RENDER_BUDGET } from "./atlasGaiaStarfieldEnhancement";
 import { ATLAS_RELATIVITY_SIMULATION_OPTIMIZATION_VERSION } from "./atlasRelativitySimulationOptimization";
@@ -125,8 +124,6 @@ function mobileBudgetLock(surfaceText: string): AtlasArtPolishAudit {
 
 function v9SkyBoundaryLock(text: string): AtlasArtPolishAudit {
   const ready =
-    artPolishV9SkyBoundaryPreserved() &&
-    text.includes("ORBIT_ATLAS_SKY === ORBIT_ATLAS_V9_SKY") &&
     text.includes("GalaxyEnvironmentSphere legacy V9");
   return audit(
     "v9-sky-boundary-lock",

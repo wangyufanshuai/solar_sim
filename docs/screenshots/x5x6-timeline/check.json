@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-29T12:40:35.103Z",
+  "base": "http://127.0.0.1:3002",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "node": "v24.22.1",
+  "viewport": {
+    "width": 1440,
+    "height": 1460
+  },
+  "datasets": {
+    "probes": {
+      "events": 58,
+      "times": 186,
+      "identical": 143,
+      "ulpOnly": 43,
+      "maxUlp": 1,
+      "ulpPaths": [
+        ".frame.decisions.*.launchedProbe.arrivalMassKg",
+        ".frame.probes.*.properTimeS",
+        ".frame.probes.*.massKg",
+        ".frame.decisions.*.launchedProbe.launchBeamPeakPowerW"
+      ],
+      "ulpTimesSample": [
+        {
+          "t": 16,
+          "leaves": 1,
+          "maxUlp": 1
+        },
+        {
+          "t": 16.000001,
+          "leaves": 1,
+          "maxUlp": 1
+        },
+        {
+          "t": 16.25,
+          "leaves": 1,
+          "maxUlp": 1
+        },
+        {
+          "t": 16.5,
+          "leaves": 2,
+          "maxUlp": 1
+        },
+        {
+          "t": 16.75,
+          "leaves": 1,
+          "maxUlp": 1
+        }
+      ],
+      "domTimes": 33,
+      "domMismatches": [],
+      "markers": 294,
+      "markerMaxErr": 1.464821375527116e-14,
+      "markerMaxErrPx": 6.160471715416078e-14,
+      "pageLoadMs": 313.3999999985099,
+      "sweepMs": 5109,
+      "engineReplayDrift": [
+        {
+          "path": ".21.launchedProbe.arrivalMassKg",
+          "recorded": 278.55681952557404,
+          "recomputed": 278.5568195255741,
+          "ulp": 1
+        },
+        {
+          "path": ".27.launchedProbe.launchBeamPeakPowerW",
+          "recorded": 3518612555034.644,
+          "recomputed": 3518612555034.6436,
+          "ulp": 1
+        }
+      ]
+    },
+    "scripted": {
+      "events": 71,
+      "times": 196,
+      "identical": 196,
+      "ulpOnly": 0,
+      "maxUlp": 0,
+      "ulpPaths": [],
+      "ulpTimesSample": [],
+      "domTimes": 33,
+      "domMismatches": [],
+      "markers": 264,
+      "markerMaxErr": 1.464821375527116e-14,
+      "markerMaxErrPx": 6.160471715416078e-14,
+      "pageLoadMs": 13.634999997913837,
+      "sweepMs": 5447,
+      "engineReplayDrift": null
+    },
+    "recorded": {
+      "events": 66,
+      "times": 189,
+      "identical": 189,
+      "ulpOnly": 0,
+      "maxUlp": 0,
+      "ulpPaths": [],
+      "ulpTimesSample": [],
+      "domTimes": 33,
+      "domMismatches": [],
+      "markers": 264,
+      "markerMaxErr": 1.464821375527116e-14,
+      "markerMaxErrPx": 6.160471715416078e-14,
+      "pageLoadMs": 24.774999998509884,
+      "sweepMs": 5241,
+      "engineReplayDrift": null
+    }
+  },
+  "screenshots": [
+    {
+      "file": "probes-pulse-launch.png",
+      "dataset": "probes",
+      "t": 16,
+      "label": "pulse-launch"
+    },
+    {
+      "file": "probes-sail-launch.png",
+      "dataset": "probes",
+      "t": 20,
+      "label": "sail-launch"
+    },
+    {
+      "file": "probes-sail-flip.png",
+      "dataset": "probes",
+      "t": 22.270714697780605,
+      "label": "sail-flip"
+    },
+    {
+      "file": "probes-pulse-flip.png",
+      "dataset": "probes",
+      "t": 22.547440751863807,
+      "label": "pulse-flip"
+    },
+    {
+      "file": "probes-sail-arrival.png",
+      "dataset": "probes",
+      "t": 24.54142939556121,
+      "label": "sail-arrival"
+    },
+    {
+      "file": "probes-pulse-arrival.png",
+      "dataset": "probes",
+      "t": 29.094881503727613,
+      "label": "pulse-arrival"
+    },
+    {
+      "file": "dataset-probes.png",
+      "dataset": "probes",
+      "t": 12.5,
+      "label": "probes t=12.5"
+    },
+    {
+      "file": "dataset-scripted.png",
+      "dataset": "scripted",
+      "t": 12.5,
+      "label": "scripted t=12.5"
+    },
+    {
+      "file": "dataset-recorded.png",
+      "dataset": "recorded",
+      "t": 12.5,
+      "label": "recorded t=12.5"
+    }
+  ],
+  "pageErrors": []
+}

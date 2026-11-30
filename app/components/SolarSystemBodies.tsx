@@ -2,8 +2,10 @@
 
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { bodyPoleQuaternion } from "../lib/bodyPoles";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import CelestialBody from "./CelestialBody";
+import { createEclipseUniforms, ECLIPSE_OCCLUDERS, updateEclipseUniforms, type EclipseUniforms } from "../lib/eclipseShadow";
 import OrbitTrail, { type OrbitTrailHandle } from "./OrbitTrail";
 import {
   EARTH_MOON_VIEW_MESH_SCALE,
@@ -67,6 +69,8 @@ type BodyRefs = {
   isPlanet: boolean;
   spinRadPerSimDay: number;
   spinAngleRef: MutableRefObject<number> | null;
+  /** A11: eclipse/moon-shadow uniforms (km, physical frame) for bodies that can be shadowed */
+  eclipse: EclipseUniforms | null;
 };
 
 function BodyShell({
@@ -79,7 +83,6 @@ function BodyShell({
   earthMoonView,
   showOrbitTrails,
   showBodyLabels,
-  showRelativisticOptics,
   globalSelectedBodyIndex,
   physicsRef,
   presentationMode,
@@ -112,7 +115,6 @@ function BodyShell({
   earthMoonView: boolean;
   showOrbitTrails: boolean;
   showBodyLabels: boolean;
-  showRelativisticOptics: boolean;
   globalSelectedBodyIndex: number | null;
   physicsRef: MutableRefObject<SolarSystemPhysicsRef | null>;
   presentationMode: SolarPresentationMode;
@@ -163,17 +165,42 @@ function BodyShell({
     useV49Material ? v49Manifest.roughness : undefined,
     resourceSceneMode,
   );
+  // Earth's cloud layer is drawn in the overview too (A5/A6): without it the
+  // disc is ocean-and-land albedo only, far darker than Earth seen from space.
+  // The overview uses the same cloud colour + alpha pair as the close-up, so
+  // cloud-free areas stay fully transparent instead of being greyed over.
   const cloudMap = useOptionalTexture(
-    useV49Material
-      ? v49Manifest.clouds ?? hdManifest.clouds ?? manifest.clouds
-      : useHdTexture
-        ? hdManifest.clouds ?? manifest.clouds
-        : manifest.clouds,
+    v49Manifest.clouds ?? hdManifest.clouds ?? manifest.clouds,
     bodyTextureResourceMode,
   );
+  // Overview cloud layers (A5/A6 photometry), uniform-colour 1×1 maps:
+  // - Venus in visible light is an almost featureless cloud deck (the pale-yellow sulphuric acid
+  //   clouds; its UV markings are invisible to the eye), while its albedo map is a radar map of
+  //   the surface below. The deck is drawn as an opaque uniform layer. Colour is an approximation:
+  //   linear reflectance ≈ (0.96, 0.88, 0.71), luminance ≈ 0.88, i.e. a Lambert geometric albedo of
+  //   2/3 × 0.88 ≈ 0.59 against Venus's measured V-band 0.69 (Mallama et al. 2017).
+  // - Earth's cloud colour map is the greyscale cloud image itself (≈ 0.24 linear where cloudy),
+  //   so it greys the surface over. The overview instead uses white cloud tops of reflectance 0.8
+  //   (an approximation for optically thick cloud) with the cloud alpha map as coverage.
+  // - Titan in visible light is its orange haze; its albedo map is the Cassini near-infrared surface
+  //   mosaic seen through the haze. The haze is drawn as an opaque uniform layer (Planet.tsx puts it
+  //   at the A11 haze base). Colour is an approximation: Lambert reflectance ≈ (0.40, 0.30, 0.15)
+  //   linear, read off Titan's red / V / blue geometric albedos (≈ 0.27 / 0.21 / 0.10) as 3/2 p, so
+  //   the luminance 0.31 gives a Lambert geometric albedo of 0.21. The A11 shell adds the haze
+  //   above the base on top of this, so the disc comes out somewhat brighter than that.
+  const overviewCloudColour = useMemo(() => {
+    const srgb = def.id === "venus" ? [250, 241, 219] : def.id === "titan" ? [170, 149, 108]
+      : def.id === "earth" ? [231, 231, 231] : null;
+    if (!srgb) return null;
+    const t = new THREE.DataTexture(new Uint8Array([...srgb, 255]), 1, 1);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.needsUpdate = true;
+    return t;
+  }, [def.id]);
+  useEffect(() => () => overviewCloudColour?.dispose(), [overviewCloudColour]);
   const cloudAlphaMap = useOptionalDataTexture(
-    useV49Material ? v49Manifest.cloudAlpha : undefined,
-    resourceSceneMode,
+    v49Manifest.cloudAlpha,
+    useV49Material ? resourceSceneMode : "atlas",
   );
   const nightMap = useOptionalTexture(
     useV49Material
@@ -201,6 +228,8 @@ function BodyShell({
   );
   const groupRef = useRef<THREE.Group>(null);
   const visualRef = useRef<THREE.Group>(null);
+  // spin axis (mesh +Y) along the IAU pole in the ecliptic scene frame
+  const poleQuaternion = useMemo(() => bodyPoleQuaternion(def.id), [def.id]);
   const spinAngleRef = useRef(0);
   const trailCfg = orbitTrailParams(def);
   const spinRadPerSimDay = useMemo(
@@ -214,6 +243,11 @@ function BodyShell({
   bodyRefs.trail = null; // set via ref callback below
   bodyRefs.spinRadPerSimDay = spinRadPerSimDay;
   bodyRefs.spinAngleRef = spinAngleRef;
+  // A11: ring plane ⟂ spin axis (mesh +Y after the pole rotation); the group is never rotated
+  if (bodyRefs.eclipse && def.showRings) {
+    const nrm = new THREE.Vector3(0, 1, 0).applyQuaternion(poleQuaternion);
+    bodyRefs.eclipse.uEclRing.value.set(nrm.x, nrm.y, nrm.z, 1);
+  }
 
   /** Smart LOD: decide whether this body should show its orbit trail. */
   const shouldShowTrail = (() => {
@@ -281,7 +315,7 @@ function BodyShell({
     const sunVisualRadius = atlasCompressed ? visualRadius : def.radiusScene * 0.62;
     return (
       <group ref={groupRef} frustumCulled={false}>
-        <group ref={visualRef} frustumCulled={false}>
+        <group ref={visualRef} quaternion={poleQuaternion} frustumCulled={false}>
           <CelestialBody
             variant="sun"
             radius={sunVisualRadius}
@@ -297,13 +331,11 @@ function BodyShell({
             labelLodDiscWorldRadius={sunVisualRadius}
             labelSurfaceFadeNear={sunVisualRadius * 4}
             labelSurfaceFadeFar={sunVisualRadius * 8}
-            pointLightIntensity={2600}
-            pointLightColor="#ffd49a"
+            // 5772 K blackbody chromaticity, peak channel 1 (stellarPhotosphere.ts)
+            pointLightColor="#fff1ea"
             selected={isSelected}
             onBodyPointerDown={() => onBodyCanvasPick(bodyIndex)}
             onBodyDoubleClick={() => onSelectBody(bodyIndex)}
-            opticsBodyIndex={showRelativisticOptics ? bodyIndex : undefined}
-            opticsPhysicsRef={showRelativisticOptics ? physicsRef : undefined}
             detailShadowBodyIndex={globalSelectedBodyIndex ?? undefined}
             detailShadowPhysicsRef={physicsRef}
             spinAngleRef={spinAngleRef}
@@ -339,10 +371,11 @@ function BodyShell({
           renderOrder={-40}
         />
       ) : null}
-      <group ref={visualRef} frustumCulled={false}>
+      <group ref={visualRef} quaternion={poleQuaternion} frustumCulled={false}>
         {def.showRings ? <SaturnRings radiusScene={surfaceVisualRadius} orbitAtlas={atlasCompressed} referenceGradePlanetMaterialProfile={referenceGradePlanetMaterialProfile} selectedBodyRingProfile={isSelected ? selectedBodyRingProfile : "no-ring-profile"} selectedBodyKeyLightProfile={bodyKeyLightProfile} selectedBodyDepthLightingProfile={bodyDepthLightingProfile} selectedBodyColorGradeProfile={bodyColorGradeProfile} selectedBodySaturnRingArtProfile={bodySaturnRingArtProfile} globalColorGradeProfile={globalColorGradeProfile} closeupRingShowcaseProfile={isSelected ? closeupRingShowcaseProfile : "no-ring-showcase"} ringColorMap={ringColorMap} ringAlphaMap={ringAlphaMap} /> : null}
         <CelestialBody
           variant="planet"
+          eclipseUniforms={bodyRefs.eclipse ?? undefined}
 
           bodyId={def.id}
           radius={surfaceVisualRadius}
@@ -376,12 +409,14 @@ function BodyShell({
           selected={isSelected}
           onBodyPointerDown={() => onBodyCanvasPick(bodyIndex)}
           onBodyDoubleClick={() => onSelectBody(bodyIndex)}
-          opticsBodyIndex={showRelativisticOptics ? bodyIndex : undefined}
-          opticsPhysicsRef={showRelativisticOptics ? physicsRef : undefined}
           showAtmosphere={!!def.atmosphereColor}
           atmosphereColor={def.atmosphereColor}
-          clouds={cloudMap}
+          // Venus and Titan keep their opaque layer in the close-up as well (Planet.tsx, opaqueDeck)
+          clouds={overviewCloudColour && (!isSelected || def.id !== "earth")
+            ? def.id === "earth" && !cloudAlphaMap ? null : overviewCloudColour
+            : cloudMap}
           cloudAlphaMap={cloudAlphaMap}
+          overviewCloudOpacity={overviewCloudColour ? 1 : undefined}
           nightMap={nightMap}
           nightMaskMap={nightMaskMap}
           bandMask={bandMaskMap}
@@ -407,6 +442,8 @@ function BodyShell({
 }
 
 const _tmpPos = new THREE.Vector3();
+const BODY_INDEX_BY_ID = new Map(SOLAR_SYSTEM_BODIES.map((d, i) => [d.id, i] as const));
+const bodyIndexOfId = (id: string) => BODY_INDEX_BY_ID.get(id) ?? -1;
 
 /**
  * Sun + planets + Moon: positions driven by `SolarSystemPhysics` (N-body + optional 1PN).
@@ -482,6 +519,7 @@ export default function SolarSystemBodies({
       isPlanet: def.variant === "planet",
       spinRadPerSimDay: siderealSpinRadPerSimDayForBodyId(def.id) ?? 0,
       spinAngleRef: null,
+      eclipse: ECLIPSE_OCCLUDERS[def.id] ? createEclipseUniforms(def.id) : null,
     }))
   );
 
@@ -534,6 +572,10 @@ export default function SolarSystemBodies({
         r.spinAngleRef.current = r.spinRadPerSimDay * simDaysRef.current;
       }
     }
+    for (let i = 0; i < n; i++) {
+      const e = refs[i]!.eclipse;
+      if (e) updateEclipseUniforms(e, SOLAR_SYSTEM_BODIES[i]!.id, p.posAu, bodyIndexOfId);
+    }
   });
 
   return (
@@ -550,7 +592,6 @@ export default function SolarSystemBodies({
           earthMoonView={earthMoonView}
           showOrbitTrails={viewSettings.showOrbitTrails}
           showBodyLabels={viewSettings.showBodyLabels}
-          showRelativisticOptics={viewSettings.showRelativisticOptics}
           globalSelectedBodyIndex={selectedBodyIndex}
           physicsRef={physicsRef}
           presentationMode={presentationMode}

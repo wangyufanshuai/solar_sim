@@ -155,9 +155,12 @@ export function usePlanetPresentationMaterials({
     : selected
       ? Math.min(Math.max(envMapIntensity, v55GasArt ? 0.08 : 0.12), v55GasArt ? 0.2 : 0.28)
       : Math.min(Math.max(envMapIntensity, 0.08), 0.22);
+  // A real albedo map already carries the body's colour; multiplying it by the placeholder body
+  // colour (e.g. Earth #6b93c8, luminance ≈ 0.28) darkened and tinted every textured planet
+  // outside the compressed-scale atlas (A5/A6 photometry). The tint is only for the procedural map.
   const materialColor = useMemo(
-    () => (atlasSurface && hasRealTexture ? new THREE.Color("#ffffff") : planetColor),
-    [atlasSurface, hasRealTexture, planetColor],
+    () => (hasRealTexture ? new THREE.Color("#ffffff") : planetColor),
+    [hasRealTexture, planetColor],
   );
   const textureEmissiveColor = hasRealTexture
     ? selected
@@ -386,7 +389,6 @@ export function usePlanetPresentationMaterials({
         uniforms: {
           uSunDirection: { value: new THREE.Vector3(1, 0, 0) },
           uOpacity: { value: v52SaturnDepth ? V76_CLOSEUP_VISUAL_BUDGETS.saturn.depthLightingOpacity : v52GasDepth ? 0.13 : v52EarthDepth ? V76_CLOSEUP_VISUAL_BUDGETS.earth.depthLightingOpacity : 0.1 },
-          uRingShadow: { value: v52SaturnDepth ? 1 : 0 },
           uGasDepth: { value: v52GasDepth ? 1 : 0 },
           uEarthDepth: { value: v52EarthDepth ? 1 : 0 },
           uAirlessDepth: { value: v52AirlessDepth ? 1 : 0 },
@@ -412,7 +414,6 @@ export function usePlanetPresentationMaterials({
         fragmentShader: `
           uniform vec3 uSunDirection;
           uniform float uOpacity;
-          uniform float uRingShadow;
           uniform float uGasDepth;
           uniform float uEarthDepth;
           uniform float uAirlessDepth;
@@ -435,7 +436,6 @@ export function usePlanetPresentationMaterials({
             float limb = pow(1.0 - facing, 2.15);
             float latitude = abs(vUv.y - 0.5) * 2.0;
             float gasBands = 0.58 + 0.22 * sin(vUv.y * 92.0) + 0.12 * sin(vUv.y * 211.0);
-            float ringShadow = smoothstep(0.035, 0.0, abs(vUv.y - 0.5)) * smoothstep(0.12, 0.46, facing);
             float bandDepth = clamp((terminator * 0.74 + night * 0.38) * mix(0.82, 1.22, gasBands), 0.0, 1.0);
             float earthDepth = clamp(terminator * 0.55 + limb * 0.18 + night * 0.22, 0.0, 1.0);
             float airlessDepth = clamp(terminator * 0.72 + limb * 0.26 + night * 0.32, 0.0, 1.0);
@@ -444,8 +444,8 @@ export function usePlanetPresentationMaterials({
             alpha += bandDepth * gasLatitudeFade * uGasDepth;
             alpha += earthDepth * uEarthDepth;
             alpha += airlessDepth * uAirlessDepth;
-            alpha += ringShadow * uRingShadow * ${V76_CLOSEUP_VISUAL_BUDGETS.saturn.ringShadowContribution.toFixed(2)};
-            vec3 color = mix(vec3(0.008, 0.01, 0.014), vec3(0.055, 0.045, 0.032), uRingShadow * ringShadow);
+            // Saturn's ring shadow is geometric now (A11, app/lib/eclipseShadow.ts), not a UV band here
+            vec3 color = vec3(0.008, 0.01, 0.014);
             gl_FragColor = vec4(color, clamp(alpha * uOpacity, 0.0, 0.36));
             #include <logdepthbuf_fragment>
           }

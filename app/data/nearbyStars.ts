@@ -1,3 +1,4 @@
+import { sceneSkyDirection } from "../lib/skyFrame";
 /**
  * Nearby star catalog — famous extrasolar stars visible from Earth.
  * Coordinates are RA/Dec (J2000 epoch) and distance in parsecs.
@@ -603,12 +604,7 @@ export const NEARBY_STARS: NearbyStarDef[] = [
  * Convert RA/Dec to a unit direction vector.
  * Used for camera orientation when focusing on a star.
  */
+/** Scene direction (J2000 ecliptic, see app/lib/skyFrame.ts) shared by every celestial layer. */
 export function starToDirection(raHours: number, decDeg: number): [number, number, number] {
-  const ra = (raHours / 24) * Math.PI * 2;
-  const dec = (decDeg / 180) * Math.PI;
-  return [
-    Math.cos(dec) * Math.cos(ra),
-    Math.sin(dec),
-    -Math.cos(dec) * Math.sin(ra),
-  ];
+  return sceneSkyDirection(raHours * 15, decDeg);
 }

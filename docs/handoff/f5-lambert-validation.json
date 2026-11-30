@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-11-18T02:39:30.686Z",
+  "source": "independent fixed-step RK4 two-body propagation",
+  "request": {
+    "r1Km": [
+      7000,
+      0,
+      0
+    ],
+    "r2Km": [
+      0,
+      8000,
+      1000
+    ],
+    "tofS": 3600,
+    "muKm3PerSec2": 398600.4418,
+    "motion": "prograde"
+  },
+  "solution": {
+    "v1KmPerSec": [
+      4.596777517044552,
+      5.827546793508072,
+      0.728443349188509
+    ],
+    "v2KmPerSec": [
+      -5.099103444319562,
+      -3.7934613797027885,
+      -0.47418267246284856
+    ],
+    "transferAngleRad": 1.5707963267948966,
+    "universalVariableZ": 7.897744366687791,
+    "semiMajorAxisKm": 6841.21771641625,
+    "specificEnergyKm2PerSec2": -29.13227281478812,
+    "iterations": 35,
+    "branch": "zero-revolution"
+  },
+  "positionErrorKm": 2.213780557781101e-9,
+  "velocityErrorKmPerSec": 2.1379236485119606e-12,
+  "thresholds": {
+    "positionKm": 0.02,
+    "velocityKmPerSec": 0.0001
+  },
+  "heliocentricGrid": {
+    "kernelRevision": "de440s-c1c7feea",
+    "stepsS": [
+      1800,
+      900
+    ],
+    "thresholds": {
+      "positionKm": 0.02,
+      "velocityKmPerSec": 1e-7
+    },
+    "rows": [
+      {
+        "departureUtc": "2028-11-30T00:00:00.000Z",
+        "timeOfFlightDays": 310,
+        "positionErrorKm": 0.00006670192564120222,
+        "velocityErrorKmPerSec": 8.864948851049209e-12,
+        "stepHalvingPositionDifferenceKm": 0.0000062369503964362565,
+        "stepHalvingVelocityDifferenceKmPerSec": 1.0374974228350146e-12
+      },
+      {
+        "departureUtc": "2028-11-30T00:00:00.000Z",
+        "timeOfFlightDays": 320,
+        "positionErrorKm": 0.00023731354327671984,
+        "velocityErrorKmPerSec": 3.0252142882725423e-11,
+        "stepHalvingPositionDifferenceKm": 0.0000020294046743194125,
+        "stepHalvingVelocityDifferenceKmPerSec": 1.7049555858288234e-13
+      },
+      {
+        "departureUtc": "2028-11-30T00:00:00.000Z",
+        "timeOfFlightDays": 330,
+        "positionErrorKm": 0.0003113184183249682,
+        "velocityErrorKmPerSec": 4.031134169216713e-11,
+        "stepHalvingPositionDifferenceKm": 0.00003931763647384609,
+        "stepHalvingVelocityDifferenceKmPerSec": 5.057823233858572e-12
+      },
+      {
+        "departureUtc": "2030-10-03T00:00:00.000Z",
+        "timeOfFlightDays": 140,
+        "positionErrorKm": 0.0001102582271203017,
+        "velocityErrorKmPerSec": 1.5914241634518272e-11,
+        "stepHalvingPositionDifferenceKm": 0.000011338003032091467,
+        "stepHalvingVelocityDifferenceKmPerSec": 1.5195448585614916e-12
+      }
+    ]
+  },
+  "passed": true
+}

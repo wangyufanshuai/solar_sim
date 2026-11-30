@@ -1,0 +1,24 @@
+{
+  "frame": "ICRF",
+  "center": "earth",
+  "timeScale": "TDB",
+  "columns": [
+    "tdbSecondsSinceJ2000",
+    "xKm",
+    "yKm",
+    "zKm",
+    "vxKmPerSec",
+    "vyKmPerSec",
+    "vzKmPerSec"
+  ],
+  "encoding": "float64-little-endian",
+  "count": 18256,
+  "byteLength": 1022336,
+  "sha256": "9bdfd9be653c1862be8522be6ca27e57a956618bcb572105957738223589b7ed",
+  "sourceReference": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-1023%27&CENTER=%27500%40399%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27YES%27&EPHEM_TYPE=%27VECTORS%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&TIME_TYPE=%27TDB%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&START_TIME=%272022-11-16+08%3A48%3A00%27&STOP_TIME=%272022-12-11+17%3A18%3A00%27&STEP_SIZE=%272+min%27",
+  "horizonsSha256": "8f32509461b92304ebb713b8542304eb1147622ff3db57cec1f0148baf062a23",
+  "replaySha256": "c320786e594c3ccdc76411fd101e47d0551ff5c065caeef4325b115e100c52f4",
+  "notes": [
+    "Geometric source states. Horizons does not supply mass, thrust, spacecraft attitude or maneuver events in vector table 2."
+  ]
+}

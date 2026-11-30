@@ -84,9 +84,6 @@ const V594_PRESENTATION_FALLBACK_IDS = Object.freeze(new Map<string, string>([
   ["/textures/planets/v49/earth-cloud-alpha.jpg", "earth-cloud-alpha"],
   ["/textures/planets/v49/earth-night.jpg", "earth-night"],
   ["/textures/planets/v49/earth-night-mask.jpg", "earth-night-mask"],
-  ["/textures/planets/v49/jupiter-albedo.jpg", "jupiter-albedo"],
-  ["/textures/planets/v49/jupiter-roughness.jpg", "jupiter-roughness"],
-  ["/textures/planets/v49/jupiter-band-mask.jpg", "jupiter-band-mask"],
   ["/textures/planets/v49/mars-roughness.jpg", "mars-roughness"],
   ["/textures/planets/v49/saturn-albedo.jpg", "saturn-albedo"],
   ["/textures/planets/v49/saturn-roughness.jpg", "saturn-roughness"],
@@ -134,7 +131,6 @@ export function productionOptionalTextureFallbackCandidatesV594(
   if (!assetId) return null;
   if (deliveryProfile === "vercel-lite") {
     if (assetId === "earth-albedo") return ["/atlas-lite/textures/planets/earth.jpg"];
-    if (assetId === "jupiter-albedo") return ["/atlas-lite/textures/planets/jupiter.jpg"];
     if (assetId === "saturn-albedo") return ["/atlas-lite/textures/planets/saturn.jpg"];
     return [];
   }
@@ -578,7 +574,10 @@ function useTextureWithOfflineFallback(
     const fallbackCandidates = !KTX2_TRANSCODER_CSP_COMPATIBLE
       || deliveryProfile === "vercel-lite"
       ? productionOptionalTextureFallbackCandidatesV594(url, deliveryProfile) ?? atlasAssetCandidates(url)
-      : atlasAssetCandidates(url);
+      // development: the logical JPG first, then the shipped WebP byte source (several
+      // logical JPGs were never shipped, so without this a failed KTX2 decode left
+      // Earth with no albedo at all)
+      : [...atlasAssetCandidates(url), ...(productionOptionalTextureFallbackCandidatesV594(url, deliveryProfile) ?? [])];
     const loadFallback = (candidateIndex = 0) => {
       if (cache.disposed || entry.disposed) {
         fallbackStarted = true;

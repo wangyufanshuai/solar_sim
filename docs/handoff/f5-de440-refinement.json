@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-11-17T07:31:33.789Z",
+  "source": "DE440s ICRF Sun-centred third-body DOP853 with finite-difference Lambert shooting",
+  "departureUtc": "2028-11-30T00:00:00.000Z",
+  "arrivalUtc": "2029-10-16T00:00:00.000Z",
+  "timeOfFlightDays": 320,
+  "target": {
+    "departure": "earth",
+    "arrival": "mars-barycenter",
+    "central": "sun",
+    "center": "sun",
+    "frame": "ICRF",
+    "ephemerisRevision": "de440s-c1c7feea"
+  },
+  "lambert": {
+    "v1KmPerSec": [
+      -30.724682670447304,
+      9.927352104853954,
+      5.805584485864992
+    ],
+    "v2KmPerSec": [
+      20.461317460355104,
+      9.80474124018399,
+      3.560255103120531
+    ],
+    "transferAngleRad": 3.8729755931264958,
+    "universalVariableZ": 15.641416266312998,
+    "semiMajorAxisKm": 183608663.59986466,
+    "specificEnergyKm2PerSec2": -361.4002668482394,
+    "iterations": 34,
+    "branch": "zero-revolution"
+  },
+  "arrivalPositionErrorKm": 0.0019139033016266807,
+  "arrivalVInfKmPerSec": 3.2773390769812445,
+  "departureCorrectionKmPerSec": 0.09260948772373344,
+  "correctionIterations": 3,
+  "thirdBodyDistanceSofteningM": 0,
+  "thirdBodyExclusionRadiiM": {
+    "earth": 924000000,
+    "mars-barycenter": 577000000
+  },
+  "integration": {
+    "acceptedSteps": 7684,
+    "rejectedSteps": 0,
+    "maxNormalizedError": 0.04663117693428647,
+    "minStepS": 1,
+    "maxStepS": 3600
+  },
+  "thresholds": {
+    "arrivalPositionKm": 0.05
+  },
+  "passed": true
+}

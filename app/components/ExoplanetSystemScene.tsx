@@ -18,11 +18,11 @@ import {
 import { stellarMaterialProfile } from "../lib/stellarMaterialProfile";
 import { createStellarPortraitProfileV7 } from "../lib/stellarPortraitProfileV7";
 import { fetchAtlasAsset } from "../lib/atlasAssetResolver";
-import { useAtlasRuntimeStore } from "../lib/atlasRuntimeStore";
 import { resolveAtlasVisualProfileV299 } from "../lib/atlasVisualProfileV299";
 import { createAtlasVisualTokenSignatureV300, useAtlasVisualRuntimeConsumerV300 } from "../lib/atlasVisualRuntimeConsumptionV300";
 import StellarPortraitMaterial from "./StellarPortraitMaterial";
 
+import { ATLAS_RENDER_STYLE } from "../lib/atlasRenderStyle";
 type OrbitView = "system" | "transit";
 type LoadStatus = "loading" | "ready" | "error";
 
@@ -37,9 +37,7 @@ export default function ExoplanetSystemScene({ systemId }: { systemId: string })
   const [view, setView] = useState<OrbitView>("system");
   const controls = useRef<OrbitControlsImpl | null>(null);
   const camera = useThree((state) => state.camera);
-  const visualRendererProfile = useAtlasRuntimeStore(
-    (snapshot) => resolveAtlasVisualProfileV299(snapshot.visualProfile),
-  );
+  const visualRendererProfile = ATLAS_RENDER_STYLE;
   useAtlasVisualRuntimeConsumerV300({
     profile: visualRendererProfile.id,
     group: "exoplanet",

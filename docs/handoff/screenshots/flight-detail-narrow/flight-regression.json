@@ -1,0 +1,552 @@
+{
+  "baseline": "1b2001f042e0fef01f4a34a0913b36fb38f97da5",
+  "flightLayout": {
+    "historicalBaseline": "472a32eb",
+    "metricsMatch": true,
+    "viewports": {
+      "375x812": {
+        "layoutStates": 20,
+        "overlaps": [],
+        "clipping": [],
+        "pageOverflow": [],
+        "reach": "186/188",
+        "functional": "32/32",
+        "blockedLabels": [
+          "iss-oem: 跳到 近地点（推导）",
+          "iss-oem: 跳到 近地点（推导）"
+        ]
+      },
+      "390x844": {
+        "layoutStates": 20,
+        "overlaps": [],
+        "clipping": [],
+        "pageOverflow": [],
+        "reach": "186/188",
+        "functional": "32/32",
+        "blockedLabels": [
+          "iss-oem: 跳到 近地点（推导）",
+          "iss-oem: 跳到 近地点（推导）"
+        ]
+      },
+      "412x915": {
+        "layoutStates": 20,
+        "overlaps": [],
+        "clipping": [],
+        "pageOverflow": [],
+        "reach": "186/188",
+        "functional": "32/32",
+        "blockedLabels": [
+          "iss-oem: 跳到 近地点（推导）",
+          "iss-oem: 跳到 近地点（推导）"
+        ]
+      },
+      "768x1024": {
+        "layoutStates": 20,
+        "overlaps": [],
+        "clipping": [],
+        "pageOverflow": [],
+        "reach": "187/188",
+        "functional": "32/32",
+        "blockedLabels": [
+          "iss-oem: 跳到 近地点（推导）"
+        ]
+      },
+      "1440x900": {
+        "layoutStates": 4,
+        "overlaps": [
+          "default/default: panel×bottom 256×9 px",
+          "starlink-tle/default: panel×bottom 256×9 px",
+          "starlink-gp/default: panel×bottom 256×9 px",
+          "iss-oem/default: panel×bottom 256×9 px"
+        ],
+        "clipping": [],
+        "pageOverflow": [],
+        "reach": "172/172",
+        "functional": "28/28",
+        "blockedLabels": []
+      }
+    }
+  },
+  "eclipse": {
+    "issOem.initialPhase": true,
+    "issOem.initialNote": true,
+    "issOem.count": true,
+    "issOem.names": true,
+    "issOem.instants": true,
+    "issOem.phases": true,
+    "issOem.bands": true,
+    "issOem.shadowAxis": true,
+    "issTle.initialPhase": true,
+    "issTle.initialNote": true,
+    "issTle.count": true,
+    "issTle.names": true,
+    "issTle.instants": true,
+    "issTle.phases": true,
+    "issTle.bands": true,
+    "issTle.shadowAxis": true,
+    "starlinkTle.initialPhase": true,
+    "starlinkTle.initialNote": true,
+    "starlinkTle.count": true,
+    "starlinkTle.names": true,
+    "starlinkTle.instants": true,
+    "starlinkTle.phases": true,
+    "starlinkTle.bands": true,
+    "starlinkTle.shadowAxis": true
+  },
+  "refinement": {
+    "pass": true,
+    "cells": [
+      {
+        "cellIndex": 2529,
+        "diff": {
+          "refinedC3": 0,
+          "lambertC3": 0,
+          "residualKm": 0
+        },
+        "ok": true
+      },
+      {
+        "cellIndex": 2530,
+        "diff": {
+          "refinedC3": 0,
+          "lambertC3": 0,
+          "residualKm": 0
+        },
+        "ok": true
+      },
+      {
+        "cellIndex": 2531,
+        "diff": {
+          "refinedC3": 0,
+          "lambertC3": 0,
+          "residualKm": 0
+        },
+        "ok": true
+      }
+    ],
+    "cache": {
+      "seen": [
+        "done"
+      ],
+      "ms": 18,
+      "state": {
+        "cellIndex": 2529,
+        "status": "converged",
+        "cacheHit": true,
+        "elapsedMs": 38.58999999985099
+      },
+      "ok": true
+    },
+    "cancel": {
+      "phaseAtCancel": "computing",
+      "phaseAfter8s": "cancelled",
+      "state": {
+        "phase": "cancelled",
+        "cellIndex": 2532
+      },
+      "landed": false,
+      "panelC3": 0,
+      "ok": true
+    },
+    "replace": {
+      "firstPhase": "computing",
+      "seen": [
+        "computing",
+        "done"
+      ],
+      "ms": 4052,
+      "state": {
+        "cellIndex": 2534,
+        "status": "converged",
+        "cacheHit": false,
+        "elapsedMs": 3980.824999999255
+      },
+      "cellsBefore": [
+        2529,
+        2530,
+        2531
+      ],
+      "cellsAfter": [
+        2529,
+        2530,
+        2531,
+        2534
+      ],
+      "ok": true
+    }
+  },
+  "relativistic": {
+    "pass": true,
+    "tauEnd": 45006225.31625571,
+    "aberration": {
+      "radiusDeg": 1.5,
+      "acceptanceDeg": 0.1,
+      "maxAberrationErrorDeg": 0.0406,
+      "maxMappingErrorDeg": 0.048,
+      "shots": [
+        {
+          "label": "beta0-forward",
+          "beta": 0,
+          "view": {
+            "yawDeg": 0,
+            "fovDeg": 100
+          },
+          "canvas": [
+            1440,
+            900
+          ],
+          "cubeNote": "A10 pass: cube map → per-pixel de-aberration",
+          "maxByteInWindows": 150,
+          "markers": [
+            {
+              "thetaDeg": 0,
+              "phiDeg": 0,
+              "found": true,
+              "observedThetaDeg": 0,
+              "errorVsImageMeanDeg": 0.0048,
+              "errorVsAberratedCentreDeg": 0.0048,
+              "windowHalfPx": 19
+            },
+            {
+              "thetaDeg": 30,
+              "phiDeg": 90,
+              "found": true,
+              "observedThetaDeg": 30,
+              "errorVsImageMeanDeg": 0.0107,
+              "errorVsAberratedCentreDeg": 0.0107,
+              "windowHalfPx": 25
+            },
+            {
+              "thetaDeg": 60,
+              "phiDeg": 210,
+              "found": true,
+              "observedThetaDeg": 60,
+              "errorVsImageMeanDeg": 0.048,
+              "errorVsAberratedCentreDeg": 0.048,
+              "windowHalfPx": 67
+            }
+          ]
+        },
+        {
+          "label": "beta0-side",
+          "beta": 0,
+          "view": {
+            "yawDeg": 90,
+            "fovDeg": 100
+          },
+          "canvas": [
+            1440,
+            900
+          ],
+          "cubeNote": "A10 pass: cube map → per-pixel de-aberration",
+          "maxByteInWindows": 151,
+          "markers": [
+            {
+              "thetaDeg": 90,
+              "phiDeg": 0,
+              "found": true,
+              "observedThetaDeg": 90,
+              "errorVsImageMeanDeg": 0.0048,
+              "errorVsAberratedCentreDeg": 0.0048,
+              "windowHalfPx": 19
+            },
+            {
+              "thetaDeg": 135,
+              "phiDeg": 330,
+              "found": true,
+              "observedThetaDeg": 135,
+              "errorVsImageMeanDeg": 0.0061,
+              "errorVsAberratedCentreDeg": 0.0061,
+              "windowHalfPx": 45
+            }
+          ]
+        },
+        {
+          "label": "beta09-forward",
+          "beta": 0.9,
+          "view": {
+            "yawDeg": 0,
+            "fovDeg": 100
+          },
+          "canvas": [
+            1440,
+            900
+          ],
+          "cubeNote": "A10 pass: cube map → per-pixel de-aberration",
+          "maxByteInWindows": 150,
+          "markers": [
+            {
+              "thetaDeg": 0,
+              "phiDeg": 0,
+              "found": true,
+              "observedThetaDeg": 0,
+              "errorVsImageMeanDeg": 0.005,
+              "errorVsAberratedCentreDeg": 0.005,
+              "windowHalfPx": 8
+            },
+            {
+              "thetaDeg": 30,
+              "phiDeg": 90,
+              "found": true,
+              "observedThetaDeg": 7.0353,
+              "errorVsImageMeanDeg": 0.0022,
+              "errorVsAberratedCentreDeg": 0.0014,
+              "windowHalfPx": 8
+            },
+            {
+              "thetaDeg": 60,
+              "phiDeg": 210,
+              "found": true,
+              "observedThetaDeg": 15.0902,
+              "errorVsImageMeanDeg": 0.0022,
+              "errorVsAberratedCentreDeg": 0.0054,
+              "windowHalfPx": 9
+            },
+            {
+              "thetaDeg": 90,
+              "phiDeg": 0,
+              "found": true,
+              "observedThetaDeg": 25.8419,
+              "errorVsImageMeanDeg": 0.0016,
+              "errorVsAberratedCentreDeg": 0.0069,
+              "windowHalfPx": 13
+            },
+            {
+              "thetaDeg": 120,
+              "phiDeg": 180,
+              "found": true,
+              "observedThetaDeg": 43.3418,
+              "errorVsImageMeanDeg": 0.0022,
+              "errorVsAberratedCentreDeg": 0.0199,
+              "windowHalfPx": 27
+            },
+            {
+              "thetaDeg": 135,
+              "phiDeg": 330,
+              "found": true,
+              "observedThetaDeg": 57.9605,
+              "errorVsImageMeanDeg": 0.0406,
+              "errorVsAberratedCentreDeg": 0.0077,
+              "windowHalfPx": 71
+            }
+          ]
+        },
+        {
+          "label": "beta09-side",
+          "beta": 0.9,
+          "view": {
+            "yawDeg": 90,
+            "fovDeg": 100
+          },
+          "canvas": [
+            1440,
+            900
+          ],
+          "cubeNote": "A10 pass: cube map → per-pixel de-aberration",
+          "maxByteInWindows": 151,
+          "markers": [
+            {
+              "thetaDeg": 135,
+              "phiDeg": 330,
+              "found": true,
+              "observedThetaDeg": 57.9605,
+              "errorVsImageMeanDeg": 0.0102,
+              "errorVsAberratedCentreDeg": 0.0504,
+              "windowHalfPx": 38
+            },
+            {
+              "thetaDeg": 150,
+              "phiDeg": 0,
+              "found": true,
+              "observedThetaDeg": 81.1397,
+              "errorVsImageMeanDeg": 0.0033,
+              "errorVsAberratedCentreDeg": 0.0776,
+              "windowHalfPx": 35
+            },
+            {
+              "thetaDeg": 165,
+              "phiDeg": 20,
+              "found": true,
+              "observedThetaDeg": 120.3004,
+              "errorVsImageMeanDeg": 0.0068,
+              "errorVsAberratedCentreDeg": 0.1226,
+              "windowHalfPx": 85
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "gp": {
+    "before": {
+      "checks": {
+        "legend": true,
+        "counts-500": true,
+        "backprojection-500": false,
+        "counts-2000": true,
+        "backprojection-2000": false,
+        "counts-all": true,
+        "backprojection-all": false,
+        "pickNorad": false,
+        "emptyClickClears": true,
+        "mobileCounts": true,
+        "noConsoleErrors": false
+      },
+      "backProjection": {
+        "500": {
+          "label": "500",
+          "drawn": 500,
+          "paused": true,
+          "visibleProjected": 290,
+          "isolatedFound": 172,
+          "measured": 0,
+          "errorPx": {
+            "n": 0,
+            "mean": 0
+          },
+          "windowsWithOtherDiffPx": 0,
+          "worst": [],
+          "dpr": [
+            1440,
+            900
+          ]
+        },
+        "2000": {
+          "label": "2000",
+          "drawn": 2000,
+          "paused": true,
+          "visibleProjected": 1111,
+          "isolatedFound": 252,
+          "measured": 0,
+          "errorPx": {
+            "n": 0,
+            "mean": 0
+          },
+          "windowsWithOtherDiffPx": 0,
+          "worst": [],
+          "dpr": [
+            1440,
+            900
+          ]
+        },
+        "all": {
+          "label": "all",
+          "drawn": 10605,
+          "paused": true,
+          "visibleProjected": 5955,
+          "isolatedFound": 41,
+          "measured": 0,
+          "errorPx": {
+            "n": 0,
+            "mean": 0
+          },
+          "windowsWithOtherDiffPx": 0,
+          "worst": [],
+          "dpr": [
+            1440,
+            900
+          ]
+        }
+      },
+      "pick": null,
+      "deepSky404": 8,
+      "unexpectedHttpErrors": [
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-1k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/nasa_milkyway_2020_4k_balanced.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-8k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-1k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/nasa_milkyway_2020_4k_balanced.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-8k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-1k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/nasa_milkyway_2020_4k_balanced.jpg"
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pass": false
+    },
+    "after": {
+      "checks": {
+        "legend": true,
+        "counts-500": true,
+        "backprojection-500": false,
+        "counts-2000": true,
+        "backprojection-2000": false,
+        "counts-all": true,
+        "backprojection-all": false,
+        "pickNorad": false,
+        "emptyClickClears": true,
+        "mobileCounts": true,
+        "noConsoleErrors": false
+      },
+      "backProjection": {
+        "500": {
+          "label": "500",
+          "drawn": 500,
+          "paused": true,
+          "visibleProjected": 290,
+          "isolatedFound": 172,
+          "measured": 0,
+          "errorPx": {
+            "n": 0,
+            "mean": 0
+          },
+          "windowsWithOtherDiffPx": 0,
+          "worst": [],
+          "dpr": [
+            1440,
+            900
+          ]
+        },
+        "2000": {
+          "label": "2000",
+          "drawn": 2000,
+          "paused": true,
+          "visibleProjected": 1111,
+          "isolatedFound": 252,
+          "measured": 0,
+          "errorPx": {
+            "n": 0,
+            "mean": 0
+          },
+          "windowsWithOtherDiffPx": 0,
+          "worst": [],
+          "dpr": [
+            1440,
+            900
+          ]
+        },
+        "all": {
+          "label": "all",
+          "drawn": 10605,
+          "paused": true,
+          "visibleProjected": 5955,
+          "isolatedFound": 41,
+          "measured": 0,
+          "errorPx": {
+            "n": 0,
+            "mean": 0
+          },
+          "windowsWithOtherDiffPx": 0,
+          "worst": [],
+          "dpr": [
+            1440,
+            900
+          ]
+        }
+      },
+      "pick": null,
+      "deepSky404": 8,
+      "unexpectedHttpErrors": [
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-1k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/nasa_milkyway_2020_4k_balanced.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-8k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-1k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/nasa_milkyway_2020_4k_balanced.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-8k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/sky-icrs-display-1k.jpg",
+        "404 http://127.0.0.1:3002/textures/sky/nasa_milkyway_2020_4k_balanced.jpg"
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pass": false
+    }
+  }
+}

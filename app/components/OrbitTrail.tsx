@@ -21,6 +21,7 @@ import {
   type GradientOrbitLineBundle,
 } from "../lib/orbitTrailGradientMaterial";
 import { MAJOR_PLANET_IDS } from "../data/planetsJ2000";
+import DisplayOverlay from "../effects/DisplayOverlay";
 
 /* ── Types ── */
 
@@ -233,10 +234,10 @@ const OrbitTrail = forwardRef<OrbitTrailHandle, OrbitTrailProps>(
     });
 
     return (
-      <group renderOrder={renderOrder} frustumCulled={false}>
+      <DisplayOverlay renderOrder={renderOrder}>
         <primitive object={glowBundle.line} />
         <primitive object={bundle.line} />
-      </group>
+      </DisplayOverlay>
     );
   }
 );

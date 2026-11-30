@@ -1,0 +1,113 @@
+{
+  "counterfactual": true,
+  "scenarioId": "fiction:scenario/signal-demo",
+  "frame": "FICTION_INTERSTELLAR",
+  "epoch": "hourglass-era-zero",
+  "provenance": "fixture",
+  "window": {
+    "startJulianYears": 0,
+    "endJulianYears": 12
+  },
+  "sites": [
+    {
+      "id": "fiction:civ/source-a",
+      "positionLy": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fiction:civ/source-b",
+      "positionLy": [
+        11.3,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "fiction:civ/receiver",
+      "positionLy": [
+        11.3,
+        0,
+        0
+      ]
+    }
+  ],
+  "emissions": [
+    {
+      "id": "fiction:signal/a",
+      "senderId": "fiction:civ/source-a",
+      "emittedAtJulianYears": 0,
+      "positionLy": [
+        0,
+        0,
+        0
+      ],
+      "receiverIds": [
+        "fiction:civ/receiver"
+      ]
+    },
+    {
+      "id": "fiction:signal/c",
+      "senderId": "fiction:civ/source-a",
+      "emittedAtJulianYears": 2,
+      "positionLy": [
+        0,
+        0,
+        0
+      ],
+      "receiverIds": [
+        "fiction:civ/receiver"
+      ]
+    },
+    {
+      "id": "fiction:signal/b",
+      "senderId": "fiction:civ/source-b",
+      "emittedAtJulianYears": 8.3,
+      "positionLy": [
+        11.3,
+        3,
+        0
+      ],
+      "receiverIds": [
+        "fiction:civ/receiver"
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "fiction%3Asignal%2Fa@fiction%3Aciv%2Freceiver",
+      "signalId": "fiction:signal/a",
+      "receiverId": "fiction:civ/receiver",
+      "receiverPositionLy": [
+        11.3,
+        0,
+        0
+      ],
+      "arrivesAtJulianYears": 11.3
+    },
+    {
+      "id": "fiction%3Asignal%2Fb@fiction%3Aciv%2Freceiver",
+      "signalId": "fiction:signal/b",
+      "receiverId": "fiction:civ/receiver",
+      "receiverPositionLy": [
+        11.3,
+        0,
+        0
+      ],
+      "arrivesAtJulianYears": 11.3
+    },
+    {
+      "id": "fiction%3Asignal%2Fc@fiction%3Aciv%2Freceiver",
+      "signalId": "fiction:signal/c",
+      "receiverId": "fiction:civ/receiver",
+      "receiverPositionLy": [
+        11.3,
+        0,
+        0
+      ],
+      "arrivesAtJulianYears": 13.3
+    }
+  ]
+}

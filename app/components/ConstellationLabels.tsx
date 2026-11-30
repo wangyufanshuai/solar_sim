@@ -18,6 +18,7 @@ import {
   type ConstellationDomMeasurementV638,
   type ConstellationLabelLayoutV638,
 } from "../lib/mainlineAConstellationLabelOcclusionV638";
+import { sceneSkyDirection } from "../lib/skyFrame";
 
 const CONSTELLATION_DISTANCE_SCENE = 9500;
 const FEATURED_CODES = [
@@ -237,15 +238,7 @@ function constellationCentroid(
 ): THREE.Vector3 {
   const centroid = new THREE.Vector3();
   for (const [raDeg, decDeg] of waypoints) {
-    const ra = (raDeg * Math.PI) / 180;
-    const dec = (decDeg * Math.PI) / 180;
-    centroid.add(
-      new THREE.Vector3(
-        Math.cos(dec) * Math.cos(ra),
-        Math.sin(dec),
-        Math.cos(dec) * Math.sin(ra),
-      ),
-    );
+    centroid.add(new THREE.Vector3(...sceneSkyDirection(raDeg, decDeg)));
   }
   return centroid.normalize().multiplyScalar(CONSTELLATION_DISTANCE_SCENE);
 }
