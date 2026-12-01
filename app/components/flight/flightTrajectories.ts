@@ -16,11 +16,12 @@
  */
 import type { Trajectory } from "../../lib/astro/contract";
 import artemisDemo from "../../lib/astro/fixtures/artemis-i-demo.json";
+import { prepareSlsLaunch } from "./slsReplayDisplay";
 import { tdbSeconds } from "./trajectoryMath";
 import { loadIssOem, loadIssTle, loadStarlinkGp, loadStarlinkTle, type LoadedMissionReplay } from "./missionReplays";
 
-/** what an entry loads: the contract trajectory and, for imported data, how it was imported */
-export type LoadedFlightTrajectory = { traj: Trajectory; mission?: LoadedMissionReplay };
+/** The trajectory and any additional display data supplied by its source. */
+export type LoadedFlightTrajectory = { traj: Trajectory; mission?: LoadedMissionReplay; launch?: ReturnType<typeof prepareSlsLaunch> };
 
 export type FlightTrajectoryEntry = {
   id: string;
@@ -36,8 +37,8 @@ export type FlightTrajectoryEntry = {
   target?: string;
   /** short source name for the switch button */
   sourceLabel?: string;
-  /** draw the Orion placeholder model (false: position marker only) */
-  craftModel?: boolean;
+  /** draw the Orion placeholder model (false: position marker only; "sls": the SLS launch stack) */
+  craftModel?: boolean | "sls";
 };
 
 const trajectoryOnly = (traj: Trajectory): LoadedFlightTrajectory => ({ traj });
@@ -65,6 +66,18 @@ export const FLIGHT_TRAJECTORIES: readonly FlightTrajectoryEntry[] = [
     description:
       "Codex F3 内核 DOP853 积分：48 h 地心轨道，月球摄动用 DE440s 月球位置，无推力。历元取 J2000，不是真实任务，未声明参考误差。",
     speed: 600,
+  },
+  {
+    id: "sls-ascent",
+    title: "Artemis I · SLS 上升（有限推力模型）",
+    load: async () => {
+      const { loadSlsAscentPlayback } = await import("../../lib/flight/flightPlayback");
+      const playback = await loadSlsAscentPlayback();
+      return { traj: playback.archive.trajectory, launch: prepareSlsLaunch(playback) };
+    },
+    description: "SLS Block 1 有限推力与分级模型。主发动机关机时的入轨状态由校准制导计算。时间轴依据 NASA 公开任务时间表与模型时标。",
+    speed: 10,
+    craftModel: "sls",
   },
   {
     id: "iss-oem",

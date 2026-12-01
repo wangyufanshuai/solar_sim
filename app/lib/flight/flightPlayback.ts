@@ -238,7 +238,11 @@ export async function loadApolloFreeReturnPlayback(frame: "ICRF" | "earth-moon-s
 
 export async function loadSlsAscentPlayback() {
   const { default: archive } = await import("./fixtures/sls-ascent-demonstrator.json");
-  return createSlsAscentPlayback(archive as unknown as SlsAscentArchive);
+  return {
+    ...createSlsAscentPlayback(archive as unknown as SlsAscentArchive),
+    vehicle: archive.vehicle,
+    publishedInsertion: archive.reference.publishedInsertion,
+  };
 }
 
 export async function loadEarthMarsPlayback() {

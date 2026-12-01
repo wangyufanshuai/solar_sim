@@ -25,8 +25,8 @@
  * Planet and Sun markers are a display layer (toggleable, labelled): a fixed-size point at the
  * true geocentric position, not the body's angular size. With DE440s, Mars and the outer planets
  * are drawn at their system barycentres, and their labels say so. The craft model (Spacecraft.tsx:
- * NASA crew-module mesh on a schematic service module) is drawn at true size unless the display
- * magnification is on.
+ * NASA crew-module mesh on a schematic service module; SlsVehicle.tsx for the SLS ascent replay,
+ * staged by slsStack.ts) is drawn at true size unless the display magnification is on.
  *
  * Plume direction: when the trajectory carries thrust, the plume is drawn from the nozzle along
  * −thrust (the exhaust direction), with thrust taken from the contract sample and brought into the
@@ -62,8 +62,8 @@ import { OrbitControls } from "@react-three/drei";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import type { EphemerisEvaluator, TdbTime, Trajectory, TrajectoryEvent, Vec3 } from "../../lib/astro/contract";
-import { eventKindName } from "./flightEvents";
+import type { EphemerisEvaluator, TdbTime, Trajectory, Vec3 } from "../../lib/astro/contract";
+import { eventKindName, type FlightDisplayEvent } from "./flightEvents";
 import { ECLIPTIC_FROM_ICRS, matMul, mul, type Mat3 } from "../../lib/skyFrame";
 import { SUN_DISPLAY_IRRADIANCE } from "../../lib/sunPhotosphereMaterial";
 import ScienceBackdrop from "../ScienceBackdrop";
@@ -98,6 +98,8 @@ import {
 import SceneLabels, { type SceneLabelSource } from "./SceneLabels";
 import { isBarycenterProxy } from "./flightEphemeris";
 import Spacecraft, { CRAFT_SPAN_M, type PlumeHandle } from "./Spacecraft";
+import SlsVehicle, { type SlsHandle } from "./SlsVehicle";
+import { SLS, type SlsStackSource } from "./slsStack";
 import { shadowConeSegments, shadowCones } from "./earthShadow";
 import GpCatalogCloud from "./GpCatalogCloud";
 import type { GpCloudModel } from "./gpCloud";
@@ -134,6 +136,7 @@ export type PreparedFlight = {
   consistency: SegmentConsistency[];
   linear: Set<number>;
   bursts: BurnInterval[];
+  thrustAt?: (tdbS: number) => number;
   /** TDB seconds since J2000 of the first and last sample */
   t0: number;
   t1: number;
@@ -144,7 +147,7 @@ export type PreparedFlight = {
   /** per densified piece (point i → i+1): band kind and thrust fraction (spacecraftDisplay.ts) */
   kind: number[];
   thrust: number[];
-  events: { event: TrajectoryEvent; pos: [number, number, number] }[];
+  events: { event: FlightDisplayEvent; pos: [number, number, number] }[];
   /** the trajectory's nominal thrust axis in body coordinates (contract `thrustAxisBody`, default +X) */
   thrustAxisBody: Vec3;
   /** fixed model → body rotation putting the placeholder's engine axis on `thrustAxisBody` */
@@ -159,7 +162,12 @@ const toScene = (icrfKm: Vec3): [number, number, number] => {
 };
 
 /** everything the view derives once from a trajectory */
-export function prepareFlight(traj: Trajectory, ephemeris: EphemerisEvaluator): PreparedFlight {
+export function prepareFlight(
+  traj: Trajectory,
+  ephemeris: EphemerisEvaluator,
+  displayEvents: readonly FlightDisplayEvent[] = traj.events,
+  thrustAt?: PreparedFlight["thrustAt"],
+): PreparedFlight {
   const moonInTrajectoryFrame = (tdbSec: number): Vec3 => ephemeris.bodyState("moon", tdbTime(tdbSec), traj.frame, EARTH_CENTER).posKm;
   const consistency = segmentConsistency(traj, moonInTrajectoryFrame);
   const linear = new Set(consistency.filter((c) => !c.consistent).map((c) => c.segment));
@@ -169,12 +177,13 @@ export function prepareFlight(traj: Trajectory, ephemeris: EphemerisEvaluator): 
   const points = line.points.map(toScene);
   const kind: number[] = [], thrust: number[] = [];
   for (let i = 0; i + 1 < line.tdb.length; i++) {
-    const p = bandPiece(traj, (line.tdb[i]! + line.tdb[i + 1]!) / 2, bursts, linear);
+    const epoch = (line.tdb[i]! + line.tdb[i + 1]!) / 2;
+    const p = bandPiece(traj, epoch, bursts, linear, thrustAt?.(epoch));
     kind.push(p.kind); thrust.push(p.thrust);
   }
-  const events = traj.events.map((event) => ({ event, pos: toScene(interpolateTrajectory(traj, tdbSeconds(event.tdb), linear).pos) }));
+  const events = displayEvents.map((event) => ({ event, pos: toScene(interpolateTrajectory(traj, tdbSeconds(event.tdb), linear).pos) }));
   return {
-    traj, ephemeris, consistency, linear, bursts, t0, t1, points, tRel: line.tdb.map((t) => t - t0), kind, thrust, events,
+    traj, ephemeris, consistency, linear, bursts, thrustAt, t0, t1, points, tRel: line.tdb.map((t) => t - t0), kind, thrust, events,
     thrustAxisBody: trajectoryThrustAxisBody(traj),
     modelToBody: modelToBodyQuaternion(trajectoryThrustAxisBody(traj)),
     thrustMismatchDeg: maxThrustAttitudeMismatchDeg(traj),
@@ -223,6 +232,7 @@ type SceneRefs = {
   craftGroupRef: MutableRefObject<THREE.Group | null>;
   modelRef: MutableRefObject<THREE.Group | null>;
   plumeRef: MutableRefObject<PlumeHandle | null>;
+  slsRef: MutableRefObject<SlsHandle | null>;
   lightRef: MutableRefObject<THREE.DirectionalLight | null>;
 };
 
@@ -369,6 +379,7 @@ function FlightFrame({
   demoThrust,
   magnify,
   statusRef,
+  sls,
 }: {
   flight: PreparedFlight;
   clockRef: MutableRefObject<FlightClock>;
@@ -378,6 +389,7 @@ function FlightFrame({
   demoThrust: boolean;
   magnify: boolean;
   statusRef: MutableRefObject<FlightStatus | null>;
+  sls: SlsStackSource | null;
 }) {
   const q = useMemo(() => new THREE.Quaternion(), []);
   const plumeAxis = useMemo(() => ({ from: new THREE.Vector3(0, -1, 0), to: new THREE.Vector3() }), []);
@@ -399,16 +411,21 @@ function FlightFrame({
         width: size.width,
         height: size.height,
       }),
-      /** evidence scripts: put the camera `distanceKm` from the orbit target along its current direction */
-      setView: ({ distanceKm }: { distanceKm: number }) => {
-        const dir = camera.position.clone();
+      /**
+       * evidence scripts: put the camera `distanceKm` from the orbit target, along `direction`
+       * (scene axes) when given, else along its current direction
+       */
+      setView: ({ distanceKm, direction }: { distanceKm: number; direction?: [number, number, number] }) => {
+        const dir = direction ? new THREE.Vector3(...direction) : camera.position.clone();
         if (dir.lengthSq() < 1e-30) dir.set(1, -1, 0.5);
         camera.position.copy(dir.normalize().multiplyScalar(distanceKm / KM_PER_UNIT));
         controls?.update?.();
       },
+      /** 美 10-a: the SLS stack's attached parts and plumes at the last frame (null without the stack) */
+      sls: () => (sls ? sls.stateAt(debug.current.tdb) : null),
     };
     return () => { delete w.__flightDebug; };
-  }, [camera, size, controls]);
+  }, [camera, size, controls, sls]);
 
   useFrame((_, dt) => {
     const clock = clockRef.current;
@@ -437,7 +454,8 @@ function FlightFrame({
     const craftGroup = refs.craftGroupRef.current;
     if (craftGroup) craftGroup.position.set(...relativeToOrigin(craftEcl, origin, KM_PER_UNIT));
     const craftCamKm = Math.max(1e-6, craftGroup ? craftGroup.position.distanceTo(camera.position) * KM_PER_UNIT : distKm);
-    const magnification = magnify ? displayMagnification(craftCamKm, CRAFT_SPAN_M, MAGNIFIED_CRAFT_PX, persp.fov, size.height) : 1;
+    const spanM = sls ? SLS.heightM : CRAFT_SPAN_M;
+    const magnification = magnify ? displayMagnification(craftCamKm, spanM, MAGNIFIED_CRAFT_PX, persp.fov, size.height) : 1;
     const model = refs.modelRef.current;
     if (model) {
       const a = st.attitude;
@@ -445,21 +463,23 @@ function FlightFrame({
       model.scale.setScalar(magnification / M_PER_UNIT);
     }
     const engine = engineState(flight.traj, tdb, flight.bursts, demoThrust, flight.linear);
+    // exhaust direction in the plume's parent frame. Body → model is the inverse of the fixed
+    // model → body rotation; the parent frame is the model rotated −90° about Z (Spacecraft.tsx,
+    // SlsVehicle.tsx), so model (x, y, z) is (−y, x, z) there; the plume's rest axis is −Y there.
+    const tBody = engine.source === "trajectory" ? thrustDirectionBody(st.attitude, st.thrustN) : null;
+    const mb = flight.modelToBody;
+    const tb = tBody ? rotateByQuaternion([-mb[0], -mb[1], -mb[2], mb[3]], tBody) : null;
+    const exhaust = tb ? plumeAxis.to.set(tb[1], -tb[0], -tb[2]) : null;
     const plume = refs.plumeRef.current;
     if (plume?.group) {
       const pd = plumeDisplay(engine);
       plume.group.visible = pd.intensity > 0;
       plume.group.scale.set(1, pd.lengthM, 1);
       plume.setIntensity(pd.intensity);
-      // exhaust direction in the plume's parent frame. Body → model is the inverse of the fixed
-      // model → body rotation; the parent frame is the model rotated −90° about Z (Spacecraft.tsx),
-      // so model (x, y, z) is (−y, x, z) there; the plume's rest axis is −Y there.
-      const tBody = engine.source === "trajectory" ? thrustDirectionBody(st.attitude, st.thrustN) : null;
-      const mb = flight.modelToBody;
-      const tb = tBody ? rotateByQuaternion([-mb[0], -mb[1], -mb[2], mb[3]], tBody) : null;
-      if (tb) plume.group.quaternion.setFromUnitVectors(plumeAxis.from, plumeAxis.to.set(tb[1], -tb[0], -tb[2]));
+      if (exhaust) plume.group.quaternion.setFromUnitVectors(plumeAxis.from, exhaust);
       else plume.group.quaternion.identity();
     }
+    if (sls) refs.slsRef.current?.update(sls.stateAt(tdb), exhaust);
     statusRef.current = { magnification, engine, cameraDistanceKm: distKm };
 
     // near plane follows the camera distance (log depth buffer keeps the far range)
@@ -483,7 +503,8 @@ function FlightFrame({
       writeRelative(lb.xyz, i, mul(ECLIPTIC_FROM_ICRS, [p[0], p[1], p[2]]), origin, KM_PER_UNIT);
       lb.t[i] = ti - flight.t0;
       if (i > 0) {
-        const piece = bandPiece(flight.traj, (ti + times[i - 1]!) / 2, flight.bursts, flight.linear);
+        const epoch = (ti + times[i - 1]!) / 2;
+        const piece = bandPiece(flight.traj, epoch, flight.bursts, flight.linear, flight.thrustAt?.(epoch));
         lb.kind[i - 1] = piece.kind; lb.thrust[i - 1] = piece.thrust;
       }
     });
@@ -564,8 +585,10 @@ export default function FlightScene({
   showEvents,
   showMarkers,
   barycenterProxies = false,
+  earthRadiusKm = EARTH_MEAN_RADIUS_KM,
   showCraftMarker,
   showCraftModel = true,
+  sls = null,
   demoThrust,
   magnify,
   statusRef,
@@ -587,9 +610,12 @@ export default function FlightScene({
   showMarkers: boolean;
   /** the ephemeris gives system barycentres for some markers (DE440s): label them as such */
   barycenterProxies?: boolean;
+  earthRadiusKm?: number;
   showCraftMarker: boolean;
   /** draw the Orion placeholder model; false for objects it does not depict (F4 imported replays) */
   showCraftModel?: boolean;
+  /** 美 10-a: draw the SLS launch stack (staged by this source) instead of the Orion model */
+  sls?: SlsStackSource | null;
   demoThrust: boolean;
   magnify: boolean;
   statusRef: MutableRefObject<FlightStatus | null>;
@@ -615,6 +641,7 @@ export default function FlightScene({
     craftGroupRef: useRef<THREE.Group | null>(null),
     modelRef: useRef<THREE.Group | null>(null),
     plumeRef: useRef<PlumeHandle | null>(null),
+    slsRef: useRef<SlsHandle | null>(null),
     lightRef: useRef<THREE.DirectionalLight | null>(null),
   };
   const bands = useBands(flight);
@@ -637,10 +664,10 @@ export default function FlightScene({
       <directionalLight ref={refs.lightRef} />
       <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={MIN_DISTANCE[focus]} maxDistance={3000} />
       <FocusCamera focus={focus} view={view} />
-      <FlightFrame flight={flight} clockRef={clockRef} focusRef={focusRef} refs={refs} bands={bands} demoThrust={demoThrust} magnify={magnify} statusRef={statusRef} />
+      <FlightFrame flight={flight} clockRef={clockRef} focusRef={focusRef} refs={refs} bands={bands} demoThrust={demoThrust} magnify={magnify} statusRef={statusRef} sls={sls} />
       <group ref={refs.geoRef}>
         <Suspense fallback={null}>
-          <TexturedBody url="/textures/planets/earth.jpg" radius={EARTH_MEAN_RADIUS_KM / KM_PER_UNIT} orientRef={refs.earthRef} />
+          <TexturedBody url="/textures/planets/earth.jpg" radius={earthRadiusKm / KM_PER_UNIT} orientRef={refs.earthRef} />
         </Suspense>
         {flight.points.length > 1 ? (
           <DisplayOverlay>
@@ -662,7 +689,11 @@ export default function FlightScene({
         <mesh geometry={bands.localBand.geometry} material={bands.localBand.material} frustumCulled={false} renderOrder={6} />
       </DisplayOverlay>
       <group ref={refs.craftGroupRef}>
-        {showCraftModel ? <Spacecraft ref={refs.modelRef} plumeRef={refs.plumeRef} modelToBody={flight.modelToBody} /> : null}
+        {!showCraftModel ? null : sls ? (
+          <SlsVehicle ref={refs.modelRef} vehicleRef={refs.slsRef} modelToBody={flight.modelToBody} />
+        ) : (
+          <Spacecraft ref={refs.modelRef} plumeRef={refs.plumeRef} modelToBody={flight.modelToBody} />
+        )}
         {showCraftMarker && <DisplayOverlay>
           <points frustumCulled={false} renderOrder={10}>
             <bufferGeometry>

@@ -42,7 +42,7 @@ node scripts/build-atlas-profile.mjs --profile standalone-full `
 
 密钥审计没有发现 DeepSeek、GitHub、Vercel 或 AWS 凭据。源码扫描的唯一 PEM 命中是 Kerr 测量导入模块中的签名测试夹具，标记为不可发布，且未进入 standalone 输出。standalone 中的 21 个宽泛 `vercel_` 文本命中属于框架标识，不是令牌。
 
-## 外部发布状态
+## 2026-11-29 首次发布尝试
 
 本地提交 `eb123388` 已创建。向 `solar-sim` 推送 `codex/f1-time-scales` 两次分别收到 HTTP 504 和 HTTP 500，远端分支查询仍没有该 ref。当前工作树相对远端 `main` 还包含历史科学资产，直接推送会重新发送多个超过 90 MB 的对象，下一次发布应使用过滤后的源码快照或仓库外资产方案。
 
@@ -59,3 +59,27 @@ node scripts/build-atlas-profile.mjs --profile standalone-full `
 2026-11-30 02:20 UTC，`solar.wangyufan.xyz` 切换至 `f10-46790add5bc0`，来源为本地 `13a4db64` 与公开快照 `46790add5bc066775c32f16a66c7c791ca5eadb0`。Linux BUILD_ID 为 `X6gcISglDdgGbEwmpb3vh`。回滚镜像 `20261112-r2` 与切换前的环境文件保存在服务器，compose 只重建 Atlas 容器。
 
 公网 14 条路由的桌面和手机视口 28/28 通过，控制台错误、页面错误、资源 404、横向溢出均为 0。DE440、GP manifest 和 Starlink 响应按长度及 SHA-256 核对，Orion 二进制与七个内容包均可读取。Edge 在同一候选上逐位复算四个预设与四组改参，重算期间未观测到超过 50 ms 的主线程长任务。公网端点、截图和启动收据见本机归档 `D:/SolarSimData/maintenance/f10-release/13a4db64e565`。
+
+### Orion 回放与逐历元对照生产版
+
+2026-11-30 03:19 UTC，公网切换到 `f10-591d0040bd0d`。开发提交为 `e7c7ccef243c8ad8642216fac1320e4642aed932`，发布快照为 `591d0040bd0d87b23f751c86dc6eea174f4d09ab`，Linux BUILD_ID 为 `l9SQeF4-WtcCQhTZko8vd`。健康接口和远端发布分支均读回该快照。上一版镜像 `f10-46790add5bc0` 及其回滚环境仍在服务器。该版本此前已在公网验收。[公网健康接口](https://solar.wangyufan.xyz/api/health) · [发布源码](https://github.com/wangyufanshuai/solar_sim/tree/codex/f10-release-source)
+
+| 检查 | 结果 |
+| --- | --- |
+| 构建与定向测试 | Linux standalone-full 构建和 TypeScript 检查通过。76 个 Vitest 文件，595 项通过、2 项跳过。产物中环境文件和常见凭据格式的命中文件数均为 0。 |
+| 公网浏览器 | 14 条路由 × 1440×900 与 390×844 两种视口，28/28 返回 200。控制台错误、页面错误、资源 404 和横向溢出均为 0。 |
+| 生产数据 | DE440s 32,726,016 字节、GP manifest 538 字节、星链快照 4,496,877 字节，公网响应的 SHA-256 与上表一致。Orion 两分钟档案 1,022,336 字节，响应 SHA-256 为 `9bdfd9be653c1862be8522be6ca27e57a956618bcb572105957738223589b7ed`。七个内容包可读，agent 公开入口返回 404。 |
+| 公网任务工作台 | 四个预设和四组改参均与 Node 逐位一致，八次重算观测到的 > 50 ms 主线程长任务为 0。浏览器打靶从 300 s 修正到 400 s，下载的 CCSDS OEM 复读 41 个样本和脚本散列成功。把上界收至 320 s 后，工作台清除轨迹和下载入口。 |
+| Orion 与误差曲线 | 公网手机视口核对 15 个 Orion 事件和 Artemis 8×8 切换，24 小时处为 75.8960148 m。相同镜像在生产候选端完成了地月、地火和误差曲线逐点检查。Orion 标记最大反投影误差 0.246 px，工作台 14,404 个曲线顶点最大反投影误差 0.000707 px。 |
+| P3-v | 正常 PSF 下 12/12 通过。500、2,000 和 10,605 颗的最大回投误差分别为 0.3355、0.3493 和 0.3116 px。全量时桌面与模拟触屏视口的帧间隔 p95 分别为 7.125 ms 和 7.105 ms。 |
+
+构建、公开响应、截图和验收 JSON 归档在 `D:/SolarSimData/maintenance/f10-release/e7c7ccef243c`。其中 `linux-release.json` 记录镜像输入，`public-production-verification.json` 记录资源长度与散列，`public-route-shots/rc-route-shots.json`、`public-interactive.json`、`public-mission/check.json` 和 `public-p3v/p3v-gp-cloud-check.json` 记录浏览器验收。`9294ca48` 修复回归脚本等待编辑器初始化的竞态，应用代码与已上线的快照相同。
+
+### 工程算例的验收范围
+
+- 任务运行时、分块、取消、重复运行的 Worker 堆保留量与同机 Node 对照均有记录。三种高阶引力、日盘阴影、光压和低轨阻力使用独立 CSPICE／SciPy 对照，最大位置差 0.126 mm。Artemis 24 小时滑行对档案误差从 80.007 m 降到 75.896 m。[运行时](f10-a-mission-runtime.md) · [环境受力](f10-b-force-model.md)
+- Artemis OPF 与 2028 地火五段用 GMAT R2026a 实跑，最大位置差分别为 0.0924 m 和 12.7416 m。Apollo 自由返回与毅力号 TCM-3 分别用独立 SciPy 和 CSPICE／SciPy，以同配置传播核对，最大差分别为 0.01797 m 和 0.02369 m。ROADMAP 依 Claude 最新计划采用同配置的独立实现验收。GMAT 脚本的支持范围随导出交接记录。[对照曲线](f10-v4-comparison.md) · [GMAT 与 CCSDS OEM](f10-e-export.md)
+- 2028 连续窗口在本次搜索的有界区间内最小总 Δv 为 4.988483431 km/s。独立 CSPICE／SciPy 连续传播的位置差为 5.674 m。TCM-3 的线性协方差与 256 个蒙特卡洛样本相比，B 平面两轴相差 2.78% 和 0.62%，90% 椭圆覆盖 230/256 个样本。[打靶与窗口](f10-c-targeting.md) · [散布与协方差](f10-d-dispersion.md)
+- 地月页回放 NRHO、自由返回与 Orion 执飞。SLS 的 914 个有限推力样本由 `loadSlsAscentPlayback()` 提供，近地画面入口留在近地回放队列。地火页的历史巡航叠画使用 Horizons。毅力号工作台误差曲线与独立导航报告另使用 NAIF PDS OD138，入口核对使用 EDL SPK。[地月数据](f10-v1-data-channel.md) · [SLS](f7-sls-finite-thrust.md) · [PDS 对照](mars2020-navigation.md#naif-pds-正式对照)
+
+三套引力场各保存首 32,768 字节，覆盖全部 8×8 系数。两份 Mars 2020 SPK 保存全文件。文件名、来源、原件字节数与实际所得字节的 SHA-256 见 `D:/SolarSimData/gravity/f10/downloads.json`。批准清理的 E 盘旧构建共回收 1,197,099,309 字节，恢复库存见 `D:/SolarSimData/maintenance/f10-e-builds-20261129-111459/restore-inventory.json`。

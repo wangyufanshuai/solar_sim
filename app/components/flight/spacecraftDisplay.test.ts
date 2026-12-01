@@ -88,6 +88,10 @@ describe("engine state", () => {
     expect(bandPiece(artemis, T0 + 3600, bursts, NONE)).toEqual({ kind: BAND_BURN, thrust: 1 });
     expect(bandPiece(artemis, T0 + 10 * 3600, bursts, NONE)).toEqual({ kind: BAND_COAST, thrust: 0 });
   });
+
+  it("band pieces: an explicit zero at cutoff takes precedence over the burn span", () => {
+    expect(bandPiece(artemis, T0 + 3600, bursts, NONE, 0)).toEqual({ kind: BAND_COAST, thrust: 0 });
+  });
 });
 
 describe("local band window and magnification", () => {

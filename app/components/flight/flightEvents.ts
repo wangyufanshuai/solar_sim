@@ -22,7 +22,14 @@
 import type { Trajectory, TrajectoryEvent, TrajectoryEventKind } from "../../lib/astro/contract";
 import { burnIntervals, tdbSeconds, type BurnInterval } from "./trajectoryMath";
 
-const KIND_NAME: Record<TrajectoryEventKind, string> = {
+/** Insertion is a mission milestone, independent of the physical event that shares its epoch. */
+export type FlightDisplayEvent = Omit<TrajectoryEvent, "kind"> & {
+  kind: TrajectoryEventKind | "orbit-insertion";
+  boundary?: ShadowBoundary;
+  displayName?: string;
+};
+
+const KIND_NAME: Record<FlightDisplayEvent["kind"], string> = {
   "burn-start": "点火",
   "burn-end": "熄火",
   soi: "影响球边界",
@@ -30,6 +37,7 @@ const KIND_NAME: Record<TrajectoryEventKind, string> = {
   "eclipse-in": "进入阴影",
   "eclipse-out": "离开阴影",
   staging: "分级",
+  "orbit-insertion": "初始入轨",
 };
 
 const PERIAPSIS_NAME: Record<string, string> = { earth: "近地点", moon: "近月点", sun: "近日点" };
@@ -40,9 +48,10 @@ export type IlluminationPhase = "sunlit" | ShadowBoundary;
 export const PHASE_NAME: Record<IlluminationPhase, string> = { sunlit: "日照", penumbra: "半影", umbra: "本影", antumbra: "伪本影" };
 
 /** an event as the page reads it: the contract fields plus the eclipse boundary when there is one */
-type NamedEvent = Pick<TrajectoryEvent, "kind" | "bodyId"> & { boundary?: ShadowBoundary };
+type NamedEvent = Pick<FlightDisplayEvent, "kind" | "bodyId" | "boundary" | "displayName">;
 
 export function eventKindName(e: NamedEvent): string {
+  if (e.displayName) return e.displayName;
   if (e.kind === "periapsis" && e.bodyId && PERIAPSIS_NAME[e.bodyId]) return PERIAPSIS_NAME[e.bodyId]!;
   if ((e.kind === "eclipse-in" || e.kind === "eclipse-out") && e.boundary) return `${e.kind === "eclipse-in" ? "进入" : "离开"}${PHASE_NAME[e.boundary]}`;
   return KIND_NAME[e.kind] ?? e.kind;
@@ -90,12 +99,12 @@ export function phaseAt(spans: readonly IlluminationSpan[], now: number): Illumi
 }
 
 export type TimelineMark = {
-  /** index into traj.events */
+  /** index in the displayed event list before sorting */
   index: number;
   tdb: number;
   /** position on the timeline, (tdb − t0) / (t1 − t0), clamped to [0, 1] */
   fraction: number;
-  kind: TrajectoryEventKind;
+  kind: FlightDisplayEvent["kind"];
   /** eclipse boundary, for eclipse events that carry one */
   boundary?: ShadowBoundary;
   name: string;
@@ -108,13 +117,13 @@ export type TimelineTick = { fraction: number; marks: TimelineMark[] };
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 /** events sorted by time, as timeline marks */
-export function timelineMarks(traj: Trajectory, t0: number, t1: number): TimelineMark[] {
+export function timelineMarks({ events }: { readonly events: readonly FlightDisplayEvent[] }, t0: number, t1: number): TimelineMark[] {
   const span = t1 - t0;
-  return traj.events
-    .map((e, index) => {
-      const tdb = tdbSeconds(e.tdb);
-      const boundary = (e as { boundary?: ShadowBoundary }).boundary;
-      return { index, tdb, fraction: span > 0 ? clamp01((tdb - t0) / span) : 0, kind: e.kind, ...(boundary ? { boundary } : {}), name: eventKindName({ ...e, boundary }), label: e.label ?? null };
+  return events
+    .map((event, index) => {
+      const { tdb: time, boundary, kind, label } = event;
+      const tdb = tdbSeconds(time);
+      return { index, tdb, fraction: span > 0 ? clamp01((tdb - t0) / span) : 0, kind, ...(boundary ? { boundary } : {}), name: eventKindName(event), label: label ?? null };
     })
     .sort((a, b) => a.tdb - b.tdb || a.index - b.index);
 }
@@ -186,12 +195,13 @@ export function countdownText(seconds: number): string {
 
 /** colour group of a tick, by its first event's kind: engine, apsis, staging, boundary, shadow */
 export type TickGroup = "engine" | "apsis" | "staging" | "boundary" | "shadow";
-const KIND_GROUP: Record<TrajectoryEventKind, TickGroup> = {
+const KIND_GROUP: Record<FlightDisplayEvent["kind"], TickGroup> = {
   "burn-start": "engine",
   "burn-end": "engine",
   periapsis: "apsis",
   staging: "staging",
   soi: "boundary",
+  "orbit-insertion": "boundary",
   "eclipse-in": "shadow",
   "eclipse-out": "shadow",
 };

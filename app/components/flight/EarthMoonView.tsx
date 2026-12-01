@@ -31,6 +31,8 @@
  * the rotating frame. Events (TLI, perilune, entry interface in and out, vacuum perigee) come from the
  * playback's event list and are listed in the panel; clicking one moves the clock to it.
  * Orion uses the published Earth-centred states and the real Moon from the same DE440 epochs.
+ * Roadmap 美 10-b adds an Orion close-up inset to that replay (OrionCloseUp.tsx): the /flight Orion
+ * model with its main-engine plume on during the four burns, and the burn list in the panel.
  *
  * Markers and labels are a display layer drawn over everything (no depth test). Lines are 1 px.
  * Dev hook: window.__earthMoonViewDebug (time, frame, mission, events, and screen projection of each marker).
@@ -50,6 +52,7 @@ import type { ArtemisTimelineEvent } from "../../lib/flight/artemisReplay";
 import artemisEngineering from "../../../docs/handoff/f7-artemis-engineering-report.json";
 import apolloReport from "../../../docs/handoff/f7-apollo-free-return-report.json";
 import { loadDe440Service } from "./flightEphemeris";
+import OrionCloseUp, { OrionBurnList, useOrionCloseUpData, type CloseUpView } from "./OrionCloseUp";
 import {
   formatElapsed, freeReturnEndCanonical, freeReturnPath, freeReturnReadout, freeReturnRotatingState, freeReturnTimeline,
   type EarthMoonMissionId, type FreeReturnPlayback, type TimelineTick,
@@ -566,6 +569,7 @@ export default function EarthMoonView() {
   const [frame, setFrame] = useState<EarthMoonFrame>("rotating");
   const [focus, setFocus] = useState<Focus>("system");
   const [focusSeq, setFocusSeq] = useState(0);
+  const [closeUpView, setCloseUpView] = useState<CloseUpView>("craft");
   // Read the initial mission, frame and camera query after mounting the server-rendered page.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -617,6 +621,8 @@ export default function EarthMoonView() {
   const fr = model.id === "free-return" && freeReturn ? freeReturnReadout(freeReturn, ui.t) : null;
   const elapsedS = ui.t * REPLAY.parameters.timeUnitS;
   const orion = artemisReplay?.stateAt(Math.min(artemisReplay.endS, artemisReplay.startS + elapsedS), frame);
+  const closeUp = useOrionCloseUpData(artemisReplay);
+  const closeUpTimeS = () => artemisReplay ? Math.min(artemisReplay.endS, artemisReplay.startS + clockRef.current.t * REPLAY.parameters.timeUnitS) : 0;
   const days = daysFromCanonical(REPLAY, ui.t);
   const endDays = daysFromCanonical(REPLAY, model.tEnd);
   const chooseFocus = (f: Focus) => { setFocus(f); setFocusSeq((s) => s + 1); };
@@ -645,6 +651,9 @@ export default function EarthMoonView() {
           <Link href="/flight" className="shrink-0 text-[11px] text-cyan-300/80 hover:underline">← 飞行视图</Link>
         </div>
         <Toggle label="任务" value={mission} onChange={setMission} options={MISSIONS} />
+        {mission === "artemis" ? (
+          <Link href="/flight?traj=sls-ascent" prefetch={false} className="inline-flex items-center text-[11px] text-cyan-300/80 hover:underline max-lg:min-h-10">← SLS 近地回放（模型）</Link>
+        ) : null}
         {loading ? <div style={{ color: TEXT.muted }}>正在读取自由返回数据…</div> : null}
         {mission === "artemis" && !artemisReplay ? (
           <div role="status" className="space-y-2">
@@ -719,6 +728,7 @@ export default function EarthMoonView() {
             <div>位置 JPL Horizons · 月球 DE440s · 天体纹理朝向为示意</div>
           </div>
         ) : null}
+        {artemisReplay ? <OrionBurnList data={closeUp} onSeek={(tdbS) => { seekTo((tdbS - artemisReplay.startS) / REPLAY.parameters.timeUnitS); setCloseUpView("earth"); }} /> : null}
         {ticks.length ? (
           <div className="space-y-1" data-testid="earth-moon-events">
             <div style={{ color: TEXT.secondary }}>
@@ -785,6 +795,8 @@ export default function EarthMoonView() {
           </div>
         </div>
       </aside>
+
+      {showScene && artemisReplay ? <OrionCloseUp data={closeUp} timeSAt={closeUpTimeS} tdbS={artemisReplay.startS + elapsedS} view={closeUpView} onViewChange={setCloseUpView} /> : null}
 
       {showScene ? <div className="absolute inset-x-3 bottom-3 z-20 rounded border border-white/10 bg-black/70 px-3 py-2 text-[12px]" data-testid="earth-moon-timebar">
         {ticks.length ? (

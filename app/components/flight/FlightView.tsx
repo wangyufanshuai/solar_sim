@@ -30,6 +30,9 @@
  * target form a source switch that keeps the current instant when it lies inside the other source.
  * Without a model to draw (craftModel false) the close-up, magnification and demo-thrust controls
  * and the crew-module line are left out.
+ * 美 10-a: `craftModel: "sls"` draws the procedural SLS stack (SlsVehicle.tsx), staged and lit from
+ * the launch replay's events and thrust (slsStack.ts); its close-up is 250 m away (98 m stack) and
+ * it has no demonstration thrust.
  * F4-e: replays with Codex's eclipse fixture (missionReplays.withEclipseEvents) list the penumbra and
  * umbra crossings among the events. The lighting phase over the replay (flightEvents.
  * illuminationSpans: the fixture's phase at the start plus the crossings in order) is drawn as
@@ -52,9 +55,10 @@
  */
 import { Canvas } from "@react-three/fiber";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import * as THREE from "three";
-import type { EphemerisEvaluator, Trajectory } from "../../lib/astro/contract";
+import type { EphemerisEvaluator } from "../../lib/astro/contract";
 import { RelativisticOpticsProvider, useRelativisticOpticsStateRef } from "../../context/RelativisticOpticsContext";
 import ExposureControl from "../ExposureControl";
 import FlightScene, {
@@ -68,6 +72,7 @@ import FlightScene, {
   type ViewRequest,
 } from "./FlightScene";
 import { DEMO_ENGINE } from "./spacecraftDisplay";
+import { slsStackSource } from "./slsStack";
 import { crewModuleDetail, crewModuleText, getCrewModuleState, subscribeCrewModule } from "./crewModuleModel";
 import { FLIGHT_TRAJECTORIES, loadTrajectory, trajectoryById, trajectorySpan, type FlightTrajectoryEntry, type LoadedFlightTrajectory } from "./flightTrajectories";
 import { hiddenReadouts, type LoadedMissionReplay } from "./missionReplays";
@@ -95,11 +100,19 @@ import { GP_DENSITIES, GP_MANIFEST_URL, GpCloudModel, sphericalAltitudeKm, type 
 import { burnSpans, countdownText, eventProgress, illuminationSpans, PHASE_NAME, phaseAt, placeTickLabels, tickGroup, tickText, timelineMarks, timelineTicks, type IlluminationPhase, type TickGroup } from "./flightEvents";
 
 const SPEEDS = [60, 600, 3600, 6 * 3600, 86400] as const;
-const speedLabel = (s: number) => (s < 3600 ? `${s / 60} 分/秒` : s < 86400 ? `${s / 3600} 时/秒` : `${s / 86400} 天/秒`);
+const LAUNCH_SPEEDS = [1, 10, ...SPEEDS] as const;
+function speedLabel(s: number): string {
+  if (s < 60) return `${s} 秒/秒`;
+  if (s < 3600) return `${s / 60} 分/秒`;
+  if (s < 86400) return `${s / 3600} 时/秒`;
+  return `${s / 86400} 天/秒`;
+}
 const SCALES: readonly TimeScaleName[] = ["UTC", "TT", "TDB"];
 const FOCUS_LABEL: Record<FlightFocus, string> = { earth: "地球", moon: "月球", craft: "航天器" };
 /** close-up preset: 40 m from the craft, scene units */
 const CLOSE_UP_DISTANCE = 0.04 / KM_PER_UNIT;
+/** the SLS stack is 98 m tall: its close-up stands further off */
+const SLS_CLOSE_UP_DISTANCE = 0.25 / KM_PER_UNIT;
 /** events within this fraction of the timeline share one tick */
 const TICK_MERGE = 0.006;
 /**
@@ -163,17 +176,17 @@ function de440Progress(state: De440LoadState): string {
 
 /** the selected trajectory; `?traj=<id>` picks the initial one */
 export default function FlightView() {
-  const [id, setId] = useState(() => trajectoryById(new URLSearchParams(window.location.search).get("traj")).id);
+  const query = useSearchParams();
+  const entry = trajectoryById(query.get("traj"));
+  const forceProvisional = query.get("ephemeris") === "provisional";
   // F4 source switch: the instant to reopen at (TDB s), kept only if inside the new trajectory
   const [carryTdb, setCarryTdb] = useState<number | null>(null);
   const select = (next: string, keepTdb: number | null = null) => {
     setCarryTdb(keepTdb);
-    setId(next);
     const url = new URL(window.location.href);
     url.searchParams.set("traj", next);
     window.history.replaceState(null, "", url);
   };
-  const entry = trajectoryById(id);
   const [loaded, setLoaded] = useState<{ id: string; data: LoadedFlightTrajectory } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   useEffect(() => {
@@ -185,14 +198,23 @@ export default function FlightView() {
     );
     return () => { live = false; };
   }, [entry]);
-  if (!loaded || loaded.id !== id) {
+  if (!loaded || loaded.id !== entry.id) {
     return (
       <div className="flex h-[100dvh] w-screen items-center justify-center bg-black text-[13px] text-slate-300" data-testid="flight-trajectory-loading">
         {loadError ? <span className="text-red-300">轨迹 {entry.title} 加载失败：{loadError}</span> : <span>正在加载轨迹：{entry.title}…</span>}
       </div>
     );
   }
-  return <FlightTrajectoryView key={id} entry={entry} traj={loaded.data.traj} mission={loaded.data.mission} carryTdb={carryTdb} onSelect={select} />;
+  return (
+    <FlightTrajectoryView
+      key={`${entry.id}:${forceProvisional}`}
+      entry={entry}
+      data={loaded.data}
+      carryTdb={carryTdb}
+      onSelect={select}
+      forceProvisional={forceProvisional}
+    />
+  );
 }
 
 const FORMAT_LABEL = { OEM: "CCSDS OEM", TLE: "TLE（SGP4 推算）" } as const;
@@ -288,18 +310,25 @@ function GpPanel({ model, tdb, visible, onVisible, className = "" }: { model: Gp
   );
 }
 
-function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
-  entry: FlightTrajectoryEntry; traj: Trajectory; mission?: LoadedMissionReplay; carryTdb: number | null; onSelect: (id: string, keepTdb?: number | null) => void;
+function FlightTrajectoryView({ entry, data, carryTdb, onSelect, forceProvisional }: {
+  entry: FlightTrajectoryEntry;
+  data: LoadedFlightTrajectory;
+  carryTdb: number | null;
+  onSelect: (id: string, keepTdb?: number | null) => void;
+  forceProvisional: boolean;
 }) {
+  const { traj, mission, launch } = data;
   const span = trajectorySpan(traj);
   const { t0: T0, t1: T1 } = span;
-  const start = carryTdb !== null && carryTdb >= T0 && carryTdb <= T1 ? carryTdb : span.start;
+  const initialTdb = launch ? T0 : span.start;
+  const start = carryTdb !== null && carryTdb >= T0 && carryTdb <= T1 ? carryTdb : initialTdb;
   const hidden = hiddenReadouts(mission?.importInfo);
   const hasModel = entry.craftModel !== false;
+  const sls = useMemo(() => (entry.craftModel === "sls" && launch ? slsStackSource(launch) : null), [entry.craftModel, launch]);
+  const closeUp = sls ? SLS_CLOSE_UP_DISTANCE : CLOSE_UP_DISTANCE;
   const [ephemerisInfo, setEphemerisInfo] = useState<FlightEphemeris | null>(null);
   const ephemeris: EphemerisEvaluator | null = ephemerisInfo?.evaluator ?? null;
   const [ephemerisError, setEphemerisError] = useState<string | null>(null);
-  const [forceProvisional] = useState(() => new URLSearchParams(window.location.search).get("ephemeris") === "provisional");
   // why this trajectory's DE440 window is not shown (load failure or window outside the kernel)
   const [de440Error, setDe440Error] = useState<string | null>(null);
   const de440Load = useSyncExternalStore(subscribeDe440Load, getDe440LoadState, getDe440LoadState);
@@ -319,11 +348,16 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
     }
     return () => { live = false; };
   }, [T0, T1, forceProvisional]);
-  const flight = useMemo(() => (ephemeris ? prepareFlight(traj, ephemeris) : null), [ephemeris, traj]);
+  const displayEvents = launch?.events ?? traj.events;
+  const flight = useMemo(() => {
+    if (!ephemeris) return null;
+    const thrustAt = launch ? (tdb: number) => launch.telemetryAt(tdb).thrustN : undefined;
+    return prepareFlight(traj, ephemeris, displayEvents, thrustAt);
+  }, [ephemeris, traj, displayEvents, launch]);
   const t0 = T0, t1 = T1;
-  const marks = useMemo(() => timelineMarks(traj, T0, T1), [traj, T0, T1]);
+  const marks = useMemo(() => timelineMarks({ events: displayEvents }, T0, T1), [displayEvents, T0, T1]);
   const ticks = useMemo(() => timelineTicks(marks, TICK_MERGE), [marks]);
-  const spans = useMemo(() => burnSpans(traj), [traj]);
+  const spans = useMemo(() => launch?.burnSpans ?? burnSpans(traj), [traj, launch]);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [trackPx, setTrackPx] = useState(0);
   useEffect(() => {
@@ -396,9 +430,12 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
   };
 
   const state = interpolateTrajectory(traj, ui.tdb, flight?.linear);
+  const launchTelemetry = launch?.telemetryAt(ui.tdb);
+  const massKg = launchTelemetry?.massKg ?? state.massKg;
+  const massIsModeled = launch !== undefined || mission?.importInfo.ancillary.mass === "modeled";
   const rKm = Math.hypot(...state.pos), vKmS = Math.hypot(...state.vel);
   const inconsistent = flight ? flight.consistency.filter((c) => !c.consistent) : [];
-  const elapsedH = (ui.tdb - t0) / 3600;
+  const elapsed = (tdb: number) => launch ? `T+${(tdb - t0).toFixed(1)} s` : `T+${((tdb - t0) / 3600).toFixed(2)} h`;
   // C2: every time string on the page comes from this one readout
   const labels = timeLabels(fromTdb(tdbTime(ui.tdb)));
   const ephWindow = ephemeris?.window;
@@ -452,9 +489,11 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
             showEvents={showEvents}
             showMarkers={showMarkers}
             barycenterProxies={ephemerisInfo?.de440 ?? false}
+            earthRadiusKm={launch?.earthRadiusKm}
             showCraftMarker={showCraftMarker}
             showCraftModel={hasModel}
-            demoThrust={demoThrust && hasModel}
+            sls={sls}
+            demoThrust={demoThrust && hasModel && !sls}
             magnify={magnify}
             statusRef={statusRef}
             craftLabel={`${traj.craftId}（位置标记）`}
@@ -567,8 +606,30 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
               {FLIGHT_TRAJECTORIES.map((e) => <option key={e.id} value={e.id}>{e.title}</option>)}
             </select>
             <div className="mt-1 font-mono">{traj.craftId}</div>
+            {launch ? (
+              <div className="mt-1 space-y-0.5 text-amber-200/90" data-testid="flight-launch-summary">
+                <div className="text-slate-300">初始入轨 {elapsed(launch.insertionTdbS)} · 高度 {launch.insertion.altitudeKm.toFixed(1)} km</div>
+                <div className="flex flex-wrap gap-x-3 text-[11px] text-cyan-300">
+                  <button type="button" className="hover:underline max-lg:min-h-10" onClick={() => jump(launch.insertionTdbS)}>跳到初始入轨</button>
+                  <Link href="/flight/earth-moon?mission=artemis" prefetch={false} className="inline-flex items-center hover:underline max-lg:min-h-10">Orion 执飞 →</Link>
+                </div>
+                <details className="text-[11px] text-slate-300">
+                  <summary className="cursor-pointer max-lg:py-2">入轨对照 · NASA 飞后报告</summary>
+                  <table className="w-full text-left tabular-nums">
+                    <thead><tr><th>读数</th><th>模型</th><th>NASA</th></tr></thead>
+                    <tbody>
+                      <tr><th className="font-normal">速度 km/s</th><td>{launch.insertion.speedKmPerSec.toFixed(6)}</td><td>{launch.publishedInsertion.speedKmPerSec.toFixed(6)}</td></tr>
+                      <tr><th className="font-normal">近地点 km</th><td>{launch.insertion.perigeeAltitudeKm.toFixed(3)}</td><td>{launch.publishedInsertion.perigeeAltitudeKm.toFixed(3)}</td></tr>
+                      <tr><th className="font-normal">远地点 km</th><td>{launch.insertion.apogeeAltitudeKm.toFixed(3)}</td><td>{launch.publishedInsertion.apogeeAltitudeKm.toFixed(3)}</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+              </div>
+            ) : null}
             <div className="text-slate-400">数据原点 地心 · 渲染原点 {FOCUS_LABEL[focus]}（浮点原点）· 坐标 J2000 黄道 · 1 单位 = {KM_PER_UNIT} km（真实比例）</div>
-            {hasModel ? (
+            {sls ? (
+              <div className="mt-1 text-slate-400" data-testid="flight-crew-module">SLS Block 1 程序化整箭（公开尺寸取整，示意形状）· 分级与尾焰按任务事件和模型推力 · 分离部件不再绘制</div>
+            ) : hasModel ? (
               <div className={crewModule.phase === "fallback" ? "mt-1 text-amber-200/80" : "mt-1 text-slate-400"} data-testid="flight-crew-module" title={crewModuleDetail(crewModule)}>{crewModuleText(crewModule)}</div>
             ) : (
               <div className="mt-1 text-slate-400" data-testid="flight-crew-module">不画航天器模型（占位模型是 Orion，不是该目标），只画位置标记</div>
@@ -579,11 +640,12 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
               <div key={sc} className={sc === scale ? "text-cyan-100" : "text-slate-400"} data-testid={`flight-time-${sc}`}>{labels[sc]}</div>
             ))}
             <div className="text-slate-400">{labels.taiMinusUtc} · {labels.tdbMinusTt}</div>
-            <div>T+{elapsedH.toFixed(2)} h</div>
-            <div>|r| {Math.round(rKm).toLocaleString("zh-CN")} km · 高度 {Math.round(rKm - 6371).toLocaleString("zh-CN")} km</div>
+            <div>{elapsed(ui.tdb)}</div>
+            {launch ? <div className="text-amber-200" data-testid="flight-launch-phase">{launch.phaseAt(ui.tdb)}</div> : null}
+            <div>|r| {Math.round(rKm).toLocaleString("zh-CN")} km · 高度 {Math.round(rKm - (launch?.earthRadiusKm ?? 6371)).toLocaleString("zh-CN")} km</div>
             <div data-testid="flight-speed-mass">
               |v| {vKmS.toFixed(3)} km/s
-              {hidden.mass ? null : ` · 质量 ${Math.round(state.massKg).toLocaleString("zh-CN")} kg${mission?.importInfo.ancillary.mass === "modeled" ? "（模型值）" : ""}`}
+              {hidden.mass ? null : ` · 质量 ${Math.round(massKg).toLocaleString("zh-CN")} kg${massIsModeled ? "（模型值）" : ""}`}
             </div>
             {state.linear ? <div className="text-slate-400">当前段采样不自洽，直线插值</div> : null}
             <div data-testid="flight-next-event">
@@ -602,7 +664,7 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
               );
             })() : null}
             {hidden.thrust ? null : <div data-testid="flight-engine">
-              {status && status.engine.source !== "none"
+              {launchTelemetry ? `推力 ${(launchTelemetry.thrustN / 1000).toFixed(1)} kN（模型值）` : status && status.engine.source !== "none"
                 ? `推力 ${(status.engine.thrustN / 1000).toFixed(1)} kN · Isp ${status.engine.ispS !== null ? `${Math.round(status.engine.ispS)} s` : "未知"}${status.engine.massFlowKgS !== null ? ` · ṁ ${status.engine.massFlowKgS.toFixed(2)} kg/s` : ""}（${ENGINE_SOURCE_LABEL[status.engine.source]}）`
                 : "推力 0（滑行）"}
             </div>}
@@ -615,7 +677,7 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
                   {FOCUS_LABEL[f]}
                 </button>
               ))}
-              {hasModel ? <button type="button" onClick={() => setFocus("craft", CLOSE_UP_DISTANCE)} className={`rounded border px-2 py-0.5 max-lg:min-h-10 max-lg:px-3 ${focus === "craft" && view.distance === CLOSE_UP_DISTANCE ? "border-cyan-300/60 text-cyan-100" : "border-white/15 text-slate-300"}`}>
+              {hasModel ? <button type="button" onClick={() => setFocus("craft", closeUp)} className={`rounded border px-2 py-0.5 max-lg:min-h-10 max-lg:px-3 ${focus === "craft" && view.distance === closeUp ? "border-cyan-300/60 text-cyan-100" : "border-white/15 text-slate-300"}`}>
                 近景
               </button> : null}
             </div>
@@ -634,10 +696,10 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
                 <span>显示放大（非真实比例）</span>
                 <input type="checkbox" checked={magnify} onChange={(e) => setMagnify(e.target.checked)} aria-label="显示放大" />
               </label>
-              <label className={`${TOGGLE_ROW} ${half("view")}`} data-narrow-tab="view">
+              {sls ? null : <label className={`${TOGGLE_ROW} ${half("view")}`} data-narrow-tab="view">
                 <span>演示推力（非任务数据）</span>
                 <input type="checkbox" checked={demoThrust} onChange={(e) => setDemoThrust(e.target.checked)} aria-label="演示推力" />
-              </label>
+              </label>}
             </>
           ) : null}
           {eclipse ? (
@@ -691,7 +753,7 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
               <div>数据坐标系 {traj.frame} → 显示 ECLIPJ2000</div>
               <div>原点 {typeof traj.origin === "string" ? traj.origin : traj.origin.bodyId}</div>
               <div>来源 {traj.provenance.source}{traj.provenance.errorVsRefKm !== undefined ? ` · 参考误差 ${traj.provenance.errorVsRefKm} km` : ""}</div>
-              <div>采样 {traj.samples.length} · 事件 {traj.events.length}</div>
+              <div>采样 {traj.samples.length} · 事件 {displayEvents.length}</div>
               <div>{labels.jdTdb}</div>
               <div>时间换算 F1（app/lib/astro/timeScales，对 SOFA 样例 UTC 往返 &lt; 1 µs）</div>
               <div>星历 {ephWindow ? `${ephWindow.source} · ${ephWindow.revision}` : "加载中"}</div>
@@ -720,12 +782,13 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
                   <button
                     type="button"
                     onClick={() => jump(m.tdb)}
+                    title={launch ? m.label ?? undefined : undefined}
                     aria-current={progress.last?.index === m.index ? "step" : undefined}
                     className={`w-full rounded border px-1 text-left hover:bg-white/10 max-lg:min-h-10 max-lg:py-1 ${isNext ? "border-amber-300/50" : "border-transparent"} ${passed ? "opacity-55" : ""}`}
                   >
-                    <div className="text-amber-100">{m.name}{derivedEvents ? <span className="ml-1 rounded border border-amber-300/40 px-0.5 text-[10px] text-amber-200" data-testid="flight-event-derived">推导</span> : null}{m.label ? <span className="ml-1 text-[10px] text-slate-400">{m.label}</span> : null}</div>
+                    <div className="text-amber-100">{m.name}{derivedEvents ? <span className="ml-1 rounded border border-amber-300/40 px-0.5 text-[10px] text-amber-200" data-testid="flight-event-derived">推导</span> : null}{m.label && !launch ? <span className="ml-1 text-[10px] text-slate-400">{m.label}</span> : null}</div>
                     <div className="font-mono text-[10px] text-slate-400">
-                      T+{((m.tdb - t0) / 3600).toFixed(2)} h · {m.kind}{isNext ? ` · ${countdownText(m.tdb - ui.tdb)}` : ""}
+                      {elapsed(m.tdb)}{launch ? "" : ` · ${m.kind}`}{isNext ? ` · ${countdownText(m.tdb - ui.tdb)}` : ""}
                     </div>
                   </button>
                 </li>
@@ -740,7 +803,7 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
             {ui.playing ? "暂停" : "播放"}
           </button>
           <select value={ui.speed} onChange={(e) => setClock({ speed: Number(e.target.value) })} className="rounded border border-white/20 bg-black px-1 py-1 max-lg:h-10" aria-label="播放速度">
-            {SPEEDS.map((s) => <option key={s} value={s}>{speedLabel(s)}</option>)}
+            {(launch ? LAUNCH_SPEEDS : SPEEDS).map((s) => <option key={s} value={s}>{speedLabel(s)}</option>)}
           </select>
           <div className="relative flex-1 pt-7 max-lg:order-1 max-lg:basis-full" ref={trackRef}>
             {/* timeline marks: event labels that fit, burning spans (orange) and event ticks coloured by kind */}
@@ -788,7 +851,7 @@ function FlightTrajectoryView({ entry, traj, mission, carryTdb, onSelect }: {
                   onClick={() => jump(tk.marks[0]!.tdb)}
                   className="pointer-events-auto absolute bottom-0 h-4 w-2 -translate-x-1/2"
                   style={{ left: onTrack(tk.fraction) }}
-                  title={`${tickName(tk)}（T+${((tk.marks[0]!.tdb - t0) / 3600).toFixed(2)} h）`}
+                  title={`${tickName(tk)}（${elapsed(tk.marks[0]!.tdb)}）`}
                   aria-label={`跳到 ${tickName(tk)}`}
                 >
                   <span className={`mx-auto block h-4 ${progress.next && tk.marks.some((m) => m.index === progress.next!.index) ? "w-0.5" : "w-px opacity-70"} ${TICK_BG[tickGroup(tk)]}`} />

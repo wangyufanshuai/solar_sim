@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FLIGHT_TRAJECTORIES, loadTrajectory } from "./flightTrajectories";
+import { FLIGHT_TRAJECTORIES, loadTrajectory, trajectoryById } from "./flightTrajectories";
 import { hiddenReadouts, issOemReplay, issTleReplay, starlinkTleReplay, STARLINK_SPAN_S, TLE_STEP_S, withEclipseEvents, type EclipseFixture, type EclipseOverlay } from "./missionReplays";
 import { illuminationSpans, timelineMarks } from "./flightEvents";
 import { derivePeriapsisEvents, importMission, sampleMissionIcrf } from "../../lib/flight/missionReplay";
@@ -8,6 +8,7 @@ import codexStarlink from "../../lib/astro/fixtures/real-starlink-sgp4-replay.js
 import codexIss from "../../lib/astro/fixtures/real-iss-oem-replay.json";
 import { importedStateToIcrf } from "../../lib/astro/missionFrames";
 import { segmentConsistency } from "./trajectoryMath";
+import { loadSlsAscentPlayback } from "../../lib/flight/flightPlayback";
 
 const OEM = readFileSync("scripts/fixtures/iss-oem-excerpt.txt", "utf8");
 const TLE = readFileSync("scripts/fixtures/mission-catalog.tle", "utf8");
@@ -21,6 +22,39 @@ describe("flight trajectory registry", () => {
       expect(await loadTrajectory(e)).toBe(a);
       expect(Boolean(a.mission)).toBe(e.target !== undefined);
     }
+  });
+
+  it("loads the SLS trajectory with every mission event, including the distinct insertion at core cutoff", async () => {
+    const entry = trajectoryById("sls-ascent");
+    expect(entry.id).toBe("sls-ascent");
+    const { traj, launch } = await loadTrajectory(entry);
+    const { archive } = await loadSlsAscentPlayback();
+    expect(traj).toBe(archive.trajectory);
+    expect(launch?.earthRadiusKm).toBeCloseTo(6378.137, 9);
+
+    const start = traj.samples[0]!.tdb.secondsSinceJ2000;
+    const end = traj.samples.at(-1)!.tdb.secondsSinceJ2000;
+    const marks = timelineMarks(launch!, start, end);
+    expect(marks.map(({ tdb, label }) => [tdb, label])).toEqual(archive.missionEvents.map((event) =>
+      [event.tdbSecondsSinceJ2000, event.label]));
+    expect(marks[0]?.kind).toBe("burn-start");
+    expect(marks.filter((mark) => mark.tdb === start + 483).map((mark) => mark.kind)).toEqual(["burn-end", "orbit-insertion"]);
+  });
+
+  it("preserves the booster mass step and ICPS thrust discontinuities in SLS readouts", async () => {
+    const { traj, launch } = await loadTrajectory(trajectoryById("sls-ascent"));
+    expect(launch?.telemetryAt).toBeTypeOf("function");
+    const start = traj.samples[0]!.tdb.secondsSinceJ2000;
+    const separation = traj.samples.findIndex((sample) => sample.tdb.secondsSinceJ2000 === start + 132);
+    const before = traj.samples[separation - 1]!;
+    const after = traj.samples[separation]!;
+    const midpoint = (before.tdb.secondsSinceJ2000 + after.tdb.secondsSinceJ2000) / 2;
+    expect(launch!.telemetryAt(midpoint).massKg).toBeCloseTo((before.massKg + after.massKg + 198_600) / 2, 8);
+    expect(launch!.telemetryAt(start + 132).massKg).toBe(after.massKg);
+    expect(launch!.telemetryAt(start + 3175.5).thrustN).toBe(0);
+    expect(launch!.telemetryAt(start + 3176).thrustN).toBeCloseTo(110_000, 6);
+    expect(launch!.telemetryAt(start + 3197.5).thrustN).toBeCloseTo(110_000, 6);
+    expect(launch!.telemetryAt(start + 3198).thrustN).toBe(0);
   });
 
   it("the lunar arc keeps its 2881 samples after the lazy load", async () => {

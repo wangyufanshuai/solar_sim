@@ -165,18 +165,19 @@ export const BAND_LINEAR = 2;
 /**
  * Kind and thrust fraction of the piece of path around `tdbSec`. Burn when the trajectory carries
  * thrust or the events mark a burn interval; the fraction is |F| / F_ref from the trajectory, or 1
- * for an event-only burn (thrust magnitude unknown).
+ * for an event-only burn (thrust magnitude unknown). An explicit magnitude takes precedence.
  */
 export function bandPiece(
   traj: Trajectory,
   tdbSec: number,
   bursts: readonly BurnInterval[],
   linearSegments: ReadonlySet<number>,
+  thrustN?: number,
 ): { kind: number; thrust: number } {
   const st = interpolateTrajectory(traj, tdbSec, linearSegments);
-  const f = norm(st.thrustN);
+  const f = thrustN ?? norm(st.thrustN);
   if (f > 0) return { kind: BAND_BURN, thrust: Math.min(2, f / PLUME_REF_THRUST_N) };
-  if (inBurn(bursts, tdbSec)) return { kind: BAND_BURN, thrust: 1 };
+  if (thrustN === undefined && inBurn(bursts, tdbSec)) return { kind: BAND_BURN, thrust: 1 };
   return { kind: st.linear ? BAND_LINEAR : BAND_COAST, thrust: 0 };
 }
 

@@ -1,6 +1,6 @@
 /**
  * Roadmap E1 release-candidate acceptance: every public route of the allow-list
- * (app/lib/atlasProxyContractV562.ts) opened at desktop 1440×900 and phone 390×844 (touch, DPR 1),
+ * (app/lib/atlasProxyContractV562.ts), plus query-selected replays such as the SLS ascent, opened at desktop 1440×900 and phone 390×844 (touch, DPR 1),
  * one page at a time (low memory). For each: HTTP status of the document, console errors (404s are
  * listed by path instead), uncaught page errors, horizontal overflow, and a JPEG of the viewport
  * after the page has settled. Navigation waits for the load event; network idle is then awaited
@@ -14,7 +14,7 @@ import sharp from "sharp";
 
 const [outDir = "docs/screenshots/e1-rc", base = "http://127.0.0.1:3002"] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
-const ROUTES = ["/", "/downloads", "/lab", "/flight", "/flight/windows", "/flight/relativistic", "/flight/gr", "/flight/earth-moon", "/flight/mars", "/flight/mission", "/fiction/hourglass", "/fiction/signals", "/fiction/agents", "/fiction/timeline"];
+const ROUTES = ["/", "/downloads", "/lab", "/flight", "/flight/windows", "/flight/relativistic", "/flight/gr", "/flight/earth-moon", "/flight/mars", "/flight/mission", "/flight?traj=sls-ascent", "/fiction/hourglass", "/fiction/signals", "/fiction/agents", "/fiction/timeline"];
 const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900, mobile: false },
   { name: "phone", width: 390, height: 844, mobile: true },
@@ -42,7 +42,7 @@ for (const vp of VIEWPORTS) for (const route of ROUTES) {
   const networkIdle = await page.waitForLoadState("networkidle", { timeout: 30_000 }).then(() => true, () => false);
   await page.waitForTimeout(SETTLE_MS);
   const horizontalOverflowPx = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)).catch(() => -1);
-  const file = `${vp.name}${route === "/" ? "-home" : route.replaceAll("/", "-")}.jpg`;
+  const file = `${vp.name}${route === "/" ? "-home" : route.replace(/[/?=&]/g, "-")}.jpg`;
   const png = await page.screenshot({ timeout: 60_000 }).catch(() => null);
   if (png) await sharp(png).jpeg({ quality: 82 }).toFile(`${outDir}/${file}`);
   rows.push({ route, viewport: vp.name, status, networkIdle, consoleErrors, pageErrors, notFound: [...new Set(notFound)], horizontalOverflowPx, file: png ? file : "", loadMs });

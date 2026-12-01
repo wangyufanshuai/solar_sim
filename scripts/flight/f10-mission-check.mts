@@ -204,6 +204,11 @@ const program: MissionProgram = {
 };
 const json = page.getByTestId("mission-json");
 await page.getByText("任务脚本 JSON（支持 target-vary-achieve）", { exact: true }).click();
+// The details toggle initializes the editor asynchronously from the active preset.
+await page.waitForFunction(() => {
+  const field = document.querySelector<HTMLTextAreaElement>('[data-testid="mission-json"]');
+  return field?.value.includes('"id": "earth-mars-2028"');
+});
 async function applyProgram(value: MissionProgram) {
   await json.fill(JSON.stringify(value));
   await page.getByRole("button", { name: "应用 JSON" }).click();
