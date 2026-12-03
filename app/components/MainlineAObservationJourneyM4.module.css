@@ -14,6 +14,12 @@
 .story[open] { max-height:180px; overflow:auto; overscroll-behavior:contain; }
 .relation { color:#a8b8c1; font-size:11px; }
 .status { color:#aabdc7; font-size:11px; line-height:1.5; margin:2px 0 8px; }
+.statusRow { display:flex; align-items:center; gap:8px; margin:2px 0 8px; }
+.statusRow .status { flex:1; margin:0; }
+.autoplay { flex-shrink:0; min-width:44px; min-height:44px; padding:0 8px; border:1px solid #3d5664; border-radius:6px; background:transparent; color:#a5c8d4; font-size:11px; }
+.autoplay[aria-pressed="true"] { border-color:#b8a580; background:#2a2618; color:#e6d6b0; }
+.autoplay:hover { background:#203846; }
+.autoplay[aria-pressed="true"]:hover { background:#3a3420; }
 .actions { display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:5px; }
 .actions[hidden],.story[hidden] { display:none; }
 .returnNotice { min-width:0; }
@@ -32,4 +38,5 @@
   .story summary { min-height:44px; }
   .story[open] { max-height:140px; }
   .status { margin:0 0 6px; }
+  .statusRow { margin:0 0 6px; }
 }

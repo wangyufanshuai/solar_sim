@@ -1,8 +1,9 @@
 # Orbit Atlas source snapshot (GitHub `main`)
 
-Source commit: `78c0e591` (`78c0e591a9fd728bbb0abcd8c5bd6c85878bac36`) on the local development
-trunk, after the F10 release merge and the art items 10-a to 11-b.
-Published parent: `591d0040bd0d87b23f751c86dc6eea174f4d09ab` (F10 engineering mission source snapshot).
+Source commit: `1b3ea299` (`1b3ea299e6367485ec46ac8a35e8a4383c387c2c`) on the local branch
+`claude/f9-voyager`: F9 JWST L2, Voyager 1/2 and New Horizons on /flight/deep-space, and the
+F10-v3 third-body tracks in the workbench 3D view.
+Published parent: `5ab48262781720604b0c8038da8b21edaa1fe734` (art items 10-a to 11-b snapshot on `main`).
 The June 2026 `main` is kept unchanged as `archive/main-2026-06`.
 
 The local development history is not published: it carries data files above GitHub's

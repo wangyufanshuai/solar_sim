@@ -27,12 +27,10 @@
  */
 import Link from "next/link";
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { runFictionAgentGateway } from "../../lib/fiction/sim/fictionAgentGateway";
-import { loadFictionNarrativeScenario } from "../../lib/fiction/sim/fictionNarrativeAgents";
 import { sampleFictionProbeFlight, type FictionProbeFlight } from "../../lib/fiction/sim/fictionProbe";
-import { loadFictionProbeDemo, loadFictionProbeTimeline } from "../../lib/fiction/sim/fictionProbeReplay";
+import { loadFictionProbeTimeline } from "../../lib/fiction/sim/fictionProbeReplay";
 import {
-  createFictionTimeline, loadFictionTimeline, loadFictionTimelineOrbitSampler, type FictionTimeline, type FictionTimelineFrame,
+  loadFictionTimeline, type FictionTimeline, type FictionTimelineFrame,
 } from "../../lib/fiction/sim/fictionTimeline";
 import { ACTION_NAMES, MODE_NAMES, SITE_STATE_COLORS } from "./civilizationDisplay";
 import FictionBadge from "./FictionBadge";
@@ -40,50 +38,15 @@ import { STAR_LINE_COLORS, STAR_NAMES } from "./hanhaiDisplay";
 import { SIGNAL_COLORS } from "./signalsDisplay";
 import {
   DATASETS, EVENT_KIND_NAMES, INTERSTELLAR_BOUNDS, PHASE_NAMES, PROPULSION_NAMES, SECONDS_PER_JULIAN_YEAR, TRAIL_SAMPLES_PER_YEAR,
-  compareWithinUlp, coordinateYearAtProperTime, eventLabel, fmtBeta, fmtResource, fmtSci, fmtSpan, fmtYear, grow, isDatasetId, nextEventTime,
+  coordinateYearAtProperTime, eventLabel, fmtBeta, fmtResource, fmtSci, fmtSpan, fmtYear, grow, isDatasetId, nextEventTime,
   planProjector, polyline, probeDistanceLy, probeLabel, readoutText, rulingText, rulingsBySite, sampleIndexAt, sampleTrails,
-  signalKey, siteLabel, timelineReadout, type LeafDrift, type Readout, type TimelineDatasetId, type Trails,
+  signalKey, siteLabel, timelineReadout, type Readout, type TimelineDatasetId, type Trails,
 } from "./timelineDisplay";
 
-type LoadResult = { timeline: FictionTimeline; drift: readonly LeafDrift[] | null };
-
-/** Largest last-place difference accepted between the recorded X6 log and this engine's replay. */
-const MAX_ENGINE_ULP = 4;
-
-/**
- * X6 replay. Codex's loadFictionProbeTimeline replays the recorded proposals and requires the
- * recomputed decision log to equal the fixture as JSON text. The fixture was written under Node 24,
- * whose Math.exp is 1 ulp off for two of its arguments; Chromium's is correctly rounded there, so the
- * strict check throws in the browser. Only for that error, the page repeats the same replay
- * (replayFictionAgentDecisionLog's steps: same scenario, fleet and proposals in the recorded order)
- * and accepts it when every non-number is identical and every number is within MAX_ENGINE_ULP; the
- * timeline is then built from this engine's log and the differing fields are listed on the page.
- */
-async function loadProbeTimeline(): Promise<LoadResult> {
-  try {
-    return { timeline: await loadFictionProbeTimeline(), drift: null };
-  } catch (error) {
-    if (!(error instanceof RangeError) || error.message !== "Decision log differs from the validated replay") throw error;
-    const [orbit, demo] = await Promise.all([loadFictionTimelineOrbitSampler(), loadFictionProbeDemo()]);
-    const scenario = await loadFictionNarrativeScenario(demo.log.seed, { climateWindow: "narrative" });
-    let index = 0;
-    const run = runFictionAgentGateway({ ...scenario.options, probeFleet: demo.probeFleet }, scenario.spacecraft, (observation) => {
-      const entry = demo.log.entries[index++];
-      if (!entry || entry.tick !== observation.tick || entry.timeJulianYears !== observation.timeJulianYears ||
-          entry.civilizationId !== observation.civilizationId) throw new RangeError("Decision log order or coverage differs");
-      return entry.proposalJson;
-    });
-    const drift = run.log.seed === demo.log.seed && index === demo.log.entries.length
-      ? compareWithinUlp(demo.log.entries, run.log.entries, MAX_ENGINE_ULP) : null;
-    if (!drift) throw error;
-    return { timeline: createFictionTimeline(orbit, run.replay, run.log), drift };
-  }
-}
-
-const LOADERS: Record<TimelineDatasetId, () => Promise<LoadResult>> = {
-  probes: loadProbeTimeline,
-  scripted: async () => ({ timeline: await loadFictionTimeline(), drift: null }),
-  recorded: async () => ({ timeline: await loadFictionTimeline({ mode: "recorded-model" }), drift: null }),
+const LOADERS: Record<TimelineDatasetId, () => Promise<FictionTimeline>> = {
+  probes: loadFictionProbeTimeline,
+  scripted: () => loadFictionTimeline(),
+  recorded: () => loadFictionTimeline({ mode: "recorded-model" }),
 };
 
 const PLANET_COLOR = "#60a5fa";
@@ -99,8 +62,6 @@ type Loaded = {
   readonly trails: Trails;
   readonly signalColor: ReadonlyMap<string, string>;
   readonly loadMs: number;
-  /** numeric fields where this engine's X6 replay differs from the recorded log (null: strict check passed) */
-  readonly drift: readonly LeafDrift[] | null;
 };
 
 type DebugHook = {
@@ -113,7 +74,6 @@ type DebugHook = {
   /** the hashed text itself, fetched only when a digest differs */
   text(): string;
   loadMs: number | null;
-  drift: readonly LeafDrift[] | null;
 };
 declare global {
   interface Window { __fictionTimeline?: DebugHook }
@@ -579,11 +539,11 @@ export default function TimelineView() {
     setError(null);
     try {
       const t0 = performance.now();
-      const { timeline, drift } = await LOADERS[id]();
+      const timeline = await LOADERS[id]();
       const trails = sampleTrails(timeline);
       const emissionIds = timeline.events.flatMap((e) => e.kind === "signal-emitted" ? [e.source.id] : []);
       const signalColor = new Map(emissionIds.map((sid, i) => [sid, SIGNAL_COLORS[i % SIGNAL_COLORS.length]!]));
-      const next: Loaded = { id, timeline, trails, signalColor, loadMs: performance.now() - t0, drift };
+      const next: Loaded = { id, timeline, trails, signalColor, loadMs: performance.now() - t0 };
       cache.current.set(id, next);
       if (my === seq.current) setLoaded(next);
     } catch (e) {
@@ -646,7 +606,7 @@ export default function TimelineView() {
   latest.current = { loaded, readout, dataset, t };
   useEffect(() => {
     const hook: DebugHook = {
-      status: "loading", dataset: "probes", time: DEFAULT_T, loadMs: null, drift: null,
+      status: "loading", dataset: "probes", time: DEFAULT_T, loadMs: null,
       async setDataset(id) { await load(id); for (let i = 0; i < 600 && latest.current.loaded?.id !== id; i++) await nextPaint(); await nextPaint(); },
       async setTime(v) { setPlaying(false); setT(v); for (let i = 0; i < 60 && latest.current.t !== v; i++) await nextPaint(); await nextPaint(); },
       async readout() {
@@ -671,7 +631,6 @@ export default function TimelineView() {
     hook.dataset = dataset;
     hook.time = t;
     hook.loadMs = loaded?.loadMs ?? null;
-    hook.drift = loaded?.drift ?? null;
   }, [loaded, dataset, error, t]);
 
   const meta = DATASETS.find((d) => d.id === dataset)!;
@@ -702,13 +661,6 @@ export default function TimelineView() {
 
       {loaded && readout && (
         <div className="flex flex-col gap-2">
-          {loaded.drift && (
-            <p className="rounded border border-amber-500/40 bg-amber-950/30 px-2 py-1 text-[12px] text-amber-100" data-testid="engine-drift">
-              本机重放与录制日志的离散结果完全相同；{loaded.drift.length} 个数值在末位不同（最多 {Math.max(0, ...loaded.drift.map((d) => d.ulp))} ulp）：
-              {loaded.drift.map((d) => `${d.path.split(".").slice(-1)[0]} ${d.recorded} → ${d.recomputed}`).join("；")}。
-              原因是录制所用 Node 的 Math.exp 与本浏览器在末位不同；页面显示本机的重算值。
-            </p>
-          )}
           <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 rounded border border-slate-700/70 bg-slate-950/95 px-2 py-1.5 text-[13px]" data-testid="controls">
             <button type="button" className="rounded border border-slate-600 px-2 hover:bg-slate-800" onClick={() => jump(-1)} title="上一个事件（←）">⏮</button>
             <button type="button" className="w-9 rounded border border-slate-600 px-2 hover:bg-slate-800" onClick={() => {

@@ -15,6 +15,11 @@
  *    the heliocentric camera and as the position-difference curve (data/f10-mars.json; the markers and
  *    the curve are the same numbers, see scripts/flight/f10-mars-assets.mts).
  *
+ * 4. 美 12-a: under the near-Mars view, a 3D close-up from the craft (MarsArrivalCloseUp.tsx).
+ *    美 12-b: Phobos and Deimos on the near-Mars view (marsMoons.ts, fitted mean elements, an
+ *    approximation): one orbit centred on the current time, projected on the insertion plane, and the
+ *    current position, in neutral ink so the categorical slots stay Earth, craft and Mars.
+ *
  * Dev hook: window.__marsViewDebug (clock, tab, view, events, and screen projection of each marker).
  */
 import Link from "next/link";
@@ -27,6 +32,8 @@ import {
   MARS_LEG_LABEL, marsCentredKm, marsTimeline, missionPaths, nearestIndex, orbitPlaneBasis, tdbCalendar, toPlane,
   type EarthMarsPlayback, type MarsCruiseId, type MarsData, type MarsTick, type PlaneBasis, type Vec3,
 } from "./marsMission";
+import MarsArrivalCloseUp from "./MarsArrivalCloseUp";
+import { MARS_MOONS, moonPositionKm } from "./marsMoons";
 
 const SURFACE = "#1a1a19";
 const TEXT = { primary: "#f0efec", secondary: "#c3c2b7", muted: "#8f8e86" };
@@ -68,7 +75,7 @@ declare global {
   interface Window {
     __marsViewDebug?: {
       pause(): void; play(): void; setTime(s: number): void; seconds(): number; tab(): TabId; setTab(t: TabId): void;
-      view(): ViewId; setView(v: ViewId): void; eventsAt(s: number): string[]; project(id: "craft" | "earth" | "mars"): [number, number] | null;
+      view(): ViewId; setView(v: ViewId): void; eventsAt(s: number): string[]; project(id: "craft" | "earth" | "mars" | "phobos" | "deimos"): [number, number] | null;
     };
   }
 }
@@ -128,6 +135,18 @@ function MissionScene({ pb, data, paths, nearPaths, basis, timeS, view, showPath
             <text x={SCENE / 2} y={SCENE / 2 + 4} fill={TEXT.secondary} fontSize={11} textAnchor="middle">火星</text>
             <line x1={periapsis[0]} y1={periapsis[1] - 5} x2={periapsis[0]} y2={periapsis[1] + 5} stroke={TEXT.secondary} strokeWidth={1} />
             <text x={periapsis[0] + 5} y={periapsis[1] - 7} fill={TEXT.muted} fontSize={10}>近火点</text>
+            {MARS_MOONS.map((m) => {
+              const period = (2 * Math.PI) / m.elements[1];
+              const orbit = Array.from({ length: 97 }, (_, i) => marsPx(toPlane(moonPositionKm(m, timeS + (i / 96 - 0.5) * period), basis)));
+              const [x, y] = marsPx(toPlane(moonPositionKm(m, timeS), basis));
+              return (
+                <g key={m.id} data-mars-moon={m.id}>
+                  <path d={pathD(orbit)} fill="none" stroke={TEXT.muted} strokeOpacity={0.7} strokeWidth={1} strokeDasharray="2 3" />
+                  <circle cx={x} cy={y} r={3.5} fill={SURFACE} stroke={TEXT.secondary} strokeWidth={1.5} />
+                  <text x={x + 6} y={y - 6} fill={TEXT.secondary} fontSize={10}>{m.label}</text>
+                </g>
+              );
+            })}
           </>
         )}
         {showPaths ? legs.map((leg) => {
@@ -233,6 +252,7 @@ function MissionPanel({ pb, data, report }: { pb: EarthMarsPlayback; data: MarsD
         const helio = clock.current.view === "helio";
         let xy: [number, number];
         if (id === "craft") xy = helio ? helioPx(helioXY(st.helioPosKm)) : marsPx(toPlane(marsCentredKm(st), basis));
+        else if (id === "phobos" || id === "deimos") { if (helio) return null; xy = marsPx(toPlane(moonPositionKm(MARS_MOONS.find((m) => m.id === id)!, clock.current.timeS), basis)); }
         else if (!helio) return null;
         else xy = helioPx(helioXY(id === "earth" ? st.earthPosKm : st.marsPosKm));
         const r = el.getBoundingClientRect();
@@ -269,7 +289,9 @@ function MissionPanel({ pb, data, report }: { pb: EarthMarsPlayback; data: MarsD
           <span><span style={{ color: SERIES.earth }}>●</span> 地球</span>
           <span><span style={{ color: SERIES.craft }}>●</span> 航天器（实线已飞过，虚线未到；粗线为捕获点火）</span>
           <span><span style={{ color: SERIES.mars }}>●</span> 火星系统质心</span>
+          {view === "mars" ? <span><span style={{ color: TEXT.secondary }}>○</span> 火卫一、火卫二（拟合平均根数加 J2 进动，近似；捕获窗口内对 Horizons 误差 ≤ 6.2 km）</span> : null}
         </div>
+        {view === "mars" ? <MarsArrivalCloseUp pb={pb} data={data} timeS={timeS} /> : null}
       </div>
       <div className="w-[340px] space-y-2.5 max-lg:mt-3 max-lg:w-full">
         <div className="space-y-0.5 font-mono text-[11px]" data-testid="mars-readout">

@@ -31,6 +31,7 @@ describe("mission simulation worker", () => {
     expect(chunks.length).toBeGreaterThan(1);
     expect(chunks.map(chunk => chunk.sampleOffset)).toEqual([0, 256]);
     expect(transferCounts.reduce((sum, value) => sum + value, 0)).toBe(chunks.length);
+    expect(chunks.every(chunk => !("thirdBodyPositions" in chunk))).toBe(true);
     expect(messages.at(-1)).not.toHaveProperty("oem");
     const samples = reference.segments[0]!.trajectory.samples;
     expect(chunks.flatMap(chunk => [...chunk.values])).toEqual(samples.flatMap(s => [

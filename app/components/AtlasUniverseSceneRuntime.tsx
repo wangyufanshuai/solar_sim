@@ -506,7 +506,9 @@ function AtlasRuntimeScene({
                 closeupRingShowcaseProfile={closeupRingShowcaseProfile}
                 onReady={simulation.onCoreBodiesReady}
               />
-              {orbitAtlas && simulation.viewSettings.showBodyLabels && !solarAnnotationsSuppressed ? <OrbitAtlasLabels physicsRef={simulation.physicsRef} scaleMode={simulation.atlasScaleMode} /> : null}
+              {orbitAtlas && simulation.viewSettings.showBodyLabels && !solarAnnotationsSuppressed ? <OrbitAtlasLabels physicsRef={simulation.physicsRef} scaleMode={simulation.atlasScaleMode}
+                onPick={(bodyIndex) => { selectionEpochRef.current += 1; simulation.onBodyCanvasPick(bodyIndex); }}
+                onOpen={(bodyIndex) => { selectionEpochRef.current += 1; simulation.onSelectBody(bodyIndex); }} /> : null}
         </LabelOcclusionProvider></AtlasScaleLayerGroupV273> : null}
         {exactAbRequest?.version === V594_EXACT_AB_RUNTIME_VERSION
         && exactAbRequest.frame.archetype === "relativity-workbench" ? (

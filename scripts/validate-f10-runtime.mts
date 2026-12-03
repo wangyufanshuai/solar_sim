@@ -16,6 +16,7 @@ const require = createRequire(import.meta.url);
 const { DE440S_METADATA } = require("../app/lib/astro/de440Asset.ts") as typeof import("../app/lib/astro/de440Asset");
 const { De440Evaluator } = require("../app/lib/astro/de440Ephemeris.ts") as typeof import("../app/lib/astro/de440Ephemeris");
 const { parseDe440Kernel } = require("../app/lib/astro/de440Spk.ts") as typeof import("../app/lib/astro/de440Spk");
+const { transformInertialVector } = require("../app/lib/astro/frames.ts") as typeof import("../app/lib/astro/frames");
 const { decodeMissionOrientation, missionOrientationManifest } = require("../app/lib/astro/missionOrientation.ts") as typeof import("../app/lib/astro/missionOrientation");
 const { sha256Hex } = require("../app/lib/astro/sha256.ts") as typeof import("../app/lib/astro/sha256");
 const { parseMissionOem } = require("../app/lib/flight/missionOem.ts") as typeof import("../app/lib/flight/missionOem");
@@ -25,6 +26,10 @@ const { missionEphemerisBodyIds, missionNeedsOrientation } = require("../app/lib
 const { loadMissionPreset, missionPresetIds } = require("../app/lib/flight/missionPresets.ts") as typeof import("../app/lib/flight/missionPresets");
 
 const project = fileURLToPath(new URL("../", import.meta.url));
+const inertialFrame = (frame: string): "ICRF" | "ECLIPJ2000" => {
+  if (frame !== "ICRF" && frame !== "ECLIPJ2000") throw new RangeError("F10 worker validation requires an inertial frame");
+  return frame;
+};
 const temporary = join(project, "tmp");
 await mkdir(temporary, { recursive: true });
 const harness = await mkdtemp(join(temporary, "f10-worker-"));
@@ -83,7 +88,14 @@ const eventsScript: MissionScript = {
     ] },
   ],
 };
-const scripts = [script, ...presets, editedArtemis, environmentScript, { ...environmentScript, revision: 2 }, eventsScript];
+const eclipticScript: MissionScript = { ...script, id: "f10-edge-ecliptic", frame: "ECLIPJ2000" };
+const uncoveredCenterScript: MissionScript = {
+  ...script, id: "f10-edge-uncovered-origin", origin: { bodyId: "pluto" },
+  forceModel: { central: { muM3PerSec2: 8.6996e11, radiusM: 1_188_300 } },
+  segments: [{ id: "coast", kind: "propagate", endS: 10, sampleStepS: 10 }],
+};
+const scripts = [script, ...presets, editedArtemis, environmentScript, { ...environmentScript, revision: 2 },
+  eclipticScript, uncoveredCenterScript, eventsScript];
 const orientationPath = join(project, "public", missionOrientationManifest.url);
 const orientationBytes = Uint8Array.from(await readFile(orientationPath));
 assert.equal(await sha256Hex(orientationBytes.buffer), missionOrientationManifest.sha256);
@@ -196,16 +208,18 @@ try {
     function request(message: MissionSimulationWorkerRequest, transfer: Transferable[] = [], cancelAfterStart = false) {
       return new Promise<{
         chunks: number[][]; done: MissionSimulationWorkerResponse; progress: number[];
+        bodyChunks: { segmentId: string; sampleOffset: number; tracks: { bodyId: string; positionsKm: number[] }[] }[];
       }>((resolve, reject) => {
         const timeout = setTimeout(() => close(new Error("Worker response timed out: " + message.type + " " + message.requestId)), 30_000);
         const chunks: number[][] = [];
+        const bodyChunks: { segmentId: string; sampleOffset: number; tracks: { bodyId: string; positionsKm: number[] }[] }[] = [];
         const progress: number[] = [];
         const close = (result: Error | MissionSimulationWorkerResponse) => {
           clearTimeout(timeout);
           worker.removeEventListener("message", receive);
           worker.removeEventListener("error", onError);
           if (result instanceof Error) reject(result);
-          else resolve({ chunks, done: result, progress });
+          else resolve({ chunks, bodyChunks, done: result, progress });
         };
         const onError = (event: ErrorEvent) => close(new Error(event.message));
         const receive = ({ data }: MessageEvent<MissionSimulationWorkerResponse>) => {
@@ -215,7 +229,13 @@ try {
             if (cancelAfterStart && data.finishedSegments === 0) {
               setTimeout(() => worker.postMessage({ type: "cancel", requestId: data.requestId }), 30);
             }
-          } else if (data.type === "chunk") chunks.push([...data.values]);
+          } else if (data.type === "chunk") {
+            chunks.push([...data.values]);
+            bodyChunks.push({
+              segmentId: data.segmentId, sampleOffset: data.sampleOffset,
+              tracks: (data.thirdBodyPositions ?? []).map(track => ({ bodyId: track.bodyId, positionsKm: [...track.positionsKm] })),
+            });
+          }
           else if (data.type === "error") close(new Error(data.message));
           else close(data);
         };
@@ -231,7 +251,9 @@ try {
       segments: [{ id: "slow", kind: "propagate", endS: 50_000, sampleStepS: 60 }],
     } }, [], true);
     const runs = [];
-    for (const [index, script] of scripts.entries()) runs.push(await request({ type: "run", requestId: index + 4, script }));
+    for (const [index, script] of scripts.entries()) {
+      runs.push(await request({ type: "run", requestId: index + 4, script, ...(script.id === "earth-mars-2028" ? { oem } : {}) }));
+    }
     const targeted = await request({ type: "run-program", requestId: 20, program, oem });
     const rejected = await request({ type: "run-program", requestId: 22, program: constrainedProgram, oem });
     const cancelledTarget = await request({ type: "run-program", requestId: 21, program: slowProgram }, [], true);
@@ -287,6 +309,55 @@ try {
   assert.deepEqual(edge.targeted.chunks.flat(), targetSamples);
   assert.equal(edge.cancelledTarget.done.type, "cancelled");
   assert.deepEqual(edge.cancelledTarget.chunks, []);
+  const moonCheck = { samples: 0, maxPositionKm: 0 };
+  const marsCheck = { samples: 0, maxPositionKm: 0 };
+  const verifyBodyChunks = (result: typeof edge.targeted, node: Awaited<ReturnType<typeof runMissionScript>>) => {
+    const nextOffsets = new Map<string, number>();
+    assert.equal(result.bodyChunks.length, result.chunks.length);
+    for (const [i, { segmentId, sampleOffset, tracks }] of result.bodyChunks.entries()) {
+      const trajectory = node.segments.find(segment => segment.id === segmentId)!.trajectory;
+      const origin = trajectory.origin === "SSB" ? "ssb" : trajectory.origin.bodyId;
+      const values = result.chunks[i]!;
+      const samples = values.length / 15;
+      assert.equal(sampleOffset, nextOffsets.get(segmentId) ?? 0);
+      nextOffsets.set(segmentId, sampleOffset + samples);
+      const expectedIds = origin === "pluto" ? [] : ["moon", "mars-barycenter"].filter(id => id !== origin);
+      assert.deepEqual(tracks.map(track => track.bodyId), expectedIds, node.id + " third bodies for " + segmentId);
+      for (const { bodyId, positionsKm } of tracks) {
+        assert.equal(positionsKm.length, 3 * samples);
+        const stats = bodyId === "moon" ? moonCheck : marsCheck;
+        for (let j = 0; j < samples; j++) {
+          const state = kernel.evaluateBodyRelative(bodyId, origin, values[j * 15]!);
+          const expected = transformInertialVector(state.posKm, "ICRF", inertialFrame(trajectory.frame));
+          const actual = positionsKm.slice(j * 3, j * 3 + 3);
+          const distanceKm = Math.hypot(...actual.map((value, axis) => value - expected[axis]!));
+          stats.maxPositionKm = Math.max(stats.maxPositionKm, distanceKm);
+          stats.samples++;
+        }
+      }
+    }
+    for (const { id, trajectory } of node.segments) assert.equal(nextOffsets.get(id), trajectory.samples.length);
+  };
+  verifyBodyChunks(edge.targeted, resolvedRun);
+  for (const [i, result] of edge.runs.entries()) verifyBodyChunks(result, nodeRuns[i]!);
+  assert.ok(moonCheck.samples > 0 && moonCheck.maxPositionKm < 1);
+  assert.ok(marsCheck.samples > 0 && marsCheck.maxPositionKm < 1);
+
+  const marsIndex = nodeRuns.findIndex(run => run.id === "earth-mars-2028");
+  const marsRun = nodeRuns[marsIndex]!;
+  const marsWorker = edge.runs[marsIndex]!.done;
+  assert.equal(marsWorker.type, "done");
+  assert.equal(marsWorker.oem?.status, "ready");
+  assert.match(marsWorker.oem.text, /^CENTER_NAME = MARS BARYCENTER$/m);
+  const parsedMars = parseMissionOem(marsWorker.oem.text, marsRun.scriptSha256);
+  const legacyMars = marsWorker.oem.text.replaceAll("CENTER_NAME = MARS BARYCENTER", "CENTER_NAME = MARS-BARYCENTER");
+  assert.deepEqual(parseMissionOem(legacyMars, marsRun.scriptSha256), parsedMars);
+  assert.deepEqual(parsedMars.segments.map(segment => [segment.center, segment.states]), marsRun.segments.map(({ trajectory }) => [
+    trajectory.origin, trajectory.samples.map(({ tdb, pos, vel }) => ({
+      tdb, posKm: transformInertialVector(pos, inertialFrame(trajectory.frame), "ICRF"),
+      velKmPerSec: transformInertialVector(vel, inertialFrame(trajectory.frame), "ICRF"),
+    })),
+  ]));
   const comparisons = edge.runs.map(({ done, progress, chunks }, i) => {
     const node = nodeRuns[i]!;
     const name = node.id + " r" + node.revision;
@@ -331,7 +402,8 @@ try {
   assert.ok(retainedGrowthBytes < 2 * 1024 * 1024, "Worker retained heap growth exceeds 2 MiB: " + retainedGrowthBytes);
   assert.deepEqual(edge.mainThreadLongTasksMs, []);
   console.log(JSON.stringify({
-    browser: browser.version(), comparisons,
+    browser: browser.version(), comparisons, thirdBodies: { moon: moonCheck, marsBarycenter: marsCheck },
+    marsOem: { segments: parsedMars.segments.length, samples: parsedMars.segments.reduce((sum, leg) => sum + leg.states.length, 0) },
     targeting: { seedDurationS: 150, resolvedDurationS, residualM: targetResult.program.targeting[0]!.solution.residuals[0],
       float64Values: targetSamples.length, oemSourceHash: parsedOem.provenance.sourceHash,
       rejectedStatus: rejected.status, rejectedChunks: edge.rejected.chunks.length,

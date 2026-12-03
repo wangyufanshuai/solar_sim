@@ -20,7 +20,11 @@ export interface WorkbenchLeg {
   readonly propellantUsedKg: number;
   readonly deltaVMPerSec: number;
   readonly values: Float64Array;
+  /** Display-only DE440 positions of other bodies, relative to this leg's origin, one xyz row per craft row. */
+  readonly thirdBodies?: readonly ThirdBodyTrack[];
 }
+
+export interface ThirdBodyTrack { readonly bodyId: string; readonly positionsKm: Float64Array }
 
 export interface WorkbenchRun {
   readonly id: string;
@@ -32,6 +36,35 @@ export interface WorkbenchRun {
   readonly deltaVMPerSec: number;
   readonly legs: readonly WorkbenchLeg[];
 }
+
+/** One Worker chunk of a leg: its first row, its row count, and the third-body positions sent with it. */
+export interface ThirdBodyChunk {
+  readonly offset: number;
+  readonly rows: number;
+  readonly tracks?: readonly { readonly bodyId: string; readonly positionsKm: Float64Array }[];
+}
+
+/**
+ * Join a leg's per-chunk third-body positions into one track per body. A body is kept only when every chunk of
+ * the leg carries it and the chunks cover all `sampleCount` rows; the Worker drops a body from a chunk when the
+ * kernel lacks its interval, and a partly filled track would draw zeros as positions.
+ */
+export function assembleThirdBodies(sampleCount: number, chunks: readonly ThirdBodyChunk[]): ThirdBodyTrack[] {
+  if (!chunks.length || chunks.reduce((n, c) => n + c.rows, 0) !== sampleCount) return [];
+  const ids = (chunks[0]!.tracks ?? []).map((t) => t.bodyId)
+    .filter((id) => chunks.every((c) => c.tracks?.some((t) => t.bodyId === id && t.positionsKm.length === 3 * c.rows)));
+  return ids.map((bodyId) => {
+    const positionsKm = new Float64Array(3 * sampleCount);
+    for (const c of chunks) positionsKm.set(c.tracks!.find((t) => t.bodyId === bodyId)!.positionsKm, 3 * c.offset);
+    return { bodyId, positionsKm };
+  });
+}
+
+export const thirdBodyPos = (track: ThirdBodyTrack, i: number): Vec3 =>
+  [track.positionsKm[3 * i]!, track.positionsKm[3 * i + 1]!, track.positionsKm[3 * i + 2]!];
+
+/** IAU mean radii for drawing; the Mars disc is centred on the system barycentre, which the Worker reports. */
+export const THIRD_BODY_RADIUS_KM: Readonly<Record<string, number>> = { moon: 1737.4, "mars-barycenter": 3389.5 };
 
 /** Same row layout as the Worker chunks, all legs in order (used by the Node reference digests). */
 export function packMissionRun(run: MissionRun): Float64Array {
@@ -234,6 +267,14 @@ export function appendImpulse(script: MissionScript, deltaVMPerSec: Vec3, ispS =
 const forceModels = (script: MissionScript): MissionForceModel[] => [
   script.forceModel, ...script.segments.flatMap((g) => (g.kind !== "impulsive-burn" && g.forceModel ? [g.forceModel] : [])),
 ];
+
+/**
+ * Bodies the script integrates with the circular-orbit model. Their DE440 position is not where the trajectory
+ * felt them, so the scene does not draw a DE440 track for them.
+ */
+export function circularThirdBodyIds(script: MissionScript): string[] {
+  return [...new Set(forceModels(script).flatMap((m) => (m.circularThirdBody ? [m.circularThirdBody.id] : [])))];
+}
 
 /** Third bodies named anywhere in the script, in first-seen order. */
 export function thirdBodyIds(script: MissionScript): string[] {

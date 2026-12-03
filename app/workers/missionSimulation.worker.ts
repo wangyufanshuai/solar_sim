@@ -1,8 +1,10 @@
 /// <reference lib="webworker" />
 
-import type { TrajectoryOrigin } from "../lib/astro/contract";
+import { naifIdForBody } from "../lib/astro/bodyCatalog";
+import type { TrajectoryOrigin, TrajectorySample } from "../lib/astro/contract";
 import { De440Evaluator } from "../lib/astro/de440Ephemeris";
 import { parseDe440Kernel, type De440Kernel } from "../lib/astro/de440Spk";
+import { transformInertialVector } from "../lib/astro/frames";
 import { loadMissionOrientation, missionOrientationManifest, type MissionOrientation } from "../lib/astro/missionOrientation";
 import { missionProgramScript, missionProgramWindow, runMissionProgram, type MissionProgram, type MissionProgramRun } from "../lib/flight/missionProgram";
 import { runMissionScript, type MissionContext, type MissionLegResult, type MissionRun } from "../lib/flight/missionRuntime";
@@ -25,6 +27,13 @@ type SegmentMetadata = Omit<MissionLegResult, "trajectory"> & {
   readonly sampleCount: number;
 };
 
+const displayBodyIds = ["moon", "mars-barycenter"] as const;
+export interface MissionThirdBodyTrack {
+  readonly bodyId: (typeof displayBodyIds)[number];
+  /** Packed xyz positions, relative to the segment origin at the corresponding craft sample epoch. */
+  readonly positionsKm: Float64Array<ArrayBuffer>;
+}
+
 export type MissionSimulationWorkerResponse =
   | { readonly type: "loaded" | "cancelled"; readonly requestId: number }
   | { readonly type: "error"; readonly requestId: number; readonly message: string }
@@ -35,6 +44,7 @@ export type MissionSimulationWorkerResponse =
   | {
     readonly type: "chunk"; readonly requestId: number; readonly segmentId: string;
     readonly sampleOffset: number; readonly values: Float64Array;
+    readonly thirdBodyPositions?: readonly MissionThirdBodyTrack[];
   }
   | (Omit<MissionRun, "segments"> & {
     readonly type: "done"; readonly requestId: number; readonly frame: InertialFrame; readonly segments: readonly SegmentMetadata[];
@@ -133,13 +143,17 @@ export function createMissionSimulationWorkerHandler(
           samples.forEach((sample, i) => values.set([
             sample.tdb.secondsSinceJ2000, ...sample.pos, ...sample.vel, sample.massKg, ...sample.thrustN, ...sample.attitude,
           ], i * MISSION_SAMPLE_STRIDE));
-          chunks.push({ type: "chunk", requestId, segmentId: id, sampleOffset: offset, values });
+          const tracks = asset ? sampleThirdBodies(asset.kernel, trajectory.origin, script.frame, samples) : [];
+          chunks.push({ type: "chunk", requestId, segmentId: id, sampleOffset: offset, values,
+            ...(tracks.length ? { thirdBodyPositions: tracks } : {}) });
         }
       }
       await yieldToHost();
       signal.throwIfAborted();
       // Publish the completed result in one Worker task. Cancellation can interrupt preparation without exposing a partial result.
-      for (const chunk of chunks) post(chunk, [chunk.values.buffer]);
+      for (const chunk of chunks) {
+        post(chunk, [chunk.values.buffer, ...(chunk.thirdBodyPositions ?? []).map(track => track.positionsKm.buffer)]);
+      }
       post({ type: "done", requestId, frame: script.frame, ...summary, ...(program ? { program } : {}), ...(oem ? { oem } : {}), segments: segments.map(({ trajectory, ...leg }) => ({
         ...leg, sampleCount: trajectory.samples.length, origin: trajectory.origin,
       })) });
@@ -150,6 +164,31 @@ export function createMissionSimulationWorkerHandler(
       if (active === job) active = undefined;
     }
   };
+}
+
+/** Use the loaded DE440 states for display, independently of the selected forces. */
+function sampleThirdBodies(
+  kernel: De440Kernel, origin: TrajectoryOrigin, frame: InertialFrame, samples: readonly TrajectorySample[],
+): MissionThirdBodyTrack[] {
+  const center = origin === "SSB" ? "ssb" : origin.bodyId;
+  if (!kernel.hasTarget(center, samples[0]!.tdb.secondsSinceJ2000)) return [];
+  const centerNaifId = naifIdForBody(center);
+  const tracks: MissionThirdBodyTrack[] = [];
+  for (const bodyId of displayBodyIds) {
+    if (naifIdForBody(bodyId) === centerNaifId) continue;
+    const positionsKm = new Float64Array(samples.length * 3);
+    try {
+      for (const [i, { tdb }] of samples.entries()) {
+        const state = kernel.evaluateBodyRelative(bodyId, center, tdb.secondsSinceJ2000);
+        positionsKm.set(transformInertialVector(state.posKm, "ICRF", frame), 3 * i);
+      }
+      tracks.push({ bodyId, positionsKm });
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      // A missing SPK interval makes the entire body track unavailable for this chunk.
+    }
+  }
+  return tracks;
 }
 
 function prepareMissionEphemeris(

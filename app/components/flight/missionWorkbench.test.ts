@@ -3,6 +3,7 @@ import { runMissionScript } from "../../lib/flight/missionRuntime";
 import { loadMissionPreset, missionPresetIds } from "../../lib/flight/missionPresets";
 import { validateMissionScript, type MissionScript } from "../../lib/flight/missionScript";
 import {
+  assembleThirdBodies, circularThirdBodyIds, thirdBodyPos,
   STRIDE, appendCoast, appendImpulse, missionOemSegments, missionSeries, packMissionRun, removeSegment, rowAtOrBefore,
   segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setRadiationPressure, setSegmentDuration, setThirdBody,
   thirdBodyActive, timeAxis, viewProjector, type WorkbenchRun,
@@ -105,5 +106,30 @@ describe("F10-v3 workbench series", () => {
     const [x, y, depth] = viewProjector(0, 90)(pole);
     expect(Math.hypot(x, y)).toBeLessThan(1e-12);
     expect(depth).toBeCloseTo(1, 12);
+  });
+});
+
+describe("F10-v3 workbench third bodies", () => {
+  const track = (bodyId: string, rows: number, base: number) =>
+    ({ bodyId, positionsKm: Float64Array.from({ length: 3 * rows }, (_, i) => base + i) });
+
+  it("joins a leg's chunks by sample offset and keeps only bodies every chunk carries", () => {
+    const out = assembleThirdBodies(5, [
+      { offset: 3, rows: 2, tracks: [track("moon", 2, 300)] },
+      { offset: 0, rows: 3, tracks: [track("moon", 3, 0), track("mars-barycenter", 3, 1000)] },
+    ]);
+    expect(out.map((t) => t.bodyId)).toEqual(["moon"]);
+    expect(thirdBodyPos(out[0]!, 2)).toEqual([6, 7, 8]);
+    expect(thirdBodyPos(out[0]!, 3)).toEqual([300, 301, 302]);
+  });
+
+  it("drops every track when the chunks do not cover the leg", () => {
+    expect(assembleThirdBodies(6, [{ offset: 0, rows: 3, tracks: [track("moon", 3, 0)] }])).toEqual([]);
+    expect(assembleThirdBodies(3, [{ offset: 0, rows: 3 }])).toEqual([]);
+  });
+
+  it("lists circular-orbit third bodies, which the scene does not draw from DE440", async () => {
+    expect(circularThirdBodyIds(await loadMissionPreset("apollo-free-return"))).toEqual(["moon"]);
+    expect(circularThirdBodyIds(await loadMissionPreset("artemis-opf"))).toEqual([]);
   });
 });

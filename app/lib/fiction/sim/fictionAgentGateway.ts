@@ -87,6 +87,49 @@ type FictionAgentProposer = (observation: FictionAgentObservation) => unknown;
 const SILENT: FictionCivilizationDecision = { action: "go-silent", replies: new Map() };
 const LIGHT_SPEED_KM_PER_SECOND = SPEED_OF_LIGHT_M_PER_S / 1000;
 const MAX_PROPOSAL_JSON_LENGTH = 65_536;
+const MAX_REPLAY_ULPS = BigInt(4);
+// Outputs of expm1, asinh, sinh or tanh and the values computed from them.
+const TRANSCENDENTAL_REPLAY_FIELDS = new Set([
+  ".maneuver.fuelConsumedKg", ".maneuver.craftAfter.massKg",
+  ".launchedProbe.flipAtJulianYears", ".launchedProbe.arrivalAtJulianYears",
+  ".launchedProbe.coordinateDurationS", ".launchedProbe.properDurationS", ".launchedProbe.peakBeta",
+  ".launchedProbe.deltaRapidity", ".launchedProbe.deltaVRapidityMPerSec", ".launchedProbe.logMassRatio",
+  ".launchedProbe.launchBeamEnergyJ", ".launchedProbe.launchBeamPeakPowerW",
+  ".launchedProbe.brakeBeamEnergyJ", ".launchedProbe.firstBrakeEmissionJulianYears",
+]);
+
+function withinReplayUlps(a: number, b: number): boolean {
+  const view = new DataView(new ArrayBuffer(16));
+  view.setFloat64(0, Math.abs(a));
+  view.setFloat64(8, Math.abs(b));
+  // Use signed magnitudes so -0 and +0 are the same point in the ordering.
+  const left = view.getBigUint64(0) * BigInt(a < 0 ? -1 : 1);
+  const right = view.getBigUint64(8) * BigInt(b < 0 ? -1 : 1);
+  const distance = left - right;
+  return distance >= -MAX_REPLAY_ULPS && distance <= MAX_REPLAY_ULPS;
+}
+
+/** Match the recorded decision and its inputs exactly, allowing rounding only in named outputs. */
+function decisionLogEntryMatches(recorded: FictionAgentDecisionEntry, recomputed: FictionAgentDecisionEntry): boolean {
+  const pulse = recomputed.launchedProbe?.propulsion === "nuclear-pulse";
+  function match(a: unknown, b: unknown, path: string): boolean {
+    if (typeof a === "number" && typeof b === "number") {
+      if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+      if (a === b) return true;
+      // A sail's arrival mass and zero propellant consumption are inputs, not rounded outputs.
+      const pulseMass = pulse && (path === ".launchedProbe.arrivalMassKg" || path === ".launchedProbe.fuelConsumedKg");
+      return (pulseMass || TRANSCENDENTAL_REPLAY_FIELDS.has(path)) && withinReplayUlps(a, b);
+    }
+    if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a === b;
+    if (Array.isArray(a) ? !Array.isArray(b) || a.length !== b.length : Array.isArray(b)) return false;
+    const expected = b as Record<string, unknown>;
+    const actual = a as Record<string, unknown>;
+    const keys = Object.keys(expected);
+    return Object.keys(actual).length === keys.length &&
+      keys.every(key => Object.hasOwn(actual, key) && match(actual[key], expected[key], path + "." + key));
+  }
+  return match(recorded, recomputed, "");
+}
 
 function boundedProposalJson(reply: unknown): string | null {
   return typeof reply === "string" && reply.length <= MAX_PROPOSAL_JSON_LENGTH ? reply : null;
@@ -314,7 +357,9 @@ export function replayFictionAgentDecisionLog(
   initialSpacecraft: readonly FictionGatewayCraft[],
   log: FictionAgentDecisionLog,
 ): FictionAgentGatewayResult {
-  if (!log.counterfactual || log.seed !== options.seed || (log.policy !== "x3-scripted" && log.policy !== "x3-external")) {
+  if (!object(log) || !hasKeys(log, ["counterfactual", "seed", "policy", "entries"]) ||
+      log.counterfactual !== true || log.seed !== options.seed || !Array.isArray(log.entries) ||
+      (log.policy !== "x3-scripted" && log.policy !== "x3-external")) {
     throw new RangeError("Decision log does not match the fictional replay");
   }
   let index = 0;
@@ -324,7 +369,8 @@ export function replayFictionAgentDecisionLog(
         entry.civilizationId !== observation.civilizationId) throw new RangeError("Decision log order or coverage differs");
     return entry.proposalJson;
   });
-  if (JSON.stringify(result.log.entries) !== JSON.stringify(log.entries)) {
+  if (log.entries.length !== result.log.entries.length || Object.keys(log.entries).length !== result.log.entries.length ||
+      !result.log.entries.every((entry, i) => decisionLogEntryMatches(log.entries[i]!, entry))) {
     throw new RangeError("Decision log differs from the validated replay");
   }
   return { ...result, log: { ...result.log, policy: log.policy } };

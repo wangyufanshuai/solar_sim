@@ -14,6 +14,8 @@ export const ATLAS_PROXY_SEMANTIC_CASES_V562 = Object.freeze([
   { id: "flight-earth-moon", method: "GET", pathname: "/flight/earth-moon", decision: "next" },
   { id: "flight-mars", method: "GET", pathname: "/flight/mars", decision: "next" },
   { id: "flight-mission", method: "GET", pathname: "/flight/mission", decision: "next" },
+  { id: "flight-jwst", method: "GET", pathname: "/flight/jwst", decision: "next" },
+  { id: "flight-deep-space", method: "GET", pathname: "/flight/deep-space", decision: "next" },
   { id: "fiction-hourglass", method: "GET", pathname: "/fiction/hourglass", decision: "next" },
   { id: "fiction-signals", method: "GET", pathname: "/fiction/signals", decision: "next" },
   { id: "fiction-agents", method: "GET", pathname: "/fiction/agents", decision: "next" },
@@ -40,7 +42,7 @@ export function classifyAtlasProxyPathV562(
 ): AtlasProxyPathDecisionV562 {
   if (method !== "GET" && method !== "HEAD") return "next";
   if (deliveryProfile === "local-shadow" && /^\/local-shadow-v\d+(?:\/|$)/.test(pathname)) return "next";
-  if (pathname === "/" || pathname === "/downloads" || pathname === "/lab" || pathname === "/flight" || pathname === "/flight/windows" || pathname === "/flight/relativistic" || pathname === "/flight/gr" || pathname === "/flight/earth-moon" || pathname === "/flight/mars" || pathname === "/flight/mission" || pathname === "/fiction/hourglass" || pathname === "/fiction/signals" || pathname === "/fiction/agents" || pathname === "/fiction/timeline" || pathname.startsWith("/api/") || pathname.startsWith("/_next") || pathname.startsWith("/textures") || pathname === "/favicon.ico" || /\.[a-zA-Z0-9]{1,10}$/.test(pathname)) return "next";
+  if (pathname === "/" || pathname === "/downloads" || pathname === "/lab" || pathname === "/flight" || pathname === "/flight/windows" || pathname === "/flight/relativistic" || pathname === "/flight/gr" || pathname === "/flight/earth-moon" || pathname === "/flight/mars" || pathname === "/flight/mission" || pathname === "/flight/jwst" || pathname === "/flight/deep-space" || pathname === "/fiction/hourglass" || pathname === "/fiction/signals" || pathname === "/fiction/agents" || pathname === "/fiction/timeline" || pathname.startsWith("/api/") || pathname.startsWith("/_next") || pathname.startsWith("/textures") || pathname === "/favicon.ico" || /\.[a-zA-Z0-9]{1,10}$/.test(pathname)) return "next";
   return "redirect-root";
 }
 

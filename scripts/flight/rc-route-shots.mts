@@ -14,7 +14,7 @@ import sharp from "sharp";
 
 const [outDir = "docs/screenshots/e1-rc", base = "http://127.0.0.1:3002"] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
-const ROUTES = ["/", "/downloads", "/lab", "/flight", "/flight/windows", "/flight/relativistic", "/flight/gr", "/flight/earth-moon", "/flight/mars", "/flight/mission", "/flight?traj=sls-ascent", "/fiction/hourglass", "/fiction/signals", "/fiction/agents", "/fiction/timeline"];
+const ROUTES = ["/", "/downloads", "/lab", "/flight", "/flight/windows", "/flight/relativistic", "/flight/gr", "/flight/earth-moon", "/flight/mars", "/flight/mission", "/flight/jwst", "/flight/deep-space", "/flight?traj=sls-ascent", "/fiction/hourglass", "/fiction/signals", "/fiction/agents", "/fiction/timeline"];
 const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900, mobile: false },
   { name: "phone", width: 390, height: 844, mobile: true },

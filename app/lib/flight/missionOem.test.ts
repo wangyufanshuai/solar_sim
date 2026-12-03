@@ -81,6 +81,12 @@ describe("F10-e mission OEM", () => {
     expect(decoded.segments.map(segment => segment.center)).toEqual([
       { bodyId: "earth" }, { bodyId: "earth" }, "SSB", { bodyId: "mars-barycenter" },
     ]);
+    expect(decoded.segments[3]!.states).toStrictEqual(
+      segments[3]!.trajectory.samples.map(({ tdb, pos, vel }) => ({ tdb, posKm: pos, velKmPerSec: vel })),
+    );
+    const legacy = message.replace("CENTER_NAME = MARS BARYCENTER", "CENTER_NAME = MARS-BARYCENTER");
+    expect(parseMissionOem(legacy)).toStrictEqual(decoded);
+    expect(importOem(legacy, "legacy mission OEM").segments[3]!.center).toEqual({ bodyId: "mars-barycenter" });
   });
 
   it("rotates ECLIPJ2000 state vectors before assigning the ICRF label", async () => {

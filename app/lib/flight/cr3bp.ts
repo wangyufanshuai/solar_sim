@@ -44,13 +44,14 @@ export interface Cr3bpSample {
   readonly jacobiConstant: number;
 }
 
-export interface NrhoCorrection {
+export interface Cr3bpOrbitCorrection {
   readonly initialState: Cr3bpState;
   readonly periodNormalized: number;
   /** Final y, vx, vz at the opposite symmetry crossing, in canonical units. */
   readonly halfPeriodResidual: Vec3;
   readonly iterations: number;
 }
+export type NrhoCorrection = Cr3bpOrbitCorrection;
 
 export interface EarthMoonCr3bpReplay {
   readonly schema: "earth-moon-cr3bp-v1";
@@ -88,51 +89,56 @@ function validateState(value: ReadableState): void {
   if (value.length !== 6 || !value.every(Number.isFinite)) throw new RangeError("Expected six finite CR3BP state components");
 }
 
-function distances([x, y, z]: Vec3) {
-  const earth = Math.hypot(x + mu, y, z);
-  const moon = Math.hypot(x - 1 + mu, y, z);
-  if (!(earth > 0 && moon > 0)) throw new RangeError("CR3BP is singular at a primary");
-  return { earth, moon };
+/** Canonical rotating dynamics for primaries of mass fractions 1−μ and μ. */
+export function createCr3bpDynamics(mu: number) {
+  if (!(mu > 0 && mu <= 0.5)) throw new RangeError("CR3BP mass parameter must be in (0, 0.5]");
+  function distances([x, y, z]: Vec3) {
+    const first = Math.hypot(x + mu, y, z);
+    const second = Math.hypot(x - 1 + mu, y, z);
+    if (!(first > 0 && second > 0)) throw new RangeError("CR3BP is singular at a primary");
+    return { first, second };
+  }
+  /** Twice the effective potential minus C is the squared speed allowed at this position. */
+  function zeroVelocitySurfaceValue(position: Vec3, jacobi: number): number {
+    if (!Number.isFinite(jacobi) || !position.every(Number.isFinite)) throw new RangeError("Expected finite CR3BP geometry and Jacobi constant");
+    const [x, y] = position;
+    const { first, second } = distances(position);
+    return x * x + y * y + 2 * ((1 - mu) / first + mu / second) - jacobi;
+  }
+  function jacobiConstant(state: Cr3bpState): number {
+    validateState(state);
+    const [x, y, z, vx, vy, vz] = state;
+    return zeroVelocitySurfaceValue([x, y, z], vx * vx + vy * vy + vz * vz);
+  }
+  const derivative: Derivative = (_time, state, out) => {
+    const x = state[0]!, y = state[1]!, z = state[2]!;
+    const vx = state[3]!, vy = state[4]!, vz = state[5]!;
+    const { first, second } = distances([x, y, z]);
+    const gFirst = (1 - mu) / first ** 3;
+    const gSecond = mu / second ** 3;
+    out[0] = vx;
+    out[1] = vy;
+    out[2] = vz;
+    out[3] = 2 * vy + x - gFirst * (x + mu) - gSecond * (x - 1 + mu);
+    out[4] = -2 * vx + y - (gFirst + gSecond) * y;
+    out[5] = -(gFirst + gSecond) * z;
+  };
+  function collinearAcceleration(x: number): number {
+    const first = x + mu, second = x - 1 + mu;
+    return x - (1 - mu) * Math.sign(first) / first ** 2 - mu * Math.sign(second) / second ** 2;
+  }
+  return { derivative, zeroVelocitySurfaceValue, jacobiConstant, collinearAcceleration,
+    l2: () => collinearRoot(1 - mu + 1e-12, 2, collinearAcceleration) };
 }
 
-/** Twice the effective potential minus C is the squared speed allowed at this position. */
-export function zeroVelocitySurfaceValue(position: Vec3, jacobi: number): number {
-  if (!Number.isFinite(jacobi) || !position.every(Number.isFinite)) throw new RangeError("Expected finite CR3BP geometry and Jacobi constant");
-  const [x, y] = position;
-  const { earth, moon } = distances(position);
-  return x * x + y * y + 2 * ((1 - mu) / earth + mu / moon) - jacobi;
-}
-
-export function jacobiConstant(state: Cr3bpState): number {
-  validateState(state);
-  const [x, y, z, vx, vy, vz] = state;
-  return zeroVelocitySurfaceValue([x, y, z], vx * vx + vy * vy + vz * vz);
-}
-
-const derivative: Derivative = (_time, state, out) => {
-  const x = state[0]!, y = state[1]!, z = state[2]!;
-  const vx = state[3]!, vy = state[4]!, vz = state[5]!;
-  const { earth, moon } = distances([x, y, z]);
-  const gEarth = (1 - mu) / earth ** 3;
-  const gMoon = mu / moon ** 3;
-  out[0] = vx;
-  out[1] = vy;
-  out[2] = vz;
-  out[3] = 2 * vy + x - gEarth * (x + mu) - gMoon * (x - 1 + mu);
-  out[4] = -2 * vx + y - (gEarth + gMoon) * y;
-  out[5] = -(gEarth + gMoon) * z;
-};
-
-function collinearAcceleration(x: number): number {
-  const earth = x + mu, moon = x - 1 + mu;
-  return x - (1 - mu) * Math.sign(earth) / earth ** 2 - mu * Math.sign(moon) / moon ** 2;
-}
+const earthMoonDynamics = createCr3bpDynamics(mu);
+export const { zeroVelocitySurfaceValue, jacobiConstant } = earthMoonDynamics;
 
 /** The axial acceleration is strictly increasing between primaries, giving one root per bracket. */
-function collinearRoot(lo: number, hi: number): number {
+function collinearRoot(lo: number, hi: number, axialAcceleration: (x: number) => number): number {
   for (let i = 0; i < 55; i++) {
     const mid = (lo + hi) / 2;
-    if (collinearAcceleration(mid) > 0) hi = mid;
+    if (axialAcceleration(mid) > 0) hi = mid;
     else lo = mid;
   }
   return (lo + hi) / 2;
@@ -147,16 +153,16 @@ export function computeLagrangePoints(): readonly LagrangePoint[] {
   const [moonX] = EARTH_MOON_PRIMARY_POSITIONS.moon;
   const gap = 1e-12;
   const points: readonly (readonly [LagrangePoint["id"], Vec3])[] = [
-    ["L1", [collinearRoot(earthX + gap, moonX - gap), 0, 0]],
-    ["L2", [collinearRoot(moonX + gap, 2), 0, 0]],
-    ["L3", [collinearRoot(-2, earthX - gap), 0, 0]],
+    ["L1", [collinearRoot(earthX + gap, moonX - gap, earthMoonDynamics.collinearAcceleration), 0, 0]],
+    ["L2", [earthMoonDynamics.l2(), 0, 0]],
+    ["L3", [collinearRoot(-2, earthX - gap, earthMoonDynamics.collinearAcceleration), 0, 0]],
     ["L4", [0.5 - mu, Math.sqrt(3) / 2, 0]],
     ["L5", [0.5 - mu, -Math.sqrt(3) / 2, 0]],
   ];
   return points.map(([id, positionNormalized]) => {
     const state: Cr3bpState = [...positionNormalized, 0, 0, 0];
     const change = new Float64Array(6);
-    derivative(0, new Float64Array(state), change);
+    earthMoonDynamics.derivative(0, new Float64Array(state), change);
     return {
       id,
       positionNormalized,
@@ -177,12 +183,13 @@ function cross([a, b, c]: Vec3, [x, y, z]: Vec3): Vec3 {
   return [b * z - c * y, c * x - a * z, a * y - b * x];
 }
 
-/** r and v are the Moon's geocentric ICRF state at the model epoch. */
-export function earthMoonIcrfAxes(relativePositionKm: Vec3, relativeVelocityKmPerSec: Vec3): Cr3bpIcrfAxes {
+/** Orient the synodic axes from the ICRF state of the secondary relative to the primary. */
+export function cr3bpIcrfAxes(relativePositionKm: Vec3, relativeVelocityKmPerSec: Vec3): Cr3bpIcrfAxes {
   const x = unit(relativePositionKm);
   const z = unit(cross(x, unit(relativeVelocityKmPerSec)));
   return [x, unit(cross(z, x)), z];
 }
+export const earthMoonIcrfAxes = cr3bpIcrfAxes;
 
 function rotate([x, y, z]: Vec3, theta: number, axes: Cr3bpIcrfAxes): Vec3 {
   const cos = Math.cos(theta);
@@ -207,7 +214,9 @@ export function sampleCr3bpState(state: Cr3bpState, timeNormalized: number, axes
 }
 
 /** Adaptive DOP853 with dense output, so the integration is independent of the output cadence. */
-export function integrateCr3bp(initial: Cr3bpState, times: readonly number[], maxStep = 0.002): Cr3bpState[] {
+export function integrateCr3bp(
+  initial: Cr3bpState, times: readonly number[], maxStep = 0.002, derivative = earthMoonDynamics.derivative,
+): Cr3bpState[] {
   validateState(initial);
   if (!(Number.isFinite(maxStep) && maxStep >= 1e-9) || times[0] !== 0 ||
       times.some((value, index) => !Number.isFinite(value) || (index > 0 && value <= times[index - 1]!))) {
@@ -250,7 +259,7 @@ function solve3x3(matrix: readonly number[][], rhs: Vec3): Vec3 {
     }
     [a[column], a[pivot]] = [a[pivot]!, a[column]!];
     const divisor = a[column]![column]!;
-    if (!(Math.abs(divisor) > 1e-13)) throw new RangeError("Singular NRHO shooting Jacobian");
+    if (!(Math.abs(divisor) > 1e-13)) throw new RangeError("Singular CR3BP shooting Jacobian");
     for (let j = column; j < 4; j++) a[column]![j] /= divisor;
     for (let row = 0; row < 3; row++) {
       if (row === column) continue;
@@ -263,25 +272,21 @@ function solve3x3(matrix: readonly number[][], rhs: Vec3): Vec3 {
 
 export const NRHO_9_2_REFERENCE = { periluneKm: 3_249, periodDays: 6.5624, approximateApoluneKm: 71_000 } as const;
 
-/** Fix the published perilune radius and solve for angle, transverse velocity and half-period. */
-export function correctNrho92(): NrhoCorrection {
-  const { periluneKm } = NRHO_9_2_REFERENCE;
-  const radius = periluneKm / distanceKm;
-  const stateAtPerilune = ([angle, vy]: Vec3): Cr3bpState =>
-    [1 - mu + radius * Math.sin(angle), 0, radius * Math.cos(angle), 0, vy, 0];
+/** Shoot over half a period from y = vx = vz = 0 to the opposite symmetry crossing. */
+export function correctSymmetricCr3bpOrbit(
+  stateAtCrossing: (variables: Vec3) => Cr3bpState, seed: Vec3,
+  derivative = earthMoonDynamics.derivative, maxStep = 0.002,
+): Cr3bpOrbitCorrection {
   const evaluate = (variables: Vec3): Vec3 => {
-    const half = integrateCr3bp(stateAtPerilune(variables), [0, variables[2]])[1]!;
+    const half = integrateCr3bp(stateAtCrossing(variables), [0, variables[2]], maxStep, derivative)[1]!;
     return [half[1], half[3], half[5]];
   };
-  // Scale the published 4,500 km south-family seed speed by the near-Keplerian sqrt(r) ratio.
-  const seedAngle = Math.atan2(-247.122, 4_493.209);
-  const seedVy = 1.444467 / EARTH_MOON_CR3BP_PARAMETERS.velocityUnitKmPerSec * Math.sqrt(4_500 / periluneKm);
-  let variables: Vec3 = [seedAngle, seedVy, 6.5 * 86_400 / timeUnitS / 2];
+  let variables = seed;
   let residual = evaluate(variables);
   for (let iteration = 0; iteration < 24; iteration++) {
     const error = Math.hypot(...residual);
     if (error < 3e-13) return {
-      initialState: stateAtPerilune(variables),
+      initialState: stateAtCrossing(variables),
       periodNormalized: 2 * variables[2],
       halfPeriodResidual: residual,
       iterations: iteration,
@@ -314,5 +319,17 @@ export function correctNrho92(): NrhoCorrection {
     }
     if (!improved) break;
   }
-  throw new RangeError("NRHO differential correction did not converge");
+  throw new RangeError("CR3BP differential correction did not converge");
+}
+
+/** Fix the published perilune radius and solve for angle, transverse velocity and half-period. */
+export function correctNrho92(): NrhoCorrection {
+  const { periluneKm } = NRHO_9_2_REFERENCE;
+  const radius = periluneKm / distanceKm;
+  const stateAtPerilune = ([angle, vy]: Vec3): Cr3bpState =>
+    [1 - mu + radius * Math.sin(angle), 0, radius * Math.cos(angle), 0, vy, 0];
+  // Scale the published 4,500 km south-family seed speed by the near-Keplerian sqrt(r) ratio.
+  const seedAngle = Math.atan2(-247.122, 4_493.209);
+  const seedVy = 1.444467 / EARTH_MOON_CR3BP_PARAMETERS.velocityUnitKmPerSec * Math.sqrt(4_500 / periluneKm);
+  return correctSymmetricCr3bpOrbit(stateAtPerilune, [seedAngle, seedVy, 6.5 * 86_400 / timeUnitS / 2]);
 }

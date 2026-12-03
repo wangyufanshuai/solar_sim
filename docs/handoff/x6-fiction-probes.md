@@ -30,3 +30,22 @@
 node --import tsx scripts/validate-fiction-probes.mts --check
 node node_modules/vitest/vitest.mjs run app/lib/fiction/sim/fictionProbe.test.ts app/lib/fiction/sim/fictionAgentGateway.test.ts
 ```
+
+## 跨引擎重放（2026-12-02）
+
+`replayFictionAgentDecisionLog` 重新裁决录制的每次提议。日志的键、提议文本、顺序、裁决、标识和输入均严格匹配。只有指定的指数、对数及双曲函数派生量允许相差最多 4 ULP。返回值取自重新裁决的结果。测试覆盖 4 ULP 通过、5 ULP 拒绝，以及航次输入、缺失字段和非有限值被拒绝。
+
+在本机用 Node 24.22.1 和 Edge 158 对照。三个数据集共检查 571 个时刻，非数值差异、可见字段差异、页面错误和旧回退调用均为 0。最大标记反投影差为 6.16×10⁻¹⁴ px。
+
+| 数据集 | 逐位一致 / 检查时刻 | 最大数值偏差 |
+|---|---:|---:|
+| X6 探测器 | 143 / 186 | 1 ULP |
+| X5 脚本 | 196 / 196 | 0 ULP |
+| X5 录制 | 189 / 189 | 0 ULP |
+
+X6 的差异位于核脉冲抵达质量、光帆峰值功率与飞行中的固有时和质量。Claude 静态审核通过后，CC 将 `TimelineView` 改为直接调用 `loadFictionProbeTimeline()`，移除旧回退和提示。3001 同脚本复测仍为 571 个时刻、最大 1 ULP，99 组整年 DOM 读数均一致。同一视口、数据集和时刻的 9 对截图中，变化限于页头的载入计时文字及 1 个页头像素。
+
+```powershell
+$env:PW_CHANNEL = 'msedge'
+node --import tsx scripts/fiction/x5x6-timeline-check.mts http://127.0.0.1:3002 .tmp/x6-cross-engine
+```

@@ -600,6 +600,8 @@ function FlightTrajectoryView({ entry, data, carryTdb, onSelect, forceProvisiona
                 <Link href="/flight/earth-moon" className="whitespace-nowrap text-[11px] text-cyan-300/80 hover:underline max-lg:inline-flex max-lg:min-h-10 max-lg:items-center" data-testid="flight-earth-moon-link">地月三体 →</Link>
                 <Link href="/flight/mars" className="whitespace-nowrap text-[11px] text-cyan-300/80 hover:underline max-lg:inline-flex max-lg:min-h-10 max-lg:items-center" data-testid="flight-mars-link">火星任务 →</Link>
                 <Link href="/flight/mission" className="whitespace-nowrap text-[11px] text-cyan-300/80 hover:underline max-lg:inline-flex max-lg:min-h-10 max-lg:items-center" data-testid="flight-mission-link">任务工作台 →</Link>
+                <Link href="/flight/jwst" className="whitespace-nowrap text-[11px] text-cyan-300/80 hover:underline max-lg:inline-flex max-lg:min-h-10 max-lg:items-center" data-testid="flight-jwst-link">JWST 晕轨道 →</Link>
+                <Link href="/flight/deep-space" className="whitespace-nowrap text-[11px] text-cyan-300/80 hover:underline max-lg:inline-flex max-lg:min-h-10 max-lg:items-center" data-testid="flight-deep-space-link">旅行者飞越 →</Link>
               </span>
             </div>
             <select value={entry.id} onChange={(e) => onSelect(e.target.value)} className="mt-1 w-full rounded border border-white/20 bg-black px-1 py-0.5 max-lg:h-10" aria-label="轨迹">

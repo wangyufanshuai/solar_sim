@@ -34,6 +34,14 @@ const BODY_INDEX_BY_ID = new Map(
   SOLAR_SYSTEM_BODIES.map((body, index) => [body.id, index]),
 );
 
+/**
+ * The clickable area is a ::before pseudo-element 6 px wider and 8 px taller on each side than the text. It is
+ * absolutely positioned, so getBoundingClientRect (used by AtlasLabelLayoutCoordinator for collisions) and the text
+ * position are the same as for the old non-interactive label. pointer-events comes from a class because the
+ * coordinator clears the inline value on every visible label; its inline "none" still wins for hidden ones.
+ */
+const LABEL_HIT_CLASS = "relative before:absolute before:-inset-x-1.5 before:-inset-y-2 before:content-['']";
+
 /** A label is hidden once its body's disc is larger than this on screen (the body is then self-evident). */
 const LABEL_HIDE_DISC_RADIUS_PX = 14;
 const _bodyPos = new THREE.Vector3();
@@ -48,17 +56,25 @@ function discRadiusPx(camera: THREE.Camera, p: THREE.Vector3, r: number, heightP
   return d > r ? (r / (d * Math.tan(THREE.MathUtils.degToRad(fov) / 2))) * (heightPx / 2) : Infinity;
 }
 
+type LabelPick = (bodyIndex: number) => void;
+
 function AtlasBodyLabel({
   bodyId,
   physicsRef,
   scaleMode,
+  onPick,
+  onOpen,
 }: {
   bodyId: string;
   physicsRef: MutableRefObject<SolarSystemPhysicsRef | null>;
   scaleMode: OrbitAtlasScaleMode;
+  /** Same as a single click on the body: inspect it. */
+  onPick?: LabelPick;
+  /** Same as a double click on the body: open its close-up. */
+  onOpen?: LabelPick;
 }) {
   const rootRef = useRef<THREE.Group>(null);
-  const spanRef = useRef<HTMLSpanElement>(null);
+  const spanRef = useRef<HTMLButtonElement>(null);
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   const bodyIndex = BODY_INDEX_BY_ID.get(bodyId) ?? -1;
@@ -108,12 +124,26 @@ function AtlasBodyLabel({
   return (
     <group ref={rootRef} frustumCulled={false}>
       <Html center={false} style={{ pointerEvents: "none" }} zIndexRange={[8, 0]}>
-        <span
+        {/* A hidden label (visibility: hidden) receives no clicks, so only visible names can be picked. */}
+        <button
+          type="button"
           ref={spanRef}
           data-orbit-atlas-label={bodyId}
-          className="whitespace-nowrap"
+          aria-label={`聚焦${ORBIT_ATLAS_LABELS[bodyId]}`}
+          disabled={!onPick}
+          // The Html root sits inside R3F's event source; without stopPropagation the same click reaches the canvas
+          // handlers, which raycast empty space ("pointer missed") and clear the pick.
+          onPointerDown={(event) => event.stopPropagation()}
+          onPointerUp={(event) => event.stopPropagation()}
+          onClick={(event) => { event.stopPropagation(); onPick?.(bodyIndex); }}
+          onDoubleClick={(event) => { event.stopPropagation(); onOpen?.(bodyIndex); }}
+          className={`whitespace-nowrap rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#accfdf] ${
+            onPick ? `pointer-events-auto cursor-pointer ${LABEL_HIT_CLASS}` : "pointer-events-none"}`}
           style={{
             display: "block",
+            background: "transparent",
+            border: 0,
+            padding: 0,
             transform: `translate(${offset[0]}px, ${offset[1]}px)`,
             fontFamily: "var(--font-body)",
             fontSize: bodyId === "sun" ? 12 : 10.5,
@@ -124,7 +154,7 @@ function AtlasBodyLabel({
           }}
         >
           {ORBIT_ATLAS_LABELS[bodyId]}
-        </span>
+        </button>
       </Html>
     </group>
   );
@@ -133,9 +163,13 @@ function AtlasBodyLabel({
 export default function OrbitAtlasLabels({
   physicsRef,
   scaleMode,
+  onPick,
+  onOpen,
 }: {
   physicsRef: MutableRefObject<SolarSystemPhysicsRef | null>;
   scaleMode: OrbitAtlasScaleMode;
+  onPick?: LabelPick;
+  onOpen?: LabelPick;
 }) {
   const { size } = useThree();
   const labelLimit = size.width < 640 ? 7 : 10;
@@ -146,7 +180,7 @@ export default function OrbitAtlasLabels({
   return (
     <>
       {visibleIds.map((bodyId) => (
-        <AtlasBodyLabel key={bodyId} bodyId={bodyId} physicsRef={physicsRef} scaleMode={scaleMode} />
+        <AtlasBodyLabel key={bodyId} bodyId={bodyId} physicsRef={physicsRef} scaleMode={scaleMode} onPick={onPick} onOpen={onOpen} />
       ))}
     </>
   );

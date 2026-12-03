@@ -26,11 +26,11 @@ import type { MissionSimulationWorkerRequest, MissionSimulationWorkerResponse } 
 import { EPHEMERIS_URL } from "./flightEphemeris";
 import { MissionComparisonPanel } from "./MissionComparisonPanel";
 import {
-  BODY_LABEL, EVENT_LABEL, STRIDE, appendCoast, appendImpulse, concatLegValues, formatElapsed, legAt, legCentralRadiusM,
+  BODY_LABEL, EVENT_LABEL, STRIDE, THIRD_BODY_RADIUS_KM, appendCoast, assembleThirdBodies, circularThirdBodyIds, appendImpulse, concatLegValues, formatElapsed, legAt, legCentralRadiusM,
   missionSeries, originGroups, originId, radiationPressureActive, radiationPressureAvailable, removeSegment,
   rowAtOrBefore, rowCount, rowPos, rowThrust, rowTime, segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setIsp, setMasses,
-  setRadiationPressure, setSegmentDuration, setThirdBody, tdbLabel, thirdBodyActive, thirdBodyIds, timeAxis, viewProjector,
-  type SeriesPoint, type WorkbenchLeg, type WorkbenchRun,
+  setRadiationPressure, setSegmentDuration, setThirdBody, tdbLabel, thirdBodyActive, thirdBodyIds, thirdBodyPos, timeAxis, viewProjector,
+  type SeriesPoint, type ThirdBodyChunk, type WorkbenchLeg, type WorkbenchRun,
 } from "./missionWorkbench";
 import reference from "./data/f10-mission-reference.json";
 
@@ -92,11 +92,11 @@ class MissionWorkerClient {
 
   run(script: MissionScript, program: MissionProgram | null, onProgress: (finished: number, total: number) => void): Job {
     const id = this.nextId++;
-    const chunks = new Map<string, { offset: number; values: Float64Array }[]>();
+    const chunks = new Map<string, { offset: number; values: Float64Array; tracks?: ThirdBodyChunk["tracks"] }[]>();
     const promise = new Promise<JobResult>((resolve, reject) => {
       this.handlers.set(id, (r) => {
         if (r.type === "progress") onProgress(r.finishedSegments, r.totalSegments);
-        else if (r.type === "chunk") chunks.set(r.segmentId, [...(chunks.get(r.segmentId) ?? []), { offset: r.sampleOffset, values: r.values }]);
+        else if (r.type === "chunk") chunks.set(r.segmentId, [...(chunks.get(r.segmentId) ?? []), { offset: r.sampleOffset, values: r.values, tracks: r.thirdBodyPositions }]);
         else {
           this.handlers.delete(id);
           if (r.type === "done") resolve({ run: assemble(r, chunks), program: r.program, oem: r.oem });
@@ -115,11 +115,13 @@ class MissionWorkerClient {
   dispose() { this.worker.terminate(); }
 }
 
-function assemble(done: Done, chunks: Map<string, { offset: number; values: Float64Array }[]>): WorkbenchRun {
+function assemble(done: Done, chunks: Map<string, { offset: number; values: Float64Array; tracks?: ThirdBodyChunk["tracks"] }[]>): WorkbenchRun {
   const legs: WorkbenchLeg[] = done.segments.map((g) => {
     const values = new Float64Array(g.sampleCount * STRIDE);
     for (const c of chunks.get(g.id) ?? []) values.set(c.values, c.offset * STRIDE);
-    return { id: g.id, kind: g.kind, origin: g.origin, diagnostics: g.diagnostics, propellantUsedKg: g.propellantUsedKg, deltaVMPerSec: g.deltaVMPerSec, values };
+    const thirdBodies = assembleThirdBodies(g.sampleCount, (chunks.get(g.id) ?? []).map((c) => ({ offset: c.offset, rows: c.values.length / STRIDE, tracks: c.tracks })));
+    return { id: g.id, kind: g.kind, origin: g.origin, diagnostics: g.diagnostics, propellantUsedKg: g.propellantUsedKg, deltaVMPerSec: g.deltaVMPerSec, values,
+      ...(thirdBodies.length ? { thirdBodies } : {}) };
   });
   return {
     id: done.id, revision: done.revision, scriptSha256: done.scriptSha256, ephemerisRevision: done.ephemerisRevision,
@@ -294,6 +296,12 @@ type Ghost = { readonly run: WorkbenchRun; readonly script: MissionScript };
  * The frame fits the trajectory (and the previous result's, when shown). The central body is inside
  * the fit when it lies within three half-widths of the trajectory's box; otherwise an edge marker gives
  * its direction and projected distance, so a flyby 400,000 km from Earth is not drawn as a dot.
+ * Third bodies (the Worker's DE440 Moon and Mars-barycentre positions, relative to the group's origin) do not
+ * enter the fit: their tracks are drawn dotted where they fall in the frame, and each body gets a marker at the
+ * craft row under the cursor, or at the group's last row when the cursor is elsewhere. The body is a disc of its
+ * mean radius (at least 4 px) under the trajectory; when the whole disc is outside the frame it gets an edge marker
+ * with its direction and projected distance instead. Bodies integrated with the
+ * circular-orbit model are skipped, because their DE440 position is not the one the trajectory felt.
  */
 const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, cursorT, ghost, ghostLegs }: {
   run: WorkbenchRun; script: MissionScript; legs: readonly number[]; cursorT: number | null;
@@ -304,6 +312,7 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
   const project = useMemo(() => viewProjector(view.az, view.el, script.frame), [view, script.frame]);
   const groupLegs = useMemo(() => legs.map((k) => run.legs[k]!), [run, legs]);
   const radiusKm = legCentralRadiusM(script, legs[0]!) / 1000;
+  const circular = useMemo(() => circularThirdBodyIds(script), [script]);
   // projection, fit and path strings change only with the result or the camera, not with the cursor
   const fit = useMemo(() => {
     const projectLeg = (leg: WorkbenchLeg) => Array.from({ length: rowCount(leg) }, (_, i) => project(rowPos(leg, i)));
@@ -332,8 +341,13 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
       }
       return out;
     };
-    return { cx, cy, half, scale, toPx, includeBody, paths: projected.map((pts, j) => runs(groupLegs[j]!, pts)), ghostPaths: ghostProjected.map(d) };
-  }, [groupLegs, ghost, ghostLegs, project, radiusKm]);
+    const visible = ([x, y]: readonly number[]) => Math.abs(x! - cx) <= 1.2 * half && Math.abs(y! - cy) <= 1.2 * half;
+    const thirdPaths = groupLegs.flatMap((leg) => (leg.thirdBodies ?? []).filter((tb) => !circular.includes(tb.bodyId)).flatMap((tb) => {
+      const pts = Array.from({ length: rowCount(leg) }, (_, i) => project(thirdBodyPos(tb, i)));
+      return pts.length > 1 && pts.some(visible) ? [{ leg: leg.id, bodyId: tb.bodyId, d: d(pts) }] : [];
+    }));
+    return { cx, cy, half, scale, toPx, includeBody, paths: projected.map((pts, j) => runs(groupLegs[j]!, pts)), ghostPaths: ghostProjected.map(d), thirdPaths };
+  }, [groupLegs, ghost, ghostLegs, project, radiusKm, circular]);
   const { scale, toPx } = fit;
   const body = originId(groupLegs[0]!.origin);
   const bar = niceLength(fit.half * 0.8);
@@ -345,11 +359,29 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
     const leg = run.legs[k]!;
     return [{ e, xy: toPx(project(rowPos(leg, rowAtOrBefore(leg, e.tdb.secondsSinceJ2000)))) }];
   });
+  // third-body markers: at the cursor row when the cursor is in this group, otherwise at the group's last row
+  const markerLeg = cursor ? cursorLeg : [...legs].reverse().find((k) => rowCount(run.legs[k]!) > 0) ?? -1;
+  const thirdMarkers = markerLeg < 0 ? [] : (() => {
+    const leg = run.legs[markerLeg]!;
+    const row = cursor ? rowAtOrBefore(leg, cursorT!) : rowCount(leg) - 1;
+    return (leg.thirdBodies ?? []).filter((tb) => !circular.includes(tb.bodyId)).map((tb) => {
+      const [x, y] = project(thirdBodyPos(tb, row));
+      const [px, py] = toPx([x, y]);
+      const r = Math.max(4, (THIRD_BODY_RADIUS_KM[tb.bodyId] ?? 0) * scale);
+      // the disc is drawn when any of it reaches the frame: distance from its centre to the frame rectangle <= r
+      const inside = Math.hypot(Math.max(0, -px, px - SCENE), Math.max(0, -py, py - SCENE)) <= r;
+      const n = Math.hypot(px - SCENE / 2, py - SCENE / 2) || 1;
+      return { bodyId: tb.bodyId, leg: leg.id, t: rowTime(leg, row), inside, px, py, r, ux: (px - SCENE / 2) / n, uy: (py - SCENE / 2) / n,
+        distKm: Math.hypot(x - fit.cx, y - fit.cy) };
+    });
+  })();
   const bodyColor = BODY_COLOR[body] ?? TEXT.muted;
   const [bx, by] = toPx([0, 0]);
   const dist = Math.hypot(fit.cx, fit.cy), ux = -fit.cx / dist, uy = fit.cy / dist; // screen direction to the body
   return (
+    <>
     <svg width={SCENE} height={SCENE} viewBox={`0 0 ${SCENE} ${SCENE}`} role="img" data-testid="mission-scene" data-origin={body}
+      data-cx={fit.cx} data-cy={fit.cy} data-scale={scale} data-az={view.az} data-el={view.el}
       aria-label={`轨迹，以${BODY_LABEL[body] ?? body}为中心，正交投影`} className="touch-none select-none max-lg:h-auto max-lg:max-w-full"
       style={{ background: SURFACE, borderRadius: 4, cursor: "grab" }}
       onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; (e.target as Element).setPointerCapture?.(e.pointerId); }}
@@ -373,6 +405,22 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
           </text>
         </g>
       )}
+      {thirdMarkers.filter((m) => m.inside).map((m) => {
+        const color = BODY_COLOR[m.bodyId] ?? TEXT.muted;
+        // label beside the disc when its centre is in the frame, otherwise at the frame point nearest the centre
+        const centred = m.px >= 0 && m.px <= SCENE && m.py >= 0 && m.py <= SCENE;
+        const right = m.px + m.r + 4 < SCENE - 70;
+        const lx = centred ? (right ? m.px + m.r + 4 : m.px - m.r - 4) : Math.min(SCENE - 40, Math.max(40, m.px));
+        const ly = centred ? m.py + 4 : Math.min(SCENE - 30, Math.max(16, m.py));
+        return (
+          <g key={m.bodyId} data-testid="mission-third-body-marker" data-body={m.bodyId} data-leg={m.leg} data-t={m.t} data-edge="false" data-x={m.px} data-y={m.py}>
+            <circle cx={m.px} cy={m.py} r={m.r} fill={color} fillOpacity={0.22} stroke={color} strokeWidth={1} />
+            <text x={Math.max(4, lx)} y={ly} fill={TEXT.secondary} fontSize={11} textAnchor={centred ? (right ? "start" : "end") : "middle"}>{BODY_LABEL[m.bodyId] ?? m.bodyId}</text>
+          </g>
+        );
+      })}
+      {fit.thirdPaths.map((p) => <path key={`t-${p.leg}-${p.bodyId}`} d={p.d} fill="none" stroke={BODY_COLOR[p.bodyId] ?? TEXT.muted} strokeWidth={1}
+        strokeDasharray="1.5 3" strokeLinecap="round" data-testid="mission-third-body-track" data-body={p.bodyId} data-leg={p.leg} />)}
       {fit.ghostPaths.map((d, j) => <path key={`g${j}`} d={d} fill="none" stroke={TEXT.muted} strokeWidth={1.5} strokeDasharray="4 3" data-ghost-leg={j} />)}
       {fit.paths.map((runs, j) => {
         const leg = groupLegs[j]!;
@@ -381,6 +429,18 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
           strokeLinejoin="round" data-leg={leg.id} data-burn={r.burn || undefined} />);
       })}
       {events.map(({ e, xy }, i) => <circle key={i} cx={xy[0]} cy={xy[1]} r={3} fill={SURFACE} stroke={TEXT.secondary} strokeWidth={1.5}><title>{EVENT_LABEL[e.kind]} {e.label ?? ""}</title></circle>)}
+      {thirdMarkers.filter((m) => !m.inside).map((m) => {
+        const color = BODY_COLOR[m.bodyId] ?? TEXT.muted;
+        const ex = SCENE / 2 + m.ux * 196, ey = SCENE / 2 + m.uy * 196;
+        return (
+          <g key={m.bodyId} data-testid="mission-third-body-marker" data-body={m.bodyId} data-leg={m.leg} data-t={m.t} data-edge="true" data-x={ex} data-y={ey}>
+            <path d={`M${ex},${ey}l${(-m.ux * 9 - m.uy * 5).toFixed(2)},${(-m.uy * 9 + m.ux * 5).toFixed(2)}l${(m.uy * 10).toFixed(2)},${(-m.ux * 10).toFixed(2)}z`} fill={color} />
+            <text x={SCENE / 2 + m.ux * 150} y={SCENE / 2 + m.uy * 150 + 4} fill={TEXT.muted} fontSize={10} textAnchor={m.ux > 0.3 ? "end" : m.ux < -0.3 ? "start" : "middle"}>
+              {BODY_LABEL[m.bodyId] ?? m.bodyId}方向，投影距离 {fmt(m.distKm, 3)} km
+            </text>
+          </g>
+        );
+      })}
       {cursor ? <circle cx={cursor[0]} cy={cursor[1]} r={5} fill={CRAFT} stroke={SURFACE} strokeWidth={2} data-testid="mission-cursor-dot" /> : null}
       <g transform={`translate(14 ${SCENE - 16})`}>
         <line x1={0} x2={bar * scale} y1={0} y2={0} stroke={TEXT.secondary} strokeWidth={1.5} />
@@ -388,6 +448,14 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
       </g>
       <text x={SCENE - 10} y={SCENE - 12} fill={TEXT.muted} fontSize={10} textAnchor="end">方位 {fmt(((view.az % 360) + 360) % 360, 3)}° · 黄道仰角 {fmt(view.el, 3)}°（拖动旋转）</text>
     </svg>
+    {thirdMarkers.length ? (
+      <p className="max-w-[420px] text-[11px] leading-5" style={{ color: TEXT.muted }} data-testid="mission-third-body-note">
+        点线和圆点：{thirdMarkers.map((m) => BODY_LABEL[m.bodyId] ?? m.bodyId).join("、")}的 DE440 位置（相对本组中心，只作显示，不改变积分），
+        {cursor ? "圆点在光标时刻" : "圆点在本组最后一个样本时刻"}。
+        {circular.length ? `${circular.map((id) => BODY_LABEL[id] ?? id).join("、")}用圆轨道模型积分，不画 DE440 位置。` : ""}
+      </p>
+    ) : null}
+    </>
   );
 });
 

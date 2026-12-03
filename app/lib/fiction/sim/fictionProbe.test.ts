@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { replayFictionAgentDecisionLog, runFictionAgentGateway, scriptedFictionAgentProposer } from "./fictionAgentGateway";
 import { loadFictionNarrativeScenario } from "./fictionNarrativeAgents";
-import type { FictionProbeVehicle } from "./fictionProbe";
+import type { FictionProbeFlight, FictionProbeVehicle } from "./fictionProbe";
 
 const receiver = "fiction:civ/receiver";
 const sourceA = "fiction:civ/source-a";
@@ -20,6 +20,13 @@ const sail = {
 } as const satisfies FictionProbeVehicle;
 const proposal = (probeId: string, destinationId: string) =>
   JSON.stringify({ action: { kind: "launch-probe", probeId, destinationId }, citedSignalIds: [] });
+
+function advancePositiveUlps(value: number, steps: number): number {
+  const view = new DataView(new ArrayBuffer(8));
+  view.setFloat64(0, value);
+  view.setBigUint64(0, view.getBigUint64(0) + BigInt(steps));
+  return view.getFloat64(0);
+}
 
 describe("X6 probe launch adjudication", () => {
   it("uses delivered contact to unlock launch, consumes the vehicle once and replays the result", async () => {
@@ -61,5 +68,30 @@ describe("X6 probe launch adjudication", () => {
       .toEqual(["craft-unavailable", null, "insufficient-energy"]);
     expect(run.probeFlights).toHaveLength(1);
     expect(run.probeFlights![0]).toMatchObject({ propulsion: "light-sail", fuelConsumedKg: 0, arrivalMassKg: 100 });
+  });
+
+  it("only accepts up to four ulps in derived outputs when replaying a recorded launch", async () => {
+    const { options, spacecraft } = await loadFictionNarrativeScenario();
+    const configured = { ...options, probeFleet: [pulse] };
+    const run = runFictionAgentGateway(configured, spacecraft, observation => {
+      if (observation.civilizationId === receiver && observation.timeJulianYears === 12) return proposal(pulse.id, sourceA);
+      return scriptedFictionAgentProposer(observation);
+    });
+    const flight = run.probeFlights![0]!;
+    function replayWith(launchedProbe: FictionProbeFlight) {
+      const entries = run.log.entries.map(entry => entry.launchedProbe ? { ...entry, launchedProbe } : entry);
+      return replayFictionAgentDecisionLog(configured, spacecraft, { ...run.log, entries });
+    }
+    const shiftedMass = (steps: number) => ({ ...flight, arrivalMassKg: advancePositiveUlps(flight.arrivalMassKg, steps) });
+    expect(replayWith(shiftedMass(4))).toEqual(run);
+    expect(() => replayWith(shiftedMass(5))).toThrow(/differs/);
+    expect(() => replayWith({ ...flight, loadedMassKg: advancePositiveUlps(flight.loadedMassKg, 1) })).toThrow(/differs/);
+    expect(() => replayWith({ ...flight, launchAtJulianYears: advancePositiveUlps(flight.launchAtJulianYears, 1) })).toThrow(/differs/);
+    expect(() => replayWith({ ...flight, arrivalMassKg: NaN })).toThrow(/differs/);
+    expect(() => replayWith({ ...flight, arrivalMassKg: Infinity })).toThrow(/differs/);
+    expect(() => replayWith({ ...flight, probeId: flight.probeId + "/changed" })).toThrow(/differs/);
+    const missing = { ...flight };
+    Reflect.deleteProperty(missing, "arrivalMassKg");
+    expect(() => replayWith(missing)).toThrow(/differs/);
   });
 });

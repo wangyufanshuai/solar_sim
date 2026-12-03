@@ -8,7 +8,8 @@
  *    of readoutText(timelineReadout(timeline, t)) must equal Node's, where Node builds the timeline
  *    with Codex's own loaders (the strict replay). Where a digest differs the page's text is fetched
  *    and compared leaf by leaf (compareWithinUlp): keys, strings, booleans and array lengths must be
- *    identical; differing numbers are reported with their distance in ulps.
+ *    identical; differing numbers must be within four ulps. The page's legacy replay fallback
+ *    must stay unused so the sweep exercises the shared replay loader in both runtimes.
  * 2. DOM: at every whole year, the civilization and probe card fields must equal the page's
  *    formatters applied to Node's readout.
  * 3. Geometry: every site, probe and body marker's cx/cy is inverted through the panel's plan
@@ -35,6 +36,7 @@ const base = args[0] ?? "http://127.0.0.1:3002";
 const outDir = args[1] ?? "docs/screenshots/x5x6-timeline";
 mkdirSync(outDir, { recursive: true });
 const VIEW = { width: 1440, height: 1460 };
+const MAX_READOUT_ULPS = 4;
 // same viewBox sizes as TimelineView.tsx
 const MAP = { w: 600, h: 260, pad: 14 }, SYS = { w: 560, h: 330, pad: 18, grow: 4 }, INSET = { w: 230, pad: 10 };
 
@@ -169,6 +171,7 @@ for (const [id, tl] of Object.entries(timelines)) {
   const whole = new Set(times.filter((t) => Number.isInteger(t)));
   const t0 = Date.now();
   const { out, drift, loadMs } = await pageSweep(page, id, times, whole);
+  assert.equal(drift ?? null, null, `${id}: timeline used its legacy replay fallback`);
   const sweepMs = Date.now() - t0;
   const trails = D.sampleTrails(tl);
   let identical = 0, maxUlp = 0;
@@ -184,6 +187,7 @@ for (const [id, tl] of Object.entries(timelines)) {
       const leaves = D.compareWithinUlp(JSON.parse(nodeText), JSON.parse(pageText), Infinity);
       assert.ok(leaves, `${id} t=${r.t}: readout structure or a non-numeric field differs`);
       const m = Math.max(...leaves.map((l) => l.ulp));
+      assert.ok(m <= MAX_READOUT_ULPS, `${id} t=${r.t}: readout drift ${m} ulps exceeds ${MAX_READOUT_ULPS}`);
       maxUlp = Math.max(maxUlp, m);
       ulpTimes.push({ t: r.t, leaves: leaves.length, maxUlp: m, paths: [...new Set(leaves.map((l) => l.path.replace(/\.\d+\./g, ".*.")))] });
     }

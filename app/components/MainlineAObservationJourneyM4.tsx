@@ -8,6 +8,7 @@ import { captureMainlineAObservationBookmarkM4, restoreMainlineAObservationBookm
 import { createObservationJourneyM4, observationJourneyAllowedM4, ORION_JOURNEY_M4, type ObservationJourneyStateM4 } from "../lib/mainlineAObservationJourneyM4";
 import styles from "./MainlineAObservationJourneyM4.module.css";
 import { registerMainlineAJourneyViewportM4 } from "../lib/mainlineAJourneyViewportM4";
+import { journeyAutoAdvanceArmed, journeyDwellSecondsLeft, OBSERVATION_JOURNEY_DWELL_S } from "../lib/observationJourneyAutoplay";
 
 const JourneyContext = createContext<{ start: () => boolean; end: () => void; enabled: boolean; active: boolean; state: ObservationJourneyStateM4 | null } | null>(null);
 const emptySnapshot = () => null;
@@ -72,6 +73,22 @@ export function MainlineAObservationJourneyProviderM4({ children, onFocus, block
   const enabled = !blocked && observationJourneyAllowedM4(runtime) && runtime.focusTransition === "locked"
     && atlasCameraPresentationCanWriteV273("focus-lock");
   const step = state ? ORION_JOURNEY_M4.steps[state.index] : null;
+  // Opt-in auto-advance: count the dwell down while the stop is "ready", then take the same move(1) as 下一站.
+  const [autoplay, setAutoplay] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const lastIndex = ORION_JOURNEY_M4.steps.length - 1;
+  const armed = state !== null && journeyAutoAdvanceArmed({ autoplay, blocked, status: state.status, index: state.index, lastIndex });
+  useEffect(() => {
+    if (!armed) { setSecondsLeft(null); return; }
+    // One timeout for the move itself; the 250 ms interval only refreshes the whole-second countdown text.
+    const startedAt = performance.now();
+    const tick = () => setSecondsLeft(journeyDwellSecondsLeft(performance.now() - startedAt));
+    const display = window.setInterval(tick, 250);
+    const advance = window.setTimeout(() => { window.clearInterval(display); controller.move(1); }, OBSERVATION_JOURNEY_DWELL_S * 1000);
+    tick();
+    return () => { window.clearInterval(display); window.clearTimeout(advance); };
+  }, [armed, state?.index, state?.requestId, controller]);
+  useEffect(() => { if (state === null) setAutoplay(false); }, [state]);
   return <JourneyContext.Provider value={{ start: controller.start, end: controller.end, enabled, active: state !== null, state }}>
     {children}
     {state && step && active ? <aside className={styles.journey} aria-label="猎户座观测旅程"
@@ -86,7 +103,14 @@ export function MainlineAObservationJourneyProviderM4({ children, onFocus, block
       <details className={styles.story}><summary>本站看什么</summary>
         <p>{step.whyCn}</p><p className={styles.relation}>{step.relationType} · {step.relationNoteCn}</p>
       </details>
-      <p className={styles.status} role="status">{state.reason || (state.status === "travelling" ? "正在前往本站…" : state.index === 4 ? "已到终站，可返回出发视点。" : "可自由观看，再前往下一站。")}</p>
+      <div className={styles.statusRow}>
+        <p className={styles.status} role="status">{state.reason || (state.status === "travelling" ? "正在前往本站…"
+          : state.index === lastIndex ? "已到终站，可返回出发视点。"
+          : secondsLeft !== null ? `${secondsLeft} 秒后前往下一站。` : "可自由观看，再前往下一站。")}</p>
+        <button type="button" className={styles.autoplay} aria-pressed={autoplay} onClick={() => setAutoplay((on) => !on)}
+          data-mainline-a-journey-autoplay={autoplay ? "on" : "off"}
+          data-mainline-a-journey-countdown={secondsLeft ?? undefined}>自动下一站</button>
+      </div>
       <div className={styles.actions}>
         <button type="button" onClick={() => controller.move(-1)} disabled={state.status !== "ready" || state.index === 0}>上一站</button>
         {state.status === "paused" ? <button type="button" onClick={controller.resume} disabled={blocked || !observationJourneyAllowedM4(runtime)}>继续旅程</button>
