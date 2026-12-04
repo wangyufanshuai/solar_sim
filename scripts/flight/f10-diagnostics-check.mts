@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
-import missionDiagnosticsModule from "../../app/lib/flight/missionDiagnostics.ts";
-const { readMissionExportEvidence } = missionDiagnosticsModule;
+const require = createRequire(import.meta.url);
+const { readMissionExportEvidence } = require("../../app/lib/flight/missionDiagnostics.ts") as typeof import("../../app/lib/flight/missionDiagnostics");
 
 const reportPath = resolve("docs/handoff/f10-e-export-report.json");
 const report = JSON.parse(await readFile(reportPath, "utf8")) as unknown;

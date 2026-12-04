@@ -149,9 +149,11 @@ export default function OrbitAtlasHud({
   return (
     <>
       {/* The orbit-atlas topline describes the solar-system map; it does not apply inside the Kerr studio. */}
+      {/* Below 640 px the topline sits at the right end of the 44 px workbench-launcher row (centred in it)
+          instead of a row of its own under the launcher, so it no longer covers the focused object. */}
       {viewSettings.showKerrBlackHole ? null : <div data-mainline-a-observation-topline="true"
         data-mainline-a-topline-placement={sidePanelRect ? "side-panel-safe" : "viewport-centered"}
-        className="pointer-events-none fixed z-[90] -translate-x-1/2 translate-y-14 text-center sm:translate-y-0"
+        className="pointer-events-none fixed z-[90] -translate-x-1/2 text-center max-sm:!left-auto max-sm:right-3 max-sm:translate-x-0 max-sm:translate-y-[14px]"
         style={{ top: toplineTop, left: sidePanelRect ? (sidePanelRect.left + sidePanelRect.right) / 2 : "50%" }}>
         <div className="atlas-cinematic-topline inline-flex h-7 items-center gap-2 px-3 text-[9px]" data-atlas-cinematic-hud="orbit-atlas-topline">
           <span className="whitespace-nowrap font-medium text-white/[0.68]">轨道图谱</span>

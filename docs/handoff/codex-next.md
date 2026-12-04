@@ -447,3 +447,9 @@ X6 共享回放、F9 JWST、火卫近景补偿及 V590–V593 退役复核已集
 ## F10-v3 工作台第三体数据可接线
 
 Worker 的 `chunk.thirdBodyPositions` 附带与航天器同历元、同坐标的月球和火星质心位置。Edge 实测的 5,631 个样本月球位置和 4,978 个样本火星质心位置均与 DE440 直算逐值一致。2028 地火 OEM 的五段 2,198 个状态逐位往返，标准和旧的火星质心标签均通过。[字段、覆盖和复跑](f10-third-body-tracks.md)
+
+## C21 F9/F10 本地联调已验收
+
+CC 源码 `1b3ea299` 经 `0b1edb7d` 集成，候选构建源码为 `1cdba65d`。三条深空任务六轮通过，54 次跳转的 TDB 逐值一致。工作台第三体画面 15/15，Worker/OEM 对照通过。四个预设和四组改参均与 Node 逐位相同，生产候选的八次重算中主线程长任务为 0。[F9/F10 联调](c21-integrated-acceptance.md)
+
+`standalone-full` 当前槽为 `KdtVpzpKm4K8ubNhLCdEx`。桌面与触屏模拟的 34 次导航通过，DE440 手机模拟加载和关闭回退通过，旧槽能启动并提供其原有入口，凭据扫描命中均为 0。C21 全部留在本机。CC 后续使用同一冻结夹具接续深空播放控制和 B 平面展示。[构建、回滚与复跑](c21-integrated-acceptance.md#e1-本地-standalone-候选)

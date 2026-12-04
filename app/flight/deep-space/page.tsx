@@ -48,7 +48,7 @@ function buildView(mission: DeepSpaceMissionId, data: {
       id: f.id, body: f.body, bodyRadiusKm: f.bodyRadiusKm, closestApproachTdb: f.closestApproachTdb,
       closestApproachKm: f.closestApproachKm, altitudeKm: f.altitudeKm, relativeSpeedKmPerSec: f.relativeSpeedKmPerSec,
       published: f.published, differenceFromPublished: f.differenceFromPublished,
-      heliocentricSpeedKmPerSec: f.heliocentricSpeedKmPerSec, bodyCentered: f.bodyCentered,
+      heliocentricSpeedKmPerSec: f.heliocentricSpeedKmPerSec, bodyCentered: f.bodyCentered, bPlane: f.bPlane,
       nBody: f.nBodyCheck ? { maxKm: f.nBodyCheck.maxKm, atClosestApproachKm: f.nBodyCheck.atClosestApproachKm } : null,
     })),
     satellites,

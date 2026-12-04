@@ -128,8 +128,9 @@ export default function CelestialObjectPassportPanel({ passport, onClose, onExit
       <header className={styles.header}>
         <div className={styles.identity}>
           <ObservationJourneyReturnNoticeM4>
-          <div className={styles.eyebrow}><Database className="h-3 w-3" />天体档案</div>
-          <h2 ref={titleRef} tabIndex={-1} className={styles.title}>{mainlineKnowledge?.narrative.titleCn ?? passport.title}</h2>
+          {/* Below 640 px the boundary row is hidden and its two texts move into this header (CSS), saving a row. */}
+          <div className={styles.eyebrow}><Database className="h-3 w-3" /><span className={styles.eyebrowLabel}>天体档案</span><span className={styles.eyebrowBoundary}>{boundary}</span></div>
+          <h2 ref={titleRef} tabIndex={-1} className={styles.title}>{mainlineKnowledge?.narrative.titleCn ?? passport.title}<span className={styles.titleMeta}>{mainlineKnowledge?.kind === "constellation" ? mainlineKnowledge.id.toUpperCase() : passport.catalogName}</span></h2>
           </ObservationJourneyReturnNoticeM4>
         </div>
         <div className={styles.actions}>

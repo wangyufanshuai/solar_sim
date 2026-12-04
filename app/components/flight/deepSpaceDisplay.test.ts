@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { deepSpaceTdb, sampleDeepSpaceTable, type NodeTable } from "../../lib/flight/deepSpaceData";
 import { loadVoyagerData } from "../../lib/flight/voyagerData";
 import {
-  activeFlyby, centredFrame, closeUpHalfExtentKm, eclipticXY, encounterTrack, flybyState, nodesBefore, sliceTable, tableEndS, tableStartS, toScreen,
+  activeFlyby, advanceClock, MAX_FRAME_S, centredFrame, closeUpHalfExtentKm, eclipticXY, encounterTrack, flybyState, nodesBefore, sliceTable, tableEndS, tableStartS, toScreen,
 } from "./deepSpaceDisplay";
 
 const data = await loadVoyagerData();
@@ -51,5 +51,18 @@ describe("deep-space display helpers", () => {
     const frame = centredFrame(10, { left: 0, right: 200, top: 0, bottom: 100 });
     expect(frame).toEqual({ scale: 5, originX: 100, originY: 50 });
     expect(toScreen(frame, [2, 4])).toEqual([110, 30]);
+  });
+
+  it("advances the playback clock by rate × frame and lands exactly on a crossed stop", () => {
+    const stops = [{ id: "a", t: 1_000.123 }, { id: "b", t: 1_000.5 }];
+    expect(advanceClock(0, 0.016, 3_600, [], 1e9)).toEqual({ t: 3_600 * 0.016, stepS: 3_600 * 0.016, stop: null });
+    // a stall counts as MAX_FRAME_S
+    expect(advanceClock(0, 5, 10, [], 1e9).stepS).toBe(10 * MAX_FRAME_S);
+    // both stops are crossed: the earlier one wins, exactly
+    expect(advanceClock(990, 0.05, 1_000, stops, 1e9)).toEqual({ t: 1_000.123, stepS: 50, stop: { reason: "event", eventId: "a" } });
+    // sitting on a stop moves past it, to the next one
+    expect(advanceClock(1_000.123, 0.05, 1_000, stops, 1e9).stop).toEqual({ reason: "event", eventId: "b" });
+    // the end of the archive stops playback; a stop beyond the end is ignored
+    expect(advanceClock(990, 0.05, 1_000, [{ id: "late", t: 2_000 }], 1_010)).toEqual({ t: 1_010, stepS: 50, stop: { reason: "end" } });
   });
 });

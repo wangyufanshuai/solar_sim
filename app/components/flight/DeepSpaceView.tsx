@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DeepSpaceEvent, Flyby, NodeTable } from "../../lib/flight/deepSpaceData";
 import { labelToCalendar } from "./calendarLabels";
 import {
-  activeFlyby, AU_KM, bodyNameCn, centredFrame, closeUpHalfExtentKm, eclipticXY, encounterTrack, flybyState, flybyWindow,
-  nodesBefore, sampleAt, tableEndS, tableStartS, tableTimes, toScreen, type Matrix3, type PlotFrame,
+  activeFlyby, advanceClock, AU_KM, bodyNameCn, bPlaneSummary, centredFrame, closeUpHalfExtentKm, eclipticXY, encounterTrack, flybyState, flybyWindow,
+  nodesBefore, PLAYBACK_RATES, sampleAt, tableEndS, tableStartS, tableTimes, toScreen, type ClockTick, type Matrix3,
+  type PlaybackRateId, type PlotFrame,
 } from "./deepSpaceDisplay";
 
 export type DeepSpaceMissionId = "voyager-1" | "voyager-2" | "new-horizons";
@@ -19,7 +20,7 @@ export type DeepSpaceViewData = {
   craft: { launchTdbS: number; patchedConicEndTdbS: number | null; heliocentric: NodeTable };
   planets: { id: string; kind: "body-center" | "system-barycenter"; heliocentric: NodeTable }[];
   flybys: (Pick<Flyby, "id" | "body" | "bodyRadiusKm" | "closestApproachTdb" | "closestApproachKm" | "altitudeKm"
-    | "relativeSpeedKmPerSec" | "published" | "differenceFromPublished" | "heliocentricSpeedKmPerSec" | "bodyCentered">
+    | "relativeSpeedKmPerSec" | "published" | "differenceFromPublished" | "heliocentricSpeedKmPerSec" | "bodyCentered" | "bPlane">
     & { nBody: { maxKm: number; atClosestApproachKm: number } | null })[];
   /** Moons drawn in a planet-centred close-up; `table` is in that planet's frame. */
   satellites: { id: string; flybyIds: string[]; radiusKm: number | null; table: NodeTable }[];
@@ -55,7 +56,11 @@ const PANEL = "min-w-0 rounded-xl border border-white/10 bg-white/[0.025]";
 const BUTTON = "min-h-11 rounded border border-white/20 px-3 text-sm text-slate-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-40";
 const pad = (value: number) => String(value).padStart(2, "0");
 const num = (value: number, digits = 0) => value.toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const signed = (value: number, digits: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${num(Math.abs(value), digits)}`;
+// The sign follows the printed value, so a difference that rounds to zero shows no sign.
+const signed = (value: number, digits: number) => {
+  const shown = Number(Math.abs(value).toFixed(digits));
+  return `${shown === 0 ? "" : value > 0 ? "+" : "−"}${num(Math.abs(value), digits)}`;
+};
 const points = (list: readonly (readonly [number, number])[]) => list.map(([x, y]) => `${x},${y}`).join(" ");
 
 /** Calendar labels use the TDB scale's own J2000 noon, without a UTC conversion. */
@@ -86,6 +91,41 @@ export default function DeepSpaceView({ data }: { data: DeepSpaceViewData }) {
   const [t, setT] = useState(cruiseStart);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
+
+  // Playback: each animation frame moves the clock by rate × frame interval (advanceClock); with "stop at
+  // events" on, a crossed event time stops it exactly on the fixture value. Nothing plays until asked.
+  const [playing, setPlaying] = useState(false);
+  const [rateId, setRateId] = useState<PlaybackRateId>("7d");
+  const [stopAtEvents, setStopAtEvents] = useState(true);
+  const [tick, setTick] = useState<{ stepS: number; frameMs: number; stop: ClockTick["stop"] }>({ stepS: 0, frameMs: 0, stop: null });
+  const rate = PLAYBACK_RATES.find((r) => r.id === rateId)!;
+  // The ref is the playback loop's clock. Every write goes through setClock, so a commit of an older frame
+  // can never move it back.
+  const tRef = useRef(t);
+  const setClock = useCallback((value: number) => { tRef.current = value; setT(value); }, []);
+  const stops = useMemo(() => data.events.map((e) => ({ id: e.id, t: e.tdb.secondsSinceJ2000 })), [data.events]);
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0, last = performance.now();
+    const step = (now: number) => {
+      const next = advanceClock(tRef.current, (now - last) / 1000, rate.sPerS, stopAtEvents ? stops : [], cruiseEnd);
+      const frameMs = now - last;
+      last = now;
+      setClock(next.t);
+      setTick({ stepS: next.stepS, frameMs, stop: next.stop });
+      if (next.stop) setPlaying(false); else raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, rate.sPerS, stopAtEvents, stops, cruiseEnd, setClock]);
+  const togglePlay = () => {
+    if (playing) { setPlaying(false); return; }
+    if (tRef.current >= cruiseEnd) setClock(cruiseStart);
+    setTick({ stepS: 0, frameMs: 0, stop: null });
+    setPlaying(true);
+  };
+  const stopEvent = tick.stop?.reason === "event" ? data.events.find((e) => e.id === (tick.stop as { eventId: string }).eventId) : undefined;
+  const playStatus = playing ? `播放中 · ${rate.label}` : stopEvent ? `已停在：${eventLabel(stopEvent)}` : tick.stop?.reason === "end" ? "已到档案末尾" : "已暂停";
 
   // One equal-scale ecliptic frame per mission, from every plotted craft and planet node; the clock never changes it.
   const panorama = useMemo(() => {
@@ -134,7 +174,7 @@ export default function DeepSpaceView({ data }: { data: DeepSpaceViewData }) {
             ))}
           </nav>
           <p className="max-w-3xl text-sm leading-6 text-slate-400">
-            NASA/JPL Horizons 的日心轨迹，投影到黄道面俯视。拖动日期或点事件跳转；时钟进入某次飞越前后约 5 天时，右侧近景换成以该天体为中心的视图。
+            NASA/JPL Horizons 的日心轨迹，投影到黄道面俯视。可以播放、拖动日期或点事件跳转；时钟进入某次飞越前后约 5 天时，右侧近景换成以该天体为中心的视图。
           </p>
           <div className="grid gap-3 text-sm leading-6 sm:grid-cols-2">
             <div className="min-w-0 rounded-lg border border-amber-300/30 bg-amber-300/5 p-3" data-testid="ds-mission-note">
@@ -197,18 +237,34 @@ export default function DeepSpaceView({ data }: { data: DeepSpaceViewData }) {
                 <label htmlFor="ds-date" className="text-sm text-slate-400">日期 · TDB</label>
                 <span className="text-xs text-slate-400">第 {day + 1} / {cruise.nodes.length} 日</span>
               </div>
-              <output htmlFor="ds-date" className="mt-2 block break-words font-mono text-sm text-cyan-100" data-testid="ds-cursor" data-tdb-seconds={t}>{calendar(t)}</output>
+              <output htmlFor="ds-date" className="mt-2 block break-words font-mono text-sm text-cyan-100" data-testid="ds-cursor" data-tdb-seconds={t}
+                data-playing={playing} data-step-s={tick.stepS} data-frame-ms={tick.frameMs}>{calendar(t)}</output>
               <input id="ds-date" type="range" min={0} max={lastDay} step={1} value={day} aria-valuetext={calendar(t)}
-                onChange={(e) => setT(cruiseStart + Number(e.target.value) * cruise.stepS)}
+                onChange={(e) => setClock(cruiseStart + Number(e.target.value) * cruise.stepS)}
                 className="mt-1 block h-11 w-full min-w-0 accent-cyan-300" data-testid="ds-date-slider" />
               <div className="flex flex-wrap gap-2">
-                <button type="button" className={BUTTON} onClick={() => setT(cruiseStart + Math.max(0, day - 1) * cruise.stepS)} disabled={t <= cruiseStart} aria-label="前一日">←</button>
-                <button type="button" className={BUTTON} onClick={() => setT(cruiseStart + Math.min(lastDay, day + 1) * cruise.stepS)} disabled={day === lastDay} aria-label="后一日">→</button>
+                <button type="button" className={BUTTON} onClick={() => setClock(cruiseStart + Math.max(0, day - 1) * cruise.stepS)} disabled={t <= cruiseStart} aria-label="前一日">←</button>
+                <button type="button" className={BUTTON} onClick={() => setClock(cruiseStart + Math.min(lastDay, day + 1) * cruise.stepS)} disabled={day === lastDay} aria-label="后一日">→</button>
+                <button type="button" className={`${BUTTON} min-w-20 ${playing ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-100" : ""}`} onClick={togglePlay}
+                  aria-pressed={playing} data-testid="ds-play">{playing ? "❚❚ 暂停" : "▶ 播放"}</button>
+                <label className="inline-flex min-h-11 items-center gap-2 text-sm text-slate-400">
+                  <span>速度</span>
+                  <select value={rateId} onChange={(e) => setRateId(e.target.value as PlaybackRateId)} data-testid="ds-rate"
+                    className="min-h-11 rounded border border-white/20 bg-slate-950 px-2 text-slate-200 focus-visible:outline-2 focus-visible:outline-cyan-300">
+                    {PLAYBACK_RATES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+                  </select>
+                </label>
+                <label className="inline-flex min-h-11 items-center gap-2 text-sm text-slate-400">
+                  <input type="checkbox" checked={stopAtEvents} onChange={(e) => setStopAtEvents(e.target.checked)} className="h-4 w-4 accent-cyan-300" data-testid="ds-stop-at-events" />
+                  到事件停下
+                </label>
               </div>
+              <output className="mt-1 block text-xs text-slate-400" aria-live="polite" data-testid="ds-play-status"
+                data-stop-reason={tick.stop?.reason ?? ""} data-stop-event={stopEvent?.id ?? ""}>{playStatus}</output>
             </div>
           </section>
 
-          <CloseUp data={data} flyby={flyby} t={t} setT={setT} />
+          <CloseUp data={data} flyby={flyby} t={t} setT={setClock} />
         </div>
 
         <div className="grid items-start gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
@@ -226,7 +282,7 @@ export default function DeepSpaceView({ data }: { data: DeepSpaceViewData }) {
               <ul className="space-y-1">
                 {data.events.map((event) => (
                   <li key={event.id}>
-                    <button type="button" onClick={() => setT(event.tdb.secondsSinceJ2000)} aria-current={event.tdb.secondsSinceJ2000 === t ? "true" : undefined}
+                    <button type="button" onClick={() => setClock(event.tdb.secondsSinceJ2000)} aria-current={event.tdb.secondsSinceJ2000 === t ? "true" : undefined}
                       data-testid="ds-event" data-event-id={event.id}
                       className={`${BUTTON} flex w-full flex-col items-start py-1.5 text-left ${event.tdb.secondsSinceJ2000 === t ? "border-cyan-300/60 bg-cyan-300/10" : ""}`}>
                       <span className="text-slate-200">{eventLabel(event)}</span>
@@ -242,7 +298,7 @@ export default function DeepSpaceView({ data }: { data: DeepSpaceViewData }) {
           <section className="min-w-0 space-y-3" aria-labelledby="ds-flybys-title">
             <h2 id="ds-flybys-title" className="font-medium">飞越：Horizons 与公布值</h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              {data.flybys.map((f) => <FlybyCard key={f.id} flyby={f} active={flyby?.id === f.id} onJump={() => setT(f.closestApproachTdb.secondsSinceJ2000)} />)}
+              {data.flybys.map((f) => <FlybyCard key={f.id} flyby={f} active={flyby?.id === f.id} onJump={() => setClock(f.closestApproachTdb.secondsSinceJ2000)} />)}
             </div>
             <p className="text-xs leading-5 text-slate-500">
               差值为 Horizons 减公布值，公布 UTC 先换算到 TDB 再相减。{data.flybys.some((f) => f.nBody) ? "N 体一栏：从最近点前 30 天的 Horizons 状态出发、只计太阳和九个行星系统点质量传播到后 30 天，与 Horizons 的日心位置差；飞越段 Horizons 本身是拼接圆锥曲线，所以它只说明两者差多少，不是精度。" : ""}
@@ -366,6 +422,79 @@ function CloseUp({ data, flyby, t, setT }: { data: DeepSpaceViewData; flyby: Vie
         </dl>
         <p className="mt-2 text-xs leading-5 text-slate-500">轨迹在最近点前后 3 小时内取逐分钟节点，其余取逐小时节点。滑块按分钟移动。“离黄道面”是投影丢掉的法向分量（黄道 z，北为正）。</p>
       </div>
+      <BPlane flyby={flyby} />
     </section>
+  );
+}
+
+const BP_SIZE = 400;
+const BP_BOX = { left: 12, right: 388, top: 12, bottom: 388 };
+
+/**
+ * The flyby's B plane seen along the incoming asymptote S (S into the page): T to the right, R = S × T downward.
+ * The aim point is the fixture's (B·T, B·R); the body is a disc of its reference radius and the dashed circle is
+ * the two-body capture radius b*. Equal scale on both axes; the frame is fixed per flyby.
+ */
+function BPlane({ flyby }: { flyby: ViewFlyby }) {
+  const bp = useMemo(() => bPlaneSummary(flyby), [flyby]);
+  const name = bodyNameCn(flyby.body);
+  if (!bp) {
+    return (
+      <div className="mt-4 border-t border-white/10 pt-4" data-testid="ds-bplane-none">
+        <h3 className="text-sm font-medium">B 平面</h3>
+        <p className="mt-1 text-xs leading-5 text-slate-500">{name}的质量可以忽略，夹具没有给 B 平面（双曲线退化为直线），这里不画。</p>
+      </div>
+    );
+  }
+  const radius = flyby.bodyRadiusKm;
+  const frame = centredFrame(Math.max(bp.bKm, bp.captureKm ?? 0, radius ?? 0) * 1.25, BP_BOX);
+  const { originX: ox, originY: oy, scale } = frame;
+  const ax = ox + bp.bTKm * scale, ay = oy + bp.bRKm * scale;
+  const half = (BP_BOX.right - BP_BOX.left) / 2;
+  const diff = bp.periapsisKm - flyby.closestApproachKm;
+  return (
+    <div className="mt-4 border-t border-white/10 pt-4" data-testid="ds-bplane-panel">
+      <h3 className="text-sm font-medium">B 平面 · 入射方向看{name}</h3>
+      <div className="my-2 flex flex-wrap gap-x-4 gap-y-1 text-xs leading-5 text-slate-400">
+        <span><span className="text-cyan-300">◎</span> 瞄准点</span>
+        {bp.captureKm !== null ? <span><span className="text-amber-200">┄</span> 捕获半径 b*</span> : null}
+        <span>T 向右，R 向下</span>
+      </div>
+      <svg viewBox={`0 0 ${BP_SIZE} ${BP_SIZE}`} className="mx-auto block h-auto w-full max-w-sm" role="img"
+        aria-label={`${name}飞越的 B 平面：瞄准点 B·T ${num(bp.bTKm)} km，B·R ${num(bp.bRKm)} km`}
+        data-testid="ds-bplane" data-flyby={flyby.id} data-scale={scale} data-origin-x={ox} data-origin-y={oy}>
+        <rect x={BP_BOX.left} y={BP_BOX.top} width={BP_BOX.right - BP_BOX.left} height={BP_BOX.bottom - BP_BOX.top} fill="#020617" stroke="#334155" />
+        <g stroke="#475569" strokeWidth="1">
+          <line x1={BP_BOX.left} y1={oy} x2={BP_BOX.right} y2={oy} />
+          <line x1={ox} y1={BP_BOX.top} x2={ox} y2={BP_BOX.bottom} />
+        </g>
+        <g fontSize="15" fill="#94a3b8">
+          <text x={BP_BOX.right - 8} y={oy - 8} textAnchor="end">T</text>
+          <text x={ox + 8} y={BP_BOX.bottom - 10}>R</text>
+        </g>
+        {radius !== null ? <circle cx={ox} cy={oy} r={Math.max(1.5, radius * scale)} fill={BODY_COLORS[flyby.body] ?? "#94a3b8"} fillOpacity="0.85" /> : null}
+        {bp.captureKm !== null ? <circle cx={ox} cy={oy} r={bp.captureKm * scale} fill="none" stroke="#fcd34d" strokeOpacity="0.8" strokeDasharray="5 5" /> : null}
+        <line x1={ox} y1={oy} x2={ax} y2={ay} stroke={CRAFT} strokeOpacity="0.6" strokeDasharray="3 4" />
+        <g data-testid="ds-bplane-aim" stroke={CRAFT} strokeWidth="2" fill="none">
+          <circle cx={ax} cy={ay} r="7" />
+          <line x1={ax - 11} y1={ay} x2={ax + 11} y2={ay} />
+          <line x1={ax} y1={ay - 11} x2={ax} y2={ay + 11} />
+        </g>
+        <text x={BP_BOX.left + 8} y={BP_BOX.bottom - 10} fontSize="13" fill="#64748b">视野宽 {num(2 * half / scale)} km</text>
+      </svg>
+      <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm leading-6">
+        <dt className="text-slate-400">B·T / B·R</dt><dd className="font-mono">{num(bp.bTKm, 1)} / {num(bp.bRKm, 1)} km</dd>
+        <dt className="text-slate-400">|B| · θ</dt><dd className="font-mono"><span data-testid="ds-bplane-b">{num(bp.bKm)}</span> km · {num(bp.thetaDeg, 2)}°</dd>
+        <dt className="text-slate-400">v∞</dt><dd className="font-mono" data-testid="ds-bplane-vinf">{num(bp.vInfKmPerSec, 3)} km/s</dd>
+        {bp.captureKm !== null ? <><dt className="text-slate-400">捕获半径 b*</dt><dd className="font-mono" data-testid="ds-bplane-capture">{num(bp.captureKm)} km</dd></> : null}
+        <dt className="text-slate-400">二体近拱距</dt><dd className="font-mono" data-testid="ds-bplane-periapsis">{num(bp.periapsisKm, 1)} km</dd>
+        <dt className="text-slate-400">Horizons 最近距离</dt><dd className="font-mono">{num(flyby.closestApproachKm, 1)} km（差 {signed(diff, 1)} km）</dd>
+      </dl>
+      <p className="mt-2 text-xs leading-5 text-slate-500">
+        B 平面过{name}中心、垂直于入射渐近线方向 S。夹具取最近点前 60 s 的瞬时二体轨道，T = S × 黄道北极（归一化），R = S × T。
+        v∞ 由同一时刻的状态按二体能量式求得；捕获半径 b* = R·√(1 + 2μ/(R·v∞²))，瞄准点落在虚线圈内就会撞上{name}（二体近似）。
+        二体近拱距是同一条双曲线的近拱距，和 Horizons 最近距离并列，用来对照两者是否一致。
+      </p>
+    </div>
   );
 }
