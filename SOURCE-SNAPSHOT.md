@@ -1,10 +1,10 @@
 # Orbit Atlas source snapshot (GitHub `main`)
 
-Source commit: `9f69d64c` (`9f69d64c4e8cc7981b3997af0233a7a00d1a6f67`) on the local branch
-`claude/f9-voyager`: F9-d deep-space playback with exact stops at fixture events, the B-plane
-view for each deep-space flyby, and the A5 phone UI share reduction on the main Atlas page.
-It also carries the C21 F9/F10 integrated-acceptance merge.
-Published parent: `1a224944a5e122af76dc84c944dc3cf81d9771c0` (F9 deep-space and F10-v3 snapshot on `main`).
+Source commit: `bdd9a2cd` (`bdd9a2cd29153ea97fdb3664ce45f99cd39ec78e`) on the local branch
+`claude/f9-voyager`: art item 7 (Saturn's geometric umbra and penumbra on its rings, the
+Danjon-enlarged umbra on the Moon lit by light refracted through Earth's air) and the A5
+homepage opening shot (placed on the first frame, short dolly once frames are stable).
+Published parent: `a1f9212886c3e3f8009c441d5d3376032de3cc6e` (F9-d playback and B-plane snapshot on `main`).
 The June 2026 `main` is kept unchanged as `archive/main-2026-06`.
 
 The local development history is not published: it carries data files above GitHub's

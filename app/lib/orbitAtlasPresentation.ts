@@ -123,6 +123,24 @@ export const ORBIT_ATLAS_OPENING = {
   targetShift: 70,
 } as const;
 
+/**
+ * Opening dolly (A5): on the first rendered frame the camera is placed directly on the
+ * opening shot's ray (target -> camera) at `startScale` x its distance; once `stableFrames`
+ * consecutive frames each take < `stableFrameMs`, it dollies in along that ray to 1x over
+ * `durationMs` (smootherstep). Frames are counted from the first frame with physics state (the
+ * heavy loading happens before it); if the frame rate is not stable within `maxWaitMs` of that,
+ * the dolly is skipped and the camera stays at the start distance. Never played under
+ * prefers-reduced-motion (the camera is placed at 1x and does not move). Any user input cancels
+ * it. Timing values chosen by eye, not derived.
+ */
+export const ORBIT_ATLAS_OPENING_DOLLY = {
+  startScale: 1.25,
+  durationMs: 4000,
+  stableFrames: 10,
+  stableFrameMs: 33,
+  maxWaitMs: 6000,
+} as const;
+
 /** Camera and target offsets from the Sun for the opening shot, given Earth's position relative to the Sun (scene units). */
 export function orbitAtlasOpeningView(
   earthFromSun: THREE.Vector3,

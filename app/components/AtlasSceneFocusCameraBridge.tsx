@@ -23,7 +23,7 @@ import {
 import { acquireAtlasResource } from "../lib/atlasResourceLifecycle";
 import { resolveAtlasUnderlyingCanvasModeV595 } from "../lib/atlasProductSceneFamilyContractV595";
 import { SKY_TARGET_CAMERA_HEIGHT_SCENE, SKY_TARGET_DISTANCE_SCENE, SKY_TARGET_ZOOM_MAX_DISTANCE_SCENE, SKY_TARGET_ZOOM_MIN_DISTANCE_SCENE, clampSkyTargetZoomDistance } from "../lib/skyTargetFocus";
-import { ORBIT_ATLAS_CAMERA_POSITION, ORBIT_ATLAS_CAMERA_TARGET, orbitAtlasOpeningView, type OrbitAtlasScaleMode, type SolarPresentationMode } from "../lib/orbitAtlasPresentation";
+import { ORBIT_ATLAS_CAMERA_POSITION, ORBIT_ATLAS_CAMERA_TARGET, ORBIT_ATLAS_OPENING_DOLLY, orbitAtlasOpeningView, type OrbitAtlasScaleMode, type SolarPresentationMode } from "../lib/orbitAtlasPresentation";
 import {
   ORIGIN_CAMERA_OFFSET,
   applyCameraFrameProjection,
@@ -58,7 +58,7 @@ type FocusMode = CameraFocusMode;
 type ActiveFocus =
   | { kind: "body"; index: number; mode: FocusMode; start: number; until: number }
   | { kind: "earthMoon"; start: number; until: number }
-  | { kind: "origin"; start: number; until: number; cameraOffset: THREE.Vector3; targetOffset: THREE.Vector3; up: THREE.Vector3 }
+  | { kind: "origin"; start: number; until: number; cameraOffset: THREE.Vector3; targetOffset: THREE.Vector3; up: THREE.Vector3; opening?: boolean }
   | {
       kind: "direction";
       direction: THREE.Vector3;
@@ -118,9 +118,12 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       : "desktop"
     : "unknown";
   const focusRef = useRef<ActiveFocus | null>(null);
-  // the opening move plays once, from the initial top-down chart, when nothing else has moved the camera
+  // the opening placement happens once, on the initial top-down chart, when nothing else has moved the camera
   const openingPlayedRef = useRef(false);
-  const onOriginRef = useRef<((view: "map" | "opening") => void) | null>(null);
+  // opening dolly waiting for a stable frame rate (ORBIT_ATLAS_OPENING_DOLLY)
+  // since = when the physics state was first seen (the wait for stable frames starts there)
+  const openingDollyRef = useRef<{ since: number | null; stable: number; cameraOffset: THREE.Vector3; targetOffset: THREE.Vector3; up: THREE.Vector3 } | null>(null);
+  const reducedMotionRef = useRef(typeof window !== "undefined" && (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false));
   const lockBodyIndexRef = useRef<number | null>(null);
   const prevDampingRef = useRef(true);
   const userControllingRef = useRef(false);
@@ -449,7 +452,6 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       const view = (event as CustomEvent<CameraFocusOriginDetail | undefined>).detail?.view;
       clearLock(true, view === "opening" ? "opening" : "map");
     };
-    onOriginRef.current = (view) => clearLock(true, view);
     const onZoomLocked = (event: Event) => {
       if (!controls) return;
       const delta = (event as CustomEvent<CameraZoomDetail>).detail?.delta ?? 0;
@@ -530,22 +532,95 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     writeActualCameraState(true);
   }, [cameraOriginResetNonce, writeActualCameraState, writeCameraMarker]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const sync = () => { reducedMotionRef.current = query?.matches ?? false; };
+    sync();
+    // any user input cancels the opening dolly (waiting or playing); the camera stays where it is
+    const interrupt = () => {
+      openingDollyRef.current = null;
+      const f = focusRef.current;
+      if (f?.kind === "origin" && f.opening) { focusRef.current = null; atlasRuntimeStore.setFocusTransition("idle"); }
+    };
+    query?.addEventListener?.("change", sync);
+    window.addEventListener("pointerdown", interrupt, { capture: true });
+    window.addEventListener("wheel", interrupt, { capture: true, passive: true });
+    window.addEventListener("keydown", interrupt, { capture: true });
+    return () => {
+      query?.removeEventListener?.("change", sync);
+      window.removeEventListener("pointerdown", interrupt, { capture: true });
+      window.removeEventListener("wheel", interrupt, { capture: true });
+      window.removeEventListener("keydown", interrupt, { capture: true });
+    };
+  }, []);
+
   useFrame((_, dt) => {
     const controls = controlsRef.current;
     if (!controls) return;
     const request = cameraBodyFocusRequest;
     const pendingRequest = Boolean(request && request.nonce !== lastRequestNonceRef.current);
-    // Opening move: once physics is up, glide from the initial top-down chart to the opening
-    // shot, unless something else already owns the camera (focus request, lock, user drag, a
-    // restored pose) or the page asked for ?opening=0 (test harnesses, chart screenshots).
-    if (!openingPlayedRef.current && presentationMode === "orbit-atlas" && physicsRef.current) {
+    // Opening (A5): on the first rendered frame the camera is placed directly on the opening shot
+    // (no glide from the top-down chart), unless something else already owns the camera (focus
+    // request, lock, user drag, a restored pose) or the page asked for ?opening=0 (test harnesses,
+    // chart screenshots). Earth's direction comes from the physics state when it is up, otherwise
+    // from the ephemeris state the physics starts from (SOLAR_SYSTEM_BODIES positionAu at the
+    // epoch); the page clock starts there, so the two differ by the few days simulated before the
+    // physics state is first read. Without reduced motion the camera is placed farther out on the
+    // same ray and a dolly waits for a stable frame rate (ORBIT_ATLAS_OPENING_DOLLY).
+    const physicsNow = physicsRef.current;
+    const earthSeed = SOLAR_SYSTEM_BODIES[EARTH_BODY_INDEX]?.positionAu;
+    if (!openingPlayedRef.current && presentationMode === "orbit-atlas" && (physicsNow || earthSeed)) {
       openingPlayedRef.current = true;
       const disabled = typeof window !== "undefined" && new URLSearchParams(window.location?.search ?? "").get("opening") === "0";
       const untouched = camera.position.distanceTo(ORBIT_ATLAS_CAMERA_POSITION) < 1
         && !pendingRequest && !focusRef.current && lockBodyIndexRef.current === null
         && skyLockDirectionRef.current === null && !userControllingRef.current;
-      if (!disabled && untouched && atlasCameraPresentationCanWriteV273("focus-lock")) onOriginRef.current?.("opening");
+      const earthAu = physicsNow && EARTH_BODY_INDEX < physicsNow.n
+        ? [physicsNow.posAu[3 * EARTH_BODY_INDEX]!, physicsNow.posAu[3 * EARTH_BODY_INDEX + 1]!, physicsNow.posAu[3 * EARTH_BODY_INDEX + 2]!]
+        : earthSeed;
+      if (!disabled && untouched && earthAu && atlasCameraPresentationCanWriteV273("focus-lock")) {
+        const sun = presentationPosition(0, 0, 0, presentationMode, atlasScaleMode, floatingOriginRef.current, tmpSun.current);
+        const earth = presentationPosition(
+          earthAu[0], earthAu[1], earthAu[2], presentationMode, atlasScaleMode, floatingOriginRef.current, tmpEarth.current,
+        ).sub(sun);
+        const view = orbitAtlasOpeningView(earth);
+        const scale = reducedMotionRef.current ? 1 : ORBIT_ATLAS_OPENING_DOLLY.startScale;
+        controls.target.copy(sun).add(view.targetOffset);
+        camera.position.copy(controls.target).addScaledVector(tmpOffset.current.subVectors(view.cameraOffset, view.targetOffset), scale);
+        camera.up.copy(view.up);
+        syncOrbitControlsUp(controls, view.up);
+        controls.update();
+        writeActualCameraState(true);
+        if (scale !== 1) openingDollyRef.current = { since: null, stable: 0, ...view };
+      }
     }
+    const dolly = openingDollyRef.current;
+    if (dolly) {
+      const now = performance.now();
+      if (dolly.since === null && physicsNow) dolly.since = now;
+      if (reducedMotionRef.current || pendingRequest || focusRef.current || lockBodyIndexRef.current !== null
+        || skyLockDirectionRef.current !== null || userControllingRef.current
+        || (dolly.since !== null && now - dolly.since > ORBIT_ATLAS_OPENING_DOLLY.maxWaitMs)) {
+        openingDollyRef.current = null;
+      } else if (dolly.since !== null) {
+        dolly.stable = dt * 1000 < ORBIT_ATLAS_OPENING_DOLLY.stableFrameMs ? dolly.stable + 1 : 0;
+        if (dolly.stable >= ORBIT_ATLAS_OPENING_DOLLY.stableFrames) {
+          openingDollyRef.current = null;
+          focusStartCamera.current.copy(camera.position);
+          focusStartTarget.current.copy(controls.target);
+          focusStartUpRef.current.copy(camera.up);
+          focusRef.current = {
+            kind: "origin", opening: true, start: now, until: now + ORBIT_ATLAS_OPENING_DOLLY.durationMs,
+            cameraOffset: dolly.cameraOffset, targetOffset: dolly.targetOffset, up: dolly.up,
+          };
+          atlasRuntimeStore.setFocusTransition("transition");
+        }
+      }
+    }
+    // reduced motion switched on mid-dolly: finish on this frame
+    const playing = focusRef.current;
+    if (playing?.kind === "origin" && playing.opening && reducedMotionRef.current) playing.until = playing.start;
     const focusActive = pendingRequest || focusRef.current !== null || lockBodyIndexRef.current !== null || skyLockDirectionRef.current !== null;
     // In the idle path OrbitControls has advanced the pose by this priority;
     // focus paths below sample again immediately after their own update.

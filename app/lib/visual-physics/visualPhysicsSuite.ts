@@ -42,7 +42,7 @@ import { photosphereLinearColor } from "../stellarPhotosphere";
 import { createSaturnRingMaterial, RING_COLOR_GAIN, RING_COLOR_LINEAR } from "../saturnRingMaterial";
 import { ringSlabIoverF, SATURN_RING_REGIONS } from "../saturnRingOptics";
 import { ATMOSPHERE, ATMOSPHERE_SHELL_SCALE, createEarthAtmosphereMaterial, singleScattering } from "../earthAtmosphere";
-import { BODY_RADIUS_KM, createEclipseUniforms, eclipseOnBeforeCompile, eclipseVisibility, ringTransmission, type EclipseUniforms } from "../eclipseShadow";
+import { BODY_RADIUS_KM, createEclipseUniforms, EARTH_SHADOW_RADIUS_KM, earthRefractionTable, eclipseOnBeforeCompile, eclipseVisibility, refractedFromTable, ringTransmission, type EclipseUniforms } from "../eclipseShadow";
 import { KerrWebGLRendererV4 } from "../kerr-v4/kerrWebGLRendererV4";
 import { KERR_V4_DEFAULTS, prepareKerrUniformsV4 } from "../kerr-v4/kerrShaderV4";
 import { orbitCamera, type KerrCameraInput } from "../kerr-v4/kerrCameraV4";
@@ -404,6 +404,10 @@ function ringChecks(renderer: THREE.WebGLRenderer): VisualPhysicsCheck[] {
   for (const lit of [true, false]) {
     const sun = new THREE.Vector3(Math.sqrt(1 - mu0 * mu0), 0, lit ? mu0 : -mu0);
     u.uSunPos.value.copy(sun).multiplyScalar(1e6);
+    // the planet's shadow on the ring is computed in km: Sun at Saturn's mean distance (9.54 AU)
+    u.uEclSun.value.copy(sun).multiplyScalar(1.427e9);
+    u.uEclSunR.value = 695_700;
+    u.uEclBodyR.value = 58_232;
     const black = render(renderer, scene, cam, n, 0);
     const white = render(renderer, scene, cam, n, 1);
     const face = lit ? "lit" : "unlit";
@@ -418,23 +422,32 @@ function ringChecks(renderer: THREE.WebGLRenderer): VisualPhysicsCheck[] {
       const expected = (color[1] * RING_COLOR_GAIN * iof * SUN_DISPLAY_IRRADIANCE) / Math.PI;
       out.push(check(`ring-${face}-radiance-${name}`, "G radiance = albedo·(I/F)·E/π", expected, sample(black, px, py, 1), rel(expected, 0.03, 0.003)));
     }
-    if (lit) {
-      // Saturn's shadow along azimuth psi from the anti-sun direction, inside the B ring
-      const psi = (25 * Math.PI) / 180;
-      const dir = new THREE.Vector3(-Math.cos(psi), Math.sin(psi), 0);
-      const s = sun.clone().normalize();
-      const dist = (r: number) => { const d = dir.clone().multiplyScalar(r); return d.clone().addScaledVector(s, -d.dot(s)).length(); };
-      let lo = 1.65, hi = 1.9;
-      for (let i = 0; i < 60; i++) { const m = 0.5 * (lo + hi); if (dist(m) < 1) lo = m; else hi = m; }
-      const expected = 0.5 * (lo + hi);
-      const radiance = (r: number) => { const [x, y] = toPixel(dir.clone().multiplyScalar(r), cam, n); return sample(black, x, y, 1); };
-      const litLevel = radiance(1.88);
-      let measured = NaN;
-      for (let r = 1.68; r < 1.88; r += 0.0005) {
-        if (radiance(r) >= 0.5 * litLevel) { measured = r; break; }
-      }
-      out.push(check("ring-planet-shadow-edge", "shadow edge radius / R_S", expected, measured, 0.015));
+    // Saturn's shadow along azimuth 25° from the anti-sun direction, inside the B ring
+    if (lit) out.push(shadowEdge("ring-planet-shadow-edge", sun, 25, black));
+  }
+  // Sun 2.5° above the ring plane (as near equinox, e.g. late 2024): the shadow stretches far
+  // across the ring; azimuth 35° puts its edge in the B ring
+  const low = new THREE.Vector3(Math.cos((2.5 * Math.PI) / 180), 0, Math.sin((2.5 * Math.PI) / 180));
+  u.uSunPos.value.copy(low).multiplyScalar(1e6);
+  u.uEclSun.value.copy(low).multiplyScalar(1.427e9);
+  out.push(shadowEdge("ring-planet-shadow-edge-low-sun", low, 35, render(renderer, scene, cam, n, 0)));
+  // geometric edge (umbra/penumbra midpoint ≈ where the ray to the Sun's centre grazes the sphere)
+  // vs the first radius along the azimuth where the drawn radiance reaches half the lit level
+  function shadowEdge(id: string, sun: THREE.Vector3, psiDeg: number, img: Image): VisualPhysicsCheck {
+    const psi = (psiDeg * Math.PI) / 180;
+    const dir = new THREE.Vector3(-Math.cos(psi), Math.sin(psi), 0);
+    const s = sun.clone().normalize();
+    const dist = (r: number) => { const d = dir.clone().multiplyScalar(r); return d.clone().addScaledVector(s, -d.dot(s)).length(); };
+    let lo = 1.6, hi = 1.9;
+    for (let i = 0; i < 60; i++) { const m = 0.5 * (lo + hi); if (dist(m) < 1) lo = m; else hi = m; }
+    const expected = 0.5 * (lo + hi);
+    const radiance = (r: number) => { const [x, y] = toPixel(dir.clone().multiplyScalar(r), cam, n); return sample(img, x, y, 1); };
+    const litLevel = radiance(1.88);
+    let measured = NaN;
+    for (let r = 1.62; r < 1.88; r += 0.0005) {
+      if (radiance(r) >= 0.5 * litLevel) { measured = r; break; }
     }
+    return check(id, "shadow edge radius / R_S", expected, measured, 0.015);
   }
   material.dispose();
   return out;
@@ -577,6 +590,45 @@ function eclipseChecks(renderer: THREE.WebGLRenderer): VisualPhysicsCheck[] {
     });
     out.push(check("eclipse-moon-on-earth-fraction", `worst |GPU − reference| sunlight fraction over ${samples} pixels`, 0, worst, 0.005));
     out.push(check("eclipse-moon-on-earth-umbra", "brightest radiance inside the umbra", 0, Number.isFinite(umbraMax) ? umbraMax : NaN, 1e-3));
+  }
+  {
+    // 美 7-b: the Moon in Earth's Danjon-enlarged umbra, lit by light refracted through Earth's atmosphere
+    const Rm = BODY_RADIUS_KM.moon;
+    const sunKm: [number, number, number] = [0, 0, 1.496e8];
+    const earth = { center: [2500, 1200, 384400] as const, radiusKm: EARTH_SHADOW_RADIUS_KM, refracts: true };
+    const u = createEclipseUniforms("moon");
+    u.uEclSun.value.set(...sunKm);
+    u.uEclOcc.value[0].set(earth.center[0], earth.center[1], earth.center[2], earth.radiusKm);
+    u.uEclAtmSlot.value = 1;
+    earthRefractionTable(Math.hypot(...earth.center), u.uEclAtm.value);
+    let worst = 0, worstRel = 0, samples = 0, umbraSamples = 0;
+    const noRefraction = { ...earth, refracts: false };
+    compare(u, new THREE.Vector3(0, 0, 1), farCamera(new THREE.Vector3(0, 0, 1), D, 1, 0.9), (hit, gpu) => {
+      const p: [number, number, number] = [hit.x * Rm, hit.y * Rm, hit.z * Rm];
+      const ref = eclipseVisibility(p, sunKm, BODY_RADIUS_KM.sun, [earth]);
+      for (let c = 0; c < 3; c++) worst = Math.max(worst, Math.abs(gpu[c] - ref[c]));
+      // The refracted light is checked against what the shader implements: the geometric fraction
+      // plus the CPU sum of the same table, built at the Moon centre's distance. eclipseVisibility
+      // rebuilds the table at each point's own distance; that fixed-distance approximation differs
+      // by a median 2.5 % and up to 24 % (blue at 1.6e-5 of sunlight) in this umbra (handoff 美 7-b).
+      if (ref[0] < 0.02) {
+        umbraSamples++;
+        const geo = eclipseVisibility(p, sunKm, BODY_RADIUS_KM.sun, [noRefraction]);
+        const v = [earth.center[0] - p[0], earth.center[1] - p[1], earth.center[2] - p[2]], sv = [sunKm[0] - p[0], sunKm[1] - p[1], sunKm[2] - p[2]];
+        const lv = Math.hypot(v[0], v[1], v[2]), ls = Math.hypot(sv[0], sv[1], sv[2]);
+        const sep = Math.acos((v[0] * sv[0] + v[1] * sv[1] + v[2] * sv[2]) / (lv * ls));
+        const t = refractedFromTable(u.uEclAtm.value, sep, Math.asin(BODY_RADIUS_KM.sun / ls));
+        // channels above 1e-5 of sunlight: the half-float target is subnormal below ~6e-5 with a
+        // fixed step of 6e-8, i.e. < 1 % at 1e-5 (blue drops below 1e-6 at the centre)
+        for (let c = 0; c < 3; c++) {
+          const expect = Math.min(1, geo[c] + t[c]);
+          if (expect > 1e-5) worstRel = Math.max(worstRel, Math.abs(gpu[c] - expect) / expect);
+        }
+      }
+      samples++;
+    });
+    out.push(check("eclipse-earth-on-moon-fraction", `worst |GPU − reference| sunlight fraction over ${samples} pixels`, 0, worst, 0.005));
+    out.push(check("eclipse-earth-on-moon-refracted", `worst relative error of the refracted light vs the CPU table sum (channels > 1e-5) over ${umbraSamples} umbra pixels`, 0, umbraSamples ? worstRel : NaN, 0.05));
   }
   {
     // ring normal +y; Sun 20° above the ring plane; seen from the Sun's direction

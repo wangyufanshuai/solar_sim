@@ -13,6 +13,16 @@
  * prints the scene lights.
  * Run: BASE_URL=http://127.0.0.1:3001 PW_CHANNEL=chrome npx tsx scripts/a5-opening-shots.mts <label>
  * Writes output/playwright/a5-opening/<label>-{desktop,phone}.png and <label>.json.
+ *
+ * MOTION=1 (A5 opening dolly, ORBIT_ATLAS_OPENING_DOLLY) runs the motion checks instead of the shots:
+ * a requestAnimationFrame logger records the camera position (dev probe) and the time since the
+ * previous drawn frame, on every frame in which WebGL draw calls were issued (draw calls counted
+ * by wrapping the context's draw methods; frames with none are not on screen), for 24 s after load, at 1920x1200 and 390x844, with and without prefers-reduced-motion,
+ * plus one desktop run with a mouse drag (from empty sky) 1 s into the dolly. Reported: the camera on the first
+ * probed frame, the number of frames on which the camera moved (> 0.01 scene units) and their
+ * span, the share of moving frames that took < 33 ms, the final camera, whether the camera still moved
+ * more than 1.5 s after the drag ended (past OrbitControls damping), and documentElement scrollWidth vs clientWidth (horizontal
+ * overflow). Writes <label>-motion.json.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
@@ -127,7 +137,67 @@ async function shoot(page: Page, name: string) {
   return { bodies: rows, albedoCheck, absoluteCheck, toneMapping: probe?.toneMapping, exposure };
 }
 
+// per-frame camera logger (plain JS string: tsx helpers are not defined inside the page)
+const CAMERA_LOGGER = `(function(){ var draws=0; window.__a5Draws=function(){return draws;}; [window.WebGL2RenderingContext, window.WebGLRenderingContext].forEach(function(C){ if(!C) return; ["drawArrays","drawElements","drawArraysInstanced","drawElementsInstanced"].forEach(function(n){ var f=C.prototype[n]; if(!f) return; C.prototype[n]=function(){ draws++; return f.apply(this, arguments); }; }); }); var log=[]; window.__a5CamLog=log; var last=0, lastDraws=0; function tick(t){ var p=window.__atlasBodyScreenV1&&window.__atlasBodyScreenV1(); if(p && draws>lastDraws) log.push([t, last?t-last:0, p.camera[0], p.camera[1], p.camera[2]]); if(draws>lastDraws) last=t; lastDraws=draws; if(t<26000) requestAnimationFrame(tick);} requestAnimationFrame(tick); })()`;
+type MotionRow = Record<string, unknown>;
+async function motion(name: string, width: number, height: number, reduced: boolean, drag: boolean): Promise<MotionRow> {
+  const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced ? "reduce" : "no-preference", isMobile: width < 768, hasTouch: width < 768 });
+  const page = await ctx.newPage();
+  await page.addInitScript(CAMERA_LOGGER);
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  let dragAt: number | null = null;
+  if (drag) {
+    // wait for the dolly to start (camera moving), then drag 1 s into it
+    const started = await page.waitForFunction(`(() => { var l = window.__a5CamLog || []; for (var i = 1; i < l.length; i++) if (Math.hypot(l[i][2]-l[i-1][2], l[i][3]-l[i-1][3], l[i][4]-l[i-1][4]) > 0.01) return l[i][0]; return 0; })()`, undefined, { timeout: 30_000, polling: 50 }).then((h) => h.jsonValue() as Promise<number>).catch(() => 0);
+    if (started) {
+      await page.waitForTimeout(1000);
+      dragAt = await page.evaluate("performance.now()") as number;
+      // start in empty sky (upper left), so the press is not taken as a click on a body
+      await page.mouse.move(width * 0.2, height * 0.3);
+      await page.mouse.down();
+      await page.mouse.move(width * 0.2 + 120, height * 0.3 + 30, { steps: 8 });
+      await page.mouse.up();
+    }
+  }
+  await page.waitForFunction("performance.now() > 25000", undefined, { timeout: 60_000, polling: 500 });
+  const log = await page.evaluate("window.__a5CamLog") as number[][];
+  const overflow = await page.evaluate("({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth })") as { scrollWidth: number; clientWidth: number };
+  await ctx.close();
+  const moved = (i: number) => Math.hypot(log[i][2] - log[i - 1][2], log[i][3] - log[i - 1][3], log[i][4] - log[i - 1][4]) > 0.01;
+  const moving = log.map((_, i) => i).filter((i) => i > 0 && moved(i));
+  const fast = moving.filter((i) => log[i][1] < 33).length;
+  const dragEnd = dragAt === null ? null : dragAt + 600;
+  const movedAfterDrag = dragEnd === null ? null : moving.filter((i) => log[i][0] > dragEnd + 1500).length;
+  const r3 = (v: number[] | undefined) => v?.slice(2).map((x) => +x.toFixed(2));
+  const row = {
+    name, width, height, reducedMotion: reduced, frames: log.length,
+    firstProbeMs: Math.round(log[0]?.[0] ?? NaN), firstCamera: r3(log[0]), finalCamera: r3(log.at(-1)),
+    movingFrames: moving.length, movingFromMs: moving.length ? Math.round(log[moving[0]][0]) : null, movingToMs: moving.length ? Math.round(log[moving.at(-1)!][0]) : null,
+    movingFramesUnder33ms: moving.length ? +(fast / moving.length).toFixed(3) : null,
+    dragAtMs: dragAt === null ? null : Math.round(dragAt), movingFramesAfterDrag: movedAfterDrag, overflow,
+  };
+  console.log(JSON.stringify(row));
+  return row;
+}
+
 const out: Record<string, unknown> = { label, query };
+if (process.env.MOTION) {
+  out.motion = [
+    await motion("desktop", 1920, 1200, false, false),
+    await motion("desktop-reduced-motion", 1920, 1200, true, false),
+    await motion("phone", 390, 844, false, false),
+    await motion("phone-reduced-motion", 390, 844, true, false),
+    await motion("desktop-drag", 1920, 1200, false, true),
+  ];
+  // a dolly that kept running after the drag would bring the camera back onto the opening pose
+  const rows = out.motion as { finalCamera?: number[] }[];
+  const pose = rows[0].finalCamera, dragged = rows[4].finalCamera;
+  out.dragFinalDistanceFromOpeningPose = pose && dragged ? +Math.hypot(pose[0] - dragged[0], pose[1] - dragged[1], pose[2] - dragged[2]).toFixed(2) : null;
+  console.log("drag: final camera distance from the opening pose", out.dragFinalDistanceFromOpeningPose);
+  await browser.close();
+  writeFileSync(`${outDir}/${label}-motion.json`, JSON.stringify(out, null, 2));
+  process.exit(0);
+}
 {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
   out.desktop = await shoot(page, "desktop");

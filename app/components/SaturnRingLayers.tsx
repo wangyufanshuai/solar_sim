@@ -6,6 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { SATURN_RING_INNER_RS, SATURN_RING_OUTER_RS } from "../lib/saturnRingOptics";
 import { createSaturnRingMaterial } from "../lib/saturnRingMaterial";
 import { SUN_DISPLAY_IRRADIANCE } from "../lib/sunPhotosphereMaterial";
+import { eclipsesAreEnabled, type EclipseUniforms } from "../lib/eclipseShadow";
 import { V76_CLOSEUP_VISUAL_BUDGETS } from "../lib/atlasCloseupVisualFidelity";
 import type {
   AtlasCloseupRingShowcaseProfile,
@@ -28,8 +29,11 @@ export function AtlasSaturnRings({
   v52RingDepth = false,
   v53RingColor = false,
   v55RingArt = false,
+  eclipseUniforms,
 }: {
   radiusScene: number;
+  /** Saturn globe's eclipse uniforms; the ring draws the planet's shadow from them */
+  eclipseUniforms?: EclipseUniforms;
   referenceGrade?: boolean;
   v49Ring?: boolean;
   v50Showcase?: boolean;
@@ -63,6 +67,12 @@ export function AtlasSaturnRings({
     u.uR.value = radiusScene * mesh.matrixWorld.getMaxScaleOnAxis();
     u.uRLocal.value = radiusScene;
     u.uE.value = SUN_DISPLAY_IRRADIANCE * sunLuminance;
+    u.uPlanetShadow.value = eclipsesAreEnabled() ? 1 : 0;
+    if (eclipseUniforms) {
+      u.uEclSun.value.copy(eclipseUniforms.uEclSun.value);
+      u.uEclSunR.value = eclipseUniforms.uEclSunR.value;
+      u.uEclBodyR.value = eclipseUniforms.uEclBodyR.value;
+    } else u.uEclSunR.value = 0; // no ephemeris inputs: no planet shadow
   });
   return (
     <mesh ref={meshRef} rotation={[Math.PI / 2, 0, 0]} renderOrder={5} castShadow={false} receiveShadow={false} frustumCulled={false}>
@@ -85,9 +95,11 @@ export function SaturnRings({
   closeupRingShowcaseProfile = "no-ring-showcase",
   ringColorMap = null,
   ringAlphaMap = null,
+  eclipseUniforms,
 }: {
   radiusScene: number;
   orbitAtlas?: boolean;
+  eclipseUniforms?: EclipseUniforms;
   referenceGradePlanetMaterialProfile?: AtlasReferenceGradePlanetMaterialProfile;
   selectedBodyRingProfile?: AtlasSelectedBodyRingProfile;
   selectedBodyKeyLightProfile?: AtlasSelectedBodyKeyLightProfile;
@@ -108,7 +120,7 @@ export function SaturnRings({
   const v55RingArt = selectedBodySaturnRingArtProfile === "saturn-cassini-backlit-ring-art";
   const v55GlobalGrade = globalColorGradeProfile === "filmic-cool-space-warm-planet-protection";
   const v50Showcase = closeupRingShowcaseProfile === "saturn-wide-tilted-ring-showcase";
-  if (orbitAtlas) return <AtlasSaturnRings radiusScene={radiusScene} referenceGrade={referenceGrade} v49Ring={v49Ring} v50Showcase={v50Showcase} v51RingKeyFill={v51RingKeyFill} v52RingDepth={v52RingDepth} v53RingColor={v53RingColor} v55RingArt={v55RingArt} />;
+  if (orbitAtlas) return <AtlasSaturnRings radiusScene={radiusScene} referenceGrade={referenceGrade} v49Ring={v49Ring} v50Showcase={v50Showcase} v51RingKeyFill={v51RingKeyFill} v52RingDepth={v52RingDepth} v53RingColor={v53RingColor} v55RingArt={v55RingArt} eclipseUniforms={eclipseUniforms} />;
   const opacityMul = (v50Showcase ? (v55RingArt ? V76_CLOSEUP_VISUAL_BUDGETS.saturnRing.showcaseOpacityMultiplier : v53RingColor ? 1.72 : v51RingKeyFill ? 1.64 : 1.86) : v55RingArt ? V76_CLOSEUP_VISUAL_BUDGETS.saturnRing.artOpacityMultiplier : v49Ring ? 1.52 : referenceGrade ? 1.18 : orbitAtlas ? 0.72 : 1) * visualRendererProfile.groups.solar.ringOpticalDepth;
   const mainRingColor = v55RingArt ? "#dbc08a" : v53RingColor ? "#d9c08f" : v52RingDepth ? "#dcc79b" : v51RingKeyFill ? "#e6cea0" : v50Showcase ? "#e0c990" : v49Ring ? "#d8c59a" : orbitAtlas ? "#b7aa8e" : "#d4c4a4";
   return (

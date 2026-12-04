@@ -372,7 +372,7 @@ function BodyShell({
         />
       ) : null}
       <group ref={visualRef} quaternion={poleQuaternion} frustumCulled={false}>
-        {def.showRings ? <SaturnRings radiusScene={surfaceVisualRadius} orbitAtlas={atlasCompressed} referenceGradePlanetMaterialProfile={referenceGradePlanetMaterialProfile} selectedBodyRingProfile={isSelected ? selectedBodyRingProfile : "no-ring-profile"} selectedBodyKeyLightProfile={bodyKeyLightProfile} selectedBodyDepthLightingProfile={bodyDepthLightingProfile} selectedBodyColorGradeProfile={bodyColorGradeProfile} selectedBodySaturnRingArtProfile={bodySaturnRingArtProfile} globalColorGradeProfile={globalColorGradeProfile} closeupRingShowcaseProfile={isSelected ? closeupRingShowcaseProfile : "no-ring-showcase"} ringColorMap={ringColorMap} ringAlphaMap={ringAlphaMap} /> : null}
+        {def.showRings ? <SaturnRings radiusScene={surfaceVisualRadius} orbitAtlas={atlasCompressed} eclipseUniforms={bodyRefs.eclipse ?? undefined} referenceGradePlanetMaterialProfile={referenceGradePlanetMaterialProfile} selectedBodyRingProfile={isSelected ? selectedBodyRingProfile : "no-ring-profile"} selectedBodyKeyLightProfile={bodyKeyLightProfile} selectedBodyDepthLightingProfile={bodyDepthLightingProfile} selectedBodyColorGradeProfile={bodyColorGradeProfile} selectedBodySaturnRingArtProfile={bodySaturnRingArtProfile} globalColorGradeProfile={globalColorGradeProfile} closeupRingShowcaseProfile={isSelected ? closeupRingShowcaseProfile : "no-ring-showcase"} ringColorMap={ringColorMap} ringAlphaMap={ringAlphaMap} /> : null}
         <CelestialBody
           variant="planet"
           eclipseUniforms={bodyRefs.eclipse ?? undefined}

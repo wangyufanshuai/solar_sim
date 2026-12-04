@@ -1,0 +1,91 @@
+{
+  "reference": "NASA LE2025Mar14T.pdf (eclipse.gsfc.nasa.gov), ΔT 75 s, Danjon rule",
+  "ephemeris": "DE440s",
+  "shadowRadiusKm": 6442.461637198588,
+  "sunRadiusKm": 695700,
+  "moonRadiusKm": 1737.4,
+  "rows": [
+    {
+      "contact": "P1",
+      "nasa": "03:57:24",
+      "geometric": "03:58:05.01",
+      "dGeoS": 41,
+      "lightTime": "03:57:23.09",
+      "dLtS": -0.9
+    },
+    {
+      "contact": "U1",
+      "nasa": "05:09:33",
+      "geometric": "05:10:11.98",
+      "dGeoS": 39,
+      "lightTime": "05:09:30.72",
+      "dLtS": -2.3
+    },
+    {
+      "contact": "U2",
+      "nasa": "06:25:59",
+      "geometric": "06:26:32.27",
+      "dGeoS": 33.3,
+      "lightTime": "06:25:54.89",
+      "dLtS": -4.1
+    },
+    {
+      "contact": "U3",
+      "nasa": "07:31:23",
+      "geometric": "07:32:14.03",
+      "dGeoS": 51,
+      "lightTime": "07:31:25.50",
+      "dLtS": 2.5
+    },
+    {
+      "contact": "U4",
+      "nasa": "08:47:48",
+      "geometric": "08:48:33.76",
+      "dGeoS": 45.8,
+      "lightTime": "08:47:49.11",
+      "dLtS": 1.1
+    },
+    {
+      "contact": "P4",
+      "nasa": "10:00:01",
+      "geometric": "10:00:46.21",
+      "dGeoS": 45.2,
+      "lightTime": "10:00:02.20",
+      "dLtS": 1.2
+    }
+  ],
+  "rendererCheck": [
+    {
+      "contact": "P1",
+      "expected": 1,
+      "visibilityAtLimb": 1
+    },
+    {
+      "contact": "P4",
+      "expected": 1,
+      "visibilityAtLimb": 1
+    },
+    {
+      "contact": "U1",
+      "expected": 0,
+      "visibilityAtLimb": 0
+    },
+    {
+      "contact": "U4",
+      "expected": 0,
+      "visibilityAtLimb": 0
+    },
+    {
+      "contact": "U2",
+      "expected": 0,
+      "visibilityAtLimb": 0
+    },
+    {
+      "contact": "U3",
+      "expected": 0,
+      "visibilityAtLimb": 0
+    }
+  ],
+  "maxAbsGeometricS": 51,
+  "maxAbsLightTimeS": 4.1
+}

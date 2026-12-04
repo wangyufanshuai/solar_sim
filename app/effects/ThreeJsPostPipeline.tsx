@@ -121,6 +121,7 @@ export default function ThreeJsPostPipeline({
 }) {
   const { gl, scene, camera, size } = useThree();
   const refs = useRef<PassRefs | null>(null);
+  const exposureEvOverride = useRef<number | null>(null); // dev hook __atlasExposureV1({ ev })
   const opticsRef = useRelativisticOpticsStateRef();
 
   useLayoutEffect(() => {
@@ -158,8 +159,10 @@ export default function ThreeJsPostPipeline({
     refs.current = { composer, psfPass, vignettePass, relativisticPass, exposurePass, overlayPass };
     if (process.env.NODE_ENV !== "production") {
       // dev-only measurement hook (visual-physics suite, screenshots): adapted EV state
-      (window as unknown as { __atlasExposureV1?: (o?: { floor?: number }) => unknown }).__atlasExposureV1 = (o) => {
+      // { ev } pins a manual EV100 over the camera optics (美 7-b eclipse captures), { ev: null } releases it
+      (window as unknown as { __atlasExposureV1?: (o?: { floor?: number; ev?: number | null }) => unknown }).__atlasExposureV1 = (o) => {
         if (o?.floor !== undefined) exposurePass.floor = o.floor;
+        if (o?.ev !== undefined) { exposureEvOverride.current = o.ev; if (o.ev !== null) { exposurePass.auto = false; exposurePass.ev100 = o.ev; } }
         return {
         auto: exposurePass.auto, manualEv: exposurePass.ev100, floor: exposurePass.floor, state: exposurePass.readState(gl),
       }; };
@@ -254,7 +257,10 @@ export default function ThreeJsPostPipeline({
       if (rp.beta > 0) { if (v) rp.direction.set(v[0], v[1], v[2]); else camera.getWorldDirection(rp.direction); }
     }
     const ep = refs.current!.exposurePass;
-    if (optics) {
+    if (exposureEvOverride.current !== null) {
+      ep.auto = false;
+      ep.ev100 = exposureEvOverride.current;
+    } else if (optics) {
       if (optics.exposureAuto && !ep.auto) ep.snap();
       ep.auto = optics.exposureAuto;
       ep.ev100 = optics.exposureEv100 ?? exposureToEv(gl.toneMappingExposure);

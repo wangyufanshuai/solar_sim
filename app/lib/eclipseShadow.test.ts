@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BODY_RADIUS_KM, discVisibleFraction, ECLIPSE_GLSL, ECLIPSE_OCCLUDERS, ECLIPSE_MAX_OCCLUDERS, eclipseVisibility, limbDarkening, ringTau, ringTransmission } from "./eclipseShadow";
+import { BODY_RADIUS_KM, discVisibleFraction, EARTH_REFRACTION, EARTH_SHADOW_RADIUS_KM, earthRefractedLight, ECLIPSE_GLSL, ECLIPSE_OCCLUDERS, ECLIPSE_MAX_OCCLUDERS, eclipseVisibility, limbDarkening, ringTau, ringTransmission } from "./eclipseShadow";
 
 /** Brute-force reference: limb-darkened solar disc on an n×n grid, occluder disc removed. */
 function bruteVisible(as: number, ao: number, sep: number, c: number, n = 1200): number {
@@ -90,5 +90,71 @@ describe("eclipse shadows (A11)", () => {
       for (const id of list) expect(BODY_RADIUS_KM[id]).toBeGreaterThan(0);
     }
     expect(ECLIPSE_GLSL).toContain(`uniform vec4 uEclOcc[${ECLIPSE_MAX_OCCLUDERS}]`);
+  });
+});
+
+describe("Earth's shadow on the Moon (美 7-b)", () => {
+  const arcsec = Math.PI / 180 / 3600;
+  const d = 384400, alphaSun = 0.2665 * (Math.PI / 180), alphaE = EARTH_REFRACTION.solidRadiusKm / d;
+
+  it("Danjon radius reproduces NASA's umbra and penumbra radii for 2025-03-14", () => {
+    // NASA LE2025Mar14T: Moon HP 54′36.8″, Sun SD 16′05.2″, Sun HP 8.8″ → U 0.6537°, P 1.1899°
+    const hp = 3276.8 * arcsec, sd = 965.2 * arcsec, hpSun = 8.8 * arcsec;
+    const k = EARTH_SHADOW_RADIUS_KM / 6378.137;
+    expect(Math.abs(((k * hp - sd + hpSun) * 180) / Math.PI - 0.6537)).toBeLessThan(1e-4);
+    expect(Math.abs(((k * hp + sd + hpSun) * 180) / Math.PI - 1.1899)).toBeLessThan(1e-4);
+  });
+
+  it("refracted-light ring integral matches a per-point integration over the solar disc", () => {
+    // independent route: Link's per-point weight ((b/d)/t)/(1 + dδ/H), averaged over a grid on the Sun
+    const { solidRadiusKm: R, delta0, scaleHeightKm: H, tauZenith } = EARTH_REFRACTION;
+    const top = EARTH_SHADOW_RADIUS_KM - R, air = Math.sqrt((2 * Math.PI * R) / H);
+    const brute = (theta: number, n = 160) => {
+      const out = [0, 0, 0];
+      let count = 0;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const x = ((i + 0.5) / n) * 2 - 1, y = ((j + 0.5) / n) * 2 - 1;
+        if (x * x + y * y >= 1) continue;
+        count++;
+        const t = Math.hypot(theta + alphaSun * x, alphaSun * y);
+        for (const side of [-1, 1]) {
+          const fn = (h: number) => delta0 * Math.exp(-h / H) - ((R + h) / d + side * t);
+          if (fn(0) < 0 || fn(top) > 0) continue;
+          let lo = 0, hi = top;
+          for (let k = 0; k < 40; k++) { const m = 0.5 * (lo + hi); if (fn(m) > 0) lo = m; else hi = m; }
+          const h = 0.5 * (lo + hi), dl = delta0 * Math.exp(-h / H);
+          const w = ((R + h) / d / t) / (1 + (d * dl) / H);
+          for (let c = 0; c < 3; c++) out[c] += w * Math.exp(-tauZenith[c] * air * (dl / delta0));
+        }
+      }
+      return out.map((v) => v / count);
+    };
+    for (const f of [0.3, 0.6, 0.85]) {
+      const a = earthRefractedLight(d, f * alphaE, alphaSun), b = brute(f * alphaE);
+      for (let c = 0; c < 3; c++) expect(Math.abs(a[c] - b[c]) / b[c]).toBeLessThan(0.05);
+    }
+  });
+
+  it("the umbra is dim and copper-red, darkest at the centre", () => {
+    const centre = earthRefractedLight(d, 0, alphaSun), mid = earthRefractedLight(d, 0.5 * alphaE, alphaSun);
+    expect(centre[0]).toBeLessThan(1e-3);
+    expect(centre[0]).toBeGreaterThan(1e-6);
+    expect(mid[0]).toBeGreaterThan(centre[0]);
+    for (const c of [centre, mid]) {
+      expect(c[1] / c[0]).toBeLessThan(0.5);
+      expect(c[2] / c[0]).toBeLessThan(0.1);
+    }
+  });
+
+  it("eclipseVisibility adds the refracted light only for an occluder marked refracts", () => {
+    const sun: [number, number, number] = [-1.496e8, 0, 0];
+    const moon: [number, number, number] = [d, 0, 0];
+    const earth = { center: [0, 0, 0] as const, radiusKm: EARTH_SHADOW_RADIUS_KM };
+    expect(eclipseVisibility(moon, sun, BODY_RADIUS_KM.sun, [earth])[0]).toBe(0);
+    const lit = eclipseVisibility(moon, sun, BODY_RADIUS_KM.sun, [{ ...earth, refracts: true }]);
+    expect(lit[0]).toBeGreaterThan(1e-6);
+    expect(lit[2]).toBeLessThan(lit[0]);
+    expect(ECLIPSE_GLSL).toContain("uniform float uEclAtmSlot");
+    expect(ECLIPSE_GLSL).toContain("vec3 eclRefracted(");
   });
 });

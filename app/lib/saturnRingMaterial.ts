@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { SATURN_RING_REGIONS } from "./saturnRingOptics";
 import { SUN_DISPLAY_IRRADIANCE } from "./sunPhotosphereMaterial";
+import { ECLIPSE_DISC_GLSL } from "./eclipseShadow";
 
 /**
  * Effective single-scattering albedo × phase calibration per ring region (linear RGB),
@@ -26,8 +27,18 @@ const RING_TAU_GLSL = SATURN_RING_REGIONS.map(([r0, r1, tau]) => `  if (r >= ${r
  * (value noise, an approximation of the real ringlets); view opacity 1 − e^{−τ/μ};
  * lit face = single-scattering reflection, unlit face = diffuse transmission, so the
  * dense B ring goes dark and the C ring / Cassini Division glow when seen from the
- * unlit side. Saturn's shadow: fragments whose ray toward the Sun hits the planet
- * sphere are unlit. Output is premultiplied (radiance, opacity).
+ * unlit side. Output is premultiplied (radiance, opacity).
+ *
+ * Saturn's shadow on the ring (美 7-a): the same calculation as the eclipse shader on the
+ * moons (app/lib/eclipseShadow.ts). The fragment is placed at q·R_km from Saturn's centre,
+ * q = its offset from the centre in display radii (scene axes are the physics axes), so the
+ * shadow lands on the drawn ring. From that point the planet is a disc of angular radius
+ * asin(R_km/|p|) at angular separation sep from the Sun's centre; the visible fraction of
+ * the limb-darkened solar disc (RGB, ECLIPSE_ANNULI annuli) gives umbra and penumbra.
+ * Inputs are the eclipse uniforms of Saturn's globe (Sun vector in km from Saturn's centre,
+ * IAU solar radius, Saturn's mean radius 58 232 km). Approximations: the planet is the drawn
+ * sphere (the real flattening, 0.098, is not modelled); light time is ignored; the reflection
+ * and transmission terms still use the display Sun position, only the shadow is physical.
  */
 export function createSaturnRingMaterial(): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
@@ -48,6 +59,12 @@ export function createSaturnRingMaterial(): THREE.ShaderMaterial {
       uE: { value: SUN_DISPLAY_IRRADIANCE },
       // 1 = procedural ringlet structure; 0 = region optical depths only (A7 measurements)
       uFineStructure: { value: 1 },
+      // 0 = no planet shadow on the ring (dev switch for same-instant on/off captures)
+      uPlanetShadow: { value: 1 },
+      // Saturn's eclipse uniforms (km, relative to its centre); copied each frame from the globe
+      uEclSun: { value: new THREE.Vector3() },
+      uEclSunR: { value: 0 },
+      uEclBodyR: { value: 0 },
     },
     vertexShader: /* glsl */ `
       uniform float uRLocal;
@@ -67,8 +84,13 @@ export function createSaturnRingMaterial(): THREE.ShaderMaterial {
       uniform float uR;
       uniform float uE;
       uniform float uFineStructure;
+      uniform float uPlanetShadow;
+      uniform vec3 uEclSun;
+      uniform float uEclSunR;
+      uniform float uEclBodyR;
       varying vec3 vWorld;
       varying float vR;
+${ECLIPSE_DISC_GLSL}
       float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
       float vn(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(h11(i), h11(i + 1.0), f); }
       float baseTau(float r) {
@@ -117,11 +139,18 @@ ${RING_TAU_GLSL}
         } else {
           iof = 0.25 * mu0 / (mu0 - mu) * (exp(-tau / mu0) - exp(-tau / mu));
         }
-        // Saturn's shadow: ray from the ring point toward the Sun against the planet sphere
-        vec3 d = vWorld - uCenter;
-        float b = dot(d, s);
-        float lit = 1.0;
-        if (b < 0.0) lit = smoothstep(uR * 0.985, uR * 1.015, length(d - b * s));
+        // Saturn's shadow: visible fraction of the solar disc past the planet's disc (see header)
+        vec3 lit = vec3(1.0);
+        if (uPlanetShadow > 0.5 && uEclSunR > 0.0) {
+          vec3 p = (vWorld - uCenter) / uR * uEclBodyR;
+          vec3 sv = uEclSun - p, v = -p;
+          float cvs = dot(v, sv);
+          if (cvs > 0.0) {
+            float as_ = eclAsin(min(1.0, uEclSunR / length(sv)));
+            float ao = eclAsin(min(1.0, uEclBodyR / length(v)));
+            lit = eclDiscVisible(as_, ao, eclAtan(length(cross(v, sv)), cvs));
+          }
+        }
         vec3 radiance = ringColor(r) * iof * lit * uE / 3.14159265;
         gl_FragColor = vec4(radiance, opacity);
         #include <tonemapping_fragment>

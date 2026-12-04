@@ -5,7 +5,7 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { isAtlasDevMode } from "../lib/atlasDevMode";
 import { sceneSkyDirection } from "../lib/skyFrame";
-import { ECLIPSE_OCCLUDERS, setEclipsesEnabled, type EclipseUniforms } from "../lib/eclipseShadow";
+import { ECLIPSE_OCCLUDERS, setEarthRefractionEnabled, setEclipsesEnabled, type EclipseUniforms } from "../lib/eclipseShadow";
 import { EPOCH_JD_TDB, SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
 import { isPhysicsRuntime } from "../lib/physicsRuntime";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
@@ -189,9 +189,11 @@ export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDa
       scene.traverse((o) => { if (o.name === name) { o.visible = visible; n++; } });
       return n;
     };
-    (window as unknown as { __atlasEclipseV1?: (id: string, enabled?: boolean) => unknown }).__atlasEclipseV1 = (id: string, enabled?: boolean) => {
-      // diagnostic (A11): a receiver's eclipse uniforms (km relative to its centre); `enabled` switches all eclipses
+    (window as unknown as { __atlasEclipseV1?: (id: string, enabled?: boolean, refraction?: boolean) => unknown }).__atlasEclipseV1 = (id: string, enabled?: boolean, refraction?: boolean) => {
+      // diagnostic (A11): a receiver's eclipse uniforms (km relative to its centre); `enabled` switches all eclipses,
+      // `refraction` the light refracted into Earth's shadow (美 7-b)
       if (enabled !== undefined) setEclipsesEnabled(enabled);
+      if (refraction !== undefined) setEarthRefractionEnabled(refraction);
       const g = scene.getObjectByName(`atlas-body:${id}`);
       const u = g?.userData.eclipse as EclipseUniforms | undefined;
       if (!u) return null;

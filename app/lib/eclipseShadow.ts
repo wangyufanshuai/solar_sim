@@ -17,9 +17,27 @@
  * Approximations, stated:
  *  - flat-sky geometry on the solar disc (angles ≤ 0.3° at Earth, exact to ~1e-5);
  *  - bodies are spheres with their mean radius (no oblateness; Jupiter's limb is ±3.3 %);
- *  - no atmospheric refraction (Earth's umbra on the Moon is ~2 % too small and not red);
+ *  - Earth's atmosphere (美 7-b) is reduced to two approximations, see "Earth's shadow on the Moon";
  *  - several occluders multiply their visible fractions (treats their overlaps as independent);
  *  - light-time is ignored (positions are geometric, at one instant).
+ *
+ * Earth's shadow on the Moon (美 7-b). Shadow size: Danjon's rule, as in NASA's lunar eclipse
+ * tables — Earth's radius is taken at latitude 45° (0.998340 × 6378.137 km) and enlarged by 1/85
+ * for the opaque lower atmosphere, so the occluder radius is EARTH_SHADOW_RADIUS_KM for umbra and
+ * penumbra alike. Red light in the umbra: sunlight refracted through the atmosphere (approximation,
+ * after Link's flux-conservation model). A ray grazing at tangent height h, impact parameter
+ * b = R + h, is bent by δ(h) = δ₀·e^(−h/H) (δ₀ = 2 × 34.5′ horizontal refraction, H = 8 km) and
+ * dimmed by Rayleigh plus aerosol extinction along the tangent path, T = exp(−τ(λ)·√(2πR/H)·δ/δ₀).
+ * Seen from the shaded point (distance d), the atmosphere at azimuth φ and apparent angle β = b/d
+ * from Earth's centre shows the sky at signed angle s = β − δ along the same azimuth. Surface
+ * brightness is conserved, so the refracted fraction of sunlight is
+ *   (1/(π α_s²)) ∫ T · β · m(s) · ds / (1 + d·δ/H)
+ * over 0 ≤ h ≤ the Danjon layer (rays above it already count as direct light), where m(s) is the
+ * azimuth range (radians) for which the source direction lies inside the solar disc (uniform disc,
+ * no limb darkening) and dβ = ds/(1 + d·δ/H) = dh/d. Midpoint rule on 48 cells (see
+ * earthRefractionTable). Not modelled: clouds, ozone (Chappuis band) and the atmosphere's
+ * oblateness. Values: τ_R(λ) =
+ * 0.0088·λ^−4.05 and τ_aer = 0.05·(λ/0.55 µm)^−1.3 at λ = 0.61 / 0.55 / 0.465 µm for R / G / B.
  *
  * Saturn's rings on Saturn: the ray from the shaded point toward the Sun is intersected with
  * the ring plane; the ring is an absorbing screen with the region optical depths τ(r) of
@@ -65,6 +83,73 @@ export const ECLIPSE_OCCLUDERS: Record<string, readonly string[]> = {
   pluto: ["charon"],
   charon: ["pluto"],
 };
+
+/** Danjon: Earth's radius at latitude 45° enlarged by 1/85 (km); Earth's shadow on the Moon. */
+export const EARTH_SHADOW_RADIUS_KM = 6378.137 * 0.99834 * (86 / 85);
+/** Refraction parameters of Earth's atmosphere (see header). */
+export const EARTH_REFRACTION = {
+  solidRadiusKm: 6378.137 * 0.99834,
+  delta0: 2 * (34.5 / 60) * (Math.PI / 180),
+  scaleHeightKm: 8,
+  // zenith optical depth (Rayleigh + aerosol) at 0.61 / 0.55 / 0.465 µm
+  tauZenith: [0.61, 0.55, 0.465].map((l) => 0.0088 * l ** -4.05 + 0.05 * (l / 0.55) ** -1.3) as [number, number, number],
+} as const;
+
+export const REFRACTION_STEPS = 48;
+
+/**
+ * Per-cell terms of the refraction integral (see header) for a shaded point at distance d (km)
+ * from Earth's centre: vec4(s, w·T_R, w·T_G, w·T_B) per cell, w = β·Δβ = β·Δh/d. The cells are
+ * uniform in v(h) = ((s(h) − s(0))/(s(top) − s(0)) + h/top)/2, so none is wide in either s or h
+ * (s changes fast low in the atmosphere, h high up); midpoint rule, cell edges by bisection.
+ * Independent of the Sun's position, so the renderer builds it once per frame at the Moon's
+ * centre (the ±0.5 % change of d across the Moon is ignored there).
+ */
+export function earthRefractionTable(d: number, out: Float32Array = new Float32Array(4 * REFRACTION_STEPS)): Float32Array {
+  const { solidRadiusKm: R, delta0, scaleHeightKm: H, tauZenith } = EARTH_REFRACTION;
+  const top = EARTH_SHADOW_RADIUS_KM - R;
+  const air = Math.sqrt((2 * Math.PI * R) / H);
+  const sOf = (h: number) => (R + h) / d - delta0 * Math.exp(-h / H);
+  const s0 = sOf(0), span = sOf(top) - s0;
+  const vOf = (h: number) => 0.5 * ((sOf(h) - s0) / span + h / top);
+  const hOf = (v: number, lo: number) => {
+    let hi = top; // v(h) is increasing
+    for (let k = 0; k < 30; k++) { const m = 0.5 * (lo + hi); if (vOf(m) < v) lo = m; else hi = m; }
+    return 0.5 * (lo + hi);
+  };
+  let hEdge = 0;
+  for (let i = 0; i < REFRACTION_STEPS; i++) {
+    const h = hOf((i + 0.5) / REFRACTION_STEPS, hEdge);
+    const hNext = i + 1 === REFRACTION_STEPS ? top : hOf((i + 1) / REFRACTION_STEPS, h);
+    const delta = delta0 * Math.exp(-h / H);
+    const w = (((R + h) / d) * (hNext - hEdge)) / d;
+    out[4 * i] = sOf(h);
+    for (let c = 0; c < 3; c++) out[4 * i + 1 + c] = w * Math.exp(-tauZenith[c] * air * (delta / delta0));
+    hEdge = hNext;
+  }
+  return out;
+}
+
+/** Sum of a refraction table over the solar disc: m(s) = azimuth range inside the disc (radians). */
+export function refractedFromTable(table: ArrayLike<number>, theta: number, alphaSun: number): [number, number, number] {
+  const out: [number, number, number] = [0, 0, 0];
+  const t = Math.max(theta, 1e-12), norm = Math.PI * alphaSun * alphaSun;
+  for (let i = 0; i < REFRACTION_STEPS; i++) {
+    const a = Math.max(Math.abs(table[4 * i]), 1e-12);
+    const m = 2 * Math.acos(Math.min(1, Math.max(-1, (a * a + t * t - alphaSun * alphaSun) / (2 * a * t))));
+    for (let c = 0; c < 3; c++) out[c] += (m * table[4 * i + 1 + c]) / norm;
+  }
+  return out;
+}
+
+/**
+ * Sunlight refracted into the shadow by Earth's atmosphere, as a fraction of unobstructed
+ * sunlight (RGB): d = distance to Earth's centre (km), theta = angle between Earth's and the
+ * Sun's centres seen from the point, alphaSun = the Sun's angular radius there (see header).
+ */
+export function earthRefractedLight(d: number, theta: number, alphaSun: number): [number, number, number] {
+  return refractedFromTable(earthRefractionTable(d, new Float32Array(4 * REFRACTION_STEPS)), theta, alphaSun);
+}
 
 export const ECLIPSE_MAX_OCCLUDERS = 4;
 export const ECLIPSE_ANNULI = 16;
@@ -113,7 +198,8 @@ export function discVisibleFraction(sunAngularRadius: number, occAngularRadius: 
   return hidden.map((value, channel) => Math.max(0, 1 - value / total[channel])) as [number, number, number];
 }
 
-export type Occluder = { center: V3; radiusKm: number };
+/** refracts: the occluder is Earth with its atmosphere (adds earthRefractedLight). */
+export type Occluder = { center: V3; radiusKm: number; refracts?: boolean };
 
 /**
  * Sunlight fraction (RGB) at point p (km), sun centre `sun` (km) with radius sunRadiusKm,
@@ -133,7 +219,8 @@ export function eclipseVisibility(p: V3, sun: V3, sunRadiusKm: number, occluders
     const cx = v[1] * s[2] - v[2] * s[1], cy = v[2] * s[0] - v[0] * s[2], cz = v[0] * s[1] - v[1] * s[0];
     const sep = Math.atan2(Math.hypot(cx, cy, cz), dot(v, s));
     const f = discVisibleFraction(as, ao, sep, annuli);
-    for (let c = 0; c < 3; c++) out[c] *= f[c];
+    const r = o.refracts ? earthRefractedLight(dv, sep, as) : [0, 0, 0];
+    for (let c = 0; c < 3; c++) out[c] *= Math.min(1, f[c] + r[c]);
   }
   return out;
 }
@@ -160,13 +247,11 @@ export function ringTransmission(n: V3, sunDir: V3, ringNormal: V3): number {
 const g = (x: number) => x.toFixed(6);
 const RING_TAU_GLSL = SATURN_RING_REGIONS.map(([r0, r1, tau]) => `  if (r >= ${r0.toFixed(3)} && r < ${r1.toFixed(3)}) return ${tau.toFixed(2)};`).join("\n");
 
-/** GLSL port of `eclipseVisibility` (same annuli, same limb law). Uniforms are km relative to the receiver's centre. */
-export const ECLIPSE_GLSL = /* glsl */ `
-uniform vec3 uEclSun;
-uniform float uEclSunR;
-uniform float uEclBodyR;
-uniform vec4 uEclOcc[${ECLIPSE_MAX_OCCLUDERS}];
-uniform vec4 uEclRing; // xyz: ring-plane normal (world), w > 0: the receiver has rings
+/**
+ * GLSL port of `discVisibleFraction` (same annuli, same limb law): eclDiscVisible(as, ao, sep),
+ * plus float32-safe eclAsin / eclAtan. Shared by the body shaders below and Saturn's ring shader.
+ */
+export const ECLIPSE_DISC_GLSL = /* glsl */ `
 const vec3 ECL_U1 = vec3(${SUN_LIMB_U1_RGB.map(g).join(", ")});
 const vec3 ECL_U2 = vec3(${SUN_LIMB_U2_RGB.map(g).join(", ")});
 const int ECL_N = ${ECLIPSE_ANNULI};
@@ -215,7 +300,29 @@ vec3 eclDiscVisible(float as_, float ao, float sep) {
   }
   return max(vec3(0.0), 1.0 - hidden / total);
 }
+`;
 
+/** GLSL port of `eclipseVisibility` (same annuli, same limb law). Uniforms are km relative to the receiver's centre. */
+export const ECLIPSE_GLSL = /* glsl */ `
+uniform vec3 uEclSun;
+uniform float uEclSunR;
+uniform float uEclBodyR;
+uniform vec4 uEclOcc[${ECLIPSE_MAX_OCCLUDERS}];
+uniform vec4 uEclRing; // xyz: ring-plane normal (world), w > 0: the receiver has rings
+uniform float uEclAtmSlot; // 1 + index of the occluder slot that is Earth with its atmosphere; 0: none
+${ECLIPSE_DISC_GLSL}
+uniform vec4 uEclAtm[${REFRACTION_STEPS}]; // earthRefractionTable at the receiver's centre
+// port of refractedFromTable (see header)
+vec3 eclRefracted(float theta, float alphaSun) {
+  float t = max(theta, 1e-12);
+  vec3 sum = vec3(0.0);
+  for (int i = 0; i < ${REFRACTION_STEPS}; i++) {
+    vec4 e = uEclAtm[i];
+    float a = max(abs(e.x), 1e-12);
+    sum += 2.0 * acos(clamp((a * a + t * t - alphaSun * alphaSun) / (2.0 * a * t), -1.0, 1.0)) * e.yzw;
+  }
+  return sum / (3.141592653589793 * alphaSun * alphaSun);
+}
 float eclRingTau(float r) {
 ${RING_TAU_GLSL}
   return 0.0;
@@ -243,7 +350,9 @@ vec3 eclipseVisibility(vec3 n) {
     if (dv <= o.w || dv >= ds || dot(v, s) <= 0.0) continue;
     float ao = eclAsin(o.w / dv);
     float sep = eclAtan(length(cross(v, s)), dot(v, s)); // not acos: float32 precision at small angles
-    vis *= eclDiscVisible(as_, ao, sep);
+    vec3 f = eclDiscVisible(as_, ao, sep);
+    if (float(i) + 1.0 == uEclAtmSlot) f = min(vec3(1.0), f + eclRefracted(sep, as_));
+    vis *= f;
   }
   if (uEclRing.w > 0.0) vis *= eclRingT(n, normalize(s), uEclRing.xyz);
   return vis;
@@ -258,6 +367,8 @@ export type EclipseUniforms = {
   uEclBodyR: { value: number };
   uEclOcc: { value: THREE.Vector4[] };
   uEclRing: { value: THREE.Vector4 };
+  uEclAtmSlot: { value: number };
+  uEclAtm: { value: Float32Array };
 };
 
 export function createEclipseUniforms(bodyId: string): EclipseUniforms {
@@ -267,13 +378,16 @@ export function createEclipseUniforms(bodyId: string): EclipseUniforms {
     uEclBodyR: { value: BODY_RADIUS_KM[bodyId] ?? 1 },
     uEclOcc: { value: Array.from({ length: ECLIPSE_MAX_OCCLUDERS }, () => new THREE.Vector4(0, 0, 0, 0)) },
     uEclRing: { value: new THREE.Vector4(0, 0, 0, 0) },
+    uEclAtmSlot: { value: 0 },
+    uEclAtm: { value: new Float32Array(4 * REFRACTION_STEPS) },
   };
 }
 
 /**
  * onBeforeCompile for MeshStandard/MeshPhysical materials: multiplies the direct (sun) light,
  * and the emissive fill that stands in for sunlit fill, by the eclipse visibility. Ambient and
- * hemisphere light are left alone.
+ * hemisphere light are left alone, except on the Moon (Earth's refracting slot set), where they
+ * are multiplied too so the umbra shows the refracted light (美 7-b).
  */
 export function eclipseOnBeforeCompile(uniforms: EclipseUniforms) {
   return (shader: THREE.WebGLProgramParametersWithUniforms) => {
@@ -293,6 +407,12 @@ export function eclipseOnBeforeCompile(uniforms: EclipseUniforms) {
   reflectedLight.directDiffuse *= eclV;
   reflectedLight.directSpecular *= eclV;
   totalEmissiveRadiance *= eclV;
+  // the Moon (the receiver with Earth's refracting slot): the presentation fill would otherwise be
+  // ~15× the refracted light in Earth's umbra and turn it grey, so it is shadowed as well
+  if (uEclAtmSlot > 0.0) {
+    reflectedLight.indirectDiffuse *= eclV;
+    reflectedLight.indirectSpecular *= eclV;
+  }
   #ifdef USE_CLEARCOAT
     clearcoatSpecularDirect *= eclV;
   #endif
@@ -342,6 +462,9 @@ const AU_KM = 149597870.7;
 let eclipsesEnabled = true;
 /** Dev switch for same-instant before/after shots: with eclipses off every occluder slot is emptied. */
 export function setEclipsesEnabled(on: boolean) { eclipsesEnabled = on; }
+let earthRefractionEnabled = true;
+/** Dev switch (美 7-b before/after captures): false = Danjon shadow without refracted light. */
+export function setEarthRefractionEnabled(on: boolean) { earthRefractionEnabled = on; }
 export function eclipsesAreEnabled() { return eclipsesEnabled; }
 
 export function updateEclipseUniforms(u: EclipseUniforms, bodyId: string, posAu: ArrayLike<number>, indexOf: (id: string) => number) {
@@ -356,12 +479,20 @@ export function updateEclipseUniforms(u: EclipseUniforms, bodyId: string, posAu:
   const ring = u.uEclRing.value;
   ring.w = eclipsesEnabled && Math.hypot(ring.x, ring.y, ring.z) > 0.5 ? 1 : 0;
   const occ = ECLIPSE_OCCLUDERS[bodyId] ?? [];
+  u.uEclAtmSlot.value = 0;
   for (let k = 0; k < ECLIPSE_MAX_OCCLUDERS; k++) {
     const v = u.uEclOcc.value[k];
     const id = occ[k];
     const j = id ? indexOf(id) : -1;
     if (j < 0 || !eclipsesEnabled) { v.set(0, 0, 0, 0); continue; }
     rel(j, v);
-    v.w = BODY_RADIUS_KM[id] ?? 0;
+    // Earth seen from the Moon: Danjon-enlarged shadow plus refracted light (美 7-b)
+    if (id === "earth" && bodyId === "moon") {
+      v.w = EARTH_SHADOW_RADIUS_KM;
+      u.uEclAtmSlot.value = k + 1;
+      if (earthRefractionEnabled) earthRefractionTable(Math.hypot(v.x, v.y, v.z), u.uEclAtm.value);
+      else u.uEclAtm.value.fill(0);
+    }
+    else v.w = BODY_RADIUS_KM[id] ?? 0;
   }
 }

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-24T02:57:26.510Z",
+  "generatedAt": "2026-12-04T02:55:05.688Z",
   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-  "passed": 96,
-  "total": 96,
+  "passed": 99,
+  "total": 99,
   "checks": [
     {
       "id": "sun-centre-r",
@@ -215,8 +215,8 @@
       "id": "ring-planet-shadow-edge",
       "quantity": "shadow edge radius / R_S",
       "expected": 1.7959684265516596,
-      "measured": 1.796999999999987,
-      "error": 0.001031573448327494,
+      "measured": 1.8014999999999801,
+      "error": 0.005531573448320559,
       "tolerance": 0.015,
       "pass": true
     },
@@ -290,6 +290,15 @@
       "measured": 0.20263671875,
       "error": 0.00004089986226263331,
       "tolerance": 0.006080328558367879,
+      "pass": true
+    },
+    {
+      "id": "ring-planet-shadow-edge-low-sun",
+      "quantity": "shadow edge radius / R_S",
+      "expected": 1.7400737478402895,
+      "measured": 1.7494999999999858,
+      "error": 0.009426252159696391,
+      "tolerance": 0.015,
       "pass": true
     },
     {
@@ -389,6 +398,24 @@
       "measured": 0,
       "error": 0,
       "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "id": "eclipse-earth-on-moon-fraction",
+      "quantity": "worst |GPU − reference| sunlight fraction over 85436 pixels",
+      "expected": 0,
+      "measured": 0.00011651156747801697,
+      "error": 0.00011651156747801697,
+      "tolerance": 0.005,
+      "pass": true
+    },
+    {
+      "id": "eclipse-earth-on-moon-refracted",
+      "quantity": "worst relative error of the refracted light vs the CPU table sum (channels > 1e-5) over 85436 umbra pixels",
+      "expected": 0,
+      "measured": 0.014392197505659522,
+      "error": 0.014392197505659522,
+      "tolerance": 0.05,
       "pass": true
     },
     {
