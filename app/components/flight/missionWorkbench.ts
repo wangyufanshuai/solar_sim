@@ -434,6 +434,54 @@ export function viewProjector(azimuthDeg: number, elevationDeg: number, frame: M
   };
 }
 
+/** A sphere in view coordinates: projected centre (x, y, depth towards the viewer) and radius, all in km. */
+export interface ViewSphere { readonly c: readonly [number, number, number]; readonly r: number }
+
+/**
+ * True when a projected point is hidden by one of the spheres: in an orthographic view it lies inside the disc
+ * (screen distance ρ < r) and behind the sphere's visible surface, whose depth at ρ is c[2] + √(r² − ρ²).
+ */
+export function behindSphere(p: readonly number[], spheres: readonly ViewSphere[]): boolean {
+  for (const s of spheres) {
+    const dx = p[0]! - s.c[0], dy = p[1]! - s.c[1], rho2 = dx * dx + dy * dy, r2 = s.r * s.r;
+    if (rho2 < r2 && p[2]! < s.c[2] + Math.sqrt(r2 - rho2)) return true;
+  }
+  return false;
+}
+
+export interface SceneRun { readonly burn: boolean; readonly hidden: boolean; readonly row0: number; readonly row1: number; readonly pts: readonly (readonly number[])[] }
+
+/**
+ * Splits a projected sample path into runs of equal (burn, hidden) class. Each sample is classified by
+ * `behindSphere`; rows row0..row1 of a run all share its class. Where the class changes between two samples the
+ * limb crossing is found by bisection on the straight segment between them (approximation: the path between
+ * samples is taken as a straight line, so a chord that dips behind a disc between two visible samples stays visible).
+ * Where only the burn flag changes, the next sample closes the run, as before.
+ */
+export function sceneRuns(pts: readonly (readonly number[])[], burnAt: (i: number) => boolean, spheres: readonly ViewSphere[]): SceneRun[] {
+  const out: SceneRun[] = [];
+  if (!pts.length) return out;
+  const hiddenAt = pts.map((p) => behindSphere(p, spheres));
+  let cur = { burn: burnAt(0), hidden: hiddenAt[0]!, row0: 0, pts: [pts[0]!] as (readonly number[])[] };
+  for (let i = 1; i < pts.length; i++) {
+    const burn = burnAt(i), hidden = hiddenAt[i]!;
+    if (hidden !== cur.hidden) {
+      const a = pts[i - 1]!, b = pts[i]!;
+      let lo = 0, hi = 1; // behindSphere(lerp(lo)) === cur.hidden, behindSphere(lerp(hi)) === hidden
+      const lerp = (t: number) => [a[0]! + (b[0]! - a[0]!) * t, a[1]! + (b[1]! - a[1]!) * t, a[2]! + (b[2]! - a[2]!) * t];
+      for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (behindSphere(lerp(m), spheres) === cur.hidden) lo = m; else hi = m; }
+      const c = lerp((lo + hi) / 2);
+      out.push({ ...cur, row1: i - 1, pts: [...cur.pts, c] });
+      cur = { burn, hidden, row0: i, pts: [c, pts[i]!] };
+    } else if (burn !== cur.burn) {
+      out.push({ ...cur, row1: i - 1, pts: [...cur.pts, pts[i]!] });
+      cur = { burn, hidden, row0: i, pts: [pts[i]!] };
+    } else cur.pts.push(pts[i]!);
+  }
+  out.push({ ...cur, row1: pts.length - 1 });
+  return out;
+}
+
 export interface OriginGroup { readonly id: string; readonly legs: readonly number[] }
 
 /** Legs grouped by the body they are integrated about, in order of first appearance. */

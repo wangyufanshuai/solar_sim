@@ -3,7 +3,7 @@ import { runMissionScript } from "../../lib/flight/missionRuntime";
 import { loadMissionPreset, missionPresetIds } from "../../lib/flight/missionPresets";
 import { validateMissionScript, type MissionScript } from "../../lib/flight/missionScript";
 import {
-  assembleThirdBodies, circularThirdBodyIds, thirdBodyPos,
+  assembleThirdBodies, behindSphere, circularThirdBodyIds, sceneRuns, thirdBodyPos,
   STRIDE, appendCoast, appendImpulse, missionOemSegments, missionSeries, packMissionRun, removeSegment, rowAtOrBefore,
   segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setRadiationPressure, setSegmentDuration, setThirdBody,
   thirdBodyActive, timeAxis, viewProjector, type WorkbenchRun,
@@ -131,5 +131,32 @@ describe("F10-v3 workbench third bodies", () => {
   it("lists circular-orbit third bodies, which the scene does not draw from DE440", async () => {
     expect(circularThirdBodyIds(await loadMissionPreset("apollo-free-return"))).toEqual(["moon"]);
     expect(circularThirdBodyIds(await loadMissionPreset("artemis-opf"))).toEqual([]);
+  });
+});
+
+describe("third-body occlusion in the orthographic scene", () => {
+  const moon = [{ c: [0, 0, 0] as const, r: 1 }];
+  it("hides points inside the disc and behind the front hemisphere only", () => {
+    expect(behindSphere([0, 0, -5], moon)).toBe(true);
+    expect(behindSphere([0, 0, 5], moon)).toBe(false);
+    expect(behindSphere([1.01, 0, -5], moon)).toBe(false); // outside the disc
+    expect(behindSphere([0.6, 0, 0.79], moon)).toBe(true); // inside the sphere: front surface at depth 0.8
+    expect(behindSphere([0.6, 0, 0.81], moon)).toBe(false);
+  });
+  it("splits a pass behind the disc at the limb and keeps burn runs", () => {
+    // straight line at depth -3 from x = -3 to 3 in unit steps: hidden for |x| < 1
+    const pts = Array.from({ length: 7 }, (_, i) => [i - 3, 0, -3]);
+    const runs = sceneRuns(pts, (i) => i >= 5, moon);
+    // x = -1 and 1 lie on the limb (ρ = r), which counts as visible
+    expect(runs.map((r) => [r.hidden, r.burn, r.row0, r.row1])).toEqual([
+      [false, false, 0, 2], [true, false, 3, 3], [false, false, 4, 4], [false, true, 5, 6],
+    ]);
+    expect(runs[0]!.pts.at(-1)![0]).toBeCloseTo(-1, 8);
+    expect(runs[1]!.pts[0]![0]).toBeCloseTo(-1, 8);
+    expect(runs[1]!.pts.at(-1)![0]).toBeCloseTo(1, 8);
+    expect(runs.every((r) => r.pts.length >= 2)).toBe(true);
+    // every row is in exactly one run, with that run's class
+    const covered = runs.flatMap((r) => Array.from({ length: r.row1 - r.row0 + 1 }, (_, k) => [r.row0 + k, r.hidden] as const));
+    expect(covered).toEqual(pts.map((p, i) => [i, Math.abs(p[0]!) < 1] as const));
   });
 });

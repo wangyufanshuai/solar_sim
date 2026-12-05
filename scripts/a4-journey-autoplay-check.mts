@@ -5,6 +5,8 @@
  * stop becomes "ready" and when the journey leaves it, so the measured dwell can be compared with
  * OBSERVATION_JOURNEY_DWELL_S; then it checks that the journey stays at the last stop.
  * Run with a dev server on :3001 (or set ATLAS_BASE_URL; PW_HEADED=1 for a real window):  PW_CHANNEL=msedge npx tsx scripts/a4-journey-autoplay-check.mts <label> [outDir]
+ * PHONE=1: 390×844 at DPR 3 with touch; also records horizontal overflow (scrollWidth − innerWidth), the panel's
+ * box and whether any of the panel's buttons sticks out of the viewport, at stop 0 and with the countdown showing.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -23,7 +25,18 @@ const browser = await chromium.launch({
   headless: !process.env.PW_HEADED,
   args: ["--ignore-gpu-blocklist", "--enable-gpu", "--use-angle=d3d11", "--force_high_performance_gpu"],
 });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const PHONE = Boolean(process.env.PHONE);
+const page = await browser.newPage(PHONE
+  ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true }
+  : { viewport: { width: 1440, height: 900 } });
+const layout: unknown[] = [];
+const measureLayout = (stage: string) => page.evaluate(`(() => {
+  const el = document.querySelector('aside${JOURNEY}');
+  const r = el.getBoundingClientRect();
+  const out = [...el.querySelectorAll("button")].filter((b) => { const q = b.getBoundingClientRect(); return q.width && (q.left < 0 || q.right > innerWidth); }).map((b) => b.textContent.trim());
+  const small = [...el.querySelectorAll("button")].filter((b) => { const q = b.getBoundingClientRect(); return q.width && q.height < 44; }).map((b) => b.textContent.trim() + ":" + b.getBoundingClientRect().height.toFixed(1));
+  return { stage: "${stage}", overflowPx: document.documentElement.scrollWidth - innerWidth, panel: [r.left, r.top, r.width, r.height].map((v) => +v.toFixed(1)), buttonsOutside: out, buttonsUnder44: small };
+})()`).then((m) => { layout.push(m); });
 const errors: string[] = [];
 page.on("pageerror", (error) => errors.push(error.message));
 
@@ -37,12 +50,21 @@ await objects.locator('[data-celestial-catalog-entry-id="constellation:Ori"]').p
 if (await objects.count()) await objects.getByRole("button", { name: "收起对象浏览器" }).press("Enter");
 await page.waitForFunction(() => document.querySelector("[data-atlas-app-shell]")?.getAttribute("data-celestial-catalog-selected-id") === "constellation:Ori");
 await page.waitForTimeout(6000);
-await page.locator('[data-mainline-a-journey-start="orion-clouds-and-stars"]').press("Enter");
+// On a phone the passport opens as a collapsed sheet (scene peek), so the start button has no box until the sheet is
+// raised with its peek toggle ("查看摘要").
+const peek = page.locator('[data-mainline-a-mobile-peek-toggle][aria-expanded="false"]');
+if (PHONE && await peek.count()) { await peek.tap(); await page.waitForTimeout(800); }
+const start = page.locator('[data-mainline-a-journey-start="orion-clouds-and-stars"]');
+if (PHONE) {
+  await page.screenshot({ path: `${outDir}/${label}-sheet.jpg`, quality: 88 });
+  await start.tap();
+} else await start.press("Enter");
 await page.locator(`${JOURNEY}[data-mainline-a-journey-status="ready"][data-mainline-a-journey-index="0"]`).waitFor({ timeout: 20_000 });
 await page.waitForTimeout(1500);
 const panel = page.locator(`aside${JOURNEY}`);
 await page.screenshot({ path: `${outDir}/${label}-stop-0.jpg`, quality: 88 });
 await panel.screenshot({ path: `${outDir}/${label}-panel-0.jpg`, quality: 92 });
+if (PHONE) await measureLayout("stop-0");
 
 const toggle = panel.locator("[data-mainline-a-journey-autoplay]");
 // Every change of (index, status) with its time since the switch was turned on.
@@ -81,6 +103,7 @@ if (await toggle.count()) {
     if (s.index === 1 && s.status === "ready" && !shotCountdown) {
       await page.waitForTimeout(2000);
       await panel.screenshot({ path: `${outDir}/${label}-panel-1-countdown.jpg`, quality: 92 });
+      if (PHONE) { await page.screenshot({ path: `${outDir}/${label}-stop-1-countdown.jpg`, quality: 88 }); await measureLayout("stop-1-countdown"); }
       shotCountdown = true;
     }
     if (s.index === 4 && s.status === "ready") break;
@@ -106,6 +129,6 @@ const measured = log.flatMap((entry, i) => {
 });
 const pass = log.length === 0 ? null
   : measured.length === 4 && measured.filter((m) => m.index > 0).every((m) => m.ok) && stayedAtLast === true && errors.length === 0;
-writeFileSync(`${outDir}/${label}-check.json`, JSON.stringify({ dwellS: OBSERVATION_JOURNEY_DWELL_S, log, measured, frameGaps, stayedAtLast, errors, pass }, null, 1) + "\n");
-console.log(JSON.stringify({ measured, stayedAtLast, errors: errors.length, pass }));
+writeFileSync(`${outDir}/${label}-check.json`, JSON.stringify({ dwellS: OBSERVATION_JOURNEY_DWELL_S, phone: PHONE, layout, log, measured, frameGaps, stayedAtLast, errors, pass }, null, 1) + "\n");
+console.log(JSON.stringify({ layout, measured, stayedAtLast, errors: errors.length, pass }));
 await browser.close();

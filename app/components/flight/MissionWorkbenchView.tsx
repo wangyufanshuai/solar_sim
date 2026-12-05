@@ -28,9 +28,9 @@ import { MissionComparisonPanel } from "./MissionComparisonPanel";
 import {
   BODY_LABEL, EVENT_LABEL, STRIDE, THIRD_BODY_RADIUS_KM, appendCoast, assembleThirdBodies, circularThirdBodyIds, appendImpulse, concatLegValues, formatElapsed, legAt, legCentralRadiusM,
   missionSeries, originGroups, originId, radiationPressureActive, radiationPressureAvailable, removeSegment,
-  rowAtOrBefore, rowCount, rowPos, rowThrust, rowTime, segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setIsp, setMasses,
+  rowAtOrBefore, rowCount, rowPos, rowThrust, rowTime, sceneRuns, segmentSpans, setBurnDuration, setBurnThrust, setImpulse, setIsp, setMasses,
   setRadiationPressure, setSegmentDuration, setThirdBody, tdbLabel, thirdBodyActive, thirdBodyIds, thirdBodyPos, timeAxis, viewProjector,
-  type SeriesPoint, type ThirdBodyChunk, type WorkbenchLeg, type WorkbenchRun,
+  type SeriesPoint, type ThirdBodyChunk, type ViewSphere, type WorkbenchLeg, type WorkbenchRun,
 } from "./missionWorkbench";
 import reference from "./data/f10-mission-reference.json";
 
@@ -302,6 +302,10 @@ type Ghost = { readonly run: WorkbenchRun; readonly script: MissionScript };
  * mean radius (at least 4 px) under the trajectory; when the whole disc is outside the frame it gets an edge marker
  * with its direction and projected distance instead. Bodies integrated with the
  * circular-orbit model are skipped, because their DE440 position is not the one the trajectory felt.
+ * Occlusion: every drawn disc (the central body when it is in the fit, each third body whose disc reaches the frame)
+ * is treated as a sphere of its true radius (not the 4 px minimum) at its marker time; craft samples behind a sphere's
+ * visible surface are drawn as a faint dashed run (`sceneRuns`). Disc positions are those of the marker row, so the
+ * test moves with the cursor. The previous result's path and the third-body tracks are not tested.
  */
 const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, cursorT, ghost, ghostLegs }: {
   run: WorkbenchRun; script: MissionScript; legs: readonly number[]; cursorT: number | null;
@@ -331,22 +335,12 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
     const scale = (SCENE / 2 - 24) / half;
     const toPx = ([x, y]: readonly number[]): [number, number] => [SCENE / 2 + (x! - cx) * scale, SCENE / 2 - (y! - cy) * scale];
     const d = (pts: [number, number, number][]) => pts.map((p, i) => { const [a, b] = toPx(p); return `${i ? "L" : "M"}${a.toFixed(2)},${b.toFixed(2)}`; }).join("");
-    // a finite-burn leg is drawn thick only where its samples carry thrust (a cutoff can come before the leg ends)
-    const runs = (leg: WorkbenchLeg, pts: [number, number, number][]) => {
-      const out: { burn: boolean; d: string }[] = [];
-      let from = 0;
-      for (let i = 1; i <= pts.length; i++) {
-        const on = (k: number) => leg.kind === "finite-burn" && rowThrust(leg, k) > 0;
-        if (i === pts.length || on(i) !== on(from)) { out.push({ burn: on(from), d: d(pts.slice(from, Math.min(i + 1, pts.length))) }); from = i; }
-      }
-      return out;
-    };
     const visible = ([x, y]: readonly number[]) => Math.abs(x! - cx) <= 1.2 * half && Math.abs(y! - cy) <= 1.2 * half;
     const thirdPaths = groupLegs.flatMap((leg) => (leg.thirdBodies ?? []).filter((tb) => !circular.includes(tb.bodyId)).flatMap((tb) => {
       const pts = Array.from({ length: rowCount(leg) }, (_, i) => project(thirdBodyPos(tb, i)));
       return pts.length > 1 && pts.some(visible) ? [{ leg: leg.id, bodyId: tb.bodyId, d: d(pts) }] : [];
     }));
-    return { cx, cy, half, scale, toPx, includeBody, paths: projected.map((pts, j) => runs(groupLegs[j]!, pts)), ghostPaths: ghostProjected.map(d), thirdPaths };
+    return { cx, cy, half, scale, toPx, d, includeBody, projected, ghostPaths: ghostProjected.map(d), thirdPaths };
   }, [groupLegs, ghost, ghostLegs, project, radiusKm, circular]);
   const { scale, toPx } = fit;
   const body = originId(groupLegs[0]!.origin);
@@ -365,23 +359,34 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
     const leg = run.legs[markerLeg]!;
     const row = cursor ? rowAtOrBefore(leg, cursorT!) : rowCount(leg) - 1;
     return (leg.thirdBodies ?? []).filter((tb) => !circular.includes(tb.bodyId)).map((tb) => {
-      const [x, y] = project(thirdBodyPos(tb, row));
+      const [x, y, z] = project(thirdBodyPos(tb, row));
       const [px, py] = toPx([x, y]);
       const r = Math.max(4, (THIRD_BODY_RADIUS_KM[tb.bodyId] ?? 0) * scale);
       // the disc is drawn when any of it reaches the frame: distance from its centre to the frame rectangle <= r
       const inside = Math.hypot(Math.max(0, -px, px - SCENE), Math.max(0, -py, py - SCENE)) <= r;
       const n = Math.hypot(px - SCENE / 2, py - SCENE / 2) || 1;
-      return { bodyId: tb.bodyId, leg: leg.id, t: rowTime(leg, row), inside, px, py, r, ux: (px - SCENE / 2) / n, uy: (py - SCENE / 2) / n,
+      return { bodyId: tb.bodyId, leg: leg.id, t: rowTime(leg, row), inside, px, py, r, xyz: [x, y, z] as const, ux: (px - SCENE / 2) / n, uy: (py - SCENE / 2) / n,
         distKm: Math.hypot(x - fit.cx, y - fit.cy) };
     });
   })();
+  // occluding spheres: the drawn discs at their true radii; the key keeps the run split from recomputing on every render
+  const spheres: ViewSphere[] = [
+    ...(fit.includeBody ? [{ c: [0, 0, 0] as const, r: radiusKm }] : []),
+    ...thirdMarkers.filter((m) => m.inside && THIRD_BODY_RADIUS_KM[m.bodyId]).map((m) => ({ c: m.xyz, r: THIRD_BODY_RADIUS_KM[m.bodyId]! })),
+  ];
+  const sphereKey = spheres.map((sp) => `${sp.c.join(",")},${sp.r}`).join(";");
+  const paths = useMemo(() => fit.projected.map((pts, j) => {
+    const leg = groupLegs[j]!;
+    // a finite-burn leg is drawn thick only where its samples carry thrust (a cutoff can come before the leg ends)
+    return sceneRuns(pts, (k) => leg.kind === "finite-burn" && rowThrust(leg, k) > 0, spheres).map((r) => ({ ...r, d: fit.d(r.pts as [number, number, number][]) }));
+  }), [fit, groupLegs, sphereKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const bodyColor = BODY_COLOR[body] ?? TEXT.muted;
   const [bx, by] = toPx([0, 0]);
   const dist = Math.hypot(fit.cx, fit.cy), ux = -fit.cx / dist, uy = fit.cy / dist; // screen direction to the body
   return (
     <>
     <svg width={SCENE} height={SCENE} viewBox={`0 0 ${SCENE} ${SCENE}`} role="img" data-testid="mission-scene" data-origin={body}
-      data-cx={fit.cx} data-cy={fit.cy} data-scale={scale} data-az={view.az} data-el={view.el}
+      data-cx={fit.cx} data-cy={fit.cy} data-scale={scale} data-az={view.az} data-el={view.el} data-include-body={fit.includeBody}
       aria-label={`轨迹，以${BODY_LABEL[body] ?? body}为中心，正交投影`} className="touch-none select-none max-lg:h-auto max-lg:max-w-full"
       style={{ background: SURFACE, borderRadius: 4, cursor: "grab" }}
       onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; (e.target as Element).setPointerCapture?.(e.pointerId); }}
@@ -422,11 +427,13 @@ const TrajectoryScene = memo(function TrajectoryScene({ run, script, legs, curso
       {fit.thirdPaths.map((p) => <path key={`t-${p.leg}-${p.bodyId}`} d={p.d} fill="none" stroke={BODY_COLOR[p.bodyId] ?? TEXT.muted} strokeWidth={1}
         strokeDasharray="1.5 3" strokeLinecap="round" data-testid="mission-third-body-track" data-body={p.bodyId} data-leg={p.leg} />)}
       {fit.ghostPaths.map((d, j) => <path key={`g${j}`} d={d} fill="none" stroke={TEXT.muted} strokeWidth={1.5} strokeDasharray="4 3" data-ghost-leg={j} />)}
-      {fit.paths.map((runs, j) => {
+      {paths.map((runs, j) => {
         const leg = groupLegs[j]!;
         if (rowCount(leg) < 2) return null;
+        // behind a disc: same colour and width, faint and dashed
         return runs.map((r, i) => <path key={`${leg.id}-${i}`} d={r.d} fill="none" stroke={r.burn ? TEXT.primary : CRAFT} strokeWidth={r.burn ? 3 : 1.5}
-          strokeLinejoin="round" data-leg={leg.id} data-burn={r.burn || undefined} />);
+          strokeLinejoin="round" strokeOpacity={r.hidden ? 0.4 : undefined} strokeDasharray={r.hidden ? "3 3" : undefined}
+          data-testid="mission-craft-run" data-leg={leg.id} data-burn={r.burn || undefined} data-hidden={r.hidden} data-row0={r.row0} data-row1={r.row1} />);
       })}
       {events.map(({ e, xy }, i) => <circle key={i} cx={xy[0]} cy={xy[1]} r={3} fill={SURFACE} stroke={TEXT.secondary} strokeWidth={1.5}><title>{EVENT_LABEL[e.kind]} {e.label ?? ""}</title></circle>)}
       {thirdMarkers.filter((m) => !m.inside).map((m) => {
@@ -765,6 +772,12 @@ export default function MissionWorkbenchView() {
       cancel,
       script: () => state.current.script,
       status: () => state.current.status,
+      // craft positions (km, relative to each leg's origin) and the leg's central radius, for the occlusion check
+      trajectory: () => {
+        const r = state.current.result, sc = state.current.script;
+        return r && sc && r.run.legs.map((l, k) => ({ id: l.id, centralRadiusKm: legCentralRadiusM(sc, k) / 1000,
+          pos: Array.from({ length: rowCount(l) }, (_, i) => [...rowPos(l, i)]) }));
+      },
       result: () => {
         const r = state.current.result;
         return r && { valuesSha256: r.valuesSha256, scriptSha256: r.run.scriptSha256, samples: r.run.legs.reduce((n, l) => n + rowCount(l), 0),

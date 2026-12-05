@@ -1,10 +1,10 @@
 # Orbit Atlas source snapshot (GitHub `main`)
 
-Source commit: `bdd9a2cd` (`bdd9a2cd29153ea97fdb3664ce45f99cd39ec78e`) on the local branch
-`claude/f9-voyager`: art item 7 (Saturn's geometric umbra and penumbra on its rings, the
-Danjon-enlarged umbra on the Moon lit by light refracted through Earth's air) and the A5
-homepage opening shot (placed on the first frame, short dolly once frames are stable).
-Published parent: `a1f9212886c3e3f8009c441d5d3376032de3cc6e` (F9-d playback and B-plane snapshot on `main`).
+Source commit: `7f02dd0c` (`7f02dd0c31ae1f69fea63194aeb706f26997ad03`) on the local branch
+`claude/f9-voyager`: F10-v3 third-body occlusion (trajectory behind a drawn disc is faint and
+dashed in the workbench 3D view) and two phone items (44 px name-label tap area below 640 px,
+390 px Orion journey panel check).
+Published parent: `aa0d804d5b1f2405c2eaf301e6c1799ecc8056a7` (art item 7 and A5 opening shot snapshot on `main`).
 The June 2026 `main` is kept unchanged as `archive/main-2026-06`.
 
 The local development history is not published: it carries data files above GitHub's

@@ -35,12 +35,15 @@ const BODY_INDEX_BY_ID = new Map(
 );
 
 /**
- * The clickable area is a ::before pseudo-element 6 px wider and 8 px taller on each side than the text. It is
- * absolutely positioned, so getBoundingClientRect (used by AtlasLabelLayoutCoordinator for collisions) and the text
- * position are the same as for the old non-interactive label. pointer-events comes from a class because the
- * coordinator clears the inline value on every visible label; its inline "none" still wins for hidden ones.
+ * The clickable area is a ::before pseudo-element 6 px wider and 8 px taller on each side than the text. Below 640 px
+ * (touch screens) it grows to at least 44 × 44 px, centred on the text: each inset is min(−6 px or −8 px, 50 % − 22 px),
+ * where the percentage is of the button's own width (left/right) or height (top/bottom). It is absolutely positioned,
+ * so getBoundingClientRect (used by AtlasLabelLayoutCoordinator for collisions) and the text position are the same
+ * as for the old non-interactive label. pointer-events comes from a class because the coordinator clears the inline
+ * value on every visible label; its inline "none" still wins for hidden ones.
  */
-const LABEL_HIT_CLASS = "relative before:absolute before:-inset-x-1.5 before:-inset-y-2 before:content-['']";
+const LABEL_HIT_CLASS = "relative before:absolute before:-inset-x-1.5 before:-inset-y-2 before:content-[''] " +
+  "max-sm:before:inset-x-[min(-6px,calc(50%_-_22px))] max-sm:before:inset-y-[min(-8px,calc(50%_-_22px))]";
 
 /** A label is hidden once its body's disc is larger than this on screen (the body is then self-evident). */
 const LABEL_HIDE_DISC_RADIUS_PX = 14;

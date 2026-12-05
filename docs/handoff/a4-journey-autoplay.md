@@ -62,4 +62,4 @@ ATLAS_BASE_URL=http://127.0.0.1:3002/ PW_HEADED=1 PW_CHANNEL=msedge npx tsx scri
 ## 未做
 
 - 停留时长固定为 12 s，没有做成可调。
-- 390 px 窄屏只靠 CSS 推断：面板宽 `calc(100vw - 16px)`，状态行可以折行。没有截图验证。
+- 390 px 窄屏只靠 CSS 推断：面板宽 `calc(100vw - 16px)`，状态行可以折行。没有截图验证。（2026-12-05 已补 390 px 截图和溢出检查，见 `phone-small-items.md`）
