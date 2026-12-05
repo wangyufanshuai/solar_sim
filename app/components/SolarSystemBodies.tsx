@@ -163,8 +163,13 @@ function BodyShell({
     bodyTextureResourceMode,
   );
   const normalMap = useOptionalDataTexture(def.normalMap, "atlas");
+  // Only Earth's v49 roughness map is used: it separates ocean (0, specular sun glint) from land
+  // (0.92). The Moon, Mars and Saturn maps are contrast-stretched albedo images (lunar maria and
+  // dark Martian terrain decode to ~0, Saturn's dark bands too), which turned dark regolith and
+  // cloud bands into mirrors and put a glint at the sub-viewer point. Those bodies keep the
+  // uniform scalar roughness they rendered with before the KTX2 transcoder fallback.
   const roughnessMap = useOptionalDataTexture(
-    useV49Material ? v49Manifest.roughness : undefined,
+    useV49Material && def.id === "earth" ? v49Manifest.roughness : undefined,
     resourceSceneMode,
   );
   // Earth's cloud layer is drawn in the overview too (A5/A6): without it the

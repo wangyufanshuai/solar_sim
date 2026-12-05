@@ -1,11 +1,9 @@
 # Orbit Atlas source snapshot (GitHub `main`)
 
-Source commit: `47ad64b6` (`47ad64b6091dfdd2e282a8abc3679ca3d714871b`) on the local branch `claude/f9-voyager`: Codex's
-F7 free-return targeting/closure delivery merged; the F7-d DE440 free return replayed on
-`/flight/earth-moon?mission=free-return&model=de440` (event times within 0.12 ms of the closure
-report); a design draft for drawing the Galilean moons at their ephemeris positions (7-c);
-and the Moon's blocky close-up texture fixed (KTX2 transcoder falls back to `public/basis/`).
-Published parent: `0b32cf4a` (Codex 12-04 delivery and eclipse rechecks snapshot on `main`).
+Source commit: `d7b40b95` (`d7b40b959afff66be472b90ef14d51d32c7c20b2`) on the local branch `claude/f9-voyager`: the Moon,
+Mars and Saturn close-ups no longer use the v49 roughness maps (they are contrast-stretched
+albedo and produced a mirror glint at the sub-viewer point); Earth keeps its ocean/land map.
+Published parent: `69795d31` (F7-d DE440 free return on the page, Moon KTX2 transcoder fix).
 The June 2026 `main` is kept unchanged as `archive/main-2026-06`.
 
 The local development history is not published: it carries data files above GitHub's
