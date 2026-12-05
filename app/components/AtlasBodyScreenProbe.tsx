@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { isAtlasDevMode } from "../lib/atlasDevMode";
 import { sceneSkyDirection } from "../lib/skyFrame";
 import { ECLIPSE_OCCLUDERS, setEarthRefractionEnabled, setEclipsesEnabled, type EclipseUniforms } from "../lib/eclipseShadow";
+import { galileanShadowEphemerisState, galileanShadowPositionsKm, requestGalileanShadowEphemeris, setGalileanShadowEphemerisEnabled } from "../lib/galileanShadowSource";
 import { EPOCH_JD_TDB, SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
 import { isPhysicsRuntime } from "../lib/physicsRuntime";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
@@ -201,6 +202,12 @@ export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDa
       const view = getThree().camera.position.clone().sub(g!.getWorldPosition(new THREE.Vector3())).normalize();
       return { sun: [s.x, s.y, s.z], bodyR: u.uEclBodyR.value, occ: u.uEclOcc.value.map((v) => [v.x, v.y, v.z, v.w]), view: view.toArray() };
     };
+    (window as unknown as { __atlasGalileanEphemerisV1?: (enabled?: boolean) => unknown }).__atlasGalileanEphemerisV1 = (enabled?: boolean) => {
+      // diagnostic (美 7-c): Jovian shadows from the Galilean shadow ephemeris (true) or N-body positions (false)
+      if (enabled !== undefined) setGalileanShadowEphemerisEnabled(enabled);
+      requestGalileanShadowEphemeris();
+      return galileanShadowEphemerisState();
+    };
     (window as unknown as { __atlasShadowAxisV1?: (id: string) => unknown }).__atlasShadowAxisV1 = (id: string) => {
       const g = scene.getObjectByName(`atlas-body:${id}`);
       const u = g?.userData.eclipse as EclipseUniforms | undefined;
@@ -254,6 +261,8 @@ export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDa
         bodyRadiusKm: R,
         sunKm: [S.x, S.y, S.z],
         physics,
+        // 美 7-c: the ephemeris vectors (km about Jupiter) the uniforms used, or null when N-body positions were used
+        galilean: { ...galileanShadowEphemerisState(), km: physics ? galileanShadowPositionsKm((physics.jdTdb - EPOCH_JD_TDB) * 86400) : null },
         screen: { x: c.x, y: c.y, r: Math.tan(dist > displayR ? Math.asin(displayR / dist) : Math.PI / 2) * focalPx },
         shadows,
       };

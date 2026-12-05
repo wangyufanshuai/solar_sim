@@ -1,0 +1,54 @@
+{
+  "schema": "f7-apollo-free-return-sensitivity-v1",
+  "generatedBy": "scripts/validate-apollo-free-return-sensitivity.mts",
+  "input": {
+    "fixture": "app/lib/flight/fixtures/apollo-free-return.json",
+    "ephemeris": {
+      "revision": "de440s-2020-12-21",
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "path": "D:\\SolarSimData\\ephemeris\\de440s.bsp"
+    },
+    "forceModel": "Earth central gravity plus direct DE440 Moon and Sun third-body forces",
+    "perturbationMPerSec": 1,
+    "nominalDeltaV": [
+      0,
+      0,
+      0
+    ]
+  },
+  "epochs": {
+    "encounterTimeS": 271200,
+    "returnTimeS": 494999.99999999994
+  },
+  "observableUnits": [
+    "lunar altitude km at encounter epoch",
+    "Earth altitude km at return epoch",
+    "Earth-centred speed km/s at return epoch"
+  ],
+  "nominalObservables": [
+    -851.063886969645,
+    258669.68450386485,
+    2.1296796559385323
+  ],
+  "jacobianRows": [
+    [
+      195.83917311514313,
+      34.51875953830279,
+      -14.458377405679016
+    ],
+    [
+      -296892.240651838,
+      143290.68356957973,
+      85514.06982361317
+    ],
+    [
+      2.1348285550231765,
+      -0.23828943038356765,
+      -0.10180064774865416
+    ]
+  ],
+  "interpretation": [
+    "The Jacobian is a local finite-difference diagnostic around the unretargeted CR3BP TLI state.",
+    "It is suitable for selecting TLI velocity controls and target residuals. It is not a converged high-fidelity free-return solution."
+  ]
+}

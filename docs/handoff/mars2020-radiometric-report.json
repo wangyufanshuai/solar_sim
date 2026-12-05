@@ -1,0 +1,193 @@
+{
+  "schema": "mars2020-radiometric-diagnostic-v1",
+  "source": {
+    "archive": {
+      "name": "D:\\SolarSimData\\missions\\mars2020\\mars2020-cruise-horizons.txt",
+      "bytes": 959583,
+      "sha256": "50cc12713578cc6804ecc8020e127426beae9517da4d3c9e5cf917f09e783aca",
+      "reference": "JPL Horizons hourly Mars 2020 -168 archive"
+    },
+    "de440": {
+      "name": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+      "bytes": 32726016,
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "revision": "de440s-2020-12-21"
+    },
+    "pds": {
+      "name": "m2020_cruise_od138_v1.bsp",
+      "bytes": 523264,
+      "sha256": "f425717d997524ad703e94ce7ccc3328a20c3bddf142b1fba989d1653f78ab88"
+    }
+  },
+  "geometry": {
+    "observer": "Earth geocentre",
+    "target": "Mars 2020 spacecraft",
+    "frame": "ICRF",
+    "center": "SSB",
+    "timeScale": "TDB",
+    "interpolation": "cubic Hermite in source frame",
+    "sourceStepSeconds": 3600.000028729439,
+    "rangeRateHalfStepS": 30,
+    "model": "geometric two-way retarded light time"
+  },
+  "rows": [
+    {
+      "receptionTdbSeconds": 649990499.9999616,
+      "turnaroundTdbSeconds": 649990491.9678909,
+      "rangeM": 2408153527.9718676,
+      "rangeRateMPerSec": 3824.566548697154,
+      "lightTimeOutboundS": 8.0334003260182,
+      "lightTimeReturnS": 8.032070704067875,
+      "maxGeometricResidualS": 1.1445067116255814e-11
+    },
+    {
+      "receptionTdbSeconds": 651977699.9999616,
+      "turnaroundTdbSeconds": 651977666.7890139,
+      "rangeM": 9956960715.986683,
+      "rangeRateMPerSec": 3915.698565832774,
+      "lightTimeOutboundS": 33.21474413235549,
+      "lightTimeReturnS": 33.21094772570078,
+      "maxGeometricResidualS": 1.666933258093195e-11
+    },
+    {
+      "receptionTdbSeconds": 657161699.9999616,
+      "turnaroundTdbSeconds": 657161555.4099196,
+      "rangeM": 43344841547.1215,
+      "rangeRateMPerSec": 10370.58529510498,
+      "lightTimeOutboundS": 144.5756150794793,
+      "lightTimeReturnS": 144.59004198388655,
+      "maxGeometricResidualS": 1.787725523172412e-11
+    },
+    {
+      "receptionTdbSeconds": 662345699.9999616,
+      "turnaroundTdbSeconds": 662345305.9837241,
+      "rangeM": 118111848406.69531,
+      "rangeRateMPerSec": 17659.061945597332,
+      "lightTimeOutboundS": 393.9411994159049,
+      "lightTimeReturnS": 394.0162374667551,
+      "maxGeometricResidualS": 2.177102942368947e-11
+    },
+    {
+      "receptionTdbSeconds": 665801699.9999616,
+      "turnaroundTdbSeconds": 665801090.9941856,
+      "rangeM": 182556956030.3301,
+      "rangeRateMPerSec": 19119.55675608317,
+      "lightTimeOutboundS": 608.8831411812993,
+      "lightTimeReturnS": 609.0057759937338,
+      "maxGeometricResidualS": 3.069544618483633e-11
+    },
+    {
+      "receptionTdbSeconds": 666863699.9999903,
+      "turnaroundTdbSeconds": 666863023.4324343,
+      "rangeM": 202809613293.70486,
+      "rangeRateMPerSec": 18994.17577819824,
+      "lightTimeOutboundS": 676.4325470901389,
+      "lightTimeReturnS": 676.5675560642832,
+      "maxGeometricResidualS": 3.0240698833949864e-11
+    }
+  ],
+  "pdsCoverageTdbSeconds": [
+    [
+      649385563.6433017,
+      666952140
+    ]
+  ],
+  "pdsComparison": [
+    {
+      "receptionTdbSeconds": 649990499.9999616,
+      "available": true,
+      "rangeDifferenceKm": 0.07147609186172485,
+      "rangeRateDifferenceMPerSec": -7.947164704091847e-9,
+      "sourceResidualS": 1.1407763622628408e-11,
+      "cspiceCnRangeDifferenceM": 71.47609186172485,
+      "cspiceCnRangeRateDifferenceMPerSec": -7.947164704091847e-9,
+      "cspiceCnTurnaroundDifferenceS": 1.1920928955078125e-7,
+      "cspiceCnOutboundLightTimeDifferenceS": 6.458057413283314e-7,
+      "cspiceCnReturnLightTimeDifferenceS": -1.1798837107335203e-7,
+      "pdsGeometricVsCspiceCnRangeDifferenceM": 0,
+      "pdsGeometricVsCspiceCnRangeRateDifferenceMPerSec": 0,
+      "pdsGeometricVsCspiceCnTurnaroundDifferenceS": 0
+    },
+    {
+      "receptionTdbSeconds": 651977699.9999616,
+      "available": true,
+      "rangeDifferenceKm": -0.017869022369384764,
+      "rangeRateDifferenceMPerSec": 3.1789113563718274e-8,
+      "sourceResidualS": 8.37019342725398e-12,
+      "cspiceCnRangeDifferenceM": -17.869022369384766,
+      "cspiceCnRangeRateDifferenceMPerSec": 3.1789113563718274e-8,
+      "cspiceCnTurnaroundDifferenceS": 0.0000015497207641601562,
+      "cspiceCnOutboundLightTimeDifferenceS": 0.0000014984899792125361,
+      "cspiceCnReturnLightTimeDifferenceS": -0.0000016020375355196848,
+      "pdsGeometricVsCspiceCnRangeDifferenceM": 0,
+      "pdsGeometricVsCspiceCnRangeRateDifferenceMPerSec": 0,
+      "pdsGeometricVsCspiceCnTurnaroundDifferenceS": 0
+    },
+    {
+      "receptionTdbSeconds": 657161699.9999616,
+      "available": true,
+      "rangeDifferenceKm": 0,
+      "rangeRateDifferenceMPerSec": 0,
+      "sourceResidualS": 1.7820411812863313e-11,
+      "cspiceCnRangeDifferenceM": 0,
+      "cspiceCnRangeRateDifferenceMPerSec": 0,
+      "cspiceCnTurnaroundDifferenceS": 0.000006318092346191406,
+      "cspiceCnOutboundLightTimeDifferenceS": 0.000006313017991033121,
+      "cspiceCnReturnLightTimeDifferenceS": -0.000006320994174302541,
+      "pdsGeometricVsCspiceCnRangeDifferenceM": 0,
+      "pdsGeometricVsCspiceCnRangeRateDifferenceMPerSec": 0,
+      "pdsGeometricVsCspiceCnTurnaroundDifferenceS": 0
+    },
+    {
+      "receptionTdbSeconds": 662345699.9999616,
+      "available": true,
+      "rangeDifferenceKm": 0.017869033813476563,
+      "rangeRateDifferenceMPerSec": 0.2978172302246094,
+      "sourceResidualS": 2.1600499167107046e-11,
+      "cspiceCnRangeDifferenceM": 17.869033813476562,
+      "cspiceCnRangeRateDifferenceMPerSec": 0.2978172302246094,
+      "cspiceCnTurnaroundDifferenceS": 0.000019550323486328125,
+      "cspiceCnOutboundLightTimeDifferenceS": 0.00001967291672144711,
+      "cspiceCnReturnLightTimeDifferenceS": -0.000019563385308174475,
+      "pdsGeometricVsCspiceCnRangeDifferenceM": 0,
+      "pdsGeometricVsCspiceCnRangeRateDifferenceMPerSec": 0,
+      "pdsGeometricVsCspiceCnTurnaroundDifferenceS": 0
+    },
+    {
+      "receptionTdbSeconds": 665801699.9999616,
+      "available": true,
+      "rangeDifferenceKm": 0.035738037109375,
+      "rangeRateDifferenceMPerSec": 0,
+      "sourceResidualS": 3.092281986027956e-11,
+      "cspiceCnRangeDifferenceM": 35.738037109375,
+      "cspiceCnRangeRateDifferenceMPerSec": 0,
+      "cspiceCnTurnaroundDifferenceS": 0.00003135204315185547,
+      "cspiceCnOutboundLightTimeDifferenceS": 0.00003162845962378924,
+      "cspiceCnReturnLightTimeDifferenceS": -0.000031460414334105735,
+      "pdsGeometricVsCspiceCnRangeDifferenceM": 0,
+      "pdsGeometricVsCspiceCnRangeRateDifferenceMPerSec": 0,
+      "pdsGeometricVsCspiceCnTurnaroundDifferenceS": 0
+    },
+    {
+      "receptionTdbSeconds": 666863699.9999903,
+      "available": true,
+      "rangeDifferenceKm": -0.035738037109375,
+      "rangeRateDifferenceMPerSec": 0,
+      "sourceResidualS": 3.0468072509393096e-11,
+      "cspiceCnRangeDifferenceM": -35.738037109375,
+      "cspiceCnRangeRateDifferenceMPerSec": 0,
+      "cspiceCnTurnaroundDifferenceS": 0.000034928321838378906,
+      "cspiceCnOutboundLightTimeDifferenceS": 0.00003468205511580891,
+      "cspiceCnReturnLightTimeDifferenceS": -0.00003494272687021294,
+      "pdsGeometricVsCspiceCnRangeDifferenceM": 0,
+      "pdsGeometricVsCspiceCnRangeRateDifferenceMPerSec": 0,
+      "pdsGeometricVsCspiceCnTurnaroundDifferenceS": 0
+    }
+  ],
+  "scope": [
+    "No Shapiro delay",
+    "No plasma or station coordinates",
+    "No Earth rotation",
+    "PDS comparison reflects source ephemeris differences and is not DSN telemetry reconstruction"
+  ]
+}

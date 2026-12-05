@@ -162,9 +162,9 @@ describe("v594 CDP soak app surface contract", () => {
     expect(workbench).toContain("resolvePostV594CdpSoakAudit");
     expect(workbench).toContain("<V594CdpSoakSurface domains={domains} />");
     expect(runtime).toContain("resolvePostV594SameRealmLifecycleAudit");
-    expect(runtime).toContain("useSolarSystemPhysics({ forceMainThread: sameRealmLifecycleAudit })");
-    expect(physics).toContain("if (options.forceMainThread === true)");
-    expect(physics).toContain("physicsRef.current = new SolarSystemPhysics()");
+    expect(runtime).toContain("useSolarSystemPhysics({ forceMainThread: sameRealmLifecycleAudit,");
+    expect(physics).toMatch(/if \(forceMainThread .*?\) \{\s*startOnMain\(\)/);
+    expect(physics).toContain("const startOnMain = () => publish(new SolarSystemPhysics");
     expect(canvas).toContain('lifecyclePhase === "resetting"');
     expect(canvas).toContain('snapshotCallback?.("exited", detachedSnapshot)');
     expect(canvas).toContain("rendererObserver = null");

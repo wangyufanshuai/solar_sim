@@ -1,0 +1,243 @@
+{
+  "generatedAt": "2026-12-05T02:05:28.225Z",
+  "base": "http://127.0.0.1:3002",
+  "definition": "see header of scripts/a11/galilean-ephemeris-check.mts",
+  "timing": [
+    {
+      "moon": "io",
+      "kind": "shadow-ingress",
+      "ephemerisTdbS": 80257.4803,
+      "samples": [
+        {
+          "tdbS": 80227.47990936041,
+          "f": 483.21435273918905,
+          "behind": true
+        },
+        {
+          "tdbS": 80287.47994601727,
+          "f": -482.9017610103474,
+          "behind": true
+        }
+      ],
+      "pageTdbS": 80257.4896343457,
+      "diffS": 0.009334345697425306
+    },
+    {
+      "moon": "io",
+      "kind": "shadow-egress",
+      "ephemerisTdbS": 87955.7376,
+      "samples": [
+        {
+          "tdbS": 87925.73692649603,
+          "f": -482.92111255986674,
+          "behind": true
+        },
+        {
+          "tdbS": 87985.73692291975,
+          "f": 483.2021007885487,
+          "behind": true
+        }
+      ],
+      "pageTdbS": 87955.7281994788,
+      "diffS": -0.00940052118676249
+    },
+    {
+      "moon": "europa",
+      "kind": "shadow-ingress",
+      "ephemerisTdbS": 305807.0296,
+      "samples": [
+        {
+          "tdbS": 305777.02899724245,
+          "f": 367.3830455303687,
+          "behind": true
+        },
+        {
+          "tdbS": 305837.0289936662,
+          "f": -366.86784938696655,
+          "behind": true
+        }
+      ],
+      "pageTdbS": 305807.0500453209,
+      "diffS": 0.020445320871658623
+    },
+    {
+      "moon": "europa",
+      "kind": "shadow-egress",
+      "ephemerisTdbS": 314772.3251,
+      "samples": [
+        {
+          "tdbS": 314742.3250079155,
+          "f": -366.8747664385446,
+          "behind": true
+        },
+        {
+          "tdbS": 314802.3250043392,
+          "f": 367.3719258494966,
+          "behind": true
+        }
+      ],
+      "pageTdbS": 314772.3046930887,
+      "diffS": -0.020406911324243993
+    },
+    {
+      "moon": "ganymede",
+      "kind": "shadow-ingress",
+      "ephemerisTdbS": 609100.7079,
+      "samples": [
+        {
+          "tdbS": 609070.7071110606,
+          "f": 200.09097404989006,
+          "behind": true
+        },
+        {
+          "tdbS": 609130.7071074843,
+          "f": -199.13628139188222,
+          "behind": true
+        }
+      ],
+      "pageTdbS": 609100.7788498104,
+      "diffS": 0.07094981032423675
+    },
+    {
+      "moon": "ganymede",
+      "kind": "shadow-egress",
+      "ephemerisTdbS": 616993.7775,
+      "samples": [
+        {
+          "tdbS": 616963.7771129608,
+          "f": -199.14281043793017,
+          "behind": true
+        },
+        {
+          "tdbS": 617023.7771093845,
+          "f": 200.0823884546262,
+          "behind": true
+        }
+      ],
+      "pageTdbS": 616993.7065060633,
+      "diffS": -0.07099393662065268
+    }
+  ],
+  "worstTimingS": 0.07099393662065268,
+  "positions": [
+    {
+      "moon": "io",
+      "pausedAtTdbS": 848909.5487996936,
+      "midTransitTdbS": 848745.3852,
+      "clockAtFocusTdbS": 802839.8591950536,
+      "facing": 1.0000000000000027,
+      "camera": "__atlasBodyViewV1 along the shadow point's normal, 3 display radii",
+      "jupiterScreenRadiusPx": 209.35845438825814,
+      "fetch": {
+        "loadedBeforeFocus": false,
+        "loadedByFocus": true,
+        "requests": 1
+      },
+      "uniformsVsCodexAxisKm": 0.000003869170972880064,
+      "after": {
+        "predictedPx": {
+          "x": 720.0000000000017,
+          "y": 411.00000000000284
+        },
+        "drawnPx": {
+          "x": 719.9738112173529,
+          "y": 410.93002238400504
+        },
+        "errorPx": 0.07471759550039248
+      },
+      "before": {
+        "predictedPx": {
+          "x": 720.4016464296135,
+          "y": 410.99989515249365
+        },
+        "drawnPx": {
+          "x": 720.3859144089317,
+          "y": 410.95161390471395
+        },
+        "errorPx": 0.050779674692693046
+      },
+      "beforeToAfterShiftPx": 0.41266843140221304,
+      "beforeToAfterAxisShiftKm": 107.09835757754169
+    },
+    {
+      "moon": "europa",
+      "pausedAtTdbS": 924933.427208662,
+      "midTransitTdbS": 924394.67325,
+      "clockAtFocusTdbS": 844288.531216979,
+      "facing": 1.0000000000000056,
+      "camera": "__atlasBodyViewV1 along the shadow point's normal, 3 display radii",
+      "jupiterScreenRadiusPx": 209.35839256388013,
+      "fetch": {
+        "loadedBeforeFocus": false,
+        "loadedByFocus": true,
+        "requests": 1
+      },
+      "uniformsVsCodexAxisKm": 0.00012097985005332899,
+      "after": {
+        "predictedPx": {
+          "x": 720.0000000000009,
+          "y": 411.0000000000057
+        },
+        "drawnPx": {
+          "x": 720.0012507781157,
+          "y": 411.09148061923224
+        },
+        "errorPx": 0.09148916952277523
+      },
+      "before": {
+        "predictedPx": {
+          "x": 720.2685070380791,
+          "y": 410.99991819311253
+        },
+        "drawnPx": {
+          "x": 720.2967826812225,
+          "y": 411.0828806217916
+        },
+        "errorPx": 0.08764859706523523
+      },
+      "beforeToAfterShiftPx": 0.2956570068675309,
+      "beforeToAfterAxisShiftKm": 71.59693462136752
+    },
+    {
+      "moon": "ganymede",
+      "pausedAtTdbS": 1232443.641614914,
+      "midTransitTdbS": 1232305.46495,
+      "clockAtFocusTdbS": 800468.697604537,
+      "facing": 1.000000000000041,
+      "camera": "__atlasBodyViewV1 along the shadow point's normal, 3 display radii",
+      "jupiterScreenRadiusPx": 209.35839410913607,
+      "fetch": {
+        "loadedBeforeFocus": false,
+        "loadedByFocus": true,
+        "requests": 1
+      },
+      "uniformsVsCodexAxisKm": 0.00016221790650335237,
+      "after": {
+        "predictedPx": {
+          "x": 720.0000000000003,
+          "y": 411.0000000000073
+        },
+        "drawnPx": {
+          "x": 720.0078505768411,
+          "y": 411.3553714888478
+        },
+        "errorPx": 0.3554581925311032
+      },
+      "before": {
+        "predictedPx": {
+          "x": 720.3170618986724,
+          "y": 411.0025643349809
+        },
+        "drawnPx": {
+          "x": 720.305279704245,
+          "y": 411.3675424879496
+        },
+        "errorPx": 0.3651682793589569
+      },
+      "beforeToAfterShiftPx": 0.29767804596138847,
+      "beforeToAfterAxisShiftKm": 84.54677422937257
+    }
+  ],
+  "worstRenderErrorPx": 0.3554581925311032,
+  "pass": true
+}

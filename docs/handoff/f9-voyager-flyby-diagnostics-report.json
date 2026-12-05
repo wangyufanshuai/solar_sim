@@ -1,0 +1,223 @@
+{
+  "schema": "f9-voyager-flyby-diagnostics-v1",
+  "source": {
+    "fixture": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\app\\lib\\flight\\fixtures\\voyager-flybys.json",
+    "fixtureBytes": 2123813,
+    "fixtureSha256": "210a9e6ea4604ba1a60f8e4cef72bb5539547fdef6a4433b94b4ffab483bb334",
+    "trajectorySource": "NASA/JPL Horizons patched-conic and tracking-data-refit tables",
+    "frame": "ICRF",
+    "timeScale": "TDB"
+  },
+  "method": {
+    "closestApproach": "cubic Hermite interpolation of the body-centred minute table and bisection of r·v = 0",
+    "tableStepS": 60,
+    "rootToleranceS": 1.7763568394002505e-14,
+    "bPlane": "fixture T/R values rechecked through atan2(BR, BT)",
+    "nBody": "fixture 61-node DE440 comparison arrays rechecked for count, maximum and closest-point index"
+  },
+  "rows": [
+    {
+      "craft": "voyager-1",
+      "id": "v1-jupiter",
+      "body": "jupiter",
+      "sourceClosestApproachTdbSeconds": -657244474.420465,
+      "refinedClosestApproachTdbSeconds": -657244474.420465,
+      "closestApproachTimeDifferenceS": 0,
+      "sourceDistanceKm": 348435.26998935046,
+      "refinedDistanceKm": 348435.26998935046,
+      "distanceDifferenceM": 0,
+      "radialRateKmPerSec": 1.5093903749202676e-10,
+      "storedRelativeSpeedKmPerSec": 29.03697018888946,
+      "recomputedRelativeSpeedKmPerSec": 29.03697018888946,
+      "publishedDistanceKm": 349136.22,
+      "differenceFromPublishedKm": -700.9500106495107,
+      "bPlane": {
+        "bTKm": 937540.4455556853,
+        "bRKm": 60709.22304108886,
+        "magnitudeKm": 939503.9631715269,
+        "thetaDeg": 3.704941797387086
+      },
+      "bPlaneAngleRecomputedDeg": 3.704941797387086,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 32426.581404278466,
+        "atClosestApproachKm": 535.187378626558
+      }
+    },
+    {
+      "craft": "voyager-1",
+      "id": "v1-titan",
+      "body": "titan",
+      "sourceClosestApproachTdbSeconds": -603872326.4237008,
+      "refinedClosestApproachTdbSeconds": -603872326.423701,
+      "closestApproachTimeDifferenceS": -2.384185791015625e-7,
+      "sourceDistanceKm": 6586.920266971642,
+      "refinedDistanceKm": 6586.920266971642,
+      "distanceDifferenceM": 0,
+      "radialRateKmPerSec": 2.6864927946987024e-9,
+      "storedRelativeSpeedKmPerSec": 17.290250712364195,
+      "recomputedRelativeSpeedKmPerSec": 17.290250712363896,
+      "publishedDistanceKm": 6490,
+      "differenceFromPublishedKm": 96.92026697164238,
+      "bPlane": {
+        "bTKm": 6350.423384942855,
+        "bRKm": 1859.8533213031158,
+        "magnitudeKm": 6617.16945111664,
+        "thetaDeg": 16.323764787664864
+      },
+      "bPlaneAngleRecomputedDeg": 16.323764787664864,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 1374362.2713369296,
+        "atClosestApproachKm": 185.50727983218874
+      }
+    },
+    {
+      "craft": "voyager-1",
+      "id": "v1-saturn",
+      "body": "saturn",
+      "sourceClosestApproachTdbSeconds": -603807211.2360482,
+      "refinedClosestApproachTdbSeconds": -603807211.2360485,
+      "closestApproachTimeDifferenceS": -2.384185791015625e-7,
+      "sourceDistanceKm": 184030.01187201907,
+      "refinedDistanceKm": 184030.01187201907,
+      "distanceDifferenceM": 0,
+      "radialRateKmPerSec": 2.3121942499531056e-10,
+      "storedRelativeSpeedKmPerSec": 25.308361277172992,
+      "recomputedRelativeSpeedKmPerSec": 25.308361277172963,
+      "publishedDistanceKm": 186419.69999999998,
+      "differenceFromPublishedKm": -2389.6881279809168,
+      "bPlane": {
+        "bTKm": 126062.05796310648,
+        "bRKm": 281302.89515737985,
+        "magnitudeKm": 308257.9460156988,
+        "thetaDeg": 65.86111342453069
+      },
+      "bPlaneAngleRecomputedDeg": 65.86111342453069,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 1409183.747304605,
+        "atClosestApproachKm": 9628.268209787697
+      }
+    },
+    {
+      "craft": "voyager-2",
+      "id": "v2-jupiter",
+      "body": "jupiter",
+      "sourceClosestApproachTdbSeconds": -646320608.5094328,
+      "refinedClosestApproachTdbSeconds": -646320608.509433,
+      "closestApproachTimeDifferenceS": -2.384185791015625e-7,
+      "sourceDistanceKm": 721375.463430067,
+      "refinedDistanceKm": 721375.463430067,
+      "distanceDifferenceM": 0,
+      "radialRateKmPerSec": -3.6308485324213654e-11,
+      "storedRelativeSpeedKmPerSec": 20.22960148801343,
+      "recomputedRelativeSpeedKmPerSec": 20.229601488013667,
+      "publishedDistanceKm": 721833.7799999999,
+      "differenceFromPublishedKm": -458.3165699329693,
+      "bPlane": {
+        "bTKm": 1911418.741426675,
+        "bRKm": 134699.9448506567,
+        "magnitudeKm": 1916159.095748551,
+        "thetaDeg": 4.031037362172889
+      },
+      "bPlaneAngleRecomputedDeg": 4.031037362172889,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 179605.1314573608,
+        "atClosestApproachKm": 1201.3814610836896
+      }
+    },
+    {
+      "craft": "voyager-2",
+      "id": "v2-saturn",
+      "body": "saturn",
+      "sourceClosestApproachTdbSeconds": -579083703.2297466,
+      "refinedClosestApproachTdbSeconds": -579083703.2297466,
+      "closestApproachTimeDifferenceS": 0,
+      "sourceDistanceKm": 160691.257509722,
+      "refinedDistanceKm": 160691.257509722,
+      "distanceDifferenceM": 0,
+      "radialRateKmPerSec": -2.596358676956479e-10,
+      "storedRelativeSpeedKmPerSec": 24.207541512365612,
+      "recomputedRelativeSpeedKmPerSec": 24.207541512365612,
+      "publishedDistanceKm": 161081.1,
+      "differenceFromPublishedKm": -389.8424902780098,
+      "bPlane": {
+        "bTKm": 364042.1591384375,
+        "bRKm": -17836.958030220485,
+        "magnitudeKm": 364478.8755222273,
+        "thetaDeg": -2.8050755656695787
+      },
+      "bPlaneAngleRecomputedDeg": -2.8050755656695787,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 113666.26410992605,
+        "atClosestApproachKm": 1172.8744940083436
+      }
+    },
+    {
+      "craft": "voyager-2",
+      "id": "v2-uranus",
+      "body": "uranus",
+      "sourceClosestApproachTdbSeconds": -439754413.46620965,
+      "refinedClosestApproachTdbSeconds": -439754413.4662099,
+      "closestApproachTimeDifferenceS": -2.384185791015625e-7,
+      "sourceDistanceKm": 107154.18916278997,
+      "refinedDistanceKm": 107154.18916278999,
+      "distanceDifferenceM": 1.4551915228366852e-8,
+      "radialRateKmPerSec": 1.2176957719165373e-10,
+      "storedRelativeSpeedKmPerSec": 18.03313044650687,
+      "recomputedRelativeSpeedKmPerSec": 18.033130446506856,
+      "publishedDistanceKm": 107092.21,
+      "differenceFromPublishedKm": 61.97916278996854,
+      "bPlane": {
+        "bTKm": 128678.8819270318,
+        "bRKm": 25386.744253933997,
+        "magnitudeKm": 131159.2217032628,
+        "thetaDeg": 11.160421512618756
+      },
+      "bPlaneAngleRecomputedDeg": 11.160421512618756,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 633187.8076415271,
+        "atClosestApproachKm": 1302.770417460778
+      }
+    },
+    {
+      "craft": "voyager-2",
+      "id": "v2-neptune",
+      "body": "neptune",
+      "sourceClosestApproachTdbSeconds": -326707403.7348448,
+      "refinedClosestApproachTdbSeconds": -326707403.73484516,
+      "closestApproachTimeDifferenceS": -3.5762786865234375e-7,
+      "sourceDistanceKm": 29236.031141835578,
+      "refinedDistanceKm": 29236.031141835574,
+      "distanceDifferenceM": -3.637978807091713e-9,
+      "radialRateKmPerSec": 1.4424478523509815e-11,
+      "storedRelativeSpeedKmPerSec": 27.32864245230246,
+      "recomputedRelativeSpeedKmPerSec": 27.32864245230337,
+      "publishedDistanceKm": 29216.8,
+      "differenceFromPublishedKm": 19.231141835578455,
+      "bPlane": {
+        "bTKm": -20949.521279715296,
+        "bRKm": -42974.9203904231,
+        "magnitudeKm": 47809.269231106715,
+        "thetaDeg": -115.98842306068647
+      },
+      "bPlaneAngleRecomputedDeg": -115.98842306068647,
+      "nBodyComparison": {
+        "samples": 61,
+        "maxKm": 8491428.181737306,
+        "atClosestApproachKm": 13272.850067793124
+      }
+    }
+  ],
+  "summary": {
+    "flybys": 7,
+    "maxAbsoluteClosestTimeDifferenceS": 3.5762786865234375e-7,
+    "maxAbsoluteClosestDistanceDifferenceM": 1.4551915228366852e-8,
+    "maxAbsoluteRadialRateKmPerSec": 2.6864927946987024e-9,
+    "maxAbsoluteBPlaneAngleDifferenceDeg": 0
+  }
+}

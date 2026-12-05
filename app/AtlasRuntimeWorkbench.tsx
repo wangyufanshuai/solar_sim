@@ -66,8 +66,6 @@ export default function AtlasRuntimeWorkbench() {
   const [sameRealmLifecycleAudit] = useState(resolvePostV594SameRealmLifecycleAudit);
   const presentation = useSolarPresentation();
   const orbitAtlas = presentation.presentationMode === "orbit-atlas";
-  const { physicsRef, physicsReady, physicsUsesSharedBuffer } =
-    useSolarSystemPhysics({ forceMainThread: sameRealmLifecycleAudit });
   const localState = useAtlasWorkbenchLocalState();
   const {
     precisionTierRef, floatingOriginRef, simDaysRef, previousDomainsRef,
@@ -85,6 +83,12 @@ export default function AtlasRuntimeWorkbench() {
     lagrangeSpawnNonceRef, missionCapsuleImportInputRef,
     searchFocusNonce, setSearchFocusNonce, leftPanelCollapsed, setLeftPanelCollapsed,
   } = localState;
+  const onInitialEpoch = useCallback((simDays: number) => {
+    simDaysRef.current = simDays;
+    setIsPlaying(false);
+  }, [simDaysRef, setIsPlaying]);
+  const { physicsRef, physicsReady, physicsUsesSharedBuffer } =
+    useSolarSystemPhysics({ forceMainThread: sameRealmLifecycleAudit, onInitialEpoch });
   const viewportProfile = useAtlasViewportProfile();
   const viewportWidth = viewportProfile.width;
   const devicePixelRatio = viewportProfile.devicePixelRatio;

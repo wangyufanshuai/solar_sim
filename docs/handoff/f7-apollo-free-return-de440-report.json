@@ -1,0 +1,161 @@
+{
+  "schema": "f7-apollo-free-return-de440-sensitivity-v1",
+  "generatedBy": "scripts/validate-apollo-free-return-de440.mts",
+  "input": {
+    "fixture": "app/lib/flight/fixtures/apollo-free-return.json",
+    "ephemeris": {
+      "revision": "de440s-2020-12-21",
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "path": "D:\\SolarSimData\\ephemeris\\de440s.bsp"
+    },
+    "forceModel": "Earth central gravity plus direct DE440 Moon and Sun third-body forces",
+    "initialState": "The CR3BP fixture TLI sample converted from the model Earth–Moon barycentre to an Earth-centred state at TDB J2000",
+    "retargeting": "none"
+  },
+  "diagnostics": {
+    "acceptedSteps": 18471,
+    "rejectedSteps": 11,
+    "maxNormalizedError": 0.9944035407382084,
+    "minStepS": 2.2737367544323206e-13,
+    "maxStepS": 30
+  },
+  "sampleCount": 1603,
+  "maxPositionDifferenceKm": {
+    "value": 283858.0932936064,
+    "timeS": 486000
+  },
+  "maxVelocityDifferenceKmPerSec": {
+    "value": 10.45270017042518,
+    "timeS": 495593.0133734192
+  },
+  "minLunarAltitudeKm": {
+    "value": -851.0638869902415,
+    "timeS": 271200
+  },
+  "minEarthAltitudeKm": {
+    "value": 200.000000262733,
+    "timeS": 0
+  },
+  "eventComparison": [
+    {
+      "label": "earth-periapsis",
+      "highFidelityTimeS": 449642.30315549485,
+      "cr3bpTimeS": 495464.84560178476,
+      "differenceS": -45822.54244628991
+    },
+    {
+      "label": "earth-interface-in",
+      "highFidelityTimeS": null,
+      "cr3bpTimeS": 495336.6778332078,
+      "differenceS": null
+    },
+    {
+      "label": "earth-interface-out",
+      "highFidelityTimeS": null,
+      "cr3bpTimeS": 495593.0133734192,
+      "differenceS": null
+    }
+  ],
+  "variants": [
+    {
+      "id": "DE440-moon-sun",
+      "diagnostics": {
+        "acceptedSteps": 18471,
+        "rejectedSteps": 11,
+        "maxNormalizedError": 0.9944035407382084,
+        "minStepS": 2.2737367544323206e-13,
+        "maxStepS": 30
+      },
+      "sampleCount": 1603,
+      "maxPositionDifferenceKm": {
+        "value": 283858.0932936064,
+        "timeS": 486000
+      },
+      "maxVelocityDifferenceKmPerSec": {
+        "value": 10.45270017042518,
+        "timeS": 495593.0133734192
+      },
+      "minLunarAltitudeKm": {
+        "value": -851.0638869902415,
+        "timeS": 271200
+      },
+      "minEarthAltitudeKm": {
+        "value": 200.000000262733,
+        "timeS": 0
+      },
+      "eventComparison": [
+        {
+          "label": "earth-periapsis",
+          "highFidelityTimeS": 449642.30315549485,
+          "cr3bpTimeS": 495464.84560178476,
+          "differenceS": -45822.54244628991
+        },
+        {
+          "label": "earth-interface-in",
+          "highFidelityTimeS": null,
+          "cr3bpTimeS": 495336.6778332078,
+          "differenceS": null
+        },
+        {
+          "label": "earth-interface-out",
+          "highFidelityTimeS": null,
+          "cr3bpTimeS": 495593.0133734192,
+          "differenceS": null
+        }
+      ]
+    },
+    {
+      "id": "DE440-moon-only",
+      "diagnostics": {
+        "acceptedSteps": 18552,
+        "rejectedSteps": 43,
+        "maxNormalizedError": 0.9992748022486173,
+        "minStepS": 2.2737367544323206e-13,
+        "maxStepS": 30
+      },
+      "sampleCount": 1603,
+      "maxPositionDifferenceKm": {
+        "value": 439744.67466975393,
+        "timeS": 492726.67783320777
+      },
+      "maxVelocityDifferenceKmPerSec": {
+        "value": 9.503949417844213,
+        "timeS": 495593.0133734192
+      },
+      "minLunarAltitudeKm": {
+        "value": -864.6612697090228,
+        "timeS": 271200
+      },
+      "minEarthAltitudeKm": {
+        "value": 200.000000262733,
+        "timeS": 0
+      },
+      "eventComparison": [
+        {
+          "label": "earth-periapsis",
+          "highFidelityTimeS": 369322.7832472231,
+          "cr3bpTimeS": 495464.84560178476,
+          "differenceS": -126142.06235456164
+        },
+        {
+          "label": "earth-interface-in",
+          "highFidelityTimeS": null,
+          "cr3bpTimeS": 495336.6778332078,
+          "differenceS": null
+        },
+        {
+          "label": "earth-interface-out",
+          "highFidelityTimeS": null,
+          "cr3bpTimeS": 495593.0133734192,
+          "differenceS": null
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "The comparison measures how the CR3BP design moves under DE440 lunar and solar forcing from the same TLI initial state.",
+    "A new targeting solve is required before interpreting the DE440 trajectory as a mission design solution.",
+    "The high-fidelity propagation uses spherical Earth gravity and omits Earth harmonics, atmosphere, propulsion execution errors and navigation uncertainty.",
+    "The point-mass integrator continues after the sampled lunar-surface crossing so later Earth-periapsis values are continuation diagnostics rather than a surviving spacecraft trajectory."
+  ]
+}

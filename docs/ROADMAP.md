@@ -298,6 +298,8 @@ A9 未完成：
 - 测试：`test:atlas` 676/677（同前），`earthAtmosphere.test.ts` 5/5，A7 68/68，`kerrReference.test.ts` 9/9，`validate.mts` 通过，tsc 错误数与改前相同。
 - 未做：海王星贴图偏暗（0.19）与地球云量；多次散射与臭氧；木星非 Lambert 相位函数；手机上的着色器开销（每个大气像素 32 × 16 次采样）尚未在真机测量。
 
+**2026-12-04 A11 数值结果。** 首页开发模式支持用 UTC 查询值从 DE440s 初始化。默认模拟从 J2000 连续传播 20 天的月球地心角差为 0.000071751°。木卫冻结回放覆盖 30 天，175 个几何事件与密集 Horizons 参考相差最多 0.3 ms。首页的精确木卫影子画面由 Claude 接入。[起始历元](handoff/initial-epoch.md) · [月球传播](handoff/lunar-phase.md) · [木卫影子星历](handoff/m7-galilean-shadow-ephemeris.md)
+
 **A11 结果（2026-11-15，食与卫星阴影、土星环影）**：同一时刻暂停后关/开阴影的对照图在 `docs/screenshots/a11/`：`a11-jupiter-*`（木卫一的影子，2000-01-22 01:02 附近，由脚本等到影轴落在朝向相机的半球时暂停）、`a11-saturn-*`（土星本体上的环影）。脚本 `scripts/a11/eclipse-shots.mts <label> [jupiter|saturn]`。
 
 - 新增 `app/lib/eclipseShadow.ts`。几何在物理空间里算（N 体位置换成 km，IAU 平均半径），不在展示场景里算，因为展示场景的半径和距离都压缩过。片元按它相对天体展示中心的方向，映射到真实球面上的点，所以影子落在展示球面上正确的经纬度。
@@ -718,7 +720,7 @@ F1–F6 和 X0–X4 已全部交付。下表定义新的编号和验收标准。
   - 截图：`docs/screenshots/s7-kerr-observer/geodesic-*.jpg`。
 - 应用入口（2026-11-25）：Kerr Relativity Studio 的 Observer 组加了 Geodesic（轨道、固有时滑块、Gyroscope / Toward hole、读数）。同位姿下 Geodesic Rain τ = 0 与 Falling 的整屏截图平均差 0.006（8 位）。截图：`docs/screenshots/s7-kerr-observer/app-*geodesic*.jpg`。
 - 世界线积分移到 Worker（2026-11-26）：切换轨道时主线程最长任务从 76–186 ms 降到没有 ≥ 50 ms 的任务，世界线 144–280 ms 后到达，读数与改前相同。
-- 未做：Kerr 下的进动闭式对照。
+- Kerr 圆轨道闭式对照（2026-12-04，Codex）：六个正反向算例的坐标角速度、陀螺进动、守恒量漂移和一周末半径均已与闭式结果对照，数字见 [S7 圆轨道验收](handoff/s7-kerr-circular-orbit.md)。
 
 **S8 ① 结果（2026-11-24，Claude，日食星光偏折）**：新页面 `/flight/gr`（`app/components/flight/EclipseDeflectionView.tsx`，飞行视图有入口）。
 - 三个预设：2017-08-21 Casper（轩辕十四离日心 1.30°），1919-05-29 Sobral 和 Príncipe（毕星团 κ¹/κ² Tau、υ Tau、72/51/53/56 Tau，即当年底片上的星）。
@@ -758,6 +760,10 @@ F1–F6 和 X0–X4 已全部交付。下表定义新的编号和验收标准。
 - 最小碰撞参数 1.6666367 R☉，地心接收时刻 2002-06-21 15:29:11.792 TDB。γ = 1 双程峰值 258.4494 μs，中心差分频移两侧极值约 +4.230×10⁻¹⁰ 与 −4.228×10⁻¹⁰。[曲线字段](handoff/s8-cassini-shapiro.md#生成与页面接入)
 - 采用地心与瞬时转发近似，计算太阳单极的一阶后牛顿项。省略地面站自转和站心偏移、转发器延迟、木星与土星引力延迟、太阳 J₂、二阶项和日冕等离子体色散。模型频移峰值约为原论文报告值的 70.5%。[论文](https://doi.org/10.1038/nature01997)
 
+**S8 ③ 独立动力学结果（Codex，水星近日点进动）**：使用 DE440 J2000 水星初态，在太阳点质量的孤立二体模型中分别传播 Newtonian 与 Schwarzschild 一阶后牛顿模型 100 个儒略年。Newtonian 进动残差为 −7.97×10⁻⁸ arcsec/世纪，1PN 数值进动为 42.9806443 arcsec/世纪，闭式结果为 42.9806508 arcsec/世纪，相对误差 1.52×10⁻⁷。该算例省略其他行星、太阳 J₂ 和小行星摄动，用于独立验证页面采用的 1PN 闭式项。[交接报告](handoff/s8-mercury-perihelion-1pn.md)
+
+补充的 DE440 行星摄动算例给出 Newtonian `532.6451″/世纪`，加入太阳 1PN 后 `575.6219″/世纪`，N 体中的 1PN 增量 `42.9768″/世纪`。这组数字把行星摄动与太阳局部 1PN 项分开记录，仍不包含行星多极矩、太阳 J₂ 和小行星摄动。[DE440 补充报告](handoff/s8-mercury-perihelion-de440.md)
+
 ### 真实航天：地月、地火
 
 | 编号 | 内容 | 验收（对参考） | 估时 |
@@ -778,6 +784,10 @@ F1–F6 和 X0–X4 已全部交付。下表定义新的编号和验收标准。
 - 显示插值先用 DOP853 生成 16 倍密度的表，再做五次 Hermite 插值。对独立积分，位置误差 0.5 mm，雅可比常数偏离 1.7×10⁻¹⁰。
 
 [F7-c 画面验收](handoff/f7c-earth-moon-view.md)
+
+**F7-d DE440 高保真敏感性（2026-12-04，Codex）**。将 CR3BP 自由返回夹具的 TLI 初态转换到地心 SI 状态后，加入 DE440 月球和太阳第三体引力。月球加太阳算例在约 `271200 s` 穿入月面，最低月面高度 `-851.064 km`，没有到达设计的地球再入界面。月球单项算例最低高度 `-864.661 km`。这组结果说明原 CR3BP 设计对真实星历受力敏感，不能直接作为工程任务解。[高保真敏感性](handoff/f7-apollo-free-return-de440.md)
+
+补充 TLI 三轴局部敏感度。对 `[vx, vy, vz]` 各施加 `±1 m/s`，冻结近月高度、回程地球高度和回程地心速度的有限差分雅可比。报告中的线性反解仍标为局部诊断，未被当作收敛任务解。[TLI 敏感度](handoff/f7-apollo-free-return-sensitivity.md)
 
 ### 科幻 agent
 

@@ -29,9 +29,10 @@
  *
  * Other reference windows: REF=<file> reads another file of the same format, written by
  *   REF=<file> npx tsx scripts/a11/saturn-planet-shadow-on-rings.mts --fetch <start> <stop>
- * (Horizons VECTORS as above; raw text kept in output/a11-horizons/). The main page's clock is an
- * N-body integration that starts at J2000 and has no seek, so only dates reachable by playing from
- * 2000-01 can be checked on the page today.
+ * (Horizons VECTORS as above; raw text kept in output/a11-horizons/; with RAW=<that text file> the
+ * text is parsed again instead of fetched). Other dates on the page: EPOCH=<UTC> opens the page at
+ * Codex's dev start epoch (`/?epoch=`, `next dev` only, docs/handoff/initial-epoch.md), which starts
+ * paused at that instant.
  *
  * Run: BASE_URL=http://127.0.0.1:3002 PW_CHANNEL=msedge npx tsx scripts/a11/saturn-planet-shadow-on-rings.mts <label> [outDir]
  */
@@ -45,7 +46,8 @@ const { eclipseVisibility, ringTau } = require("../../app/lib/eclipseShadow") as
 type V = [number, number, number];
 const label = process.argv[2] ?? "shot";
 const outDir = process.argv[3] ?? "docs/screenshots/m7a-ring-planet-shadow";
-const BASE = (process.env.BASE_URL ?? "http://127.0.0.1:3002") + "/?dev=1&opening=0";
+const EPOCH = process.env.EPOCH ?? null;
+const BASE = (process.env.BASE_URL ?? "http://127.0.0.1:3002") + "/?dev=1&opening=0" + (EPOCH ? `&epoch=${EPOCH}` : "");
 const SUN_R_KM = 695_700;
 const D = Math.PI / 180;
 mkdirSync(outDir, { recursive: true });
@@ -59,12 +61,18 @@ if (process.argv[2] === "--fetch") {
   // Horizons VECTORS, Sun (10) from Saturn's centre (500@699), ecliptic J2000, TDB, geometric, 1 d
   const [, , , start, stop] = process.argv;
   const q = new URLSearchParams({ format: "text", OBJ_DATA: "'NO'", START_TIME: `'${start}'`, STOP_TIME: `'${stop}'`, STEP_SIZE: "'1 d'", CSV_FORMAT: "'YES'", COMMAND: "'10'", CENTER: "'500@699'", EPHEM_TYPE: "'VECTORS'", REF_PLANE: "'ECLIPTIC'", REF_SYSTEM: "'J2000'", VEC_TABLE: "'1'", VEC_CORR: "'NONE'", OUT_UNITS: "'KM-S'", TIME_TYPE: "'TDB'" });
-  const res = await fetch(`https://ssd.jpl.nasa.gov/api/horizons.api?${q}`);
-  const text = await res.text();
-  if (!res.ok || !text.includes("$$SOE")) throw new Error(`Horizons: HTTP ${res.status}\n${text.slice(0, 600)}`);
-  mkdirSync("output/a11-horizons", { recursive: true });
-  writeFileSync(`output/a11-horizons/horizons-10-wrt-699-1d-${start}.txt`, text);
-  const out = { source: `JPL Horizons API: VECTORS COMMAND 10 CENTER 500@699 ecliptic J2000 TDB geometric; 1 d steps ${start} to ${stop}; fetched ${new Date().toISOString().slice(0, 10)}`, definition: "see header of scripts/a11/saturn-planet-shadow-on-rings.mts", jd: [] as number[], sunKm: [] as V[] };
+  let text: string;
+  if (process.env.RAW) text = readFileSync(process.env.RAW, "utf8"); // raw Horizons text already on disk
+  else {
+    const res = await fetch(`https://ssd.jpl.nasa.gov/api/horizons.api?${q}`);
+    text = await res.text();
+    if (!res.ok || !text.includes("$$SOE")) throw new Error(`Horizons: HTTP ${res.status}\n${text.slice(0, 600)}`);
+    mkdirSync("output/a11-horizons", { recursive: true });
+    writeFileSync(`output/a11-horizons/horizons-10-wrt-699-1d-${start}.txt`, text);
+  }
+  if (!text.includes("$$SOE")) throw new Error("no $$SOE in the Horizons text");
+  const got = process.env.RAW ? `parsed from ${process.env.RAW.split(/[\\/]/).pop()}` : `fetched ${new Date().toISOString().slice(0, 10)}`;
+  const out = { source: `JPL Horizons API: VECTORS COMMAND 10 CENTER 500@699 ecliptic J2000 TDB geometric; 1 d steps ${start} to ${stop}; ${got}`, definition: "see header of scripts/a11/saturn-planet-shadow-on-rings.mts", jd: [] as number[], sunKm: [] as V[] };
   for (const line of text.slice(text.indexOf("$$SOE") + 5, text.indexOf("$$EOE")).split("\n")) {
     const c = line.split(",").map((x) => x.trim());
     if (c.length < 5 || !c[0]) continue;
@@ -93,6 +101,13 @@ await page.addInitScript("globalThis.__name = (f) => f;");
 await page.goto(BASE, { waitUntil: "domcontentloaded" });
 await page.locator("[data-atlas-app-shell]").waitFor({ timeout: 120_000 });
 await page.waitForTimeout(7000);
+if (EPOCH) {
+  // the start epoch replaces the J2000 state once DE440s has been read; wait for positions past 2001
+  await page.waitForFunction(() => {
+    const a = (window as unknown as { __atlasShadowAxisV1?: (id: string) => { positionsJdTdb: number | null } | null }).__atlasShadowAxisV1?.("saturn");
+    return (a?.positionsJdTdb ?? 0) > 2451910;
+  }, undefined, { timeout: 180_000, polling: 500 });
+}
 await page.getByRole("button", { name: "搜索", exact: true }).click();
 await page.keyboard.type("土星");
 await page.waitForTimeout(800);
@@ -188,6 +203,7 @@ await page.screenshot({ path: `${outDir}/${label}-on.jpg`, quality: 90 });
 await setEclipses(false);
 await page.waitForTimeout(600);
 const offPng = await page.screenshot();
+if (process.env.SAVE_OFF) await page.screenshot({ path: `${outDir}/${label}-off.jpg`, quality: 90 }); // same instant and camera
 await setEclipses(true);
 const after = (await probe())!;
 const camRel = (q: Probe) => [q.camWorld[12]! - q.centre[0], q.camWorld[13]! - q.centre[1], q.camWorld[14]! - q.centre[2]];
@@ -258,6 +274,18 @@ const result = {
   definition: "see header of scripts/a11/saturn-planet-shadow-on-rings.mts",
   instant: { clockJdTdb: p.jdTdb, positionsJdTdb: jd },
   pageSunVsReferenceArcsec: angleArcsec(p.sunKm, sRef),
+  // B′: Sun elevation over the ring plane. Page = page Sun on the drawn ring normal (uEclRing);
+  // reference = Horizons Sun on the IAU 2015 Saturn pole (RA 40.589°, Dec 83.537°, rotated to the
+  // ecliptic with ε = 23.4392911°; the pole's slow precession term is omitted, an approximation)
+  sunElevationDeg: (() => {
+    const ra = 40.589 * D, de = 83.537 * D, e = 23.4392911 * D;
+    const x = Math.cos(de) * Math.cos(ra), y = Math.cos(de) * Math.sin(ra), z = Math.sin(de);
+    const iau: V = [x, y * Math.cos(e) + z * Math.sin(e), -y * Math.sin(e) + z * Math.cos(e)];
+    const ring = norm([p.ring[0]!, p.ring[1]!, p.ring[2]!]);
+    const el = (s: V, n: V) => Math.asin(dot(norm(s), n)) / D;
+    const page = el(p.sunKm, ring), reference = el(sRef, iau);
+    return { page, reference, pageMinusReference: page - reference, ringNormalVsIauPoleDeg: Math.acos(Math.min(1, Math.abs(dot(ring, iau)))) / D };
+  })(),
   camera: { elevationDeg_azimuthDeg_radii: chosen, viewport: `${W}x${H}` },
   maskVsReference: compare(predict(p, sRef)),
   maskVsPageUniforms: compare(predict(p, p.sunKm)),

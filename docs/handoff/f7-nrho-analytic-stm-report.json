@@ -1,0 +1,106 @@
+{
+  "schema": "f7-nrho-analytic-stm-v1",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "revision": "de440s-2020-12-21",
+    "epochTdbSeconds": 0,
+    "frame": "Earth-centred ICRF"
+  },
+  "model": {
+    "durationS": 566977.2124957149,
+    "centralBody": "earth",
+    "thirdBodies": [
+      "moon",
+      "sun"
+    ],
+    "omissions": [
+      "Earth harmonics",
+      "SRP",
+      "atmosphere",
+      "thrust"
+    ],
+    "analyticJacobian": "point-mass central plus differential third-body position Jacobians"
+  },
+  "comparison": {
+    "initialStateSI": [
+      -278154140.2732666,
+      -255768958.53295714,
+      -69625708.07640786,
+      1871.6960538468368,
+      -1809.9053993491925,
+      -828.751179271177
+    ],
+    "finiteDifference": {
+      "jacobianSource": "finite-difference",
+      "acceptedSteps": 3153,
+      "rejectedSteps": 0,
+      "jacobianEvaluations": 40989
+    },
+    "analytic": {
+      "jacobianSource": "analytic",
+      "acceptedSteps": 3153,
+      "rejectedSteps": 0,
+      "jacobianEvaluations": 40989
+    },
+    "finalStateMaxAbsoluteDifference": {
+      "maximum": 0.000021457672119140625,
+      "indexOfMaximum": 1
+    },
+    "stmMaxAbsoluteDifference": {
+      "maximum": 0.000011723048373823985,
+      "indexOfMaximum": 9
+    },
+    "stmMaxRelativeDifference": {
+      "maximum": 7.941582472224284e-10,
+      "indexOfMaximum": 24
+    },
+    "covarianceMaxAbsoluteDifference": {
+      "maximum": 0.00010044404189102352,
+      "indexOfMaximum": 1
+    },
+    "covarianceMaxRelativeDifference": {
+      "maximum": 1.4991516124622169e-10,
+      "indexOfMaximum": 1
+    },
+    "covarianceDiagonalInput": [
+      10000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1e-8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1e-8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1e-8
+    ]
+  }
+}

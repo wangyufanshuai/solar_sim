@@ -37,7 +37,7 @@ type ShadowEvents = Record<string, Event[]>;
 type ShadowSeries = { events: ShadowEvents; penumbraEvents: ShadowEvents; callistoMinimumGapKm: Record<ShadowEdge, number> };
 type VectorSeries = { jd: number[]; v: V[]; text: string; sha256: string };
 
-const MOONS = [
+export const MOONS = [
   { id: "io", naif: "501" },
   { id: "europa", naif: "502" },
   { id: "ganymede", naif: "503" },
@@ -128,7 +128,7 @@ function findEvents(jd: number[], values: number[], diagnostics: { depthKm: numb
   return result.sort((a, b) => a.jdTdb - b.jdTdb);
 }
 
-function parseVectorResponse(text: string, target: string): VectorSeries {
+export function parseVectorResponse(text: string, target: string): VectorSeries {
   const start = text.indexOf("$$SOE");
   const end = text.indexOf("$$EOE");
   if (start < 0 || end < start) throw new Error(`Horizons ${target}: no $$SOE/$$EOE block`);

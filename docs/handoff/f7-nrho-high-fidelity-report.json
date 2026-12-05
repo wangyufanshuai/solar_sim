@@ -1,0 +1,90 @@
+{
+  "schema": "f7-nrho-high-fidelity-v1",
+  "source": {
+    "kernelFile": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "revision": "de440s-2020-12-21",
+    "epochTdbSeconds": 0,
+    "frame": "Earth-centred ICRF"
+  },
+  "model": {
+    "centralBody": "earth",
+    "thirdBodies": [
+      "moon",
+      "sun"
+    ],
+    "gravity": "DE440 differential point-mass tides",
+    "omitted": [
+      "Earth J2 and higher harmonics",
+      "solar radiation pressure",
+      "atmosphere",
+      "thrust",
+      "Earth-Moon rotating-model correction"
+    ]
+  },
+  "cr3bpSeed": {
+    "family": "L2-southern 9:2",
+    "periodDays": 6.5622362557374405,
+    "sampleCount": 257,
+    "initialStateEarthCentered": {
+      "positionM": [
+        -278154140.2732666,
+        -255768958.53295714,
+        -69625708.07640786
+      ],
+      "velocityMPerSec": [
+        1871.6960538468368,
+        -1809.9053993491925,
+        -828.751179271177
+      ],
+      "massKg": 1
+    },
+    "axes": [
+      [
+        -0.724585340169313,
+        -0.6627350845785057,
+        -0.18909863161969678
+      ],
+      [
+        0.685008897778717,
+        -0.6623945699643995,
+        -0.3033088255321056
+      ],
+      [
+        0.07575549336984176,
+        -0.34930737374180776,
+        0.9339408246103674
+      ]
+    ]
+  },
+  "directPropagation": {
+    "periodS": 566977.2124957149,
+    "sampleCount": 257,
+    "diagnostics": {
+      "acceptedSteps": 3331,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.000002437475591473257,
+      "minStepS": 1,
+      "maxStepS": 180
+    },
+    "maxPositionDifferenceFromCr3bpM": 1014435706.3137729,
+    "maxPositionDifferenceFromCr3bpAtS": 566977.2124957149,
+    "maxVelocityDifferenceFromCr3bpMPerSec": 3269.032755911912,
+    "maxVelocityDifferenceFromCr3bpAtS": 566977.2124957149,
+    "minimumEarthAltitudeKm": 377855.1581805905,
+    "minimumMoonAltitudeKm": 16778.034691097797,
+    "endpointPositionDifferenceFromCr3bpM": 1014435706.3137729,
+    "endpointVelocityDifferenceFromCr3bpMPerSec": 3269.032755911912
+  },
+  "independentReference": {
+    "method": "SciPy DOP853 plus CSPICE spkgeo_c DE440 states",
+    "scipyVersion": "1.17.1",
+    "success": true,
+    "functionEvaluations": 38621,
+    "maxPositionDifferenceM": 0.00001981574321970855,
+    "maxPositionDifferenceSampleIndex": 255,
+    "maxVelocityDifferenceMPerSec": 3.8797871647687625e-11,
+    "maxVelocityDifferenceSampleIndex": 8
+  }
+}

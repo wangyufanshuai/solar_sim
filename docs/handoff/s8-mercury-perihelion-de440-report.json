@@ -1,0 +1,111 @@
+{
+  "schema": "s8-mercury-perihelion-de440-v1",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "revision": "de440s-2020-12-21",
+    "epochTdbSeconds": 0,
+    "frame": "Sun-centred ICRF",
+    "timeScale": "TDB",
+    "isolatedControlReport": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\docs\\handoff\\s8-mercury-perihelion-1pn-report.json",
+    "isolatedControlReportSha256": "750a14fc1ddb3c193d293e103b58309cb1647fd7e624bed245b0bb5ccd498532"
+  },
+  "model": {
+    "durationS": 3155760000,
+    "durationJulianYears": 100,
+    "centralBody": "sun",
+    "thirdBodies": [
+      {
+        "id": "venus-barycenter",
+        "naif": 2,
+        "gmM3PerSec2": 324858592000000
+      },
+      {
+        "id": "earth",
+        "naif": 399,
+        "gmM3PerSec2": 398600435507022.7
+      },
+      {
+        "id": "moon",
+        "naif": 301,
+        "gmM3PerSec2": 4902800118457.55
+      },
+      {
+        "id": "mars-barycenter",
+        "naif": 4,
+        "gmM3PerSec2": 42828375815756.1
+      },
+      {
+        "id": "jupiter-barycenter",
+        "naif": 5,
+        "gmM3PerSec2": 126712764099999980
+      },
+      {
+        "id": "saturn-barycenter",
+        "naif": 6,
+        "gmM3PerSec2": 37940584841800000
+      },
+      {
+        "id": "uranus-barycenter",
+        "naif": 7,
+        "gmM3PerSec2": 5794556399999998
+      },
+      {
+        "id": "neptune-barycenter",
+        "naif": 8,
+        "gmM3PerSec2": 6836527100580399
+      },
+      {
+        "id": "pluto-barycenter",
+        "naif": 9,
+        "gmM3PerSec2": 975500000000
+      }
+    ],
+    "newtonian": "Sun point mass plus DE440 time-dependent planetary point-mass perturbations",
+    "relativistic": "same N-body model plus static Schwarzschild 1PN correction at the Sun",
+    "omissions": [
+      "planetary multipoles",
+      "solar J2",
+      "asteroids",
+      "Mercury self gravity",
+      "ephemeris fitting residuals"
+    ],
+    "periapsisExtraction": "DOP853 periapsis root events followed by a second propagation at those epochs"
+  },
+  "control": {
+    "isolatedNewtonianArcsecPerCentury": -7.97350819300403e-8,
+    "isolatedSchwarzschild1PNArcsecPerCentury": 42.9806442849942,
+    "isolatedClosedFormArcsecPerCentury": 42.98065080912141
+  },
+  "result": {
+    "newtonianArcsecPerCentury": 532.6451168130988,
+    "schwarzschild1PNArcsecPerCentury": 575.6219258646937,
+    "planetaryPerturbationOnNewtonianArcsecPerCentury": 532.6451168928338,
+    "onePNIncrementArcsecPerCentury": 42.976809051594955,
+    "periapses": {
+      "newtonian": 415,
+      "schwarzschild1PN": 415
+    }
+  },
+  "diagnostics": {
+    "newtonian": {
+      "acceptedSteps": 73055,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.0007988719833170201,
+      "minStepS": 1,
+      "maxStepS": 43200
+    },
+    "schwarzschild1PN": {
+      "acceptedSteps": 73055,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.0007989158785525672,
+      "minStepS": 1,
+      "maxStepS": 43200
+    },
+    "meanEccentricity": {
+      "newtonian": 0.20564125678185247,
+      "schwarzschild1PN": 0.20564108117121263
+    }
+  }
+}

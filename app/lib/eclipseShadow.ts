@@ -467,25 +467,39 @@ let earthRefractionEnabled = true;
 export function setEarthRefractionEnabled(on: boolean) { earthRefractionEnabled = on; }
 export function eclipsesAreEnabled() { return eclipsesEnabled; }
 
-export function updateEclipseUniforms(u: EclipseUniforms, bodyId: string, posAu: ArrayLike<number>, indexOf: (id: string) => number) {
+/**
+ * `overrideKm` (美 7-c): positions in km about any common origin, e.g. the Galilean shadow
+ * ephemeris (galileanShadowSource.ts). It is used for this receiver only when it holds the
+ * receiver, the Sun and every listed occluder, so one receiver never mixes two sources.
+ */
+export function updateEclipseUniforms(
+  u: EclipseUniforms, bodyId: string, posAu: ArrayLike<number>, indexOf: (id: string) => number,
+  overrideKm?: Readonly<Record<string, ArrayLike<number>>> | null,
+) {
   const i = indexOf(bodyId), si = indexOf("sun");
   if (i < 0 || si < 0) return;
-  const rel = (j: number, out: { x: number; y: number; z: number }) => {
+  const occ = ECLIPSE_OCCLUDERS[bodyId] ?? [];
+  const ov = overrideKm && overrideKm[bodyId] && overrideKm.sun && occ.every((id) => overrideKm[id]) ? overrideKm : null;
+  const rel = (j: number, out: { x: number; y: number; z: number }, id: string) => {
+    if (ov) {
+      const a = ov[id]!, o = ov[bodyId]!;
+      out.x = a[0] - o[0]; out.y = a[1] - o[1]; out.z = a[2] - o[2];
+      return;
+    }
     out.x = (posAu[3 * j] - posAu[3 * i]) * AU_KM;
     out.y = (posAu[3 * j + 1] - posAu[3 * i + 1]) * AU_KM;
     out.z = (posAu[3 * j + 2] - posAu[3 * i + 2]) * AU_KM;
   };
-  rel(si, u.uEclSun.value);
+  rel(si, u.uEclSun.value, "sun");
   const ring = u.uEclRing.value;
   ring.w = eclipsesEnabled && Math.hypot(ring.x, ring.y, ring.z) > 0.5 ? 1 : 0;
-  const occ = ECLIPSE_OCCLUDERS[bodyId] ?? [];
   u.uEclAtmSlot.value = 0;
   for (let k = 0; k < ECLIPSE_MAX_OCCLUDERS; k++) {
     const v = u.uEclOcc.value[k];
     const id = occ[k];
     const j = id ? indexOf(id) : -1;
     if (j < 0 || !eclipsesEnabled) { v.set(0, 0, 0, 0); continue; }
-    rel(j, v);
+    rel(j, v, id!);
     // Earth seen from the Moon: Danjon-enlarged shadow plus refracted light (美 7-b)
     if (id === "earth" && bodyId === "moon") {
       v.w = EARTH_SHADOW_RADIUS_KM;

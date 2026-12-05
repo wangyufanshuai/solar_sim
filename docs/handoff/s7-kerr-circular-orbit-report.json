@@ -1,0 +1,156 @@
+{
+  "schema": "s7-kerr-circular-orbit-v1",
+  "generatedBy": "scripts/validate-kerr-circular-geodesic.mts",
+  "units": {
+    "spin": "M",
+    "radius": "M",
+    "angularVelocity": "M^-1",
+    "properPeriod": "M",
+    "precession": "rad"
+  },
+  "equations": {
+    "coordinateAngularVelocity": "Omega_s = s / (r^(3/2) + s*a)",
+    "precession": "DeltaPsi_s = s * 2*pi * (1 - sqrt(1 - 3/r + 2*s*a/r^(3/2)))"
+  },
+  "hScale": 0.001,
+  "thresholds": {
+    "coordinateAngularVelocityAbsolute": 2e-9,
+    "precessionAbsoluteRad": 0.000002,
+    "invariantAbsolute": 1e-9,
+    "finalRadiusAbsolute": 0.0001
+  },
+  "results": [
+    {
+      "spin": 0,
+      "radius": 8,
+      "branch": 1,
+      "samples": 14050,
+      "hScale": 0.001,
+      "expectedCoordinateAngularVelocity": 0.044194173824159216,
+      "measuredCoordinateAngularVelocity": 0.04419417365061751,
+      "coordinateAngularVelocityError": -1.7354170878114417e-10,
+      "properPeriod": 112.39703569665163,
+      "finalRadiusError": -4.591882429849647e-13,
+      "expectedPrecession": 1.3158911742815356,
+      "measuredPrecession": 1.3158915385133447,
+      "precessionError": 3.642318091579e-7,
+      "maxInvariantDrift": {
+        "energy": 0,
+        "angularMomentum": 2.842170943040401e-14,
+        "carterK": 2.0250467969162855e-13,
+        "hamiltonian": 1.6653345369377348e-15
+      }
+    },
+    {
+      "spin": 0.5,
+      "radius": 8,
+      "branch": 1,
+      "samples": 14538,
+      "hScale": 0.001,
+      "expectedCoordinateAngularVelocity": 0.043238723982353726,
+      "measuredCoordinateAngularVelocity": 0.043238723982353726,
+      "coordinateAngularVelocityError": 0,
+      "properPeriod": 116.30300189998603,
+      "finalRadiusError": 2.504663143554353e-13,
+      "expectedPrecession": 1.1432702249400837,
+      "measuredPrecession": 1.1432702249392295,
+      "precessionError": -8.542055951465954e-13,
+      "maxInvariantDrift": {
+        "energy": 0,
+        "angularMomentum": 2.9753977059954195e-14,
+        "carterK": 1.7053025658242404e-13,
+        "hamiltonian": 1.4988010832439613e-15
+      }
+    },
+    {
+      "spin": 0.9,
+      "radius": 8,
+      "branch": 1,
+      "samples": 14917,
+      "hScale": 0.001,
+      "expectedCoordinateAngularVelocity": 0.04250360335290111,
+      "measuredCoordinateAngularVelocity": 0.04250360327310995,
+      "coordinateAngularVelocityError": -7.979115979050988e-11,
+      "properPeriod": 119.33576127483614,
+      "finalRadiusError": -2.7224796017577546e-7,
+      "expectedPrecession": 1.0092399251566655,
+      "measuredPrecession": 1.009240011928191,
+      "precessionError": 8.677152552039047e-8,
+      "maxInvariantDrift": {
+        "energy": 0,
+        "angularMomentum": 4.3520742565306136e-14,
+        "carterK": 1.9984014443252818e-13,
+        "hamiltonian": 2.275957200481571e-15
+      }
+    },
+    {
+      "spin": 0.9,
+      "radius": 4,
+      "branch": 1,
+      "samples": 8661,
+      "hScale": 0.001,
+      "expectedCoordinateAngularVelocity": 0.11235955056179775,
+      "measuredCoordinateAngularVelocity": 0.11235955056179776,
+      "coordinateAngularVelocityError": 1.3877787807814457e-17,
+      "properPeriod": 34.64309303703215,
+      "finalRadiusError": -7.025491299827991e-13,
+      "expectedPrecession": 1.9527986775505668,
+      "measuredPrecession": 1.9527986775495778,
+      "precessionError": -9.889866703360894e-13,
+      "maxInvariantDrift": {
+        "energy": 0,
+        "angularMomentum": 4.218847493575595e-14,
+        "carterK": 1.3455903058456897e-13,
+        "hamiltonian": 7.771561172376096e-15
+      }
+    },
+    {
+      "spin": 0.5,
+      "radius": 8,
+      "branch": -1,
+      "samples": 13544,
+      "hScale": 0.001,
+      "expectedCoordinateAngularVelocity": -0.045192803122558904,
+      "measuredCoordinateAngularVelocity": -0.0451928029185577,
+      "coordinateAngularVelocityError": 2.0400120481767203e-10,
+      "properPeriod": 108.35035316698476,
+      "finalRadiusError": 0.0000010360537086029353,
+      "expectedPrecession": -1.4947309685841272,
+      "measuredPrecession": -1.4947316128672972,
+      "precessionError": -6.44283169926041e-7,
+      "maxInvariantDrift": {
+        "energy": 0,
+        "angularMomentum": 2.5757174171303632e-14,
+        "carterK": 2.2382096176443156e-13,
+        "hamiltonian": 1.887379141862766e-15
+      }
+    },
+    {
+      "spin": -0.8,
+      "radius": 8,
+      "branch": -1,
+      "samples": 14824,
+      "hScale": 0.001,
+      "expectedCoordinateAngularVelocity": -0.042685030111798965,
+      "measuredCoordinateAngularVelocity": -0.04268502994253869,
+      "coordinateAngularVelocityError": 1.6926027246455533e-10,
+      "properPeriod": 118.58484294352697,
+      "finalRadiusError": -5.42472207598621e-7,
+      "expectedPrecession": -1.0424261367369156,
+      "measuredPrecession": -1.0424263327478647,
+      "precessionError": -1.960109490273254e-7,
+      "maxInvariantDrift": {
+        "energy": 0,
+        "angularMomentum": 2.930988785010413e-14,
+        "carterK": 1.4210854715202004e-13,
+        "hamiltonian": 1.6653345369377348e-15
+      }
+    }
+  ],
+  "maxima": {
+    "coordinateAngularVelocityAbsolute": 2.0400120481767203e-10,
+    "precessionAbsoluteRad": 6.44283169926041e-7,
+    "invariantAbsolute": 2.2382096176443156e-13,
+    "finalRadiusAbsolute": 0.0000010360537086029353
+  }
+}

@@ -12,12 +12,10 @@ const { parseDe440Kernel } = require("../app/lib/astro/de440Spk.ts") as typeof i
 const { timeScales } = require("../app/lib/astro/timeScales.ts") as typeof import("../app/lib/astro/timeScales");
 const { S6_NEAR_STAR_FILE, S6_NEAR_STAR_COLUMNS, S6_PARSEC_M, apparentVisualMagnitude } =
   require("../app/lib/flight/s6NearStars.ts") as typeof import("../app/lib/flight/s6NearStars");
-// Use the same pure PPN model that renders the eclipse page. The browser fixture loader
-// has no dependency on rendering components.
-const { GM_SUN_M3_S2, RAD_TO_ARCSEC, SOLAR_RADIUS_M, angleBetween, deflectionRad, deflectStar } =
-  require("../app/components/flight/lightDeflection.ts") as typeof import("../app/components/flight/lightDeflection");
-const { SOLAR_GM_M3_PER_S2, SPEED_OF_LIGHT_M_PER_S } =
-  require("../app/lib/flight/cassiniShapiro.ts") as typeof import("../app/lib/flight/cassiniShapiro");
+const {
+  RAD_TO_ARCSEC, SOLAR_GM_M3_PER_S2, SOLAR_RADIUS_M, SPEED_OF_LIGHT_M_PER_S,
+  angleBetween, deflectionRad, deflectStar,
+} = require("../app/lib/astro/solarDeflection.ts") as typeof import("../app/lib/astro/solarDeflection");
 
 const root = join(import.meta.dirname, "..");
 const fixtureFile = "app/lib/astro/fixtures/solar-deflection-reference.json";
@@ -29,7 +27,6 @@ const catalog = JSON.parse(stellarArchive.toString("utf8")) as S6NearStarTable;
 assert.equal(catalog.version, "s6-near-stars");
 assert.deepEqual(catalog.columns, S6_NEAR_STAR_COLUMNS);
 assert.ok(catalog.radiusPc >= 20 && catalog.stars[0]![5] === "Sol");
-assert.equal(GM_SUN_M3_S2, SOLAR_GM_M3_PER_S2);
 
 const epochUtc = "2017-08-21T18:26:00Z";
 const epochTdb = timeScales(new Date(epochUtc)).tdb;

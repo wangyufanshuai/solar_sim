@@ -1,0 +1,53 @@
+{
+  "schema": "f7-nrho-gravity-hierarchy-v1",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "revision": "de440s-2020-12-21",
+    "epochTdbSeconds": 0,
+    "frame": "Earth-centred ICRF"
+  },
+  "model": {
+    "durationS": 566977.2124957149,
+    "thirdBodies": [
+      "moon",
+      "sun"
+    ],
+    "commonInitialState": true,
+    "earthFields": [
+      "point-mass DE440 GM",
+      "Earth degree 2/order 0 C20",
+      "Earth fully-normalized 8x8"
+    ],
+    "omissions": [
+      "Moon harmonics",
+      "SRP",
+      "atmosphere",
+      "thrust"
+    ]
+  },
+  "rows": [
+    {
+      "id": "point-mass",
+      "acceptedSteps": 3153,
+      "rejectedSteps": 0,
+      "positionDifferenceFromPointMassM": 0,
+      "velocityDifferenceFromPointMassMPerSec": 0
+    },
+    {
+      "id": "earth-j2",
+      "acceptedSteps": 3154,
+      "rejectedSteps": 0,
+      "positionDifferenceFromPointMassM": 3.2443593616705995,
+      "velocityDifferenceFromPointMassMPerSec": 0.000008088084677157348
+    },
+    {
+      "id": "earth-8x8",
+      "acceptedSteps": 3154,
+      "rejectedSteps": 0,
+      "positionDifferenceFromPointMassM": 3.2443593616705995,
+      "velocityDifferenceFromPointMassMPerSec": 0.000008088084677157348
+    }
+  ]
+}

@@ -1,0 +1,2142 @@
+{
+  "schema": "x4-civilization-count-diagnostic-v1",
+  "seedRange": {
+    "startInclusive": 20261119,
+    "endExclusive": 20263119
+  },
+  "window": {
+    "startJulianYears": 0,
+    "endJulianYears": 10000
+  },
+  "checkpointCount": 201,
+  "actionMetrics": [
+    "broadcast",
+    "research",
+    "go-silent"
+  ],
+  "quantileDefinitions": {
+    "linear": "index = p * (n - 1), linear interpolation, matching the existing X4 report",
+    "nearest-rank": "rank = ceil(p * n), select sorted[rank - 1], preserving the observed integer count lattice"
+  },
+  "comparisons": [
+    {
+      "smallerSeedCount": 500,
+      "largerSeedCount": 1000,
+      "quantileMethod": "linear",
+      "countDifferenceLimit": 1,
+      "comparedPaths": 1809,
+      "breachPathCount": 209,
+      "breachQuantileCount": 286,
+      "maxCountDifference": 4,
+      "worstBreaches": [
+        {
+          "path": "6350/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2659,
+            "median": 2682,
+            "p90": 2703
+          },
+          "larger": {
+            "p10": 2657,
+            "median": 2682,
+            "p90": 2707
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3696,
+            "median": 3724,
+            "p90": 3749
+          },
+          "larger": {
+            "p10": 3695,
+            "median": 3724,
+            "p90": 3753
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3717,
+            "median": 3746,
+            "p90": 3770
+          },
+          "larger": {
+            "p10": 3715,
+            "median": 3745,
+            "p90": 3774
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9150/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3843,
+            "median": 3872,
+            "p90": 3898
+          },
+          "larger": {
+            "p10": 3842,
+            "median": 3872,
+            "p90": 3902
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9200/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3863.9,
+            "median": 3893,
+            "p90": 3919
+          },
+          "larger": {
+            "p10": 3863,
+            "median": 3893,
+            "p90": 3923
+          },
+          "absoluteDifference": {
+            "p10": 0.900000000000091,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4119,
+            "median": 4149,
+            "p90": 4175
+          },
+          "larger": {
+            "p10": 4118,
+            "median": 4149,
+            "p90": 4179
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4140.9,
+            "median": 4170,
+            "p90": 4197
+          },
+          "larger": {
+            "p10": 4139,
+            "median": 4170,
+            "p90": 4201
+          },
+          "absoluteDifference": {
+            "p10": 1.8999999999996362,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 635,
+            "median": 659,
+            "p90": 687
+          },
+          "larger": {
+            "p10": 631,
+            "median": 660,
+            "p90": 689
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 1,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9200/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 660,
+            "median": 686,
+            "p90": 716
+          },
+          "larger": {
+            "p10": 656,
+            "median": 687,
+            "p90": 716.1
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 1,
+            "p90": 0.10000000000002274
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9250/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 664,
+            "median": 690,
+            "p90": 719
+          },
+          "larger": {
+            "p10": 660,
+            "median": 690,
+            "p90": 720
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9800/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 705,
+            "median": 731,
+            "p90": 761
+          },
+          "larger": {
+            "p10": 701,
+            "median": 731,
+            "p90": 762
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "5950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2490.9,
+            "median": 2512,
+            "p90": 2534
+          },
+          "larger": {
+            "p10": 2487,
+            "median": 2512,
+            "p90": 2535
+          },
+          "absoluteDifference": {
+            "p10": 3.900000000000091,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "7950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3335,
+            "median": 3363,
+            "p90": 3386.1
+          },
+          "larger": {
+            "p10": 3334,
+            "median": 3362,
+            "p90": 3390
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "8000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3356,
+            "median": 3384,
+            "p90": 3407.1
+          },
+          "larger": {
+            "p10": 3356,
+            "median": 3383,
+            "p90": 3411
+          },
+          "absoluteDifference": {
+            "p10": 0,
+            "median": 1,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3674,
+            "median": 3703,
+            "p90": 3727.1
+          },
+          "larger": {
+            "p10": 3673.9,
+            "median": 3702,
+            "p90": 3731
+          },
+          "absoluteDifference": {
+            "p10": 0.09999999999990905,
+            "median": 1,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "8900/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3738,
+            "median": 3767,
+            "p90": 3791.1
+          },
+          "larger": {
+            "p10": 3737,
+            "median": 3766,
+            "p90": 3795
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "6400/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 454.9,
+            "median": 476,
+            "p90": 499.1
+          },
+          "larger": {
+            "p10": 451,
+            "median": 477,
+            "p90": 502
+          },
+          "absoluteDifference": {
+            "p10": 3.8999999999999773,
+            "median": 1,
+            "p90": 2.8999999999999773
+          },
+          "maxAbsoluteDifference": 3.8999999999999773
+        },
+        {
+          "path": "9850/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 707.9,
+            "median": 734.5,
+            "p90": 764.1
+          },
+          "larger": {
+            "p10": 704,
+            "median": 735,
+            "p90": 765.1
+          },
+          "absoluteDifference": {
+            "p10": 3.8999999999999773,
+            "median": 0.5,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 3.8999999999999773
+        },
+        {
+          "path": "5950/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 420,
+            "median": 442,
+            "p90": 464
+          },
+          "larger": {
+            "p10": 419.9,
+            "median": 443,
+            "p90": 467.1
+          },
+          "absoluteDifference": {
+            "p10": 0.10000000000002274,
+            "median": 1,
+            "p90": 3.1000000000000227
+          },
+          "maxAbsoluteDifference": 3.1000000000000227
+        },
+        {
+          "path": "5900/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2469,
+            "median": 2492,
+            "p90": 2513
+          },
+          "larger": {
+            "p10": 2466,
+            "median": 2491,
+            "p90": 2514
+          },
+          "absoluteDifference": {
+            "p10": 3,
+            "median": 1,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 3
+        }
+      ],
+      "worstQuantileBreaches": [
+        {
+          "path": "1400/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "1450/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.1000000000000227
+        },
+        {
+          "path": "1650/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "3300/fiction:civ/receiver/research.median",
+          "absoluteDifference": 1.5
+        },
+        {
+          "path": "3550/fiction:civ/receiver/research.median",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "3900/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.099999999999909
+        },
+        {
+          "path": "4100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4100/fiction:civ/receiver/research.median",
+          "absoluteDifference": 1.5
+        },
+        {
+          "path": "4150/fiction:civ/receiver/research.median",
+          "absoluteDifference": 1.5
+        },
+        {
+          "path": "4300/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "4500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4600/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "4650/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4700/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "4750/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 1.099999999999909
+        },
+        {
+          "path": "4800/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4900/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "5000/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5050/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        }
+      ]
+    },
+    {
+      "smallerSeedCount": 500,
+      "largerSeedCount": 1000,
+      "quantileMethod": "nearest-rank",
+      "countDifferenceLimit": 1,
+      "comparedPaths": 1809,
+      "breachPathCount": 196,
+      "breachQuantileCount": 260,
+      "maxCountDifference": 4,
+      "worstBreaches": [
+        {
+          "path": "6350/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2659,
+            "median": 2682,
+            "p90": 2703
+          },
+          "larger": {
+            "p10": 2657,
+            "median": 2682,
+            "p90": 2707
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "7950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3335,
+            "median": 3363,
+            "p90": 3386
+          },
+          "larger": {
+            "p10": 3334,
+            "median": 3362,
+            "p90": 3390
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3356,
+            "median": 3384,
+            "p90": 3407
+          },
+          "larger": {
+            "p10": 3356,
+            "median": 3383,
+            "p90": 3411
+          },
+          "absoluteDifference": {
+            "p10": 0,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3674,
+            "median": 3703,
+            "p90": 3727
+          },
+          "larger": {
+            "p10": 3673,
+            "median": 3702,
+            "p90": 3731
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3696,
+            "median": 3724,
+            "p90": 3749
+          },
+          "larger": {
+            "p10": 3695,
+            "median": 3724,
+            "p90": 3753
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3717,
+            "median": 3746,
+            "p90": 3770
+          },
+          "larger": {
+            "p10": 3715,
+            "median": 3745,
+            "p90": 3774
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8900/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3738,
+            "median": 3767,
+            "p90": 3791
+          },
+          "larger": {
+            "p10": 3737,
+            "median": 3766,
+            "p90": 3795
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9150/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3843,
+            "median": 3872,
+            "p90": 3898
+          },
+          "larger": {
+            "p10": 3842,
+            "median": 3872,
+            "p90": 3902
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9200/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3863,
+            "median": 3893,
+            "p90": 3919
+          },
+          "larger": {
+            "p10": 3863,
+            "median": 3893,
+            "p90": 3923
+          },
+          "absoluteDifference": {
+            "p10": 0,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4119,
+            "median": 4149,
+            "p90": 4175
+          },
+          "larger": {
+            "p10": 4118,
+            "median": 4149,
+            "p90": 4179
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4140,
+            "median": 4170,
+            "p90": 4197
+          },
+          "larger": {
+            "p10": 4139,
+            "median": 4170,
+            "p90": 4201
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 635,
+            "median": 659,
+            "p90": 687
+          },
+          "larger": {
+            "p10": 631,
+            "median": 660,
+            "p90": 689
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 1,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9200/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 660,
+            "median": 686,
+            "p90": 716
+          },
+          "larger": {
+            "p10": 656,
+            "median": 687,
+            "p90": 716
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 1,
+            "p90": 0
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9250/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 664,
+            "median": 690,
+            "p90": 719
+          },
+          "larger": {
+            "p10": 660,
+            "median": 690,
+            "p90": 720
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9800/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 705,
+            "median": 731,
+            "p90": 761
+          },
+          "larger": {
+            "p10": 701,
+            "median": 731,
+            "p90": 762
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "5800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2426,
+            "median": 2449,
+            "p90": 2471
+          },
+          "larger": {
+            "p10": 2423,
+            "median": 2448,
+            "p90": 2472
+          },
+          "absoluteDifference": {
+            "p10": 3,
+            "median": 1,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 3
+        },
+        {
+          "path": "5900/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2469,
+            "median": 2492,
+            "p90": 2513
+          },
+          "larger": {
+            "p10": 2466,
+            "median": 2491,
+            "p90": 2514
+          },
+          "absoluteDifference": {
+            "p10": 3,
+            "median": 1,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 3
+        },
+        {
+          "path": "5950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2490,
+            "median": 2512,
+            "p90": 2534
+          },
+          "larger": {
+            "p10": 2487,
+            "median": 2512,
+            "p90": 2535
+          },
+          "absoluteDifference": {
+            "p10": 3,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 3
+        },
+        {
+          "path": "6000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2511,
+            "median": 2534,
+            "p90": 2555
+          },
+          "larger": {
+            "p10": 2508,
+            "median": 2533,
+            "p90": 2557
+          },
+          "absoluteDifference": {
+            "p10": 3,
+            "median": 1,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 3
+        },
+        {
+          "path": "6100/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2554,
+            "median": 2576,
+            "p90": 2597
+          },
+          "larger": {
+            "p10": 2551,
+            "median": 2576,
+            "p90": 2600
+          },
+          "absoluteDifference": {
+            "p10": 3,
+            "median": 0,
+            "p90": 3
+          },
+          "maxAbsoluteDifference": 3
+        }
+      ],
+      "worstQuantileBreaches": [
+        {
+          "path": "1400/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "1450/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "1650/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "3550/fiction:civ/receiver/research.median",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "3900/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4100/fiction:civ/receiver/research.median",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4150/fiction:civ/receiver/research.median",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4650/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4700/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4800/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5000/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5050/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5450/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5550/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5700/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5750/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        }
+      ]
+    },
+    {
+      "smallerSeedCount": 1000,
+      "largerSeedCount": 2000,
+      "quantileMethod": "linear",
+      "countDifferenceLimit": 1,
+      "comparedPaths": 1809,
+      "breachPathCount": 5,
+      "breachQuantileCount": 6,
+      "maxCountDifference": 2,
+      "worstBreaches": [
+        {
+          "path": "8200/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3439.9,
+            "median": 3468,
+            "p90": 3495
+          },
+          "larger": {
+            "p10": 3439,
+            "median": 3469,
+            "p90": 3497
+          },
+          "absoluteDifference": {
+            "p10": 0.900000000000091,
+            "median": 1,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 2
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3673.9,
+            "median": 3702,
+            "p90": 3731
+          },
+          "larger": {
+            "p10": 3672,
+            "median": 3702,
+            "p90": 3731
+          },
+          "absoluteDifference": {
+            "p10": 1.900000000000091,
+            "median": 0,
+            "p90": 0
+          },
+          "maxAbsoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "10000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4203.9,
+            "median": 4234,
+            "p90": 4264
+          },
+          "larger": {
+            "p10": 4202,
+            "median": 4234,
+            "p90": 4265
+          },
+          "absoluteDifference": {
+            "p10": 1.8999999999996362,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 1.8999999999996362
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 716,
+            "median": 746,
+            "p90": 776
+          },
+          "larger": {
+            "p10": 714.9,
+            "median": 746,
+            "p90": 777.1000000000001
+          },
+          "absoluteDifference": {
+            "p10": 1.1000000000000227,
+            "median": 0,
+            "p90": 1.1000000000001364
+          },
+          "maxAbsoluteDifference": 1.1000000000001364
+        },
+        {
+          "path": "8250/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 588,
+            "median": 615.5,
+            "p90": 644
+          },
+          "larger": {
+            "p10": 586.9,
+            "median": 615,
+            "p90": 645
+          },
+          "absoluteDifference": {
+            "p10": 1.1000000000000227,
+            "median": 0.5,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 1.1000000000000227
+        }
+      ],
+      "worstQuantileBreaches": [
+        {
+          "path": "8200/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "10000/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.8999999999996362
+        },
+        {
+          "path": "8250/fiction:civ/receiver/go-silent.p10",
+          "absoluteDifference": 1.1000000000000227
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent.p90",
+          "absoluteDifference": 1.1000000000001364
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent.p10",
+          "absoluteDifference": 1.1000000000000227
+        }
+      ]
+    },
+    {
+      "smallerSeedCount": 1000,
+      "largerSeedCount": 2000,
+      "quantileMethod": "nearest-rank",
+      "countDifferenceLimit": 1,
+      "comparedPaths": 1809,
+      "breachPathCount": 3,
+      "breachQuantileCount": 3,
+      "maxCountDifference": 2,
+      "worstBreaches": [
+        {
+          "path": "8200/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3439,
+            "median": 3468,
+            "p90": 3495
+          },
+          "larger": {
+            "p10": 3439,
+            "median": 3469,
+            "p90": 3497
+          },
+          "absoluteDifference": {
+            "p10": 0,
+            "median": 1,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 2
+        },
+        {
+          "path": "8250/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 588,
+            "median": 615,
+            "p90": 644
+          },
+          "larger": {
+            "p10": 586,
+            "median": 615,
+            "p90": 645
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 2
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 716,
+            "median": 746,
+            "p90": 776
+          },
+          "larger": {
+            "p10": 714,
+            "median": 746,
+            "p90": 777
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 2
+        }
+      ],
+      "worstQuantileBreaches": [
+        {
+          "path": "8200/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "8250/fiction:civ/receiver/go-silent.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "10000/fiction:civ/receiver/go-silent.p10",
+          "absoluteDifference": 2
+        }
+      ]
+    },
+    {
+      "smallerSeedCount": 500,
+      "largerSeedCount": 2000,
+      "quantileMethod": "linear",
+      "countDifferenceLimit": 1,
+      "comparedPaths": 1809,
+      "breachPathCount": 199,
+      "breachQuantileCount": 306,
+      "maxCountDifference": 5,
+      "worstBreaches": [
+        {
+          "path": "9800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4119,
+            "median": 4149,
+            "p90": 4175
+          },
+          "larger": {
+            "p10": 4117,
+            "median": 4149,
+            "p90": 4180
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 5
+          },
+          "maxAbsoluteDifference": 5
+        },
+        {
+          "path": "9800/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 705,
+            "median": 731,
+            "p90": 761
+          },
+          "larger": {
+            "p10": 700,
+            "median": 731,
+            "p90": 762
+          },
+          "absoluteDifference": {
+            "p10": 5,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 5
+        },
+        {
+          "path": "8000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3356,
+            "median": 3384,
+            "p90": 3407.1
+          },
+          "larger": {
+            "p10": 3355,
+            "median": 3384,
+            "p90": 3412
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4.900000000000091
+          },
+          "maxAbsoluteDifference": 4.900000000000091
+        },
+        {
+          "path": "6350/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2659,
+            "median": 2682,
+            "p90": 2703
+          },
+          "larger": {
+            "p10": 2657,
+            "median": 2682,
+            "p90": 2707
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8050/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3377,
+            "median": 3406,
+            "p90": 3429
+          },
+          "larger": {
+            "p10": 3376,
+            "median": 3405,
+            "p90": 3433
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3717,
+            "median": 3746,
+            "p90": 3770
+          },
+          "larger": {
+            "p10": 3715,
+            "median": 3745,
+            "p90": 3774
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9200/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3863.9,
+            "median": 3893,
+            "p90": 3919
+          },
+          "larger": {
+            "p10": 3862,
+            "median": 3893,
+            "p90": 3923
+          },
+          "absoluteDifference": {
+            "p10": 1.900000000000091,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4098,
+            "median": 4127,
+            "p90": 4154
+          },
+          "larger": {
+            "p10": 4097,
+            "median": 4128,
+            "p90": 4158
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4140.9,
+            "median": 4170,
+            "p90": 4197
+          },
+          "larger": {
+            "p10": 4139,
+            "median": 4170,
+            "p90": 4201
+          },
+          "absoluteDifference": {
+            "p10": 1.8999999999996362,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4182.9,
+            "median": 4213,
+            "p90": 4240
+          },
+          "larger": {
+            "p10": 4181,
+            "median": 4213,
+            "p90": 4244
+          },
+          "absoluteDifference": {
+            "p10": 1.8999999999996362,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8000/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 572,
+            "median": 596,
+            "p90": 623.1
+          },
+          "larger": {
+            "p10": 568,
+            "median": 596,
+            "p90": 625
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1.8999999999999773
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8150/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 583,
+            "median": 607,
+            "p90": 636
+          },
+          "larger": {
+            "p10": 579,
+            "median": 607,
+            "p90": 636.1000000000001
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 0.10000000000013642
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 635,
+            "median": 659,
+            "p90": 687
+          },
+          "larger": {
+            "p10": 631,
+            "median": 660,
+            "p90": 690
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 1,
+            "p90": 3
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9700/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 697,
+            "median": 723,
+            "p90": 752
+          },
+          "larger": {
+            "p10": 693,
+            "median": 723,
+            "p90": 754
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9900/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 711,
+            "median": 738,
+            "p90": 768
+          },
+          "larger": {
+            "p10": 707,
+            "median": 738,
+            "p90": 769.1000000000001
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1.1000000000001364
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9950/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 715,
+            "median": 742,
+            "p90": 772
+          },
+          "larger": {
+            "p10": 711,
+            "median": 742,
+            "p90": 773.1000000000001
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 1.1000000000001364
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "7550/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3166,
+            "median": 3193,
+            "p90": 3216.1
+          },
+          "larger": {
+            "p10": 3164,
+            "median": 3193,
+            "p90": 3220
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "7950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3335,
+            "median": 3363,
+            "p90": 3386.1
+          },
+          "larger": {
+            "p10": 3334,
+            "median": 3362,
+            "p90": 3390
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "8450/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3546,
+            "median": 3575,
+            "p90": 3599.1
+          },
+          "larger": {
+            "p10": 3545,
+            "median": 3575,
+            "p90": 3603
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3674,
+            "median": 3703,
+            "p90": 3727.1
+          },
+          "larger": {
+            "p10": 3672,
+            "median": 3702,
+            "p90": 3731
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 3.900000000000091
+          },
+          "maxAbsoluteDifference": 3.900000000000091
+        }
+      ],
+      "worstQuantileBreaches": [
+        {
+          "path": "3150/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "3350/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "3450/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 1.099999999999909
+        },
+        {
+          "path": "3850/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.099999999999909
+        },
+        {
+          "path": "4000/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4000/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 1.8999999999998636
+        },
+        {
+          "path": "4050/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4300/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.900000000000091
+        },
+        {
+          "path": "4500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4700/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 1.0000000000002274
+        },
+        {
+          "path": "4800/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 1.1000000000001364
+        },
+        {
+          "path": "5050/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5550/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 1.099999999999909
+        },
+        {
+          "path": "5700/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5750/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5800/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5850/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        }
+      ]
+    },
+    {
+      "smallerSeedCount": 500,
+      "largerSeedCount": 2000,
+      "quantileMethod": "nearest-rank",
+      "countDifferenceLimit": 1,
+      "comparedPaths": 1809,
+      "breachPathCount": 192,
+      "breachQuantileCount": 281,
+      "maxCountDifference": 5,
+      "worstBreaches": [
+        {
+          "path": "8000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3356,
+            "median": 3384,
+            "p90": 3407
+          },
+          "larger": {
+            "p10": 3355,
+            "median": 3384,
+            "p90": 3412
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 5
+          },
+          "maxAbsoluteDifference": 5
+        },
+        {
+          "path": "9800/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4119,
+            "median": 4149,
+            "p90": 4175
+          },
+          "larger": {
+            "p10": 4117,
+            "median": 4149,
+            "p90": 4180
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 5
+          },
+          "maxAbsoluteDifference": 5
+        },
+        {
+          "path": "9800/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 705,
+            "median": 731,
+            "p90": 761
+          },
+          "larger": {
+            "p10": 700,
+            "median": 731,
+            "p90": 762
+          },
+          "absoluteDifference": {
+            "p10": 5,
+            "median": 0,
+            "p90": 1
+          },
+          "maxAbsoluteDifference": 5
+        },
+        {
+          "path": "6350/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 2659,
+            "median": 2682,
+            "p90": 2703
+          },
+          "larger": {
+            "p10": 2657,
+            "median": 2682,
+            "p90": 2707
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "7550/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3166,
+            "median": 3193,
+            "p90": 3216
+          },
+          "larger": {
+            "p10": 3164,
+            "median": 3193,
+            "p90": 3220
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "7950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3335,
+            "median": 3363,
+            "p90": 3386
+          },
+          "larger": {
+            "p10": 3334,
+            "median": 3362,
+            "p90": 3390
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8050/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3377,
+            "median": 3406,
+            "p90": 3429
+          },
+          "larger": {
+            "p10": 3376,
+            "median": 3405,
+            "p90": 3433
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8450/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3546,
+            "median": 3575,
+            "p90": 3599
+          },
+          "larger": {
+            "p10": 3545,
+            "median": 3575,
+            "p90": 3603
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3674,
+            "median": 3703,
+            "p90": 3727
+          },
+          "larger": {
+            "p10": 3672,
+            "median": 3702,
+            "p90": 3731
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3717,
+            "median": 3746,
+            "p90": 3770
+          },
+          "larger": {
+            "p10": 3715,
+            "median": 3745,
+            "p90": 3774
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8900/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3738,
+            "median": 3767,
+            "p90": 3791
+          },
+          "larger": {
+            "p10": 3736,
+            "median": 3766,
+            "p90": 3795
+          },
+          "absoluteDifference": {
+            "p10": 2,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9000/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3780,
+            "median": 3809,
+            "p90": 3834
+          },
+          "larger": {
+            "p10": 3779,
+            "median": 3809,
+            "p90": 3838
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9200/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3863,
+            "median": 3893,
+            "p90": 3919
+          },
+          "larger": {
+            "p10": 3862,
+            "median": 3893,
+            "p90": 3923
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9400/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 3948,
+            "median": 3979,
+            "p90": 4004
+          },
+          "larger": {
+            "p10": 3948,
+            "median": 3979,
+            "p90": 4008
+          },
+          "absoluteDifference": {
+            "p10": 0,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9750/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4098,
+            "median": 4127,
+            "p90": 4154
+          },
+          "larger": {
+            "p10": 4097,
+            "median": 4128,
+            "p90": 4158
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 1,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9850/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4140,
+            "median": 4170,
+            "p90": 4197
+          },
+          "larger": {
+            "p10": 4139,
+            "median": 4170,
+            "p90": 4201
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "9950/fiction:civ/receiver/research",
+          "smaller": {
+            "p10": 4182,
+            "median": 4213,
+            "p90": 4240
+          },
+          "larger": {
+            "p10": 4181,
+            "median": 4213,
+            "p90": 4244
+          },
+          "absoluteDifference": {
+            "p10": 1,
+            "median": 0,
+            "p90": 4
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "7950/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 568,
+            "median": 592,
+            "p90": 619
+          },
+          "larger": {
+            "p10": 564,
+            "median": 592,
+            "p90": 621
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8000/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 572,
+            "median": 596,
+            "p90": 623
+          },
+          "larger": {
+            "p10": 568,
+            "median": 596,
+            "p90": 625
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 2
+          },
+          "maxAbsoluteDifference": 4
+        },
+        {
+          "path": "8150/fiction:civ/receiver/go-silent",
+          "smaller": {
+            "p10": 583,
+            "median": 607,
+            "p90": 636
+          },
+          "larger": {
+            "p10": 579,
+            "median": 607,
+            "p90": 636
+          },
+          "absoluteDifference": {
+            "p10": 4,
+            "median": 0,
+            "p90": 0
+          },
+          "maxAbsoluteDifference": 4
+        }
+      ],
+      "worstQuantileBreaches": [
+        {
+          "path": "3350/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "3850/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4000/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4000/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4050/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "4500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5050/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5100/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5500/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5550/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5700/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5750/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5800/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5850/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5900/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5950/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "5950/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "6000/fiction:civ/receiver/research.p10",
+          "absoluteDifference": 2
+        },
+        {
+          "path": "6000/fiction:civ/receiver/research.p90",
+          "absoluteDifference": 2
+        }
+      ]
+    }
+  ],
+  "run": {
+    "workers": 2,
+    "wallSeconds": 131.13273610000002,
+    "peakProcessRssMiB": 553.81640625,
+    "memoryAvailableAtStartMiB": 4862.30078125
+  },
+  "interpretation": "This report diagnoses the count statistic. The original X4 countPassed field remains authoritative and is not changed by the nearest-rank view."
+}

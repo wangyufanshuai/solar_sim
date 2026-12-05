@@ -19,6 +19,7 @@ import {
 } from "../lib/physicsSharedBuffer";
 import { stateAuToSi } from "../lib/physicsEngine";
 import { SolarSystemPhysics } from "../lib/solarSystemPhysics";
+import type { PhysicsInitialState } from "../lib/astro/initialEpochState";
 import type { PhysicsPrecisionTier } from "../lib/physicsPrecision";
 import type { PhysicsBufferViews } from "../lib/physicsSharedBuffer";
 import { DAY_SECONDS } from "../lib/physicalConstants";
@@ -29,6 +30,7 @@ type InitMsg = {
   sab: SharedArrayBuffer;
   forceFixedRk4: boolean;
   executionPolicy?: PhysicsExecutionPolicyInput;
+  initialState?: PhysicsInitialState;
 };
 
 type StepMsg = {
@@ -92,7 +94,9 @@ self.onmessage = (ev: MessageEvent<InitMsg | StepMsg | ApplySnapshotMsg>) => {
       },
       forceFixedRk4: d.forceFixedRk4,
       executionPolicy: d.executionPolicy,
+      initialState: d.initialState,
     });
+    metaF64[META_F64_SIM_DAYS] = d.initialState?.simDays ?? 0;
     self.postMessage({ type: "ready", executionPolicy: physics.getExecutionPolicy() });
     return;
   }

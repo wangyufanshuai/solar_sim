@@ -1,0 +1,168 @@
+{
+  "schema": "f7-artemis-force-hierarchy-v1",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "sourceReport": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\docs\\handoff\\f7-artemis-engineering-report.json",
+    "frame": "Earth-centred ICRF",
+    "timeScale": "TDB"
+  },
+  "model": {
+    "arcHours": [
+      6,
+      12,
+      24
+    ],
+    "commonInitialState": true,
+    "thirdBodies": [
+      "moon",
+      "sun"
+    ],
+    "fields": [
+      "point-mass DE440 GM",
+      "Earth degree 2/order 0 C20",
+      "Earth fully-normalized 8x8"
+    ],
+    "omissions": [
+      "Moon harmonics",
+      "SRP",
+      "atmosphere",
+      "RCS and finite burns"
+    ]
+  },
+  "rows": [
+    {
+      "id": "point-mass",
+      "diagnostics": {
+        "acceptedSteps": 726,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.0001373925011220956,
+        "minStepS": 1,
+        "maxStepS": 120
+      },
+      "samples": [
+        {
+          "hours": 0,
+          "positionErrorM": 0,
+          "velocityErrorMPerSec": 0,
+          "positionDifferenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0
+        },
+        {
+          "hours": 6,
+          "positionErrorM": 0.005102325875830015,
+          "velocityErrorMPerSec": 4.6767884131936424e-7,
+          "positionDifferenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0
+        },
+        {
+          "hours": 12,
+          "positionErrorM": 0.02014585784630377,
+          "velocityErrorMPerSec": 9.254428889462677e-7,
+          "positionDifferenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0
+        },
+        {
+          "hours": 24,
+          "positionErrorM": 0.08000686678228044,
+          "velocityErrorMPerSec": 0.0000018486513803558409,
+          "positionDifferenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0
+        }
+      ],
+      "maxPositionErrorM": 0.08000686678228044,
+      "maxVelocityErrorMPerSec": 0.0000018486513803558409,
+      "maxPositionDifferenceFromPointMassM": 0,
+      "maxVelocityDifferenceFromPointMassMPerSec": 0
+    },
+    {
+      "id": "earth-j2",
+      "diagnostics": {
+        "acceptedSteps": 726,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.00013781391272329864,
+        "minStepS": 1,
+        "maxStepS": 120
+      },
+      "samples": [
+        {
+          "hours": 0,
+          "positionErrorM": 0,
+          "velocityErrorMPerSec": 0,
+          "positionDifferenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0
+        },
+        {
+          "hours": 6,
+          "positionErrorM": 0.005090430784966583,
+          "velocityErrorMPerSec": 4.665771870505298e-7,
+          "positionDifferenceFromPointMassM": 0.00001193669178076558,
+          "velocityDifferenceFromPointMassMPerSec": 1.1041975748373573e-9
+        },
+        {
+          "hours": 12,
+          "positionErrorM": 0.020098304271618645,
+          "velocityErrorMPerSec": 9.232444024117719e-7,
+          "positionDifferenceFromPointMassM": 0.00004763585402215852,
+          "velocityDifferenceFromPointMassMPerSec": 2.2005909874237954e-9
+        },
+        {
+          "hours": 24,
+          "positionErrorM": 0.07981757756924451,
+          "velocityErrorMPerSec": 0.0000018442988679769935,
+          "positionDifferenceFromPointMassM": 0.0001895013289129805,
+          "velocityDifferenceFromPointMassMPerSec": 4.3665230889078766e-9
+        }
+      ],
+      "maxPositionErrorM": 0.07981757756924451,
+      "maxVelocityErrorMPerSec": 0.0000018442988679769935,
+      "maxPositionDifferenceFromPointMassM": 0.0001895013289129805,
+      "maxVelocityDifferenceFromPointMassMPerSec": 4.3665230889078766e-9
+    },
+    {
+      "id": "earth-8x8",
+      "diagnostics": {
+        "acceptedSteps": 726,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.00013781391272329864,
+        "minStepS": 1,
+        "maxStepS": 120
+      },
+      "samples": [
+        {
+          "hours": 0,
+          "positionErrorM": 0,
+          "velocityErrorMPerSec": 0,
+          "positionDifferenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0
+        },
+        {
+          "hours": 6,
+          "positionErrorM": 0.005090430784966583,
+          "velocityErrorMPerSec": 4.665771870505298e-7,
+          "positionDifferenceFromPointMassM": 0.00001193669178076558,
+          "velocityDifferenceFromPointMassMPerSec": 1.1041975748373573e-9
+        },
+        {
+          "hours": 12,
+          "positionErrorM": 0.020098304271618645,
+          "velocityErrorMPerSec": 9.232444024117719e-7,
+          "positionDifferenceFromPointMassM": 0.00004763585402215852,
+          "velocityDifferenceFromPointMassMPerSec": 2.2005909874237954e-9
+        },
+        {
+          "hours": 24,
+          "positionErrorM": 0.07981757756924451,
+          "velocityErrorMPerSec": 0.0000018442988679769935,
+          "positionDifferenceFromPointMassM": 0.0001895013289129805,
+          "velocityDifferenceFromPointMassMPerSec": 4.3665230889078766e-9
+        }
+      ],
+      "maxPositionErrorM": 0.07981757756924451,
+      "maxVelocityErrorMPerSec": 0.0000018442988679769935,
+      "maxPositionDifferenceFromPointMassM": 0.0001895013289129805,
+      "maxVelocityDifferenceFromPointMassMPerSec": 4.3665230889078766e-9
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "f7-artemis-opf-dispersion-v1",
+  "source": {
+    "engineeringReport": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\docs\\handoff\\f7-artemis-engineering-report.json",
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "frame": "Earth-centred ICRF",
+    "timeScale": "TDB"
+  },
+  "model": {
+    "arcDurationS": 3000,
+    "outputStepS": 5,
+    "forceModel": "Earth point mass plus DE440 Moon and Sun differential point masses",
+    "finiteBurn": {
+      "thrustN": 26700,
+      "ispS": 315.1,
+      "durationS": 149.6
+    },
+    "omissions": [
+      "Earth harmonics",
+      "Moon harmonics",
+      "SRP",
+      "atmosphere",
+      "RCS pulses",
+      "guidance corrections"
+    ],
+    "lunarRadiusKm": 1737.4,
+    "periluneExtraction": "minimum on a 5 s output grid"
+  },
+  "ensemble": {
+    "seed": 20261205,
+    "trials": 257,
+    "perturbations": {
+      "positionSigmaM": 100,
+      "velocitySigmaMPerSec": 0.0001,
+      "thrustMagnitudeSigmaFraction": 0.005,
+      "thrustPointingSigmaDeg": 0.25
+    },
+    "nominalEngineeringPerilune": {
+      "tdbSeconds": 722307525.6030588,
+      "altitudeKm": 130.61711866344922
+    },
+    "nominalGridResult": {
+      "id": 0,
+      "diagnostics": {
+        "acceptedSteps": 794,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.06625592145340539,
+        "minStepS": 0.00663771235429067,
+        "maxStepS": 5
+      },
+      "minimumMoonAltitudeKm": 130.61736729263816,
+      "timeAtMinimumS": 1125,
+      "massAtCutoffKg": 21719.489544936758
+    },
+    "minimumMoonAltitudeKm": {
+      "min": 128.8791400933842,
+      "p05": 129.47936727907918,
+      "p50": 130.53955213279323,
+      "p95": 131.60111329487458,
+      "max": 132.28428319012505
+    },
+    "timeAtMinimumS": {
+      "min": 1125,
+      "p05": 1125,
+      "p50": 1125,
+      "p95": 1125,
+      "max": 1130
+    },
+    "massAtCutoffKg": {
+      "min": 21702.048755755583,
+      "p05": 21709.196647984587,
+      "p50": 21719.955090145406,
+      "p95": 21731.020387331504,
+      "max": 21738.347986500194
+    },
+    "altitudeP05P95WidthKm": 2.121746015795395,
+    "allTrajectoriesAbove100Km": true
+  },
+  "diagnostics": {
+    "rejectedSteps": 0,
+    "acceptedStepsMin": 608,
+    "acceptedStepsMax": 957
+  }
+}

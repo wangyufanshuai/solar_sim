@@ -1,0 +1,734 @@
+{
+  "schema": "f10-force-hierarchy-v1",
+  "generatedBy": "scripts/validate-f10-force-hierarchy.mts",
+  "kernel": {
+    "revision": "de440s-2020-12-21",
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "path": "D:\\SolarSimData\\ephemeris\\de440s.bsp"
+  },
+  "interpretation": [
+    "The full preset is the comparison baseline. Each reduced variant changes only third-body forces and reuses the same initial state, force-centre transitions, thrust, sample schedule and integrator settings.",
+    "Differences are force-model sensitivity within the Orbit Atlas model. They are not an external truth error and do not change the default preset.",
+    "A changed event topology is reported as structural and is not reduced to a misleading state norm."
+  ],
+  "presets": {
+    "earth-mars-2028": {
+      "baselineScriptSha256": "e402bdcf0272b14ad61a824e1875a027830456e777a035b91408aaa900a4616d",
+      "fullThirdBodies": [
+        "sun",
+        "mercury-barycenter",
+        "venus-barycenter",
+        "moon",
+        "mars-barycenter",
+        "jupiter-barycenter",
+        "saturn-barycenter",
+        "uranus-barycenter",
+        "neptune-barycenter",
+        "pluto-barycenter",
+        "earth"
+      ],
+      "variants": [
+        {
+          "id": "full",
+          "description": "All third bodies declared by the preset",
+          "allowedIds": [
+            "sun",
+            "mercury-barycenter",
+            "venus-barycenter",
+            "moon",
+            "mars-barycenter",
+            "jupiter-barycenter",
+            "saturn-barycenter",
+            "uranus-barycenter",
+            "neptune-barycenter",
+            "pluto-barycenter",
+            "earth"
+          ],
+          "scriptSha256": "e402bdcf0272b14ad61a824e1875a027830456e777a035b91408aaa900a4616d",
+          "totalSamples": 2198,
+          "events": 7,
+          "deltaVMPerSec": 5153.643230093367,
+          "propellant": {
+            "usedKg": 6966.495507106556,
+            "remainingKg": 533.5044928934444
+          },
+          "comparisonToFull": null,
+          "segmentComparisons": [],
+          "eventTopology": {
+            "same": true,
+            "baselineCount": 7,
+            "variantCount": 7
+          },
+          "structuralDifference": null
+        },
+        {
+          "id": "dominant",
+          "description": "Sun, local Earth/Moon/Mars bodies and Jupiter barycenter",
+          "allowedIds": [
+            "sun",
+            "earth",
+            "moon",
+            "mars-barycenter",
+            "jupiter-barycenter"
+          ],
+          "scriptSha256": "f6a8fa0adc67ecf6108d2ff6b7e1f2e014a3ef5b1d2cbe952b8c0f8af7563f5f",
+          "totalSamples": 2198,
+          "events": 6,
+          "deltaVMPerSec": 5153.643230093367,
+          "propellant": {
+            "usedKg": 6966.495507106556,
+            "remainingKg": 533.5044928934444
+          },
+          "comparisonToFull": {
+            "comparedSegments": 5,
+            "comparedSamples": 2198,
+            "comparedEvents": 0,
+            "maxSamplePositionDifferenceKm": 26845.95748896686,
+            "maxSampleVelocityDifferenceKmPerSec": 4.878860928089697,
+            "maxSegmentEndPositionDifferenceKm": 26059.472041612986,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 4.878705513907962,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 1.8189894035458565e-12,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          },
+          "segmentComparisons": [
+            {
+              "id": "earth-departure",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 431,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 0.0018333196240779461,
+                "maxSampleVelocityDifferenceKmPerSec": 1.5310744521850807e-8,
+                "maxSegmentEndPositionDifferenceKm": 0.0018333196240779461,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 1.5310744521850807e-8,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 1.8189894035458565e-12,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "cruise",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 1259,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 2451.400606443057,
+                "maxSampleVelocityDifferenceKmPerSec": 0.00031627136965700707,
+                "maxSegmentEndPositionDifferenceKm": 2451.400606443057,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.0003151325211135604,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "mars-approach",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 265,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 5622.049414317027,
+                "maxSampleVelocityDifferenceKmPerSec": 3.6960483537268347,
+                "maxSegmentEndPositionDifferenceKm": 5622.049414317027,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 3.4005713973329033,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "mars-capture",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 42,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 5660.565548322948,
+                "maxSampleVelocityDifferenceKmPerSec": 3.4005713973329033,
+                "maxSegmentEndPositionDifferenceKm": 5660.462422734595,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.2440692901556334,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 201,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 26845.95748896686,
+                "maxSampleVelocityDifferenceKmPerSec": 4.878860928089697,
+                "maxSegmentEndPositionDifferenceKm": 26059.472041612986,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 4.878705513907962,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            }
+          ],
+          "eventTopology": {
+            "same": false,
+            "baselineCount": 7,
+            "variantCount": 6
+          },
+          "structuralDifference": null
+        },
+        {
+          "id": "sun-only",
+          "description": "Solar third-body force only",
+          "allowedIds": [
+            "sun"
+          ],
+          "scriptSha256": "015b06384e6bc88daed0ff58fdb1a85e11b9d49313139b7cbc5c8d01d4f9e7f7",
+          "totalSamples": 2198,
+          "events": 5,
+          "deltaVMPerSec": 5153.643230093367,
+          "propellant": {
+            "usedKg": 6966.495507106556,
+            "remainingKg": 533.5044928934444
+          },
+          "comparisonToFull": {
+            "comparedSegments": 5,
+            "comparedSamples": 2198,
+            "comparedEvents": 0,
+            "maxSamplePositionDifferenceKm": 10646901.133398345,
+            "maxSampleVelocityDifferenceKmPerSec": 3.0809197152160905,
+            "maxSegmentEndPositionDifferenceKm": 10644729.625852492,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 2.6328164549018473,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 1.8189894035458565e-12,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          },
+          "segmentComparisons": [
+            {
+              "id": "earth-departure",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 431,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 1225.2713449655207,
+                "maxSampleVelocityDifferenceKmPerSec": 0.008495594113771814,
+                "maxSegmentEndPositionDifferenceKm": 1225.2713449655207,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.008495594113771814,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 1.8189894035458565e-12,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "cruise",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 1259,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 10533752.134352129,
+                "maxSampleVelocityDifferenceKmPerSec": 1.1787534379762086,
+                "maxSegmentEndPositionDifferenceKm": 10533752.134352129,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 1.1787534379762086,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "mars-approach",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 265,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 10609565.716217523,
+                "maxSampleVelocityDifferenceKmPerSec": 2.6138835035375525,
+                "maxSegmentEndPositionDifferenceKm": 10606912.34171999,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.6138835035375525,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "mars-capture",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 42,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 10606912.34171999,
+                "maxSampleVelocityDifferenceKmPerSec": 2.6433004438309995,
+                "maxSegmentEndPositionDifferenceKm": 10606484.28892256,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.630990613593749,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 201,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 10646901.133398345,
+                "maxSampleVelocityDifferenceKmPerSec": 3.0809197152160905,
+                "maxSegmentEndPositionDifferenceKm": 10644729.625852492,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.6328164549018473,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            }
+          ],
+          "eventTopology": {
+            "same": false,
+            "baselineCount": 7,
+            "variantCount": 5
+          },
+          "structuralDifference": null
+        },
+        {
+          "id": "central-only",
+          "description": "Central body force only",
+          "allowedIds": [],
+          "scriptSha256": "fca2ee779935811271f44a56820716d226c32ad5cff9857658f6bf67103f6c3d",
+          "totalSamples": 2198,
+          "events": 5,
+          "deltaVMPerSec": 5153.643230093359,
+          "propellant": {
+            "usedKg": 6966.495507106551,
+            "remainingKg": 533.504492893449
+          },
+          "comparisonToFull": {
+            "comparedSegments": 5,
+            "comparedSamples": 2198,
+            "comparedEvents": 0,
+            "maxSamplePositionDifferenceKm": 11567573.318755854,
+            "maxSampleVelocityDifferenceKmPerSec": 3.0740784125028577,
+            "maxSegmentEndPositionDifferenceKm": 11565465.508322228,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 2.5790484115839143,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 4.547473508864641e-12,
+            "deltaVDifferenceMPerSec": 7.275957614183426e-12,
+            "propellantUsedDifferenceKg": 5.4569682106375694e-12,
+            "propellantRemainingDifferenceKg": 4.547473508864641e-12
+          },
+          "segmentComparisons": [
+            {
+              "id": "earth-departure",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 431,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 2040.6548710323018,
+                "maxSampleVelocityDifferenceKmPerSec": 0.01571009777716089,
+                "maxSegmentEndPositionDifferenceKm": 2040.6548710323018,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.01571009777716089,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 4.547473508864641e-12,
+                "deltaVDifferenceMPerSec": 7.275957614183426e-12,
+                "propellantUsedDifferenceKg": 5.4569682106375694e-12,
+                "propellantRemainingDifferenceKg": 4.547473508864641e-12
+              }
+            },
+            {
+              "id": "cruise",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 1259,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 11446080.06879448,
+                "maxSampleVelocityDifferenceKmPerSec": 1.2775093897170973,
+                "maxSegmentEndPositionDifferenceKm": 11446080.06879448,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 1.2775093897170973,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 4.547473508864641e-12,
+                "deltaVDifferenceMPerSec": 7.275957614183426e-12,
+                "propellantUsedDifferenceKg": 5.4569682106375694e-12,
+                "propellantRemainingDifferenceKg": 4.547473508864641e-12
+              }
+            },
+            {
+              "id": "mars-approach",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 265,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 11528762.742733862,
+                "maxSampleVelocityDifferenceKmPerSec": 2.5532756277865283,
+                "maxSegmentEndPositionDifferenceKm": 11526289.899037205,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.5532756277865283,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 4.547473508864641e-12,
+                "deltaVDifferenceMPerSec": 7.275957614183426e-12,
+                "propellantUsedDifferenceKg": 5.4569682106375694e-12,
+                "propellantRemainingDifferenceKg": 4.547473508864641e-12
+              }
+            },
+            {
+              "id": "mars-capture",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 42,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 11526289.899037205,
+                "maxSampleVelocityDifferenceKmPerSec": 2.586614247671529,
+                "maxSegmentEndPositionDifferenceKm": 11525871.40750211,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.5790484115839143,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 4.547473508864641e-12,
+                "deltaVDifferenceMPerSec": 7.275957614183426e-12,
+                "propellantUsedDifferenceKg": 5.4569682106375694e-12,
+                "propellantRemainingDifferenceKg": 4.547473508864641e-12
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 201,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 11567573.318755854,
+                "maxSampleVelocityDifferenceKmPerSec": 3.0740784125028577,
+                "maxSegmentEndPositionDifferenceKm": 11565465.508322228,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.5790475026933755,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 4.547473508864641e-12,
+                "deltaVDifferenceMPerSec": 7.275957614183426e-12,
+                "propellantUsedDifferenceKg": 5.4569682106375694e-12,
+                "propellantRemainingDifferenceKg": 4.547473508864641e-12
+              }
+            }
+          ],
+          "eventTopology": {
+            "same": false,
+            "baselineCount": 7,
+            "variantCount": 5
+          },
+          "structuralDifference": null
+        }
+      ]
+    },
+    "artemis-opf": {
+      "baselineScriptSha256": "5754e1f34161348f85b82f511c59052e328a3d6f25c8bf570ee2cff0fcf3b833",
+      "fullThirdBodies": [
+        "moon",
+        "sun"
+      ],
+      "variants": [
+        {
+          "id": "full",
+          "description": "All third bodies declared by the preset",
+          "allowedIds": [
+            "moon",
+            "sun"
+          ],
+          "scriptSha256": "5754e1f34161348f85b82f511c59052e328a3d6f25c8bf570ee2cff0fcf3b833",
+          "totalSamples": 305,
+          "events": 2,
+          "deltaVMPerSec": 178.6402320293187,
+          "propellant": {
+            "usedKg": 1292.628646293666,
+            "remainingKg": 6719.489544936689
+          },
+          "comparisonToFull": null,
+          "segmentComparisons": [],
+          "eventTopology": {
+            "same": true,
+            "baselineCount": 2,
+            "variantCount": 2
+          },
+          "structuralDifference": null
+        },
+        {
+          "id": "dominant",
+          "description": "Sun, local Earth/Moon/Mars bodies and Jupiter barycenter",
+          "allowedIds": [
+            "sun",
+            "earth",
+            "moon",
+            "mars-barycenter",
+            "jupiter-barycenter"
+          ],
+          "scriptSha256": "5754e1f34161348f85b82f511c59052e328a3d6f25c8bf570ee2cff0fcf3b833",
+          "totalSamples": 305,
+          "events": 2,
+          "deltaVMPerSec": 178.6402320293187,
+          "propellant": {
+            "usedKg": 1292.628646293666,
+            "remainingKg": 6719.489544936689
+          },
+          "comparisonToFull": {
+            "comparedSegments": 3,
+            "comparedSamples": 305,
+            "comparedEvents": 0,
+            "maxSamplePositionDifferenceKm": 0,
+            "maxSampleVelocityDifferenceKmPerSec": 0,
+            "maxSegmentEndPositionDifferenceKm": 0,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 0,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          },
+          "segmentComparisons": [
+            {
+              "id": "before-opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 34,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 0,
+                "maxSampleVelocityDifferenceKmPerSec": 0,
+                "maxSegmentEndPositionDifferenceKm": 0,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 17,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 0,
+                "maxSampleVelocityDifferenceKmPerSec": 0,
+                "maxSegmentEndPositionDifferenceKm": 0,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            },
+            {
+              "id": "after-opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 254,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 0,
+                "maxSampleVelocityDifferenceKmPerSec": 0,
+                "maxSegmentEndPositionDifferenceKm": 0,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 0,
+                "propellantUsedDifferenceKg": 0,
+                "propellantRemainingDifferenceKg": 0
+              }
+            }
+          ],
+          "eventTopology": {
+            "same": true,
+            "baselineCount": 2,
+            "variantCount": 2
+          },
+          "structuralDifference": null
+        },
+        {
+          "id": "sun-only",
+          "description": "Solar third-body force only",
+          "allowedIds": [
+            "sun"
+          ],
+          "scriptSha256": "d59133f928fdef9be7f3b77d4072f9467fd6659cc5c234ac82be4c91dd820575",
+          "totalSamples": 305,
+          "events": 2,
+          "deltaVMPerSec": 178.64023202931548,
+          "propellant": {
+            "usedKg": 1292.6286462936405,
+            "remainingKg": 6719.489544936714
+          },
+          "comparisonToFull": {
+            "comparedSegments": 3,
+            "comparedSamples": 305,
+            "comparedEvents": 0,
+            "maxSamplePositionDifferenceKm": 3946.048976178104,
+            "maxSampleVelocityDifferenceKmPerSec": 2.20734323328734,
+            "maxSegmentEndPositionDifferenceKm": 3946.048976178104,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 2.20734323328734,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 2.546585164964199e-11,
+            "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+            "propellantUsedDifferenceKg": 2.546585164964199e-11,
+            "propellantRemainingDifferenceKg": 2.546585164964199e-11
+          },
+          "segmentComparisons": [
+            {
+              "id": "before-opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 34,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 41.38255268103593,
+                "maxSampleVelocityDifferenceKmPerSec": 0.26878109745834183,
+                "maxSegmentEndPositionDifferenceKm": 41.38255268103593,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.26878109745834183,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+                "propellantUsedDifferenceKg": 2.546585164964199e-11,
+                "propellantRemainingDifferenceKg": 2.546585164964199e-11
+              }
+            },
+            {
+              "id": "opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 17,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 92.56259749791566,
+                "maxSampleVelocityDifferenceKmPerSec": 0.41924513148660575,
+                "maxSegmentEndPositionDifferenceKm": 92.56259749791566,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.41924513148660575,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 2.546585164964199e-11,
+                "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+                "propellantUsedDifferenceKg": 2.546585164964199e-11,
+                "propellantRemainingDifferenceKg": 2.546585164964199e-11
+              }
+            },
+            {
+              "id": "after-opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 254,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 3946.048976178104,
+                "maxSampleVelocityDifferenceKmPerSec": 2.20734323328734,
+                "maxSegmentEndPositionDifferenceKm": 3946.048976178104,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.20734323328734,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 2.546585164964199e-11,
+                "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+                "propellantUsedDifferenceKg": 2.546585164964199e-11,
+                "propellantRemainingDifferenceKg": 2.546585164964199e-11
+              }
+            }
+          ],
+          "eventTopology": {
+            "same": true,
+            "baselineCount": 2,
+            "variantCount": 2
+          },
+          "structuralDifference": null
+        },
+        {
+          "id": "central-only",
+          "description": "Central body force only",
+          "allowedIds": [],
+          "scriptSha256": "14819fece8a14f4b78f7c2d7fa1f95f682e8981e66ade6a02d6c1e0fcb1811d2",
+          "totalSamples": 305,
+          "events": 2,
+          "deltaVMPerSec": 178.64023202931548,
+          "propellant": {
+            "usedKg": 1292.6286462936405,
+            "remainingKg": 6719.489544936714
+          },
+          "comparisonToFull": {
+            "comparedSegments": 3,
+            "comparedSamples": 305,
+            "comparedEvents": 0,
+            "maxSamplePositionDifferenceKm": 3946.0605467564646,
+            "maxSampleVelocityDifferenceKmPerSec": 2.207379492260961,
+            "maxSegmentEndPositionDifferenceKm": 3946.0605467564646,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 2.207379492260961,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 2.546585164964199e-11,
+            "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+            "propellantUsedDifferenceKg": 2.546585164964199e-11,
+            "propellantRemainingDifferenceKg": 2.546585164964199e-11
+          },
+          "segmentComparisons": [
+            {
+              "id": "before-opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 34,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 41.381537444186684,
+                "maxSampleVelocityDifferenceKmPerSec": 0.26877510524212805,
+                "maxSegmentEndPositionDifferenceKm": 41.381537444186684,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.26877510524212805,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 0,
+                "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+                "propellantUsedDifferenceKg": 2.546585164964199e-11,
+                "propellantRemainingDifferenceKg": 2.546585164964199e-11
+              }
+            },
+            {
+              "id": "opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 17,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 92.56052761181331,
+                "maxSampleVelocityDifferenceKmPerSec": 0.41923708209134214,
+                "maxSegmentEndPositionDifferenceKm": 92.56052761181331,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 0.41923708209134214,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 2.546585164964199e-11,
+                "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+                "propellantUsedDifferenceKg": 2.546585164964199e-11,
+                "propellantRemainingDifferenceKg": 2.546585164964199e-11
+              }
+            },
+            {
+              "id": "after-opf",
+              "comparison": {
+                "comparedSegments": 1,
+                "comparedSamples": 254,
+                "comparedEvents": 0,
+                "maxSamplePositionDifferenceKm": 3946.0605467564646,
+                "maxSampleVelocityDifferenceKmPerSec": 2.207379492260961,
+                "maxSegmentEndPositionDifferenceKm": 3946.0605467564646,
+                "maxSegmentEndVelocityDifferenceKmPerSec": 2.207379492260961,
+                "maxEventTimeDifferenceS": 0,
+                "maxMassDifferenceKg": 2.546585164964199e-11,
+                "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+                "propellantUsedDifferenceKg": 2.546585164964199e-11,
+                "propellantRemainingDifferenceKg": 2.546585164964199e-11
+              }
+            }
+          ],
+          "eventTopology": {
+            "same": true,
+            "baselineCount": 2,
+            "variantCount": 2
+          },
+          "structuralDifference": null
+        }
+      ]
+    }
+  }
+}

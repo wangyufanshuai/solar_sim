@@ -52,21 +52,45 @@
 - `ring-planet-shadow-edge`：太阳仰角 23.6°，边缘半径误差 0.0055 R_S，容差 0.015。
 - 新增 `ring-planet-shadow-edge-low-sun`：太阳仰角 2.5°，相当于 2024 年底接近春分点时，误差 0.0094 R_S。
 
-## 没做到的
+## 第二个日期：2024-12-15（补做，2026-12-05）
 
-计划要求的第二个日期是环对太阳几乎侧向，例如 2024-12-15。这个日期在页面上做不了：
+上一轮在页面上做不了这一项，原因是没有跳转。Codex 加了开发用的起始历元 `/?epoch=<UTC>`（`initial-epoch.md`，只在 `next dev` 下生效，页面加载后停在该时刻），现在可以补做。
 
-- 主页面时钟是从 J2000 开始的 N 体积分，`PhysicsRuntime` 没有跳转接口；
-- 图集 HUD 也没有倍速按钮。
+- **参考**：没有重新下载，直接解析已有的原始文件，生成 `scripts/a11/horizons-saturn-ring-reference-2024-12.json`，共 93 行，覆盖 2024-11-01 至 2025-02-01。原始文件的 SHA-256 与下表一致。
+- **页面**：`/?dev=1&opening=0&epoch=2024-12-15T00:00:00Z`，暂停在 JD TDB 2460659.5008。机位规则、像素筛选和判据都与 2000 年那次相同。
 
-现在只有 GPU 回归里的低仰角解析检查。
+| 项 | 数值 |
+| --- | ---: |
+| 页面 `uEclSun` 对 Horizons 太阳方向 | 0.017″ |
+| B′（太阳在环面上的仰角）：页面 | 2.10998° |
+| B′：Horizons 太阳对 IAU 2015 土星极 | 2.10998° |
+| B′ 差 | −7.6e-7°（0.003″），页面环法线与 IAU 极夹角为 0 |
+| IoU | **0.9993** |
+| 边界距离 中位 / p90 / p99 / 最大 | **0 / 0 / 1 / 1 px**，超过 1.5 px 的 0 / 295 |
+| 预测半影宽 | 55 px |
+| 影外开/关比 p1 / 中位 / ±1 % 内 | 0.94 / 1.00 / 95.7 % |
 
-要在页面上检查，需要 Codex 给物理运行时加跳转，或给出一个开发用的起始历元参数。之后的步骤：
+- 判据“影边 < 1 px”：通过。按 2000 年那次的口径，边界距离按像素网格计，没有一个边界像素离预测边界超过 1.5 px。
+- 卫星影的位置不在这一项里判：起始历元下外层卫星的相位是近似的。
 
-1. 用 `REF=<文件> npx tsx scripts/a11/saturn-planet-shadow-on-rings.mts --fetch 2024-11-01 2025-02-01` 取参考；
-2. 用同一脚本、设 `REF` 再跑一次。
+截图：
 
-那个窗口的 Horizons 原始文件已经下载过一次，留在 `D:\SolarSimData\horizons\`：
+- `epoch-2024-12-15-on.jpg`、`epoch-2024-12-15-off.jpg`：同一时刻、同一机位，环上行星影分别开和关；
+- `epoch-2024-12-15.json`：数值。
+
+仰角只有 2.1°，影子在环上拉得很长，越过环的外缘。
+
+重跑：
+
+```
+RAW=output/a11-horizons/horizons-10-wrt-699-1d-2024-11-01.txt REF=scripts/a11/horizons-saturn-ring-reference-2024-12.json npx tsx scripts/a11/saturn-planet-shadow-on-rings.mts --fetch 2024-11-01 2025-02-01
+SAVE_OFF=1 EPOCH=2024-12-15T00:00:00Z REF=scripts/a11/horizons-saturn-ring-reference-2024-12.json BASE_URL=http://127.0.0.1:3002 PW_CHANNEL=msedge npx tsx scripts/a11/saturn-planet-shadow-on-rings.mts epoch-2024-12-15
+```
+
+- 第一行不联网，用已有原始文件生成参考；
+- 第二行一次约 1 分钟。
+
+原始文件：
 
 | 文件 | 来源 | 大小 | SHA-256 |
 | --- | --- | --- | --- |
@@ -86,5 +110,6 @@
 - `app/components/SolarSystemBodies.tsx`
 - `app/lib/visual-physics/visualPhysicsSuite.ts`
 - `app/lib/visual-physics/validation/visual-physics-gpu.json`
-- `scripts/a11/saturn-planet-shadow-on-rings.mts`
+- `scripts/a11/saturn-planet-shadow-on-rings.mts`（2026-12-05 加 `EPOCH`、`RAW`、`SAVE_OFF` 和 B′ 输出）
+- `scripts/a11/horizons-saturn-ring-reference-2024-12.json`
 - `docs/screenshots/m7a-ring-planet-shadow/*`

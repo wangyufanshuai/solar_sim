@@ -1,0 +1,70 @@
+{
+  "schema": "f7-nrho-sensitivity-v1",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "revision": "de440s-2020-12-21",
+    "epochTdbSeconds": 0,
+    "frame": "Earth-centred ICRF"
+  },
+  "model": {
+    "durationS": 566977.2124957149,
+    "centralBody": "earth",
+    "thirdBodies": [
+      "moon",
+      "sun"
+    ],
+    "omissions": [
+      "Earth harmonics",
+      "SRP",
+      "atmosphere",
+      "thrust"
+    ]
+  },
+  "nominal": {
+    "seedPeriodDays": 6.5622362557374405,
+    "initialStateSI": [
+      -278154140.2732666,
+      -255768958.53295714,
+      -69625708.07640786,
+      1871.6960538468368,
+      -1809.9053993491925,
+      -828.751179271177
+    ],
+    "variationalFinalStateSI": [
+      721274239.1085865,
+      -1090595003.5887094,
+      -479252453.6182992,
+      1729.3254715158923,
+      -1343.4863644785185,
+      -672.3151389050952
+    ]
+  },
+  "variational": {
+    "jacobianSource": "finite-difference",
+    "acceptedSteps": 3153,
+    "rejectedSteps": 0,
+    "maxSingularValueEstimate": 639925.6396614971,
+    "positionRowNormsMPerM": [
+      604723.1684364437,
+      605463.0839200307,
+      500745.5250672533
+    ],
+    "velocityRowNormsPerSec": [
+      1.0373449855801027,
+      1.1511533099590077,
+      0.8576872259845294
+    ]
+  },
+  "injection": {
+    "sampleCount": 64,
+    "seed": 20261204,
+    "sigmaPositionM": 100,
+    "sigmaVelocityMPerSec": 0.0001,
+    "maxNonlinearLinearPositionErrorM": 0.04384678591863552,
+    "p95NonlinearLinearPositionErrorM": 0.0187420754021891,
+    "maxNonlinearLinearVelocityErrorMPerSec": 7.642103096014903e-8,
+    "p95NonlinearLinearVelocityErrorMPerSec": 3.2878967844549465e-8
+  }
+}

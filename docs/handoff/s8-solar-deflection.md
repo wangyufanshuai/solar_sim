@@ -20,3 +20,9 @@ $env:SOLAR_SIM_S6_DATA_DIR = 'D:/SolarSimData/catalogs/s6'
 node --import tsx scripts/validate-solar-deflection.mts --check
 node node_modules/vitest/vitest.mjs run app/components/flight/lightDeflection.test.ts
 ```
+
+## Codex 物理模块
+
+验证脚本现在使用 app/lib/astro/solarDeflection.ts 的纯函数模型，不依赖页面组件。该模块提供 deflectionRad、apparentElongationRad、deflectStar 和 angleBetween，组件可继续作为视觉适配层。
+
+纯函数测试覆盖日缘 1.751181073″、γ = 0 半值、×1000 显示方向和非法几何。验证结果仍为 22 条射线，最大独立直线积分相对差 3.153×10⁻14。

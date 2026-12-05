@@ -51,6 +51,8 @@ import { loadArtemisEarthMoonPlayback, type ArtemisEarthMoonPlayback } from "../
 import type { ArtemisTimelineEvent } from "../../lib/flight/artemisReplay";
 import artemisEngineering from "../../../docs/handoff/f7-artemis-engineering-report.json";
 import apolloReport from "../../../docs/handoff/f7-apollo-free-return-report.json";
+// F7-d: the same TLI state under DE440 Moon + Sun gravity, no retargeting (Codex sensitivity report)
+import apolloDe440 from "../../../docs/handoff/f7-apollo-free-return-de440-report.json";
 import { loadDe440Service } from "./flightEphemeris";
 import OrionCloseUp, { OrionBurnList, useOrionCloseUpData, type CloseUpView } from "./OrionCloseUp";
 import {
@@ -782,6 +784,9 @@ export default function EarthMoonView() {
             </div>
             <div style={{ color: TEXT.muted }}>
               模型：同一个地月 CR3BP（μ = {MU.toFixed(9)}），平面轨道，不含月球偏心运动、太阳摄动、非球形引力、大气，也没有导航与制导误差；近地点以下按真空计算。设计与数据：Codex（<code>apolloFreeReturn.ts</code>），经 <code>flightPlayback.ts</code> 读取。
+            </div>
+            <div style={{ color: TEXT.muted }} data-testid="apollo-de440-note">
+              这条轨迹只在上述 CR3BP 里成立：把同一 TLI 初态放进 DE440 月球与太阳引力、不重新打靶，最低月面高度为 {apolloDe440.minLunarAltitudeKm.value.toFixed(0).replace("-", "−")} km，即撞上月球，到不了地球再入界面（Codex 敏感性报告 <code>f7-apollo-free-return-de440</code>）。
             </div>
           </>
         ) : null}

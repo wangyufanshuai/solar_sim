@@ -1,0 +1,64 @@
+{
+  "schema": "s8-mercury-perihelion-1pn-v1",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "revision": "de440s-2020-12-21",
+    "epochTdbSeconds": 0,
+    "frame": "Sun-centred ICRF",
+    "timeScale": "TDB"
+  },
+  "model": {
+    "durationS": 3155760000,
+    "durationJulianYears": 100,
+    "centralBody": "sun",
+    "centralMuM3PerSec2": 132712440041279420000,
+    "newtonian": "point-mass Newtonian two-body",
+    "relativistic": "point-mass plus static Schwarzschild 1PN correction",
+    "omissions": [
+      "other planets",
+      "solar J2",
+      "solar quadrupole time variation",
+      "asteroid perturbations",
+      "ephemeris fitting"
+    ],
+    "periapsisExtraction": "DOP853 periapsis event roots followed by a second propagation at the event epochs"
+  },
+  "initialOrbit": {
+    "semiMajorAxisM": 57909074636.493546,
+    "eccentricity": 0.205630161806104,
+    "orbitalPeriodS": 7600531.950292889,
+    "periapses": {
+      "newtonian": 415,
+      "relativistic": 415
+    }
+  },
+  "precessionArcsecPerJulianCentury": {
+    "newtonian": -7.97350819300403e-8,
+    "schwarzschild1PN": 42.9806442849942,
+    "closedForm": 42.98065080912141,
+    "newtonianAbsoluteRate": 7.97350819300403e-8,
+    "onePNRelativeError": 1.5179219219424024e-7
+  },
+  "diagnostics": {
+    "newtonian": {
+      "acceptedSteps": 146105,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.000004248741880081776,
+      "minStepS": 1,
+      "maxStepS": 21600
+    },
+    "schwarzschild1PN": {
+      "acceptedSteps": 146105,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.000004245308245575829,
+      "minStepS": 1,
+      "maxStepS": 21600
+    },
+    "meanEccentricity": {
+      "newtonian": 0.2056301618060704,
+      "schwarzschild1PN": 0.2056299863578621
+    }
+  }
+}

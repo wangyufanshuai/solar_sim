@@ -1,0 +1,1226 @@
+{
+  "sources": {
+    "de440s": {
+      "fileName": "de440s.bsp",
+      "bytes": 32726016,
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+    },
+    "horizons": {
+      "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "files": [
+        {
+          "fileName": "horizons-599-sun-centred-5m.txt",
+          "body": "jupiter",
+          "target": "599",
+          "solution": "jup365_merged",
+          "byteLength": 1067148,
+          "sha256": "c20181009a693ad59c742d1af1901d6a4846e7f7ff7c62b673e14512ecea2897"
+        },
+        {
+          "fileName": "horizons-501-sun-centred-5m.txt",
+          "body": "io",
+          "target": "501",
+          "solution": "jup365_merged",
+          "byteLength": 1067148,
+          "sha256": "5fdafbd8cc11ca2bde3e68f1a1445afd3b7e76a87671ea94feb1865da9ef5b8f"
+        },
+        {
+          "fileName": "horizons-502-sun-centred-5m.txt",
+          "body": "europa",
+          "target": "502",
+          "solution": "jup365_merged",
+          "byteLength": 1067148,
+          "sha256": "d48fea99b0cfa83a1db7192c488e0b1be1679471d7eb5fd3d93e299f6f28c906"
+        },
+        {
+          "fileName": "horizons-503-sun-centred-5m.txt",
+          "body": "ganymede",
+          "target": "503",
+          "solution": "jup365_merged",
+          "byteLength": 1067148,
+          "sha256": "1ff41b75a8cb5666997dbd472a28f5523ba24ef1041bf3b578928c14f65b4df5"
+        },
+        {
+          "fileName": "horizons-504-sun-centred-5m.txt",
+          "body": "callisto",
+          "target": "504",
+          "solution": "jup365_merged",
+          "byteLength": 1067148,
+          "sha256": "2ceaaf6d40903d84071de6dc6261f3f1dbede4137fd5f36f5c4048968bd77b56"
+        }
+      ]
+    }
+  },
+  "coordinateConvention": "Geometric ECLIPJ2000, Jupiter physical centre, TDB seconds since J2000, km, spherical Jupiter",
+  "reference": "Full 5-minute Horizons archive with independent cross-product and two-sphere cone contact equations",
+  "window": {
+    "startTdbSeconds": 0,
+    "endTdbSeconds": 2592000,
+    "archivedStepSeconds": 300,
+    "productStepSeconds": 900,
+    "productSamples": 2881,
+    "productBytes": 519253
+  },
+  "heldOutSamples": 5760,
+  "maxSunPositionKm": 0.054802180283846466,
+  "vectors": {
+    "io": {
+      "maxMoonPositionKm": 0.03339076451906606,
+      "maxShadowSurfaceKm": 0.034797667577410006,
+      "commonSurfaceSamples": 291,
+      "visibilityDifferences": 0
+    },
+    "europa": {
+      "maxMoonPositionKm": 0.0037571897001314075,
+      "maxShadowSurfaceKm": 0.004145900875219105,
+      "commonSurfaceSamples": 177,
+      "visibilityDifferences": 0
+    },
+    "ganymede": {
+      "maxMoonPositionKm": 0.0009491717938667365,
+      "maxShadowSurfaceKm": 0.001637854346882679,
+      "commonSurfaceSamples": 69,
+      "visibilityDifferences": 0
+    },
+    "callisto": {
+      "maxMoonPositionKm": 0.0009010994307329611,
+      "maxShadowSurfaceKm": 0,
+      "commonSurfaceSamples": 0,
+      "visibilityDifferences": 0
+    }
+  },
+  "maxAbsoluteContactSeconds": 0.0003,
+  "contacts": [
+    {
+      "moonId": "io",
+      "kind": "shadow",
+      "maxAbsoluteSeconds": 0.0003,
+      "events": [
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 80257.4803,
+          "productTdbSeconds": 80257.4803,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 87955.7375,
+          "productTdbSeconds": 87955.7376,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 233188.013,
+          "productTdbSeconds": 233188.013,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 240885.8642,
+          "productTdbSeconds": 240885.8644,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 386112.9859,
+          "productTdbSeconds": 386112.9859,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 393810.5173,
+          "productTdbSeconds": 393810.5175,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 539043.2087,
+          "productTdbSeconds": 539043.2086,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 546740.5517,
+          "productTdbSeconds": 546740.5519,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 691966.6125,
+          "productTdbSeconds": 691966.6124,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 699663.6271,
+          "productTdbSeconds": 699663.6273,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 844897.1092,
+          "productTdbSeconds": 844897.109,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 852593.6612,
+          "productTdbSeconds": 852593.6614,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 997822.1326,
+          "productTdbSeconds": 997822.1325,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1005518.3239,
+          "productTdbSeconds": 1005518.3241,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1150752.5367,
+          "productTdbSeconds": 1150752.5365,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1158448.4824,
+          "productTdbSeconds": 1158448.4825,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1303676.0504,
+          "productTdbSeconds": 1303676.0502,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1311371.6182,
+          "productTdbSeconds": 1311371.6183,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1456606.5625,
+          "productTdbSeconds": 1456606.5623,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1464301.6214,
+          "productTdbSeconds": 1464301.6214,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1609531.5925,
+          "productTdbSeconds": 1609531.5922,
+          "deltaSeconds": -0.0003
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1617226.2788,
+          "productTdbSeconds": 1617226.2788,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1762461.9734,
+          "productTdbSeconds": 1762461.9732,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1770156.381,
+          "productTdbSeconds": 1770156.381,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1915385.3315,
+          "productTdbSeconds": 1915385.3313,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1923079.3185,
+          "productTdbSeconds": 1923079.3187,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2068315.6243,
+          "productTdbSeconds": 2068315.6243,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2076009.0429,
+          "productTdbSeconds": 2076009.0431,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2221240.5703,
+          "productTdbSeconds": 2221240.5703,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2228933.576,
+          "productTdbSeconds": 2228933.5762,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2374170.955,
+          "productTdbSeconds": 2374170.955,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2381863.6235,
+          "productTdbSeconds": 2381863.6237,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2527094.2611,
+          "productTdbSeconds": 2527094.261,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2534786.4679,
+          "productTdbSeconds": 2534786.468,
+          "deltaSeconds": 0.0001
+        }
+      ]
+    },
+    {
+      "moonId": "europa",
+      "kind": "shadow",
+      "maxAbsoluteSeconds": 0.0001,
+      "events": [
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 7720.7329,
+          "productTdbSeconds": 7720.733,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 305807.0296,
+          "productTdbSeconds": 305807.0296,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 314772.3251,
+          "productTdbSeconds": 314772.3251,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 612861.5608,
+          "productTdbSeconds": 612861.5608,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 621825.291,
+          "productTdbSeconds": 621825.2909,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 919912.6738,
+          "productTdbSeconds": 919912.6739,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 928876.6726,
+          "productTdbSeconds": 928876.6726,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1226966.445,
+          "productTdbSeconds": 1226966.445,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1235929.258,
+          "productTdbSeconds": 1235929.258,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1534019.5301,
+          "productTdbSeconds": 1534019.5301,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1542983.0764,
+          "productTdbSeconds": 1542983.0765,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1841070.8592,
+          "productTdbSeconds": 1841070.8591,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1850033.852,
+          "productTdbSeconds": 1850033.852,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2148123.3216,
+          "productTdbSeconds": 2148123.3216,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2157087.3353,
+          "productTdbSeconds": 2157087.3353,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2455174.3465,
+          "productTdbSeconds": 2455174.3465,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2464138.3482,
+          "productTdbSeconds": 2464138.3482,
+          "deltaSeconds": 0
+        }
+      ]
+    },
+    {
+      "moonId": "ganymede",
+      "kind": "shadow",
+      "maxAbsoluteSeconds": 0.0001,
+      "events": [
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 609100.7079,
+          "productTdbSeconds": 609100.7079,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 616993.7774,
+          "productTdbSeconds": 616993.7775,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1228377.1428,
+          "productTdbSeconds": 1228377.1428,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1236233.787,
+          "productTdbSeconds": 1236233.7871,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 1847667.0596,
+          "productTdbSeconds": 1847667.0596,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 1855487.4133,
+          "productTdbSeconds": 1855487.4133,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "shadow-ingress",
+          "referenceTdbSeconds": 2466965.3164,
+          "productTdbSeconds": 2466965.3165,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "shadow-egress",
+          "referenceTdbSeconds": 2474751.4148,
+          "productTdbSeconds": 2474751.4148,
+          "deltaSeconds": 0
+        }
+      ]
+    },
+    {
+      "moonId": "callisto",
+      "kind": "shadow",
+      "maxAbsoluteSeconds": 0,
+      "events": []
+    },
+    {
+      "moonId": "io",
+      "kind": "umbra",
+      "maxAbsoluteSeconds": 0.0002,
+      "events": [
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 3915.0386,
+          "productTdbSeconds": 3915.0384,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 11520.3141,
+          "productTdbSeconds": 11520.3141,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 156832.6153,
+          "productTdbSeconds": 156832.6151,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 164437.501,
+          "productTdbSeconds": 164437.5011,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 309749.2087,
+          "productTdbSeconds": 309749.2086,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 317353.5158,
+          "productTdbSeconds": 317353.5159,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 462665.6234,
+          "productTdbSeconds": 462665.6233,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 470269.4583,
+          "productTdbSeconds": 470269.4585,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 615583.697,
+          "productTdbSeconds": 615583.697,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 623186.9734,
+          "productTdbSeconds": 623186.9736,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 768501.3921,
+          "productTdbSeconds": 768501.392,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 776104.3707,
+          "productTdbSeconds": 776104.3709,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 921417.7798,
+          "productTdbSeconds": 921417.7796,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 929020.3241,
+          "productTdbSeconds": 929020.3242,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1074334.0182,
+          "productTdbSeconds": 1074334.018,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1081936.2107,
+          "productTdbSeconds": 1081936.2108,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1227251.7582,
+          "productTdbSeconds": 1227251.758,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1234853.4801,
+          "productTdbSeconds": 1234853.4801,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1380169.4427,
+          "productTdbSeconds": 1380169.4425,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1387770.9475,
+          "productTdbSeconds": 1387770.9476,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1533085.6689,
+          "productTdbSeconds": 1533085.6687,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1540686.8478,
+          "productTdbSeconds": 1540686.8479,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1686001.9018,
+          "productTdbSeconds": 1686001.9016,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1693602.839,
+          "productTdbSeconds": 1693602.8391,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1838919.5011,
+          "productTdbSeconds": 1838919.501,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1846520.0532,
+          "productTdbSeconds": 1846520.0533,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1991837.3688,
+          "productTdbSeconds": 1991837.3687,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1999437.7879,
+          "productTdbSeconds": 1999437.788,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 2144753.6456,
+          "productTdbSeconds": 2144753.6456,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 2152353.8431,
+          "productTdbSeconds": 2152353.8432,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 2297669.9837,
+          "productTdbSeconds": 2297669.9836,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 2305270.0797,
+          "productTdbSeconds": 2305270.0799,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 2450587.3855,
+          "productTdbSeconds": 2450587.3855,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 2458187.2002,
+          "productTdbSeconds": 2458187.2004,
+          "deltaSeconds": 0.0002
+        }
+      ]
+    },
+    {
+      "moonId": "europa",
+      "kind": "umbra",
+      "maxAbsoluteSeconds": 0.0001,
+      "events": [
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 151968.1228,
+          "productTdbSeconds": 151968.1228,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 160971.1713,
+          "productTdbSeconds": 160971.1713,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 459087.6541,
+          "productTdbSeconds": 459087.6541,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 468090.327,
+          "productTdbSeconds": 468090.3271,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 766262.8388,
+          "productTdbSeconds": 766262.8387,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 775265.5936,
+          "productTdbSeconds": 775265.5937,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1073381.2488,
+          "productTdbSeconds": 1073381.2489,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1082383.7699,
+          "productTdbSeconds": 1082383.7699,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1380555.1873,
+          "productTdbSeconds": 1380555.1873,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1389557.3222,
+          "productTdbSeconds": 1389557.3222,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1687673.1501,
+          "productTdbSeconds": 1687673.1501,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1696674.9903,
+          "productTdbSeconds": 1696674.9903,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1994847.0407,
+          "productTdbSeconds": 1994847.0407,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 2003848.0814,
+          "productTdbSeconds": 2003848.0814,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 2301966.286,
+          "productTdbSeconds": 2301966.286,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 2310967.0688,
+          "productTdbSeconds": 2310967.0688,
+          "deltaSeconds": 0
+        }
+      ]
+    },
+    {
+      "moonId": "ganymede",
+      "kind": "umbra",
+      "maxAbsoluteSeconds": 0.0001,
+      "events": [
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 299009.2719,
+          "productTdbSeconds": 299009.2718,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 306677.3107,
+          "productTdbSeconds": 306677.3107,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 918335.7317,
+          "productTdbSeconds": 918335.7316,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 925964.3506,
+          "productTdbSeconds": 925964.3506,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 1537623.4718,
+          "productTdbSeconds": 1537623.4718,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 1545215.0047,
+          "productTdbSeconds": 1545215.0047,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "umbra-ingress",
+          "referenceTdbSeconds": 2156925.8809,
+          "productTdbSeconds": 2156925.8808,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "umbra-egress",
+          "referenceTdbSeconds": 2164482.6344,
+          "productTdbSeconds": 2164482.6345,
+          "deltaSeconds": 0.0001
+        }
+      ]
+    },
+    {
+      "moonId": "callisto",
+      "kind": "umbra",
+      "maxAbsoluteSeconds": 0,
+      "events": []
+    },
+    {
+      "moonId": "io",
+      "kind": "penumbra",
+      "maxAbsoluteSeconds": 0.0003,
+      "events": [
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 3867.2603,
+          "productTdbSeconds": 3867.2602,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 11568.0808,
+          "productTdbSeconds": 11568.0809,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 156784.8361,
+          "productTdbSeconds": 156784.836,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 164485.2698,
+          "productTdbSeconds": 164485.27,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 309701.4335,
+          "productTdbSeconds": 309701.4334,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 317401.2827,
+          "productTdbSeconds": 317401.2828,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 462617.8493,
+          "productTdbSeconds": 462617.8493,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 470317.2258,
+          "productTdbSeconds": 470317.2259,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 615535.9273,
+          "productTdbSeconds": 615535.9272,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 623234.7381,
+          "productTdbSeconds": 623234.7383,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 768453.6207,
+          "productTdbSeconds": 768453.6205,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 776152.1384,
+          "productTdbSeconds": 776152.1386,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 921370.0108,
+          "productTdbSeconds": 921370.0106,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 929068.0911,
+          "productTdbSeconds": 929068.0913,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1074286.2493,
+          "productTdbSeconds": 1074286.2491,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1081983.9795,
+          "productTdbSeconds": 1081983.9797,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1227203.9928,
+          "productTdbSeconds": 1227203.9926,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1234901.2468,
+          "productTdbSeconds": 1234901.2468,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1380121.6752,
+          "productTdbSeconds": 1380121.675,
+          "deltaSeconds": -0.0002
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1387818.7178,
+          "productTdbSeconds": 1387818.7178,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1533037.9029,
+          "productTdbSeconds": 1533037.9028,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1540734.6183,
+          "productTdbSeconds": 1540734.6184,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1685954.135,
+          "productTdbSeconds": 1685954.1349,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1693650.6123,
+          "productTdbSeconds": 1693650.6124,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1838871.7373,
+          "productTdbSeconds": 1838871.7372,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1846567.8248,
+          "productTdbSeconds": 1846567.8249,
+          "deltaSeconds": 0.0001
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1991789.6023,
+          "productTdbSeconds": 1991789.6022,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1999485.5638,
+          "productTdbSeconds": 1999485.564,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 2144705.8796,
+          "productTdbSeconds": 2144705.8796,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 2152401.6201,
+          "productTdbSeconds": 2152401.6203,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 2297622.2155,
+          "productTdbSeconds": 2297622.2155,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 2305317.8608,
+          "productTdbSeconds": 2305317.861,
+          "deltaSeconds": 0.0002
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 2450539.6193,
+          "productTdbSeconds": 2450539.6192,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 2458234.9805,
+          "productTdbSeconds": 2458234.9808,
+          "deltaSeconds": 0.0003
+        }
+      ]
+    },
+    {
+      "moonId": "europa",
+      "kind": "penumbra",
+      "maxAbsoluteSeconds": 0,
+      "events": [
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 151862.4768,
+          "productTdbSeconds": 151862.4768,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 161076.8478,
+          "productTdbSeconds": 161076.8478,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 458982.0032,
+          "productTdbSeconds": 458982.0032,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 468196.0029,
+          "productTdbSeconds": 468196.0029,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 766157.17,
+          "productTdbSeconds": 766157.17,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 775371.2726,
+          "productTdbSeconds": 775371.2726,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1073275.5786,
+          "productTdbSeconds": 1073275.5786,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1082489.445,
+          "productTdbSeconds": 1082489.445,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1380449.5215,
+          "productTdbSeconds": 1380449.5215,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1389662.9777,
+          "productTdbSeconds": 1389662.9777,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1687567.4937,
+          "productTdbSeconds": 1687567.4937,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1696780.6312,
+          "productTdbSeconds": 1696780.6312,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1994741.4111,
+          "productTdbSeconds": 1994741.4111,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 2003953.6809,
+          "productTdbSeconds": 2003953.6809,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 2301860.6718,
+          "productTdbSeconds": 2301860.6718,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 2311072.6472,
+          "productTdbSeconds": 2311072.6472,
+          "deltaSeconds": 0
+        }
+      ]
+    },
+    {
+      "moonId": "ganymede",
+      "kind": "penumbra",
+      "maxAbsoluteSeconds": 0.0001,
+      "events": [
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 298710.0438,
+          "productTdbSeconds": 298710.0438,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 306976.5727,
+          "productTdbSeconds": 306976.5727,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 918035.0271,
+          "productTdbSeconds": 918035.027,
+          "deltaSeconds": -0.0001
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 926265.0861,
+          "productTdbSeconds": 926265.0861,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 1537321.4737,
+          "productTdbSeconds": 1537321.4737,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 1545517.0339,
+          "productTdbSeconds": 1545517.0339,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-ingress",
+          "referenceTdbSeconds": 2156622.8103,
+          "productTdbSeconds": 2156622.8103,
+          "deltaSeconds": 0
+        },
+        {
+          "kind": "penumbra-egress",
+          "referenceTdbSeconds": 2164785.7368,
+          "productTdbSeconds": 2164785.7368,
+          "deltaSeconds": 0
+        }
+      ]
+    },
+    {
+      "moonId": "callisto",
+      "kind": "penumbra",
+      "maxAbsoluteSeconds": 0,
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "schema": "f10-integrator-convergence-v1",
+  "generatedBy": "scripts/validate-f10-integrator-convergence.mts",
+  "kernel": {
+    "revision": "de440s-2020-12-21",
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "path": "D:\\SolarSimData\\ephemeris\\de440s.bsp"
+  },
+  "toleranceLevels": [
+    1e-9,
+    1e-11,
+    3e-13,
+    3e-14
+  ],
+  "referenceTolerance": 3e-14,
+  "modelNotes": [
+    "Only relativeTolerance is changed. Force models, absolute tolerances, sample schedules, event definitions and DE440 revision are retained.",
+    "Reference rows use the tightest listed tolerance and are a numerical convergence reference, not an independent physical truth source.",
+    "Differences against archived mission data remain model/reference differences and are not relabeled as integration error."
+  ],
+  "presets": {
+    "apollo-free-return": {
+      "sourceScriptSha256": "dcdcb6f46ed827b2018cd689beda6c1144a30b554d8faa88f76a6056174de7ea",
+      "sourceIntegrator": {
+        "maxStepS": 60,
+        "relativeTolerance": 2e-13,
+        "absoluteTolerance": [
+          0.00001,
+          0.00001,
+          0.00001,
+          1e-8,
+          1e-8,
+          1e-8,
+          1e-8
+        ]
+      },
+      "samples": 1604,
+      "events": 5,
+      "sourceToReference": {
+        "comparedSegments": 2,
+        "comparedSamples": 1604,
+        "comparedEvents": 5,
+        "maxSamplePositionDifferenceKm": 3.2665448546574524e-7,
+        "maxSampleVelocityDifferenceKmPerSec": 2.843811787844527e-10,
+        "maxSegmentEndPositionDifferenceKm": 3.236566953299418e-7,
+        "maxSegmentEndVelocityDifferenceKmPerSec": 2.768816790956382e-10,
+        "maxEventTimeDifferenceS": 9.441282600164413e-8,
+        "maxMassDifferenceKg": 0,
+        "deltaVDifferenceMPerSec": 0,
+        "propellantUsedDifferenceKg": 0,
+        "propellantRemainingDifferenceKg": 0
+      },
+      "rows": [
+        {
+          "relativeTolerance": 1e-9,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "tli",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "free-return",
+              "kind": "propagate",
+              "samples": 1603,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 10174,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 8.16131713963276e-7,
+                "minStepS": 1.8189894035458565e-12,
+                "maxStepS": 60
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 2,
+            "comparedSamples": 1604,
+            "comparedEvents": 5,
+            "maxSamplePositionDifferenceKm": 7.248371177107679e-8,
+            "maxSampleVelocityDifferenceKmPerSec": 6.297413972504275e-11,
+            "maxSegmentEndPositionDifferenceKm": 7.248371177107679e-8,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 6.283697577775771e-11,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 1e-11,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "tli",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "free-return",
+              "kind": "propagate",
+              "samples": 1603,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 10174,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.000009443291350566424,
+                "minStepS": 1.8189894035458565e-12,
+                "maxStepS": 60
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 2,
+            "comparedSamples": 1604,
+            "comparedEvents": 5,
+            "maxSamplePositionDifferenceKm": 7.248371177107679e-8,
+            "maxSampleVelocityDifferenceKmPerSec": 6.297413972504275e-11,
+            "maxSegmentEndPositionDifferenceKm": 7.248371177107679e-8,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 6.283697577775771e-11,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-13,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "tli",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "free-return",
+              "kind": "propagate",
+              "samples": 1603,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 10174,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.000013993918272507632,
+                "minStepS": 1.8189894035458565e-12,
+                "maxStepS": 60
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 2,
+            "comparedSamples": 1604,
+            "comparedEvents": 5,
+            "maxSamplePositionDifferenceKm": 7.248371177107679e-8,
+            "maxSampleVelocityDifferenceKmPerSec": 6.297413972504275e-11,
+            "maxSegmentEndPositionDifferenceKm": 7.248371177107679e-8,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 6.283697577775771e-11,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-14,
+          "isReference": true,
+          "diagnostics": [
+            {
+              "id": "tli",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "free-return",
+              "kind": "propagate",
+              "samples": 1603,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 10174,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.000014201349212933681,
+                "minStepS": 1.8189894035458565e-12,
+                "maxStepS": 60
+              }
+            }
+          ],
+          "comparisonToReference": null
+        }
+      ]
+    },
+    "artemis-opf": {
+      "sourceScriptSha256": "5754e1f34161348f85b82f511c59052e328a3d6f25c8bf570ee2cff0fcf3b833",
+      "sourceIntegrator": {
+        "relativeTolerance": 1e-12,
+        "maxStepS": 10
+      },
+      "samples": 305,
+      "events": 2,
+      "sourceToReference": {
+        "comparedSegments": 3,
+        "comparedSamples": 305,
+        "comparedEvents": 2,
+        "maxSamplePositionDifferenceKm": 3.021091505149135e-8,
+        "maxSampleVelocityDifferenceKmPerSec": 2.005141121654198e-11,
+        "maxSegmentEndPositionDifferenceKm": 3.021091505149135e-8,
+        "maxSegmentEndVelocityDifferenceKmPerSec": 9.265445847195099e-12,
+        "maxEventTimeDifferenceS": 0,
+        "maxMassDifferenceKg": 2.1827872842550278e-11,
+        "deltaVDifferenceMPerSec": 3.211653165635653e-12,
+        "propellantUsedDifferenceKg": 2.1827872842550278e-11,
+        "propellantRemainingDifferenceKg": 2.1827872842550278e-11
+      },
+      "rows": [
+        {
+          "relativeTolerance": 1e-9,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "before-opf",
+              "kind": "propagate",
+              "samples": 34,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 35,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.000027214915636641337,
+                "minStepS": 1,
+                "maxStepS": 10.000019192695618
+              }
+            },
+            {
+              "id": "opf",
+              "kind": "finite-burn",
+              "samples": 17,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 19,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.00004673039116491687,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            },
+            {
+              "id": "after-opf",
+              "kind": "propagate",
+              "samples": 254,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 255,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0003575823025649338,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 3,
+            "comparedSamples": 305,
+            "comparedEvents": 2,
+            "maxSamplePositionDifferenceKm": 3.7598119362923226e-9,
+            "maxSampleVelocityDifferenceKmPerSec": 2.454998544694303e-12,
+            "maxSegmentEndPositionDifferenceKm": 3.7598119362923226e-9,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 1.654198128793202e-12,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 7.275957614183426e-12,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 1e-11,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "before-opf",
+              "kind": "propagate",
+              "samples": 34,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 35,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0002572554508265715,
+                "minStepS": 1,
+                "maxStepS": 10.000019192695618
+              }
+            },
+            {
+              "id": "opf",
+              "kind": "finite-burn",
+              "samples": 17,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 20,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.00026380492395608956,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            },
+            {
+              "id": "after-opf",
+              "kind": "propagate",
+              "samples": 254,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 255,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.00040649566257515906,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 3,
+            "comparedSamples": 305,
+            "comparedEvents": 2,
+            "maxSamplePositionDifferenceKm": 6.278679266989324e-9,
+            "maxSampleVelocityDifferenceKmPerSec": 3.335417219163046e-12,
+            "maxSegmentEndPositionDifferenceKm": 6.278679266989324e-9,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 3.335417219163046e-12,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 7.275957614183426e-12,
+            "deltaVDifferenceMPerSec": 6.821210263296962e-13,
+            "propellantUsedDifferenceKg": 7.275957614183426e-12,
+            "propellantRemainingDifferenceKg": 7.275957614183426e-12
+          }
+        },
+        {
+          "relativeTolerance": 3e-13,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "before-opf",
+              "kind": "propagate",
+              "samples": 34,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 35,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0002797392544417374,
+                "minStepS": 1,
+                "maxStepS": 10.000019192695618
+              }
+            },
+            {
+              "id": "opf",
+              "kind": "finite-burn",
+              "samples": 17,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 20,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0002844502180959198,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            },
+            {
+              "id": "after-opf",
+              "kind": "propagate",
+              "samples": 254,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 255,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.00041435971237198155,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 3,
+            "comparedSamples": 305,
+            "comparedEvents": 2,
+            "maxSamplePositionDifferenceKm": 8.697566641672503e-9,
+            "maxSampleVelocityDifferenceKmPerSec": 4.902911492846352e-12,
+            "maxSegmentEndPositionDifferenceKm": 8.697566641672503e-9,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 4.902911492846352e-12,
+            "maxEventTimeDifferenceS": 0,
+            "maxMassDifferenceKg": 7.275957614183426e-12,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-14,
+          "isReference": true,
+          "diagnostics": [
+            {
+              "id": "before-opf",
+              "kind": "propagate",
+              "samples": 34,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 35,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0002755550361729301,
+                "minStepS": 1,
+                "maxStepS": 10.000019192695618
+              }
+            },
+            {
+              "id": "opf",
+              "kind": "finite-burn",
+              "samples": 17,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 18,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.00027940279767210176,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            },
+            {
+              "id": "after-opf",
+              "kind": "propagate",
+              "samples": 254,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 257,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0004568135646680544,
+                "minStepS": 1,
+                "maxStepS": 10.000057578086853
+              }
+            }
+          ],
+          "comparisonToReference": null
+        }
+      ]
+    },
+    "earth-mars-2028": {
+      "sourceScriptSha256": "e402bdcf0272b14ad61a824e1875a027830456e777a035b91408aaa900a4616d",
+      "sourceIntegrator": null,
+      "samples": 2198,
+      "events": 7,
+      "sourceToReference": {
+        "comparedSegments": 5,
+        "comparedSamples": 2198,
+        "comparedEvents": 7,
+        "maxSamplePositionDifferenceKm": 0.00016964397870294014,
+        "maxSampleVelocityDifferenceKmPerSec": 1.249286864999438e-7,
+        "maxSegmentEndPositionDifferenceKm": 0.00016964214163957283,
+        "maxSegmentEndVelocityDifferenceKmPerSec": 1.2486050774534638e-7,
+        "maxEventTimeDifferenceS": 0.000040411949157714844,
+        "maxMassDifferenceKg": 0,
+        "deltaVDifferenceMPerSec": 0,
+        "propellantUsedDifferenceKg": 0,
+        "propellantRemainingDifferenceKg": 0
+      },
+      "rows": [
+        {
+          "relativeTolerance": 1e-9,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "earth-departure",
+              "kind": "finite-burn",
+              "samples": 431,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 439,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.2663377891104083,
+                "minStepS": 1,
+                "maxStepS": 1200
+              }
+            },
+            {
+              "id": "cruise",
+              "kind": "propagate",
+              "samples": 1259,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 1263,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.00011837550566258616,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 265,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 272,
+                "rejectedSteps": 1,
+                "maxNormalizedError": 0.5554501909615395,
+                "minStepS": 1,
+                "maxStepS": 900
+              }
+            },
+            {
+              "id": "mars-capture",
+              "kind": "finite-burn",
+              "samples": 42,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 42,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 2.631577002814824e-11,
+                "minStepS": 1,
+                "maxStepS": 4
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "kind": "propagate",
+              "samples": 201,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 204,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.0029175312193023446,
+                "minStepS": 1,
+                "maxStepS": 120
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 5,
+            "comparedSamples": 2198,
+            "comparedEvents": 7,
+            "maxSamplePositionDifferenceKm": 0.045064296109005364,
+            "maxSampleVelocityDifferenceKmPerSec": 0.00003282494768991339,
+            "maxSegmentEndPositionDifferenceKm": 0.04506370570537342,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 0.00003280428187447339,
+            "maxEventTimeDifferenceS": 0.010959625244140625,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 1e-11,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "earth-departure",
+              "kind": "finite-burn",
+              "samples": 431,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 446,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.27896784915489653,
+                "minStepS": 1,
+                "maxStepS": 1200
+              }
+            },
+            {
+              "id": "cruise",
+              "kind": "propagate",
+              "samples": 1259,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 1263,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.011732698249755136,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 265,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 275,
+                "rejectedSteps": 1,
+                "maxNormalizedError": 0.9964826964038507,
+                "minStepS": 1,
+                "maxStepS": 900
+              }
+            },
+            {
+              "id": "mars-capture",
+              "kind": "finite-burn",
+              "samples": 42,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 42,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 2.5045667554013868e-9,
+                "minStepS": 1,
+                "maxStepS": 4
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "kind": "propagate",
+              "samples": 201,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 204,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.20233262834697824,
+                "minStepS": 1,
+                "maxStepS": 120
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 5,
+            "comparedSamples": 2198,
+            "comparedEvents": 7,
+            "maxSamplePositionDifferenceKm": 0.0015216145289932519,
+            "maxSampleVelocityDifferenceKmPerSec": 0.0000011092343958171086,
+            "maxSegmentEndPositionDifferenceKm": 0.001521594840756587,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 0.0000011085412674692047,
+            "maxEventTimeDifferenceS": 0.00036966800689697266,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-13,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "earth-departure",
+              "kind": "finite-burn",
+              "samples": 431,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 451,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.29797519434098385,
+                "minStepS": 0.5706701740818971,
+                "maxStepS": 1200
+              }
+            },
+            {
+              "id": "cruise",
+              "kind": "propagate",
+              "samples": 1259,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 1264,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.3194554806758955,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 265,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 276,
+                "rejectedSteps": 1,
+                "maxNormalizedError": 0.9630875337817025,
+                "minStepS": 1,
+                "maxStepS": 900
+              }
+            },
+            {
+              "id": "mars-capture",
+              "kind": "finite-burn",
+              "samples": 42,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 42,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 2.9190350338350508e-8,
+                "minStepS": 1,
+                "maxStepS": 4
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "kind": "propagate",
+              "samples": 201,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 214,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.8338779141627013,
+                "minStepS": 0.1903331555222394,
+                "maxStepS": 120
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 5,
+            "comparedSamples": 2198,
+            "comparedEvents": 7,
+            "maxSamplePositionDifferenceKm": 0.00016964397870294014,
+            "maxSampleVelocityDifferenceKmPerSec": 1.249286864999438e-7,
+            "maxSegmentEndPositionDifferenceKm": 0.00016964214163957283,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 1.2486050774534638e-7,
+            "maxEventTimeDifferenceS": 0.000040411949157714844,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-14,
+          "isReference": true,
+          "diagnostics": [
+            {
+              "id": "earth-departure",
+              "kind": "finite-burn",
+              "samples": 431,
+              "events": 2,
+              "integration": {
+                "acceptedSteps": 449,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.30294105717417946,
+                "minStepS": 1,
+                "maxStepS": 1200
+              }
+            },
+            {
+              "id": "cruise",
+              "kind": "propagate",
+              "samples": 1259,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 1266,
+                "rejectedSteps": 1,
+                "maxNormalizedError": 0.3871122500754314,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 265,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 276,
+                "rejectedSteps": 1,
+                "maxNormalizedError": 0.9365889555895598,
+                "minStepS": 1,
+                "maxStepS": 900
+              }
+            },
+            {
+              "id": "mars-capture",
+              "kind": "finite-burn",
+              "samples": 42,
+              "events": 3,
+              "integration": {
+                "acceptedSteps": 42,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 4.0950108056377806e-8,
+                "minStepS": 1,
+                "maxStepS": 4
+              }
+            },
+            {
+              "id": "mars-orbit",
+              "kind": "propagate",
+              "samples": 201,
+              "events": 1,
+              "integration": {
+                "acceptedSteps": 217,
+                "rejectedSteps": 1,
+                "maxNormalizedError": 0.6725122499971461,
+                "minStepS": 0.3716739911071727,
+                "maxStepS": 120
+              }
+            }
+          ],
+          "comparisonToReference": null
+        }
+      ]
+    },
+    "mars2020-tcm3": {
+      "sourceScriptSha256": "63de46fb477c6ddf31e870edfc408ca99a9dcac84a514544fe7127640f6d1e7e",
+      "sourceIntegrator": {
+        "maxStepS": 600,
+        "relativeTolerance": 3e-13
+      },
+      "samples": 152,
+      "events": 7,
+      "sourceToReference": {
+        "comparedSegments": 5,
+        "comparedSamples": 152,
+        "comparedEvents": 7,
+        "maxSamplePositionDifferenceKm": 0.00004422983971450716,
+        "maxSampleVelocityDifferenceKmPerSec": 2.5754852809264413e-9,
+        "maxSegmentEndPositionDifferenceKm": 0.00004422983971450716,
+        "maxSegmentEndVelocityDifferenceKmPerSec": 4.704309194143372e-10,
+        "maxEventTimeDifferenceS": 0.0000015497207641601562,
+        "maxMassDifferenceKg": 0,
+        "deltaVDifferenceMPerSec": 0,
+        "propellantUsedDifferenceKg": 0,
+        "propellantRemainingDifferenceKg": 0
+      },
+      "rows": [
+        {
+          "relativeTolerance": 1e-9,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "pre-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 47,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 1.4103849072471288e-11,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "tcm3",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "post-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 18,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 6.640105107118382e-12,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "heliocentric-cruise",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 249,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.010504130355189883,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 145,
+              "events": 5,
+              "integration": {
+                "acceptedSteps": 729,
+                "rejectedSteps": 6,
+                "maxNormalizedError": 0.45636513661285066,
+                "minStepS": 1,
+                "maxStepS": 240
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 5,
+            "comparedSamples": 152,
+            "comparedEvents": 7,
+            "maxSamplePositionDifferenceKm": 0.00008508098517843564,
+            "maxSampleVelocityDifferenceKmPerSec": 1.3547386102409838e-9,
+            "maxSegmentEndPositionDifferenceKm": 0.00008508098517843564,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 9.761861991563326e-10,
+            "maxEventTimeDifferenceS": 0.0000010728836059570312,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 1e-11,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "pre-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 47,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 6.55878534539408e-10,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "tcm3",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "post-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 18,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 3.1218804957176656e-10,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "heliocentric-cruise",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 249,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.11971628007657972,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 145,
+              "events": 5,
+              "integration": {
+                "acceptedSteps": 732,
+                "rejectedSteps": 4,
+                "maxNormalizedError": 0.8646009852333018,
+                "minStepS": 1,
+                "maxStepS": 240
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 5,
+            "comparedSamples": 152,
+            "comparedEvents": 7,
+            "maxSamplePositionDifferenceKm": 0.00001642404769234913,
+            "maxSampleVelocityDifferenceKmPerSec": 6.795027168833168e-10,
+            "maxSegmentEndPositionDifferenceKm": 0.00001642404769234913,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 1.9249869271748706e-10,
+            "maxEventTimeDifferenceS": 3.5762786865234375e-7,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-13,
+          "isReference": false,
+          "diagnostics": [
+            {
+              "id": "pre-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 47,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 8.135667546161187e-9,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "tcm3",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "post-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 18,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 5.507624505943835e-9,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "heliocentric-cruise",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 249,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.07978790937948947,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 145,
+              "events": 5,
+              "integration": {
+                "acceptedSteps": 733,
+                "rejectedSteps": 4,
+                "maxNormalizedError": 0.8384094746726184,
+                "minStepS": 1,
+                "maxStepS": 240
+              }
+            }
+          ],
+          "comparisonToReference": {
+            "comparedSegments": 5,
+            "comparedSamples": 152,
+            "comparedEvents": 7,
+            "maxSamplePositionDifferenceKm": 0.000020621647177020234,
+            "maxSampleVelocityDifferenceKmPerSec": 1.2280929309563627e-9,
+            "maxSegmentEndPositionDifferenceKm": 0.000020621647177020234,
+            "maxSegmentEndVelocityDifferenceKmPerSec": 2.2031696688202676e-10,
+            "maxEventTimeDifferenceS": 7.152557373046875e-7,
+            "maxMassDifferenceKg": 0,
+            "deltaVDifferenceMPerSec": 0,
+            "propellantUsedDifferenceKg": 0,
+            "propellantRemainingDifferenceKg": 0
+          }
+        },
+        {
+          "relativeTolerance": 3e-14,
+          "isReference": true,
+          "diagnostics": [
+            {
+              "id": "pre-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 47,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 7.900040991983864e-8,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "tcm3",
+              "kind": "impulsive-burn",
+              "samples": 1,
+              "events": 2,
+              "integration": null
+            },
+            {
+              "id": "post-tcm3",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 18,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 5.351431347637421e-8,
+                "minStepS": 1,
+                "maxStepS": 60
+              }
+            },
+            {
+              "id": "heliocentric-cruise",
+              "kind": "propagate",
+              "samples": 2,
+              "events": 0,
+              "integration": {
+                "acceptedSteps": 249,
+                "rejectedSteps": 0,
+                "maxNormalizedError": 0.1249965604104043,
+                "minStepS": 1,
+                "maxStepS": 21600
+              }
+            },
+            {
+              "id": "mars-approach",
+              "kind": "propagate",
+              "samples": 145,
+              "events": 5,
+              "integration": {
+                "acceptedSteps": 733,
+                "rejectedSteps": 4,
+                "maxNormalizedError": 0.8374885025257628,
+                "minStepS": 1,
+                "maxStepS": 240
+              }
+            }
+          ],
+          "comparisonToReference": null
+        }
+      ]
+    }
+  }
+}

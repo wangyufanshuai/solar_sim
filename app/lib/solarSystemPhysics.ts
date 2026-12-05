@@ -1,4 +1,5 @@
 import { SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
+import type { PhysicsInitialState } from "./astro/initialEpochState";
 import {
   createDp54Workspaces,
   createRk4Workspaces,
@@ -78,6 +79,8 @@ export type SolarSystemPhysicsOptions = {
   jovianSatelliteEps2Meters?: number;
   /** Opt-in locked, transactional legacy science run; default interactive behavior is unchanged. */
   executionPolicy?: PhysicsExecutionPolicyInput;
+  /** Optional DE440-backed initial state for the development epoch entry point. */
+  initialState?: PhysicsInitialState;
 };
 
 export type PhysicsStepMetrics = {
@@ -173,10 +176,14 @@ export class SolarSystemPhysics {
     const pairEps2 = new Float64Array(this.n * this.n).fill(this.eps2);
     for (let i = 0; i < this.n; i++) {
       const parent = bodies[i]?.osculatingCentralBodyIndex;
-      // A11 qualifies the Jovian system; other moon systems keep their existing model.
-      if (parent == null || parent >= this.n || bodies[parent]?.id !== "jupiter") continue;
-      pairEps2[i * this.n + parent] = Math.min(satelliteEps2, this.eps2);
-      pairEps2[parent * this.n + i] = Math.min(satelliteEps2, this.eps2);
+      if (parent == null || parent >= this.n) continue;
+      const parentId = bodies[parent]?.id;
+      const earthMoon = parentId === "earth" && bodies[i]?.id === "moon";
+      if (!earthMoon && parentId !== "jupiter") continue;
+      // The global softening weakens the resolved Earth-Moon pair enough to shift its orbital phase.
+      const pairSoftening = Math.min(earthMoon ? 10_000 ** 2 : satelliteEps2, this.eps2);
+      pairEps2[i * this.n + parent] = pairSoftening;
+      pairEps2[parent * this.n + i] = pairSoftening;
     }
     const j2 = new Float64Array(BODY_J2.length);
     if (options?.enableJ2Dynamics !== false) j2[6] = BODY_J2[6] ?? 0;
@@ -191,6 +198,7 @@ export class SolarSystemPhysics {
     this.dp54 = createDp54Workspaces(this.n);
 
     this.resetFromEphemeris();
+    if (options?.initialState) this.initializeFromState(options.initialState);
     this.initialized = true;
   }
 
@@ -228,6 +236,19 @@ export class SolarSystemPhysics {
   getExecutionPolicy(): PhysicsExecutionPolicy { return this.executionPolicy; }
 
   getScientificFailure(): ScientificPhysicsFailure | null { return this.scientificFailure; }
+
+  private initializeFromState(state: PhysicsInitialState): void {
+    const n3 = this.n * 3;
+    if (state.posAu.length < n3 || state.velAuPerDay.length < n3) {
+      throw new RangeError("Initial epoch state does not contain all active bodies");
+    }
+    for (let i = 0; i < n3; i++) {
+      this.posAu[i] = state.posAu[i]!;
+      this.scratchVelAu[i] = state.velAuPerDay[i]!;
+    }
+    stateAuToSi(this.posAu, this.scratchVelAu, this.n, this.posM, this.velM);
+    this.syncPosAu();
+  }
 
   resetFromEphemeris(): void {
     if (this.initialized && this.executionPolicy.mode === "scientific-shadow") throw new Error("Scientific state is locked; reset requires a new run");

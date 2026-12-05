@@ -1,0 +1,145 @@
+{
+  "schema": "f10-d-dispersion-integrity-v1",
+  "source": {
+    "dispersionReport": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\docs\\handoff\\f10-d-dispersion-report.json",
+    "dispersionReportSha256": "5f3e893057df1fc5f5214a5ea87cf529810dea4a4e443fb5252c42f39c19db6c",
+    "navigationReport": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\docs\\handoff\\mars2020-navigation-report.json",
+    "navigationReportSha256": "a6d7a408f6870baa5e13cbbafcdf61550e34daa618a8bb4151b6a190d62323c4"
+  },
+  "checks": {
+    "trials": 256,
+    "entryHits": 256,
+    "covariance": {
+      "initialSi": {
+        "size": 6,
+        "maxAsymmetry": 0,
+        "minimumEigenvalue": 9.999999999999999e-9,
+        "scale": 10000
+      },
+      "impulseVelocitySi": {
+        "size": 3,
+        "maxAsymmetry": 0,
+        "minimumEigenvalue": 2.261432605503238e-7,
+        "scale": 1
+      },
+      "archivedPostSi": {
+        "size": 6,
+        "maxAsymmetry": 0,
+        "minimumEigenvalue": 2.3625480098459285e-7,
+        "scale": 10000.39256907817
+      },
+      "atMarsHandoffSi": {
+        "size": 6,
+        "maxAsymmetry": 0,
+        "minimumEigenvalue": 3.192530517397988e-10,
+        "scale": 9780428.855964322
+      },
+      "bPlaneKm2": {
+        "size": 2,
+        "maxAsymmetry": 0,
+        "minimumEigenvalue": 6.257445245205295,
+        "scale": 9.644788097358308
+      },
+      "entry": {
+        "size": 5,
+        "maxAsymmetry": 0,
+        "minimumEigenvalue": 3.4906332018155066e-16,
+        "scale": 5.7183545544337475
+      }
+    },
+    "bPlaneCoverage": {
+      "oneSigma": 0.38671875,
+      "central90": 0.8984375
+    },
+    "bPlaneAxes": [
+      {
+        "observable": "deltaBdotTKm",
+        "relativeSigmaDifference": 0.027804696876911672,
+        "equivalentSigma": 3.021591479516318
+      },
+      {
+        "observable": "deltaBdotRKm",
+        "relativeSigmaDifference": 0.0061767871986859735,
+        "equivalentSigma": 2.498557554429376
+      }
+    ],
+    "entryAxes": [
+      {
+        "observable": "entryTimeErrorS",
+        "relativeSigmaDifference": 0.03222242964229238,
+        "equivalentSigma": 2.3166597213252165
+      },
+      {
+        "observable": "entrySpeedErrorMPerSec",
+        "relativeSigmaDifference": 0.012008696117265627,
+        "equivalentSigma": 0.0002229243673211747
+      },
+      {
+        "observable": "entryAngleErrorDeg",
+        "relativeSigmaDifference": 0.003482017736989862,
+        "equivalentSigma": 0.08299288844821114
+      },
+      {
+        "observable": "entryMarsFixedSpeedErrorMPerSec",
+        "relativeSigmaDifference": 0.029558099529029436,
+        "equivalentSigma": 0.1005340264698077
+      },
+      {
+        "observable": "entryMarsFixedAngleErrorDeg",
+        "relativeSigmaDifference": 0.0033531743123671465,
+        "equivalentSigma": 0.08642208451180003
+      }
+    ],
+    "probeSigmaErrors": [
+      {
+        "observable": "deltaBdotTKm",
+        "absoluteError": 2.7271245595095195e-8,
+        "sigma": 3.1056059146901283,
+        "normalized": 8.781296257228525e-9
+      },
+      {
+        "observable": "deltaBdotRKm",
+        "absoluteError": 2.0611524664815306e-7,
+        "sigma": 2.5139906127467557,
+        "normalized": 8.198727775795234e-8
+      },
+      {
+        "observable": "entryTimeErrorS",
+        "absoluteError": 7.873749288678233e-7,
+        "sigma": 2.391308126200751,
+        "normalized": 3.292653590897901e-7
+      },
+      {
+        "observable": "entrySpeedErrorMPerSec",
+        "absoluteError": 4.271131844035825e-8,
+        "sigma": 0.00022560139830546838,
+        "normalized": 0.00018932204658823234
+      },
+      {
+        "observable": "entryAngleErrorDeg",
+        "absoluteError": 4.0144615496423564e-8,
+        "sigma": 0.08328187115783182,
+        "normalized": 4.8203306359848e-7
+      },
+      {
+        "observable": "entryMarsFixedSpeedErrorMPerSec",
+        "absoluteError": 4.6648269039217816e-8,
+        "sigma": 0.10350562123025636,
+        "normalized": 4.5068343617246727e-7
+      },
+      {
+        "observable": "entryMarsFixedAngleErrorDeg",
+        "absoluteError": 4.183824562492555e-8,
+        "sigma": 0.08671187282560622,
+        "normalized": 4.824973127851833e-7
+      }
+    ],
+    "maxProbeErrorSigma": 0.00018932204658823234
+  },
+  "acceptance": {
+    "symmetricAndPositiveSemidefinite": true,
+    "quantilesClosed": true,
+    "sourceHashClosed": true,
+    "maxProbeErrorSigmaLimit": 0.005
+  }
+}

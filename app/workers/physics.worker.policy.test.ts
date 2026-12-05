@@ -1,7 +1,7 @@
 import { Worker as NodeWorker } from "node:worker_threads";
 import { afterEach, describe, expect, it } from "vitest";
 import { C_LIGHT, DAY_SECONDS } from "../lib/physicalConstants";
-import { createPhysicsBufferViews, createSharedPhysicsArrayBuffer, META_I32_SEQ, META_F64_SIM_DAYS } from "../lib/physicsSharedBuffer";
+import { createPhysicsBufferViews, createSharedPhysicsArrayBuffer, META_I32_SEQ, META_F64_SIM_DAYS, PHYSICS_ACTIVE_BODY_COUNT } from "../lib/physicsSharedBuffer";
 import { SolarSystemPhysics } from "../lib/solarSystemPhysics";
 import { normalizePhysicsExecutionPolicy, scientificFrameStep, type PhysicsExecutionPolicyInput } from "../lib/physicsExecutionPolicy";
 
@@ -31,6 +31,31 @@ async function start(executionPolicy?: PhysicsExecutionPolicyInput) {
 const policy = { mode: "scientific-shadow", model: "eih-1pn", stepSeconds: 60 } as const;
 
 describe("actual physics worker execution-policy integration", () => {
+  it("publishes a supplied initial epoch state before the worker is ready", async () => {
+    const { worker, views } = await start();
+    const posAu = Array(PHYSICS_ACTIVE_BODY_COUNT * 3).fill(0);
+    const velAuPerDay = Array(PHYSICS_ACTIVE_BODY_COUNT * 3).fill(0);
+    posAu[0] = 1.25;
+    posAu[1] = -0.5;
+    velAuPerDay[0] = 0.01;
+    const state = {
+      simDays: 19.75,
+      posAu,
+      velAuPerDay,
+    };
+    const reply = await send(worker, {
+      type: "init",
+      sab: views.posM.buffer,
+      forceFixedRk4: false,
+      initialState: state,
+    });
+    expect(reply.type).toBe("ready");
+    expect(views.metaF64[META_F64_SIM_DAYS]).toBe(19.75);
+    expect(views.posAu[0]).toBeCloseTo(1.25, 14);
+    expect(views.posAu[1]).toBeCloseTo(-0.5, 14);
+    expect(views.velM[0]).not.toBe(0);
+  });
+
   it.each(["eih-1pn", "newton-nbody"] as const)("matches main-thread %s state byte-for-byte over multiple steps", async (model) => {
     const executionPolicy = { ...policy, model };
     const { worker, views } = await start(executionPolicy);

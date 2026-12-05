@@ -6,6 +6,8 @@ import { bodyPoleQuaternion } from "../lib/bodyPoles";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import CelestialBody from "./CelestialBody";
 import { createEclipseUniforms, ECLIPSE_OCCLUDERS, updateEclipseUniforms, type EclipseUniforms } from "../lib/eclipseShadow";
+import { galileanShadowPositionsKm, inGalileanShadowWindow, JOVIAN_SHADOW_BODY_IDS, requestGalileanShadowEphemeris } from "../lib/galileanShadowSource";
+import { isPhysicsRuntime } from "../lib/physicsRuntime";
 import OrbitTrail, { type OrbitTrailHandle } from "./OrbitTrail";
 import {
   EARTH_MOON_VIEW_MESH_SCALE,
@@ -572,9 +574,15 @@ export default function SolarSystemBodies({
         r.spinAngleRef.current = r.spinRadPerSimDay * simDaysRef.current;
       }
     }
+    // 美 7-c: Jovian shadows from the Galilean shadow ephemeris, at the time the positions belong to
+    // (worker physics: its completed step; main thread: the clock). Fetched once a Jovian body is selected.
+    const tdbSeconds = (isPhysicsRuntime(p) ? p.getSimDays() : simDaysRef.current) * 86400;
+    const selectedId = selectedBodyIndex === null ? null : SOLAR_SYSTEM_BODIES[selectedBodyIndex]?.id;
+    if (selectedId && JOVIAN_SHADOW_BODY_IDS.has(selectedId) && inGalileanShadowWindow(tdbSeconds)) requestGalileanShadowEphemeris();
+    const jovianKm = galileanShadowPositionsKm(tdbSeconds);
     for (let i = 0; i < n; i++) {
       const e = refs[i]!.eclipse;
-      if (e) updateEclipseUniforms(e, SOLAR_SYSTEM_BODIES[i]!.id, p.posAu, bodyIndexOfId);
+      if (e) updateEclipseUniforms(e, SOLAR_SYSTEM_BODIES[i]!.id, p.posAu, bodyIndexOfId, jovianKm);
     }
   });
 

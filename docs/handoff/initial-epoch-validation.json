@@ -1,0 +1,566 @@
+{
+  "reference": "NAIF CSPICE spkgeo_c, ECLIPJ2000, geometric heliocentric states",
+  "kernel": {
+    "fileName": "de440s.bsp",
+    "revision": "de440s-2020-12-21",
+    "byteLength": 32726016,
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  "acceptance": {
+    "positionKm": 0.00001,
+    "velocityKmPerSec": 1e-12
+  },
+  "j2000FixtureBodyIds": [
+    "ceres",
+    "eris",
+    "makemake",
+    "haumea",
+    "gonggong",
+    "quaoar",
+    "sedna",
+    "orcus",
+    "salacia",
+    "vesta",
+    "pallas",
+    "hygiea",
+    "juno",
+    "hebe",
+    "iris",
+    "flora",
+    "lutetia",
+    "daphne",
+    "kleopatra",
+    "eros",
+    "ida",
+    "mathilde",
+    "itokawa",
+    "steins",
+    "varuna",
+    "ixion",
+    "huya",
+    "varda",
+    "albion",
+    "logos",
+    "deucalion",
+    "pholus",
+    "artemis_sls"
+  ],
+  "cases": [
+    {
+      "input": "2000-01-21",
+      "utc": {
+        "year": 2000,
+        "month": 1,
+        "day": 21,
+        "hour": 0,
+        "minute": 0,
+        "second": 0
+      },
+      "tdbSecondsSinceJ2000": 1684864.1844575773,
+      "targets": [
+        {
+          "bodyId": "sun",
+          "sourceId": "sun",
+          "members": [
+            "sun"
+          ],
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 0
+        },
+        {
+          "bodyId": "mercury",
+          "sourceId": "mercury",
+          "members": [
+            "mercury"
+          ],
+          "positionErrorKm": 1.7298549060716023e-8,
+          "velocityErrorKmPerSec": 1.6268556026567337e-14
+        },
+        {
+          "bodyId": "venus",
+          "sourceId": "venus",
+          "members": [
+            "venus"
+          ],
+          "positionErrorKm": 2.1093993732530856e-8,
+          "velocityErrorKmPerSec": 1.0051044705644574e-14
+        },
+        {
+          "bodyId": "earth",
+          "sourceId": "earth",
+          "members": [
+            "earth"
+          ],
+          "positionErrorKm": 3.650024149988857e-8,
+          "velocityErrorKmPerSec": 1.2932072993408848e-14
+        },
+        {
+          "bodyId": "moon",
+          "sourceId": "moon",
+          "members": [
+            "moon"
+          ],
+          "positionErrorKm": 3.649987020967412e-8,
+          "velocityErrorKmPerSec": 1.1512108063996359e-14
+        },
+        {
+          "bodyId": "mars",
+          "sourceId": "mars-barycenter",
+          "members": [
+            "mars",
+            "phobos",
+            "deimos"
+          ],
+          "positionErrorKm": 3.3479071162675865e-8,
+          "velocityErrorKmPerSec": 7.229248575812844e-15
+        },
+        {
+          "bodyId": "jupiter",
+          "sourceId": "jupiter-barycenter",
+          "members": [
+            "jupiter",
+            "io",
+            "europa",
+            "ganymede",
+            "callisto",
+            "amalthea",
+            "thebe",
+            "metis",
+            "adrastea",
+            "himalia",
+            "elara",
+            "pasiphae",
+            "sinope",
+            "lysithea",
+            "carme"
+          ],
+          "positionErrorKm": 2.8175240142304136e-7,
+          "velocityErrorKmPerSec": 4.160374694206877e-15
+        },
+        {
+          "bodyId": "saturn",
+          "sourceId": "saturn-barycenter",
+          "members": [
+            "saturn",
+            "titan",
+            "enceladus",
+            "mimas",
+            "tethys",
+            "dione",
+            "rhea",
+            "hyperion",
+            "iapetus",
+            "phoebe",
+            "janus",
+            "epimetheus",
+            "helene",
+            "telesto",
+            "calypso",
+            "atlas",
+            "prometheus",
+            "pandora",
+            "pan",
+            "daphnis"
+          ],
+          "positionErrorKm": 6.543374583857258e-7,
+          "velocityErrorKmPerSec": 3.769141764616715e-15
+        },
+        {
+          "bodyId": "uranus",
+          "sourceId": "uranus-barycenter",
+          "members": [
+            "uranus",
+            "ariel",
+            "umbriel",
+            "titania",
+            "oberon",
+            "miranda",
+            "cordelia",
+            "ophelia",
+            "bianca",
+            "portia",
+            "puck"
+          ],
+          "positionErrorKm": 5.331201499700045e-7,
+          "velocityErrorKmPerSec": 2.5523153394798216e-15
+        },
+        {
+          "bodyId": "neptune",
+          "sourceId": "neptune-barycenter",
+          "members": [
+            "neptune",
+            "triton",
+            "proteus",
+            "naiad",
+            "thalassa",
+            "despina",
+            "galatea",
+            "larissa"
+          ],
+          "positionErrorKm": 8.216271113609424e-7,
+          "velocityErrorKmPerSec": 1.0068810866857322e-15
+        },
+        {
+          "bodyId": "pluto",
+          "sourceId": "pluto-barycenter",
+          "members": [
+            "pluto",
+            "charon",
+            "nix",
+            "hydra",
+            "kerberos",
+            "styx"
+          ],
+          "positionErrorKm": 6.419616707723741e-7,
+          "velocityErrorKmPerSec": 2.2315206618374916e-15
+        }
+      ],
+      "maxPositionErrorKm": 8.216271113609424e-7,
+      "maxVelocityErrorKmPerSec": 1.6268556026567337e-14
+    },
+    {
+      "input": "2024-12-15",
+      "utc": {
+        "year": 2024,
+        "month": 12,
+        "day": 15,
+        "hour": 0,
+        "minute": 0,
+        "second": 0
+      },
+      "tdbSecondsSinceJ2000": 787492869.1834371,
+      "targets": [
+        {
+          "bodyId": "sun",
+          "sourceId": "sun",
+          "members": [
+            "sun"
+          ],
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 0
+        },
+        {
+          "bodyId": "mercury",
+          "sourceId": "mercury",
+          "members": [
+            "mercury"
+          ],
+          "positionErrorKm": 7.957223565613414e-9,
+          "velocityErrorKmPerSec": 1.3322676295501878e-15
+        },
+        {
+          "bodyId": "venus",
+          "sourceId": "venus",
+          "members": [
+            "venus"
+          ],
+          "positionErrorKm": 7.957223565613414e-9,
+          "velocityErrorKmPerSec": 9.190071853104554e-15
+        },
+        {
+          "bodyId": "earth",
+          "sourceId": "earth",
+          "members": [
+            "earth"
+          ],
+          "positionErrorKm": 1.0535425986495562e-8,
+          "velocityErrorKmPerSec": 2.318213734067276e-15
+        },
+        {
+          "bodyId": "moon",
+          "sourceId": "moon",
+          "members": [
+            "moon"
+          ],
+          "positionErrorKm": 1.0536712127723509e-8,
+          "velocityErrorKmPerSec": 3.819798070021484e-15
+        },
+        {
+          "bodyId": "mars",
+          "sourceId": "mars-barycenter",
+          "members": [
+            "mars",
+            "phobos",
+            "deimos"
+          ],
+          "positionErrorKm": 3.414284955677271e-8,
+          "velocityErrorKmPerSec": 3.66205343881779e-15
+        },
+        {
+          "bodyId": "jupiter",
+          "sourceId": "jupiter-barycenter",
+          "members": [
+            "jupiter",
+            "io",
+            "europa",
+            "ganymede",
+            "callisto",
+            "amalthea",
+            "thebe",
+            "metis",
+            "adrastea",
+            "himalia",
+            "elara",
+            "pasiphae",
+            "sinope",
+            "lysithea",
+            "carme"
+          ],
+          "positionErrorKm": 3.78740391598945e-7,
+          "velocityErrorKmPerSec": 9.063799849278555e-15
+        },
+        {
+          "bodyId": "saturn",
+          "sourceId": "saturn-barycenter",
+          "members": [
+            "saturn",
+            "titan",
+            "enceladus",
+            "mimas",
+            "tethys",
+            "dione",
+            "rhea",
+            "hyperion",
+            "iapetus",
+            "phoebe",
+            "janus",
+            "epimetheus",
+            "helene",
+            "telesto",
+            "calypso",
+            "atlas",
+            "prometheus",
+            "pandora",
+            "pan",
+            "daphnis"
+          ],
+          "positionErrorKm": 9.555641928216858e-7,
+          "velocityErrorKmPerSec": 7.129888222692553e-15
+        },
+        {
+          "bodyId": "uranus",
+          "sourceId": "uranus-barycenter",
+          "members": [
+            "uranus",
+            "ariel",
+            "umbriel",
+            "titania",
+            "oberon",
+            "miranda",
+            "cordelia",
+            "ophelia",
+            "bianca",
+            "portia",
+            "puck"
+          ],
+          "positionErrorKm": 2.384185791015625e-7,
+          "velocityErrorKmPerSec": 2.0816681711721685e-16
+        },
+        {
+          "bodyId": "neptune",
+          "sourceId": "neptune-barycenter",
+          "members": [
+            "neptune",
+            "triton",
+            "proteus",
+            "naiad",
+            "thalassa",
+            "despina",
+            "galatea",
+            "larissa"
+          ],
+          "positionErrorKm": 0.0000019083960830971027,
+          "velocityErrorKmPerSec": 8.882868333007365e-16
+        },
+        {
+          "bodyId": "pluto",
+          "sourceId": "pluto-barycenter",
+          "members": [
+            "pluto",
+            "charon",
+            "nix",
+            "hydra",
+            "kerberos",
+            "styx"
+          ],
+          "positionErrorKm": 0.0000011071071398858255,
+          "velocityErrorKmPerSec": 2.220446049250313e-16
+        }
+      ],
+      "maxPositionErrorKm": 0.0000019083960830971027,
+      "maxVelocityErrorKmPerSec": 9.190071853104554e-15
+    },
+    {
+      "input": "2025-03-14T06:58:41Z",
+      "utc": {
+        "year": 2025,
+        "month": 3,
+        "day": 14,
+        "hour": 6,
+        "minute": 58,
+        "second": 41
+      },
+      "tdbSecondsSinceJ2000": 795207590.1855283,
+      "targets": [
+        {
+          "bodyId": "sun",
+          "sourceId": "sun",
+          "members": [
+            "sun"
+          ],
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 0
+        },
+        {
+          "bodyId": "mercury",
+          "sourceId": "mercury",
+          "members": [
+            "mercury"
+          ],
+          "positionErrorKm": 8.33000234328132e-9,
+          "velocityErrorKmPerSec": 8.750360656168091e-15
+        },
+        {
+          "bodyId": "venus",
+          "sourceId": "venus",
+          "members": [
+            "venus"
+          ],
+          "positionErrorKm": 0,
+          "velocityErrorKmPerSec": 3.975162657798672e-15
+        },
+        {
+          "bodyId": "earth",
+          "sourceId": "earth",
+          "members": [
+            "earth"
+          ],
+          "positionErrorKm": 3.0048687088056105e-8,
+          "velocityErrorKmPerSec": 5.402150631867831e-15
+        },
+        {
+          "bodyId": "moon",
+          "sourceId": "moon",
+          "members": [
+            "moon"
+          ],
+          "positionErrorKm": 2.987497918934698e-8,
+          "velocityErrorKmPerSec": 5.034118510049147e-15
+        },
+        {
+          "bodyId": "mars",
+          "sourceId": "mars-barycenter",
+          "members": [
+            "mars",
+            "phobos",
+            "deimos"
+          ],
+          "positionErrorKm": 3.725290298461914e-8,
+          "velocityErrorKmPerSec": 4.0703342007644954e-15
+        },
+        {
+          "bodyId": "jupiter",
+          "sourceId": "jupiter-barycenter",
+          "members": [
+            "jupiter",
+            "io",
+            "europa",
+            "ganymede",
+            "callisto",
+            "amalthea",
+            "thebe",
+            "metis",
+            "adrastea",
+            "himalia",
+            "elara",
+            "pasiphae",
+            "sinope",
+            "lysithea",
+            "carme"
+          ],
+          "positionErrorKm": 1.3328003749250113e-7,
+          "velocityErrorKmPerSec": 1.7910412935974927e-15
+        },
+        {
+          "bodyId": "saturn",
+          "sourceId": "saturn-barycenter",
+          "members": [
+            "saturn",
+            "titan",
+            "enceladus",
+            "mimas",
+            "tethys",
+            "dione",
+            "rhea",
+            "hyperion",
+            "iapetus",
+            "phoebe",
+            "janus",
+            "epimetheus",
+            "helene",
+            "telesto",
+            "calypso",
+            "atlas",
+            "prometheus",
+            "pandora",
+            "pan",
+            "daphnis"
+          ],
+          "positionErrorKm": 0.000001430686086935275,
+          "velocityErrorKmPerSec": 8.905345185785885e-15
+        },
+        {
+          "bodyId": "uranus",
+          "sourceId": "uranus-barycenter",
+          "members": [
+            "uranus",
+            "ariel",
+            "umbriel",
+            "titania",
+            "oberon",
+            "miranda",
+            "cordelia",
+            "ophelia",
+            "bianca",
+            "portia",
+            "puck"
+          ],
+          "positionErrorKm": 1.210719347000122e-7,
+          "velocityErrorKmPerSec": 1.6011864169946886e-15
+        },
+        {
+          "bodyId": "neptune",
+          "sourceId": "neptune-barycenter",
+          "members": [
+            "neptune",
+            "triton",
+            "proteus",
+            "naiad",
+            "thalassa",
+            "despina",
+            "galatea",
+            "larissa"
+          ],
+          "positionErrorKm": 9.544016348234686e-7,
+          "velocityErrorKmPerSec": 2.6646820740998373e-15
+        },
+        {
+          "bodyId": "pluto",
+          "sourceId": "pluto-barycenter",
+          "members": [
+            "pluto",
+            "charon",
+            "nix",
+            "hydra",
+            "kerberos",
+            "styx"
+          ],
+          "positionErrorKm": 0.0000013486991523486091,
+          "velocityErrorKmPerSec": 1.1102230246251565e-15
+        }
+      ],
+      "maxPositionErrorKm": 0.000001430686086935275,
+      "maxVelocityErrorKmPerSec": 8.905345185785885e-15
+    }
+  ]
+}

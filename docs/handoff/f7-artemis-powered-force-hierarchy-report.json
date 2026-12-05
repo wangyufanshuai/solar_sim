@@ -1,0 +1,374 @@
+{
+  "schema": "f7-artemis-powered-force-hierarchy-v2",
+  "source": {
+    "kernelPath": "D:\\SolarSimData\\ephemeris\\de440s.bsp",
+    "kernelBytes": 32726016,
+    "kernelSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "sourceReport": "D:\\CodexWorktrees\\solar-f0-f2-contract\\next-web\\docs\\handoff\\f7-artemis-engineering-report.json",
+    "archive": "D:\\SolarSimData\\missions\\artemis-i\\artemis-i-replay.json",
+    "frame": "Earth-centred ICRF",
+    "timeScale": "TDB",
+    "referenceCoverageS": [
+      0,
+      2999.9999808073044
+    ],
+    "sourceCadenceS": 120,
+    "referenceInterpolation": "cubic Hermite in the 120 s replay source frame",
+    "comparisonGridStepS": 10
+  },
+  "model": {
+    "arcDurationS": 3000,
+    "commonInitialState": true,
+    "finiteBurn": {
+      "thrustN": 26700,
+      "ispS": 315.1,
+      "durationS": 149.6
+    },
+    "thirdBodies": [
+      "moon",
+      "sun"
+    ],
+    "fields": [
+      "point-mass DE440 GM",
+      "Earth degree 2/order 0 C20",
+      "Earth fully-normalized 8x8"
+    ],
+    "omissions": [
+      "Moon harmonics",
+      "SRP",
+      "atmosphere",
+      "RCS pulses",
+      "guidance and navigation corrections"
+    ],
+    "interpretation": "Force-model sensitivity diagnostic, not a complete reconstruction of the flown guidance solution"
+  },
+  "rows": [
+    {
+      "id": "point-mass",
+      "diagnostics": {
+        "acceptedSteps": 610,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.06621842350232474,
+        "minStepS": 0.4970093663269495,
+        "maxStepS": 5
+      },
+      "maxPositionErrorM": 875.7526348017484,
+      "maxPositionErrorAtS": 1280,
+      "maxVelocityErrorMPerSec": 11.838682031947469,
+      "maxVelocityErrorAtS": 1360,
+      "maxDifferenceFromPointMassM": 0,
+      "maxDifferenceFromPointMassAtS": 0,
+      "maxVelocityDifferenceFromPointMassMPerSec": 0,
+      "maxVelocityDifferenceFromPointMassAtS": 0,
+      "minimumMoonAltitudeKm": 130.63033019384602,
+      "samples": [
+        {
+          "seconds": 0,
+          "positionErrorM": 0,
+          "velocityErrorMPerSec": 0,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 874.5330941959792
+        },
+        {
+          "seconds": 300,
+          "positionErrorM": 236.39791196151873,
+          "velocityErrorMPerSec": 0.7643906859810645,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 546.766832480891
+        },
+        {
+          "seconds": 600,
+          "positionErrorM": 300.31614970527966,
+          "velocityErrorMPerSec": 0.8778210133600861,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 307.92050698791945
+        },
+        {
+          "seconds": 900,
+          "positionErrorM": 488.87092661028515,
+          "velocityErrorMPerSec": 0.7574082347349491,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 164.9724466013522
+        },
+        {
+          "seconds": 1200,
+          "positionErrorM": 697.6405160365069,
+          "velocityErrorMPerSec": 0.7149452020904657,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 134.39430266848876
+        },
+        {
+          "seconds": 1500,
+          "positionErrorM": 436.3754387928934,
+          "velocityErrorMPerSec": 0.3142427930089805,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 223.29171930910366
+        },
+        {
+          "seconds": 1800,
+          "positionErrorM": 404.97527884038544,
+          "velocityErrorMPerSec": 0.15737099011257347,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 412.18067991111
+        },
+        {
+          "seconds": 2100,
+          "positionErrorM": 375.1396776243747,
+          "velocityErrorMPerSec": 0.20739544574969387,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 669.7569909034833
+        },
+        {
+          "seconds": 2400,
+          "positionErrorM": 339.27184625880017,
+          "velocityErrorMPerSec": 0.2678154587373789,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 968.5475770201847
+        },
+        {
+          "seconds": 2700,
+          "positionErrorM": 309.23804474939675,
+          "velocityErrorMPerSec": 0.24156881259033983,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 1289.7528252416378
+        },
+        {
+          "seconds": 3000,
+          "positionErrorM": 294.5981454643788,
+          "velocityErrorMPerSec": 0.2621286968083726,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 1621.8114763050157
+        }
+      ]
+    },
+    {
+      "id": "earth-j2",
+      "diagnostics": {
+        "acceptedSteps": 606,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.06623014514838589,
+        "minStepS": 1,
+        "maxStepS": 5
+      },
+      "maxPositionErrorM": 875.7526551256798,
+      "maxPositionErrorAtS": 1280,
+      "maxVelocityErrorMPerSec": 11.838681993728201,
+      "maxVelocityErrorAtS": 1360,
+      "maxDifferenceFromPointMassM": 0.00016339631621959603,
+      "maxDifferenceFromPointMassAtS": 3000,
+      "maxVelocityDifferenceFromPointMassMPerSec": 1.0286721596083291e-7,
+      "maxVelocityDifferenceFromPointMassAtS": 3000,
+      "minimumMoonAltitudeKm": 130.63033017682437,
+      "samples": [
+        {
+          "seconds": 0,
+          "positionErrorM": 0,
+          "velocityErrorMPerSec": 0,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 874.5330941959792
+        },
+        {
+          "seconds": 300,
+          "positionErrorM": 236.39791018770674,
+          "velocityErrorMPerSec": 0.7643906746620113,
+          "differenceFromPointMassM": 0.000001965007030424556,
+          "velocityDifferenceFromPointMassMPerSec": 1.2794389030341731e-8,
+          "moonAltitudeKm": 546.7668324789679
+        },
+        {
+          "seconds": 600,
+          "positionErrorM": 300.31615060352226,
+          "velocityErrorMPerSec": 0.8778210360610621,
+          "differenceFromPointMassM": 0.000008422630432260586,
+          "velocityDifferenceFromPointMassMPerSec": 2.5586102451321483e-8,
+          "moonAltitudeKm": 307.9205069800719
+        },
+        {
+          "seconds": 900,
+          "positionErrorM": 488.8709355514711,
+          "velocityErrorMPerSec": 0.7574082675480913,
+          "differenceFromPointMassM": 0.00001731514042519545,
+          "velocityDifferenceFromPointMassMPerSec": 4.101118821697292e-8,
+          "moonAltitudeKm": 164.97244658830323
+        },
+        {
+          "seconds": 1200,
+          "positionErrorM": 697.6405332778779,
+          "velocityErrorMPerSec": 0.7149452315514284,
+          "differenceFromPointMassM": 0.000032407791507920034,
+          "velocityDifferenceFromPointMassMPerSec": 5.5779875879520946e-8,
+          "moonAltitudeKm": 134.3943026507427
+        },
+        {
+          "seconds": 1500,
+          "positionErrorM": 436.3753897118644,
+          "velocityErrorMPerSec": 0.31424280519351744,
+          "differenceFromPointMassM": 0.00004998887678143439,
+          "velocityDifferenceFromPointMassMPerSec": 6.546701808440985e-8,
+          "moonAltitudeKm": 223.2917192942889
+        },
+        {
+          "seconds": 1800,
+          "positionErrorM": 404.97521055767425,
+          "velocityErrorMPerSec": 0.15737095521090627,
+          "differenceFromPointMassM": 0.00006966492439499874,
+          "velocityDifferenceFromPointMassMPerSec": 6.920862660038681e-8,
+          "moonAltitudeKm": 412.1806799077481
+        },
+        {
+          "seconds": 2100,
+          "positionErrorM": 375.13958962316684,
+          "velocityErrorMPerSec": 0.20739546227349215,
+          "differenceFromPointMassM": 0.00009042037887502404,
+          "velocityDifferenceFromPointMassMPerSec": 7.137502327723104e-8,
+          "moonAltitudeKm": 669.7569909188774
+        },
+        {
+          "seconds": 2400,
+          "positionErrorM": 339.2717398252972,
+          "velocityErrorMPerSec": 0.26781552670413916,
+          "differenceFromPointMassM": 0.0001125920679375217,
+          "velocityDifferenceFromPointMassMPerSec": 7.692756372454193e-8,
+          "moonAltitudeKm": 968.5475770610001
+        },
+        {
+          "seconds": 2700,
+          "positionErrorM": 309.2379261821221,
+          "velocityErrorMPerSec": 0.24156888655530487,
+          "differenceFromPointMassM": 0.0001364520575049002,
+          "velocityDifferenceFromPointMassMPerSec": 8.772134049952477e-8,
+          "moonAltitudeKm": 1289.7528253132682
+        },
+        {
+          "seconds": 3000,
+          "positionErrorM": 294.598027394801,
+          "velocityErrorMPerSec": 0.26212877919992117,
+          "differenceFromPointMassM": 0.00016339631621959603,
+          "velocityDifferenceFromPointMassMPerSec": 1.0286721596083291e-7,
+          "moonAltitudeKm": 1621.8114764126785
+        }
+      ]
+    },
+    {
+      "id": "earth-8x8",
+      "diagnostics": {
+        "acceptedSteps": 606,
+        "rejectedSteps": 0,
+        "maxNormalizedError": 0.06623014514838589,
+        "minStepS": 1,
+        "maxStepS": 5
+      },
+      "maxPositionErrorM": 875.7526551256798,
+      "maxPositionErrorAtS": 1280,
+      "maxVelocityErrorMPerSec": 11.838681993728201,
+      "maxVelocityErrorAtS": 1360,
+      "maxDifferenceFromPointMassM": 0.00016339631621959603,
+      "maxDifferenceFromPointMassAtS": 3000,
+      "maxVelocityDifferenceFromPointMassMPerSec": 1.0286721596083291e-7,
+      "maxVelocityDifferenceFromPointMassAtS": 3000,
+      "minimumMoonAltitudeKm": 130.63033017682437,
+      "samples": [
+        {
+          "seconds": 0,
+          "positionErrorM": 0,
+          "velocityErrorMPerSec": 0,
+          "differenceFromPointMassM": 0,
+          "velocityDifferenceFromPointMassMPerSec": 0,
+          "moonAltitudeKm": 874.5330941959792
+        },
+        {
+          "seconds": 300,
+          "positionErrorM": 236.39791018770674,
+          "velocityErrorMPerSec": 0.7643906746620113,
+          "differenceFromPointMassM": 0.000001965007030424556,
+          "velocityDifferenceFromPointMassMPerSec": 1.2794389030341731e-8,
+          "moonAltitudeKm": 546.7668324789679
+        },
+        {
+          "seconds": 600,
+          "positionErrorM": 300.31615060352226,
+          "velocityErrorMPerSec": 0.8778210360610621,
+          "differenceFromPointMassM": 0.000008422630432260586,
+          "velocityDifferenceFromPointMassMPerSec": 2.5586102451321483e-8,
+          "moonAltitudeKm": 307.9205069800719
+        },
+        {
+          "seconds": 900,
+          "positionErrorM": 488.8709355514711,
+          "velocityErrorMPerSec": 0.7574082675480913,
+          "differenceFromPointMassM": 0.00001731514042519545,
+          "velocityDifferenceFromPointMassMPerSec": 4.101118821697292e-8,
+          "moonAltitudeKm": 164.97244658830323
+        },
+        {
+          "seconds": 1200,
+          "positionErrorM": 697.6405332778779,
+          "velocityErrorMPerSec": 0.7149452315514284,
+          "differenceFromPointMassM": 0.000032407791507920034,
+          "velocityDifferenceFromPointMassMPerSec": 5.5779875879520946e-8,
+          "moonAltitudeKm": 134.3943026507427
+        },
+        {
+          "seconds": 1500,
+          "positionErrorM": 436.3753897118644,
+          "velocityErrorMPerSec": 0.31424280519351744,
+          "differenceFromPointMassM": 0.00004998887678143439,
+          "velocityDifferenceFromPointMassMPerSec": 6.546701808440985e-8,
+          "moonAltitudeKm": 223.2917192942889
+        },
+        {
+          "seconds": 1800,
+          "positionErrorM": 404.97521055767425,
+          "velocityErrorMPerSec": 0.15737095521090627,
+          "differenceFromPointMassM": 0.00006966492439499874,
+          "velocityDifferenceFromPointMassMPerSec": 6.920862660038681e-8,
+          "moonAltitudeKm": 412.1806799077481
+        },
+        {
+          "seconds": 2100,
+          "positionErrorM": 375.13958962316684,
+          "velocityErrorMPerSec": 0.20739546227349215,
+          "differenceFromPointMassM": 0.00009042037887502404,
+          "velocityDifferenceFromPointMassMPerSec": 7.137502327723104e-8,
+          "moonAltitudeKm": 669.7569909188774
+        },
+        {
+          "seconds": 2400,
+          "positionErrorM": 339.2717398252972,
+          "velocityErrorMPerSec": 0.26781552670413916,
+          "differenceFromPointMassM": 0.0001125920679375217,
+          "velocityDifferenceFromPointMassMPerSec": 7.692756372454193e-8,
+          "moonAltitudeKm": 968.5475770610001
+        },
+        {
+          "seconds": 2700,
+          "positionErrorM": 309.2379261821221,
+          "velocityErrorMPerSec": 0.24156888655530487,
+          "differenceFromPointMassM": 0.0001364520575049002,
+          "velocityDifferenceFromPointMassMPerSec": 8.772134049952477e-8,
+          "moonAltitudeKm": 1289.7528253132682
+        },
+        {
+          "seconds": 3000,
+          "positionErrorM": 294.598027394801,
+          "velocityErrorMPerSec": 0.26212877919992117,
+          "differenceFromPointMassM": 0.00016339631621959603,
+          "velocityDifferenceFromPointMassMPerSec": 1.0286721596083291e-7,
+          "moonAltitudeKm": 1621.8114764126785
+        }
+      ]
+    }
+  ]
+}

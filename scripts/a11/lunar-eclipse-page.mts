@@ -3,11 +3,19 @@
  * main page's clock starts at J2000 and cannot seek; this is the first total eclipse it reaches).
  *
  * Page: /?dev=1&opening=0, 1920×1200, everything but the Moon hidden (__atlasIsolateBodyV1: the atlas
- * enlarges bodies but keeps the Earth–Moon spacing, so the Moon is inside Earth's display sphere). A requestAnimationFrame watcher clicks 暂停 as soon as the
- * physics clock passes TARGET_JD (default 2451564.785). DE440 puts greatest eclipse at JD 2451564.70 TDB,
- * but the page's integrated Moon reaches it about 0.10 d later (≈ 2451564.80), so the default is set by
- * the page's own geometry; the reference is always evaluated at the paused instant. The Moon is focused through
- * 搜索 meanwhile. Camera (window.__atlasBodyViewV1): on the line from the Moon toward Earth's centre,
+ * enlarges bodies but keeps the Earth–Moon spacing, so the Moon is inside Earth's display sphere). A
+ * requestAnimationFrame watcher clicks 暂停 as soon as the physics clock passes TARGET_JD; the default
+ * is DE440's geometric greatest eclipse of 2000-01-21 (computed below from de440s.bsp). The Moon is
+ * focused through 搜索 meanwhile. The colour reference is always evaluated at the paused instant.
+ * Greatest eclipse on the page (default run only): the watcher also records, every frame from
+ * TARGET_JD − 0.2 d to TARGET_JD + 0.2 d (the clock is resumed after the shots), ρ = the distance of
+ * the Moon's centre from the line through the Sun's and Earth's centres, from the page's double-precision
+ * physics positions (__atlasShadowAxisV1("moon").physics). ρ² is fitted with a quadratic in time
+ * (exact for straight-line relative motion; approximation) and its minimum is compared with DE440:
+ * same geometric definition (all positions at one instant, as the renderer uses), minimum of ρ found
+ * by golden-section search on DE440s positions (TT − TDB ignored).
+ * Other dates: EPOCH=<UTC> opens the page at Codex's dev start epoch (`/?epoch=`, `next dev` only),
+ * which starts paused there; TARGET_JD is then that instant in TDB and no greatest-eclipse fit is made. Camera (window.__atlasBodyViewV1): on the line from the Moon toward Earth's centre,
  * RADII display radii out, so the whole shadowed face is seen — same rule for both runs.
  * Measured: the linear HDR radiance before exposure and tone mapping (window.__atlasLinearV1) with
  * eclipses on and off at the same instant; per pixel the on/off ratio is the eclipse visibility
@@ -17,10 +25,10 @@
  * the renderer's CPU function eclipseVisibility (app/lib/eclipseShadow.ts) is evaluated with the
  * page's own Sun and Earth vectors and Earth as a refracting occluder.
  *
- * Usage: BASE_URL=http://127.0.0.1:3002 PW_CHANNEL=msedge [TARGET_JD=…] npx tsx scripts/a11/lunar-eclipse-page.mts <label>
+ * Usage: BASE_URL=http://127.0.0.1:3002 PW_CHANNEL=msedge [TARGET_JD=…] [EPOCH=<UTC>] npx tsx scripts/a11/lunar-eclipse-page.mts <label>
  * Writes docs/screenshots/m7b-lunar-eclipse/<label>.jpg and <label>.json.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
 const require = createRequire(import.meta.url);
@@ -30,14 +38,54 @@ const ecl = require(process.env.ECLIPSE_MODULE ?? "../../app/lib/eclipseShadow")
 type V = [number, number, number];
 const label = process.argv[2] ?? "after";
 const outDir = "docs/screenshots/m7b-lunar-eclipse";
-const BASE = `${process.env.BASE_URL ?? "http://127.0.0.1:3002"}/?dev=1&opening=0`;
-const TARGET_JD = Number(process.env.TARGET_JD ?? 2451564.785);
+const EPOCH = process.env.EPOCH ?? null;
+const BASE = `${process.env.BASE_URL ?? "http://127.0.0.1:3002"}/?dev=1&opening=0${EPOCH ? `&epoch=${EPOCH}` : ""}`;
+// TDB − UTC = 32.184 s + leap seconds (32 in 2000, 37 from 2017); the ~1.6 ms TDB − TT term is ignored
+const epochJdTdb = (iso: string) => {
+  const ms = Date.parse(iso), leap = ms >= Date.UTC(2017, 0, 1) ? 37 : 32;
+  return 2440587.5 + (ms / 1000 + 32.184 + leap) / 86400;
+};
+
 const RADII = 3.2;
 const EV_SHIFT = 13;
 const SUN_R_KM = ecl.BODY_RADIUS_KM.sun;
 const norm = (a: V): V => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
 const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 mkdirSync(outDir, { recursive: true });
+
+/** DE440 geometric greatest eclipse (minimum of ρ) near jd0, JD TDB */
+function de440GreatestEclipse(jd0: number) {
+  const { parseDe440Kernel } = require("../../app/lib/astro/de440Spk") as typeof import("../../app/lib/astro/de440Spk");
+  const { De440EphemerisService } = require("../../app/lib/astro/de440Ephemeris") as typeof import("../../app/lib/astro/de440Ephemeris");
+  const svc = new De440EphemerisService(parseDe440Kernel(readFileSync(process.env.DE440S ?? "D:/SolarSimData/ephemeris/de440s.bsp")));
+  return { svc, ready: svc.prepareWindow({
+    start: { scale: "TDB", secondsSinceJ2000: (jd0 - 2451545 - 1) * 86400 }, end: { scale: "TDB", secondsSinceJ2000: (jd0 - 2451545 + 1) * 86400 },
+    bodyIds: ["sun", "earth", "moon"], frame: "ICRF", center: "SSB",
+  }) };
+}
+const rho = (S: V, E: V, M: V) => {
+  const a = norm([E[0] - S[0], E[1] - S[1], E[2] - S[2]]), v: V = [M[0] - E[0], M[1] - E[1], M[2] - E[2]], k = dot(v, a);
+  return Math.hypot(v[0] - k * a[0], v[1] - k * a[1], v[2] - k * a[2]);
+};
+let de440: { jdTdb: number; rhoKm: number } | null = null;
+if (!EPOCH) {
+  const { ready } = de440GreatestEclipse(2451564.70);
+  const w = await ready;
+  const at = (jd: number) => {
+    const t = { scale: "TDB" as const, secondsSinceJ2000: (jd - 2451545) * 86400 };
+    const P = (id: string) => w.bodyState(id, t, "ICRF", "SSB").posKm as V;
+    return rho(P("sun"), P("earth"), P("moon"));
+  };
+  let lo = 2451564.6, hi = 2451564.8;
+  const g = (Math.sqrt(5) - 1) / 2;
+  while ((hi - lo) * 86400 > 0.01) {
+    const c = hi - g * (hi - lo), d = lo + g * (hi - lo);
+    if (at(c) < at(d)) hi = d; else lo = c;
+  }
+  de440 = { jdTdb: (lo + hi) / 2, rhoKm: at((lo + hi) / 2) };
+  console.log("DE440 geometric greatest eclipse JD TDB", de440.jdTdb, "rho km", de440.rhoKm);
+}
+const TARGET_JD = Number(process.env.TARGET_JD ?? (EPOCH ? epochJdTdb(EPOCH) : de440!.jdTdb));
 
 const browser = await chromium.launch({
   channel: process.env.PW_CHANNEL || undefined,
@@ -47,19 +95,38 @@ const page = await browser.newPage({ viewport: { width: 1920, height: 1200 } });
 await page.addInitScript("globalThis.__name = (f) => f;");
 await page.goto(BASE, { waitUntil: "domcontentloaded" });
 await page.locator("[data-atlas-app-shell]").waitFor({ timeout: 120_000 });
-await page.evaluate((target) => {
-  const w = window as unknown as { __atlasRingShadowV1?: (id: string) => { positionsJdTdb: number } | null; __m7bPausedAt?: number };
+// watcher: pause at TARGET_JD; record ρ from the page's physics positions every frame near it
+await page.evaluate(({ target, record }) => {
+  type Phys = { jdTdb: number; torn: boolean; sunKm: number[]; occluders: { id: string; km: number[] }[] };
+  const w = window as unknown as {
+    __atlasShadowAxisV1?: (id: string) => { physics: Phys | null } | null;
+    __m7bPausedAt?: number; __m7bSamples: { jd: number; rhoKm: number }[]; __m7bStopAt?: number; __m7bDone?: boolean;
+  };
+  w.__m7bSamples = [];
+  const rho = (ph: Phys) => {
+    const E = ph.occluders.find((o) => o.id === "earth")?.km, S = ph.sunKm;
+    if (!E) return NaN;
+    // Moon at the origin: axis a = (E − S)/|E − S|, v = M − E = −E
+    const a = [E[0]! - S[0]!, E[1]! - S[1]!, E[2]! - S[2]!], l = Math.hypot(a[0]!, a[1]!, a[2]!);
+    const u = a.map((x) => x / l), v = [-E[0]!, -E[1]!, -E[2]!], k = v[0]! * u[0]! + v[1]! * u[1]! + v[2]! * u[2]!;
+    return Math.hypot(v[0]! - k * u[0]!, v[1]! - k * u[1]!, v[2]! - k * u[2]!);
+  };
+  let last = NaN;
   const tick = () => {
-    const r = w.__atlasRingShadowV1?.("moon");
-    if (r && r.positionsJdTdb >= target) {
-      document.querySelector<HTMLButtonElement>('button[aria-label="暂停"]')?.click();
-      w.__m7bPausedAt = r.positionsJdTdb;
-      return;
+    const ph = w.__atlasShadowAxisV1?.("moon")?.physics;
+    if (ph && !ph.torn && ph.jdTdb !== last) {
+      last = ph.jdTdb;
+      if (record && Math.abs(ph.jdTdb - target) <= 0.2) w.__m7bSamples.push({ jd: ph.jdTdb, rhoKm: rho(ph) });
+      const pause = document.querySelector<HTMLButtonElement>('button[aria-label="暂停"]');
+      // record the pause only once 暂停 could be clicked (it is absent while the search panel is open);
+      // with a start epoch the page is already paused there
+      if (w.__m7bPausedAt === undefined && ph.jdTdb >= target - 1e-5 && (pause || !record)) { pause?.click(); w.__m7bPausedAt = ph.jdTdb; }
+      if (w.__m7bStopAt !== undefined && ph.jdTdb >= w.__m7bStopAt) { pause?.click(); w.__m7bDone = true; return; }
     }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-}, TARGET_JD);
+}, { target: TARGET_JD, record: !EPOCH });
 await page.getByRole("button", { name: "搜索", exact: true }).click();
 await page.keyboard.type("月球");
 await page.waitForTimeout(800);
@@ -181,12 +248,44 @@ const summarise = (set: Px[]) => ({
   medianRelErrG: median(set.map((x) => Math.abs(x.ratio[1] - x.pred[1]) / x.pred[1])),
 });
 const deep = umbra.filter((x) => x.pred[0] < 2e-4);
+
+// page greatest eclipse: resume, record to TARGET_JD + 0.2 d, fit ρ² = c0 + c1 t + c2 t² (t in days)
+let greatest: unknown = null;
+if (!EPOCH) {
+  await page.evaluate((stop) => {
+    (window as unknown as { __m7bStopAt: number }).__m7bStopAt = stop;
+    document.querySelector<HTMLButtonElement>('button[aria-label="播放"]')?.click();
+  }, TARGET_JD + 0.2);
+  await page.waitForFunction(() => (window as unknown as { __m7bDone?: boolean }).__m7bDone === true, undefined, { timeout: 120_000 });
+  const samples = (await page.evaluate(() => (window as unknown as { __m7bSamples: { jd: number; rhoKm: number }[] }).__m7bSamples)).filter((x) => Number.isFinite(x.rhoKm));
+  const t0 = TARGET_JD;
+  // least squares, normal equations for [1, t, t²]
+  const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], bv = [0, 0, 0];
+  for (const { jd, rhoKm } of samples) {
+    const t = jd - t0, f = [1, t, t * t], y = rhoKm * rhoKm;
+    for (let r = 0; r < 3; r++) { bv[r] += f[r]! * y; for (let c = 0; c < 3; c++) A[r]![c] += f[r]! * f[c]!; }
+  }
+  const det3 = (m: number[][]) => m[0]![0]! * (m[1]![1]! * m[2]![2]! - m[1]![2]! * m[2]![1]!) - m[0]![1]! * (m[1]![0]! * m[2]![2]! - m[1]![2]! * m[2]![0]!) + m[0]![2]! * (m[1]![0]! * m[2]![1]! - m[1]![1]! * m[2]![0]!);
+  const D0 = det3(A), coef = [0, 1, 2].map((k) => det3(A.map((row, r) => row.map((v, c) => (c === k ? bv[r]! : v)))) / D0);
+  const tMin = -coef[1]! / (2 * coef[2]!);
+  const rhoMin = Math.sqrt(Math.max(0, coef[0]! + coef[1]! * tMin + coef[2]! * tMin * tMin));
+  const fitRms = Math.sqrt(samples.reduce((s2, { jd, rhoKm }) => { const t = jd - t0; return s2 + (Math.sqrt(Math.max(0, coef[0]! + coef[1]! * t + coef[2]! * t * t)) - rhoKm) ** 2; }, 0) / samples.length);
+  const steps = samples.slice(1).map((x, k) => (x.jd - samples[k]!.jd) * 86400);
+  greatest = {
+    definition: "minimum over time of the Moon centre's distance from the Sun–Earth centre line; page: quadratic fit of ρ² to per-frame physics samples within ±0.2 d; DE440: golden-section on de440s.bsp, same geometric definition",
+    samples: samples.length, medianStepS: [...steps].sort((a, b) => a - b)[Math.floor(steps.length / 2)] ?? null, fitRmsKm: fitRms,
+    pageJdTdb: t0 + tMin, pageRhoKm: rhoMin, de440JdTdb: de440!.jdTdb, de440RhoKm: de440!.rhoKm,
+    pageMinusDe440S: (t0 + tMin - de440!.jdTdb) * 86400, pageMinusDe440RhoKm: rhoMin - de440!.rhoKm,
+  };
+  console.log("greatest eclipse", JSON.stringify(greatest));
+}
 const relErr = pixels.filter((x) => x.pred[0] > 1e-3).map((x) => Math.abs(x.ratio[0] - x.pred[0]) / x.pred[0]);
 const result = {
   label, base: BASE, pausedAtJdTdb: p.positionsJdTdb, eclipseUniformsJdTdb: p.jdTdb, exposure, displayShotsEv100: ev, camera: { rule: "from the Moon toward Earth's centre", radii: RADII },
   moonScreen: axis.screen, sunKm: p.sunKm, earthKm,
   umbra: summarise(umbra), deepUmbra: summarise(deep),
   litAndPenumbra: { pixels: relErr.length, medianRelErrR: median(relErr), p90RelErrR: [...relErr].sort((a, b) => a - b)[Math.floor(relErr.length * 0.9)] ?? NaN },
+  greatestEclipse: greatest,
 };
 writeFileSync(`${outDir}/${label}.json`, JSON.stringify(result, null, 2) + "\n");
 console.log(JSON.stringify(result, null, 2));

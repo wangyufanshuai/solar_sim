@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BODY_RADIUS_KM, discVisibleFraction, EARTH_REFRACTION, EARTH_SHADOW_RADIUS_KM, earthRefractedLight, ECLIPSE_GLSL, ECLIPSE_OCCLUDERS, ECLIPSE_MAX_OCCLUDERS, eclipseVisibility, limbDarkening, ringTau, ringTransmission } from "./eclipseShadow";
+import { BODY_RADIUS_KM, discVisibleFraction, EARTH_REFRACTION, EARTH_SHADOW_RADIUS_KM, earthRefractedLight, ECLIPSE_GLSL, ECLIPSE_OCCLUDERS, ECLIPSE_MAX_OCCLUDERS, eclipseVisibility, limbDarkening, ringTau, ringTransmission, createEclipseUniforms, updateEclipseUniforms } from "./eclipseShadow";
 
 /** Brute-force reference: limb-darkened solar disc on an n×n grid, occluder disc removed. */
 function bruteVisible(as: number, ao: number, sep: number, c: number, n = 1200): number {
@@ -156,5 +156,33 @@ describe("Earth's shadow on the Moon (美 7-b)", () => {
     expect(lit[2]).toBeLessThan(lit[0]);
     expect(ECLIPSE_GLSL).toContain("uniform float uEclAtmSlot");
     expect(ECLIPSE_GLSL).toContain("vec3 eclRefracted(");
+  });
+});
+
+describe("ephemeris override (美 7-c)", () => {
+  const ids = ["sun", "jupiter", "io", "europa", "ganymede", "callisto"];
+  const indexOf = (id: string) => ids.indexOf(id);
+  // N-body positions in AU: everything 1 AU apart so a wrong source is obvious
+  const posAu = ids.flatMap((_, i) => [i, 0, 0]);
+  const km: Record<string, number[]> = {
+    jupiter: [0, 0, 0], sun: [7.4e8, 0, 0], io: [3e5, 2e5, 0], europa: [-6e5, 1e5, 0], ganymede: [0, 1e6, 0], callisto: [0, -1.8e6, 0],
+  };
+
+  it("builds Jupiter's and a moon's uniforms from the override, relative to the receiver", () => {
+    const jup = createEclipseUniforms("jupiter");
+    updateEclipseUniforms(jup, "jupiter", posAu, indexOf, km);
+    expect(jup.uEclSun.value.toArray()).toEqual([7.4e8, 0, 0]);
+    const slot = ECLIPSE_OCCLUDERS.jupiter.indexOf("io");
+    expect(jup.uEclOcc.value[slot]!.toArray()).toEqual([3e5, 2e5, 0, BODY_RADIUS_KM.io]);
+    const io = createEclipseUniforms("io");
+    updateEclipseUniforms(io, "io", posAu, indexOf, km);
+    expect(io.uEclOcc.value[0]!.toArray()).toEqual([-3e5, -2e5, 0, BODY_RADIUS_KM.jupiter]);
+  });
+
+  it("falls back to N-body positions when the override lacks an occluder", () => {
+    const { callisto: _omit, ...partial } = km;
+    const jup = createEclipseUniforms("jupiter");
+    updateEclipseUniforms(jup, "jupiter", posAu, indexOf, partial);
+    expect(jup.uEclSun.value.x).toBeCloseTo(-149597870.7, 3);
   });
 });

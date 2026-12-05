@@ -1,4 +1,4 @@
-"""Sample geometric NAIF states in J2000 axes, in km and km/s at TDB/ET seconds."""
+"""Sample geometric NAIF states in inertial axes, in km and km/s at TDB/ET seconds."""
 
 import argparse
 import ctypes as ct
@@ -30,10 +30,10 @@ class Spice:
             self.dll.reset_c()
             raise RuntimeError(message.value.decode("ascii", errors="replace"))
 
-    def state(self, target, center, seconds):
+    def state(self, target, center, seconds, frame="J2000"):
         state = (ct.c_double * 6)()
         light_time = ct.c_double()
-        self.dll.spkgeo_c(target, seconds, b"J2000", center, state, ct.byref(light_time))
+        self.dll.spkgeo_c(target, seconds, frame.encode("ascii"), center, state, ct.byref(light_time))
         self.check()
         return list(state)
 
@@ -65,14 +65,15 @@ def main():
     parser.add_argument("--start", type=float, required=True)
     parser.add_argument("--step", type=float, required=True)
     parser.add_argument("--count", type=int, required=True)
+    parser.add_argument("--frame", default="J2000", choices=["J2000", "ECLIPJ2000"])
     parser.add_argument("--closest", action="store_true")
     args = parser.parse_args()
-    if args.count < 2 or not args.step > 0:
-        parser.error("at least two increasing epochs are required")
+    if args.count < (2 if args.closest else 1) or not args.step > 0:
+        parser.error("provide at least one increasing epoch, or two for --closest")
     spice = Spice(args.library, args.kernel)
 
     def state_at(seconds):
-        return spice.state(args.target, args.center, seconds)
+        return spice.state(args.target, args.center, seconds, args.frame)
 
     if args.closest:
         out = nearest(state_at, args.start, args.start + (args.count - 1) * args.step)
