@@ -419,6 +419,32 @@ function waitForPostCanvasReadyKtx2Window(): Promise<void> {
   return ktx2PostCanvasReadyPromise;
 }
 
+let ktx2TranscoderPathPromise: Promise<string> | null = null;
+
+/**
+ * Directory the KTX2Loader fetches basis_transcoder.{js,wasm} from. The runtime-codecs content pack
+ * is tried first; when its manifest is missing (a dev checkout that never ran
+ * scripts/build-runtime-codec-pack.mjs) the pack route answers 404, the transcoder never starts and
+ * every KTX2 map falls back to the procedural texture. The second candidate is public/basis/, which
+ * holds the same three r170 transcoder files. The first directory whose basis_transcoder.js answers
+ * a GET with 2xx wins; if neither does, the pack path is kept so the failure is reported as before.
+ */
+function resolveKtx2TranscoderPath(): Promise<string> {
+  ktx2TranscoderPathPromise ??= (async () => {
+    const candidates = [atlasContentPackAssetUrl("runtime-codecs", "basis/"), "/basis/"];
+    for (const base of candidates) {
+      try {
+        const response = await fetch(`${base}basis_transcoder.js`);
+        if (response.ok) return base;
+      } catch {
+        // try the next directory
+      }
+    }
+    return candidates[0]!;
+  })();
+  return ktx2TranscoderPathPromise;
+}
+
 async function getKtx2Loader(gl: THREE.WebGLRenderer): Promise<KTX2Loader> {
   if (disposedTextureRenderers.has(gl)) {
     throw new Error("optional-texture-renderer-already-disposed-v594");
@@ -438,8 +464,14 @@ async function getKtx2Loader(gl: THREE.WebGLRenderer): Promise<KTX2Loader> {
   }
   const postImportCached = ktx2Loaders.get(gl);
   if (postImportCached) return postImportCached;
+  const transcoderPath = await resolveKtx2TranscoderPath();
+  if (disposedTextureRenderers.has(gl)) {
+    throw new Error("optional-texture-renderer-already-disposed-v594");
+  }
+  const postProbeCached = ktx2Loaders.get(gl);
+  if (postProbeCached) return postProbeCached;
   const loader = new KTX2Loader()
-    .setTranscoderPath(atlasContentPackAssetUrl("runtime-codecs", "basis/"))
+    .setTranscoderPath(transcoderPath)
     .setWorkerLimit(1)
     .detectSupport(gl);
   if (disposedTextureRenderers.has(gl)) {

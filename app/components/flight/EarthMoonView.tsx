@@ -31,6 +31,10 @@
  * the rotating frame. Events (TLI, perilune, entry interface in and out, vacuum perigee) come from the
  * playback's event list and are listed in the panel; clicking one moves the clock to it.
  * Orion uses the published Earth-centred states and the real Moon from the same DE440 epochs.
+ * Roadmap F7-d adds a model switch to the free return (?mission=free-return&model=de440): Codex's
+ * DE440-retargeted trajectory (TLI corrected by the closure report's Δv), propagated in the page by
+ * freeReturnDe440.ts and drawn Earth-centred in true km like the Orion replay. Event times come from that
+ * propagation (integrator root finding, and a bisection for perilune), not from the report.
  * Roadmap 美 10-b adds an Orion close-up inset to that replay (OrionCloseUp.tsx): the /flight Orion
  * model with its main-engine plume on during the four burns, and the burn list in the panel.
  *
@@ -54,9 +58,10 @@ import apolloReport from "../../../docs/handoff/f7-apollo-free-return-report.jso
 // F7-d: the same TLI state under DE440 Moon + Sun gravity, no retargeting (Codex sensitivity report)
 import apolloDe440 from "../../../docs/handoff/f7-apollo-free-return-de440-report.json";
 import { loadDe440Service } from "./flightEphemeris";
+import type { FreeReturnDe440 } from "./freeReturnDe440";
 import OrionCloseUp, { OrionBurnList, useOrionCloseUpData, type CloseUpView } from "./OrionCloseUp";
 import {
-  formatElapsed, freeReturnEndCanonical, freeReturnPath, freeReturnReadout, freeReturnRotatingState, freeReturnTimeline,
+  FREE_RETURN_EVENT_LABEL, formatElapsed, freeReturnEndCanonical, freeReturnPath, freeReturnReadout, freeReturnRotatingState, freeReturnTimeline,
   type EarthMoonMissionId, type FreeReturnPlayback, type TimelineTick,
 } from "./earthMoonMissions";
 
@@ -108,6 +113,7 @@ type Clock = { t: number; playing: boolean; daysPerSec: number };
 type Layers = { lagrange: boolean; zvc: boolean; path: boolean; nrhoRef: boolean };
 type PathData = { positions: Float32Array; times: Float32Array };
 type MissionId = EarthMoonMissionId | "artemis";
+type FreeReturnModelId = "cr3bp" | "de440";
 type MissionTick = TimelineTick | (Omit<TimelineTick, "kind"> & { kind: string; source: ArtemisTimelineEvent });
 
 /** The display clock uses the same seconds per slider unit in every mission. */
@@ -127,6 +133,7 @@ type MissionModel = {
 } & (
   | { id: EarthMoonMissionId; craftDu: (t: number) => Vec3 }
   | { id: "artemis"; replay: ArtemisEarthMoonPlayback }
+  | { id: "free-return-de440"; replay: FreeReturnDe440 }
 );
 
 const NRHO_MODEL: MissionModel = {
@@ -181,13 +188,44 @@ async function artemisModel(replay: ArtemisEarthMoonPlayback, signal: AbortSigna
   };
 }
 
+/** F7-d: the DE440 free return, drawn like the Orion replay (Earth-centred km, every propagation sample) */
+async function freeReturnDe440Model(signal: AbortSignal): Promise<Extract<MissionModel, { id: "free-return-de440" }>> {
+  const [{ prepareFreeReturnDe440, freeReturnDe440Timeline }, { default: fixture }, service] = await Promise.all([
+    import("./freeReturnDe440"), import("../../lib/flight/fixtures/apollo-free-return.json"), loadDe440Service(),
+  ]);
+  signal.throwIfAborted();
+  const replay = await prepareFreeReturnDe440(fixture as never, service, signal);
+  const secondsPerUnit = REPLAY.parameters.timeUnitS;
+  const n = replay.times.length;
+  const times = new Float32Array(n);
+  const paths = { rotating: new Float32Array(n * 3), inertial: new Float32Array(n * 3) };
+  for (let i = 0; i < n; i++) {
+    if (i > 0 && i % 2048 === 0) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      signal.throwIfAborted();
+    }
+    times[i] = replay.times[i]! / secondsPerUnit;
+    for (const frame of ["rotating", "inertial"] as const) paths[frame].set(scaled(replay.projectSample(i, frame), 1 / KM_PER_UNIT), i * 3);
+  }
+  const end = replay.endS / secondsPerUnit;
+  return {
+    id: "free-return-de440", replay, tEnd: end, loop: false,
+    path: (frame) => ({ positions: paths[frame], times }),
+    fades: () => true, fadeSpan: end,
+    color: COLOR.freeReturn, craftLabel: "自由返回飞船", pathLabel: "自由返回轨道（DE440 打靶）",
+    timeline: freeReturnDe440Timeline(replay, FREE_RETURN_EVENT_LABEL, secondsPerUnit),
+    eventsAt: (timeS) => replay.events.filter((e) => e.timeS === timeS).map((e) => e.kind),
+  };
+}
+
 type DebugMarker = "earth" | "moon" | "craft" | "L1" | "L2" | "L3" | "L4" | "L5";
 type DebugHook = {
   t: () => number;
   /** model seconds: since TLI for the free return, since the fixture epoch for the NRHO */
   seconds: () => number;
   frame: () => EarthMoonFrame;
-  mission: () => MissionId;
+  /** the drawn model: the mission id, or "free-return-de440" for the DE440 free return */
+  mission: () => MissionModel["id"];
   /** the playback's eventsAt(timeS), as event kinds */
   eventsAt: (timeS: number) => string[];
   setDays: (days: number) => void;
@@ -394,7 +432,7 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
   }, [camera, narrow, size.width, size.height]);
 
   const poseAt = (t: number) => {
-    if (model.id !== "artemis") return { a: frameAngle(frame, t), earth: EARTH_POS, moon: MOON_POS, craft: scaled(model.craftDu(t), DU) };
+    if (!("replay" in model)) return { a: frameAngle(frame, t), earth: EARTH_POS, moon: MOON_POS, craft: scaled(model.craftDu(t), DU) };
     const timeS = Math.min(model.replay.endS, model.replay.startS + t * REPLAY.parameters.timeUnitS);
     const state = model.replay.stateAt(timeS, frame);
     return {
@@ -407,7 +445,7 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
     if (id === "earth") return rotZ(pose.earth, pose.a);
     if (id === "moon") return rotZ(pose.moon, pose.a);
     if (id === "craft") return pose.craft ? rotZ(pose.craft, pose.a) : null;
-    return model.id === "artemis" ? null : rotZ(lPoints.find((p) => p.id === id)!.pos, pose.a);
+    return "replay" in model ? null : rotZ(lPoints.find((p) => p.id === id)!.pos, pose.a);
   };
 
   useFrame((_, dt) => {
@@ -501,7 +539,7 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
           <Dots positions={AT_ORIGIN} colors={MOON_COLORS} size={13} ring={1.5} sizeRef={moonRing} />
           <Label at={[0, 0, 0]} color={COLOR.moon} testId="moon"><span className="pl-1.5">月球</span></Label>
         </group>
-        {layers.lagrange && model.id !== "artemis" ? (
+        {layers.lagrange && !("replay" in model) ? (
           <>
             <Dots positions={lPositions} colors={lColors} size={7} />
             {lPoints.map((p) => <Label key={p.id} at={p.pos} color={TEXT.primary} testId={p.id}>{p.id}</Label>)}
@@ -518,7 +556,7 @@ function Scene({ model, frame, layers, focus, focusSeq, clockRef }: { model: Mis
         </group>
       </group>
       {layers.path && frame === "inertial" ? <PathLine data={pathData} fade={model.fades(frame)} fadeSpan={model.fadeSpan} color={model.color} clockRef={clockRef} /> : null}
-      {frame === "inertial" && model.id !== "artemis" ? <MoonOrbitCircle /> : null}
+      {frame === "inertial" && !("replay" in model) ? <MoonOrbitCircle /> : null}
     </>
   );
 }
@@ -555,6 +593,7 @@ const ARTEMIS = (() => {
   };
 })();
 
+const FREE_RETURN_MODELS = [{ id: "cr3bp", label: "CR3BP 设计" }, { id: "de440", label: "DE440 打靶" }] as const;
 const MISSIONS = [{ id: "nrho", label: "NRHO" }, { id: "free-return", label: "自由返回" }, { id: "artemis", label: "Orion 执飞" }] as const;
 const TITLE: Record<MissionId, string> = {
   nrho: "地月 CR3BP · L2 南族 9:2 NRHO", "free-return": "地月 CR3BP · 阿波罗式自由返回", artemis: "Artemis I · Orion 执飞",
@@ -572,21 +611,37 @@ export default function EarthMoonView() {
   const [focus, setFocus] = useState<Focus>("system");
   const [focusSeq, setFocusSeq] = useState(0);
   const [closeUpView, setCloseUpView] = useState<CloseUpView>("craft");
+  const [frModel, setFrModel] = useState<FreeReturnModelId>("cr3bp");
+  const [frDe440, setFrDe440] = useState<Extract<MissionModel, { id: "free-return-de440" }> | null>(null);
+  const [frDe440Error, setFrDe440Error] = useState<string | null>(null);
+  const [retryDe440, setRetryDe440] = useState(0);
   // Read the initial mission, frame and camera query after mounting the server-rendered page.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const selectedMission = MISSIONS.find(({ id }) => id === q.get("mission"));
     if (selectedMission) setMission(selectedMission.id);
+    if (q.get("model") === "de440") setFrModel("de440");
     if (q.get("frame") === "inertial") setFrame("inertial");
     if (q.get("view") === "moon") { setFocus("moon"); setFocusSeq((n) => n + 1); }
   }, []);
   // the free-return fixture (0.55 MB) loads on first selection
   useEffect(() => {
-    if (mission !== "free-return" || freeReturn) return;
+    if (mission !== "free-return" || frModel !== "cr3bp" || freeReturn) return;
     let live = true;
     void loadApolloFreeReturnPlayback("earth-moon-synodic").then((pb) => { if (live) setFreeReturn(pb); });
     return () => { live = false; };
-  }, [mission, freeReturn]);
+  }, [mission, frModel, freeReturn]);
+  // the DE440 free return: the DE440 service (shared with the Orion replay), then about 18k integrator steps in the page
+  useEffect(() => {
+    if (mission !== "free-return" || frModel !== "de440" || frDe440) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    setFrDe440Error(null);
+    void freeReturnDe440Model(signal)
+      .then((m) => { if (!signal.aborted) setFrDe440(m); })
+      .catch((error: unknown) => { if (!signal.aborted) setFrDe440Error(error instanceof Error ? error.message : String(error)); });
+    return () => controller.abort();
+  }, [mission, frModel, frDe440, retryDe440]);
   useEffect(() => {
     if (mission !== "artemis" || artemis) return;
     const controller = new AbortController();
@@ -600,9 +655,10 @@ export default function EarthMoonView() {
   }, [mission, artemis, retryArtemis]);
   const model = useMemo(() => {
     if (mission === "artemis" && artemis) return artemis;
-    if (mission === "free-return" && freeReturn) return freeReturnModel(freeReturn);
+    if (mission === "free-return" && frModel === "de440" && frDe440) return frDe440;
+    if (mission === "free-return" && frModel === "cr3bp" && freeReturn) return freeReturnModel(freeReturn);
     return NRHO_MODEL;
-  }, [mission, artemis, freeReturn]);
+  }, [mission, frModel, artemis, frDe440, freeReturn]);
   const [layers, setLayers] = useState<Layers>({ lagrange: true, zvc: true, path: true, nrhoRef: true });
   const clockRef = useRef<Clock>({ t: 0, playing: false, daysPerSec: SPEEDS[1].daysPerSec });
   // a mission switch restarts its clock at t = 0, paused
@@ -615,13 +671,18 @@ export default function EarthMoonView() {
     }, 100);
     return () => window.clearInterval(id);
   }, []);
-  const isNrho = model.id === "nrho" && mission !== "artemis";
+  const isNrho = model.id === "nrho" && mission === "nrho";
   const artemisReplay = model.id === "artemis" ? model.replay : null;
-  const showScene = mission !== "artemis" || artemisReplay !== null;
-  const loading = mission === "free-return" && !freeReturn;
+  const de440Selected = mission === "free-return" && frModel === "de440";
+  const frDe = model.id === "free-return-de440" ? model.replay : null;
+  const replayModel = "replay" in model;
+  const showScene = (mission !== "artemis" || artemisReplay !== null) && (!de440Selected || frDe !== null);
+  const loading = mission === "free-return" && frModel === "cr3bp" && !freeReturn;
   const nrho = isNrho ? nrhoReadout(REPLAY, ui.t) : null;
   const fr = model.id === "free-return" && freeReturn ? freeReturnReadout(freeReturn, ui.t) : null;
   const elapsedS = ui.t * REPLAY.parameters.timeUnitS;
+  const frDeState = frDe?.stateAt(elapsedS, frame);
+  const frDeEvent = (kind: string) => frDe?.events.find((e) => e.kind === kind);
   const orion = artemisReplay?.stateAt(Math.min(artemisReplay.endS, artemisReplay.startS + elapsedS), frame);
   const closeUp = useOrionCloseUpData(artemisReplay);
   const closeUpTimeS = () => artemisReplay ? Math.min(artemisReplay.endS, artemisReplay.startS + clockRef.current.t * REPLAY.parameters.timeUnitS) : 0;
@@ -649,14 +710,22 @@ export default function EarthMoonView() {
 
       <aside className="absolute left-3 top-3 z-20 max-h-[calc(100dvh-96px)] w-[300px] max-w-[calc(100vw-24px)] space-y-2.5 overflow-y-auto rounded border border-white/10 bg-black/85 p-3 text-[12px] leading-snug max-lg:max-h-[48dvh]" data-testid="earth-moon-panel">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="text-[13px] font-semibold" style={{ color: TEXT.primary }}>{TITLE[mission]}</h1>
+          <h1 className="text-[13px] font-semibold" style={{ color: TEXT.primary }}>{de440Selected ? "地月 DE440 · 阿波罗式自由返回（重新打靶）" : TITLE[mission]}</h1>
           <Link href="/flight" className="shrink-0 text-[11px] text-cyan-300/80 hover:underline">← 飞行视图</Link>
         </div>
         <Toggle label="任务" value={mission} onChange={setMission} options={MISSIONS} />
+        {mission === "free-return" ? <Toggle label="自由返回模型" value={frModel} onChange={setFrModel} options={FREE_RETURN_MODELS} /> : null}
         {mission === "artemis" ? (
           <Link href="/flight?traj=sls-ascent" prefetch={false} className="inline-flex items-center text-[11px] text-cyan-300/80 hover:underline max-lg:min-h-10">← SLS 近地回放（模型）</Link>
         ) : null}
         {loading ? <div style={{ color: TEXT.muted }}>正在读取自由返回数据…</div> : null}
+        {de440Selected && !frDe ? (
+          <div role="status" className="space-y-2" data-testid="free-return-de440-status">
+            <p>{frDe440Error ? "DE440 星历读取或自由返回积分失败。" : "正在读取 DE440 星历并在页面里积分 DE440 自由返回（约 1.8 万步）…"}</p>
+            {frDe440Error ? <button type="button" className="rounded border border-white/20 px-2 py-1" title={frDe440Error}
+              onClick={() => setRetryDe440((count) => count + 1)}>重试</button> : null}
+          </div>
+        ) : null}
         {mission === "artemis" && !artemisReplay ? (
           <div role="status" className="space-y-2">
             <p>{artemisError ? "Orion 档案或 DE440 月球星历读取失败。" : "正在读取 Orion 档案与 DE440 月球星历…"}</p>
@@ -669,6 +738,9 @@ export default function EarthMoonView() {
           {mission === "artemis"
             ? frame === "rotating" ? "地心共转系。x 轴沿同历元的地月连线，z 轴沿月球瞬时轨道法向。"
               : "地心惯性系。显示轴固定于档案首个历元的地月方向和月球轨道平面。"
+            : de440Selected
+            ? frame === "rotating" ? "地心共转系，按真实公里画。x 轴沿同历元 DE440 的地月连线，z 轴沿月球瞬时轨道法向；月球离地距离随时间变。"
+              : "地心惯性系，按真实公里画。显示轴固定于 TLI 时刻的 DE440 地月方向和月球轨道平面。"
             : frame === "rotating"
             ? isNrho
               ? "x 轴从质心指向月球，随地月一起转；地球、月球和 L 点不动，NRHO 是一条闭合曲线。"
@@ -679,7 +751,7 @@ export default function EarthMoonView() {
         </div>
         <Toggle label="视角" value={focus} onChange={chooseFocus} options={[{ id: "system", label: "地月全景" }, { id: "moon", label: "月球附近" }] as const} />
         {showScene ? <div className="space-y-1">
-          {mission !== "artemis" ? <label className="flex items-center justify-between gap-2">
+          {!replayModel ? <label className="flex items-center justify-between gap-2">
             <span>拉格朗日点 L1–L5</span>
             <input type="checkbox" checked={layers.lagrange} onChange={(e) => setLayers((l) => ({ ...l, lagrange: e.target.checked }))} />
           </label> : null}
@@ -695,9 +767,9 @@ export default function EarthMoonView() {
             <span>{model.pathLabel}</span>
             <input type="checkbox" checked={layers.path} onChange={(e) => setLayers((l) => ({ ...l, path: e.target.checked }))} />
           </label>
-          {!isNrho && (!artemisReplay || frame === "rotating") ? (
+          {!isNrho && (!replayModel || frame === "rotating") ? (
             <label className="flex items-center justify-between gap-2">
-              <span>{artemisReplay ? "NRHO 参考轨道（圆轨道模型，月心对齐）" : "NRHO 参考轨道（仅共转系）"}</span>
+              <span>{replayModel ? "NRHO 参考轨道（圆轨道模型，月心对齐）" : "NRHO 参考轨道（仅共转系）"}</span>
               <input type="checkbox" checked={layers.nrhoRef} onChange={(e) => setLayers((l) => ({ ...l, nrhoRef: e.target.checked }))} />
             </label>
           ) : null}
@@ -716,6 +788,13 @@ export default function EarthMoonView() {
             <div>高度 地球 {Math.round(fr.earthAltitudeKm).toLocaleString("zh-CN")} km · 月球 {Math.round(fr.moonAltitudeKm).toLocaleString("zh-CN")} km</div>
             <div>速度 共转系 {fr.rotatingSpeedKmPerSec.toFixed(3)} · 惯性系 {fr.inertialSpeedKmPerSec.toFixed(3)} km/s</div>
             <div>雅可比常数 {frC.toFixed(9)}（插值状态 {fr.jacobiFromInterpolation.toFixed(9)}）</div>
+          </div>
+        ) : null}
+        {frDeState ? (
+          <div className="space-y-0.5 font-mono text-[11px]" data-testid="earth-moon-readout">
+            <div>TLI 后 {formatElapsed(frDeState.timeS)} · t = {days.toFixed(3)} 天</div>
+            <div>高度 地球 {Math.round(frDeState.earthAltitudeKm).toLocaleString("zh-CN")} km · 月球 {Math.round(frDeState.moonAltitudeKm).toLocaleString("zh-CN")} km</div>
+            <div>地心惯性速度 {frDeState.inertialSpeedKmPerSec.toFixed(3)} km/s</div>
           </div>
         ) : null}
         {artemisReplay ? (
@@ -787,6 +866,21 @@ export default function EarthMoonView() {
             </div>
             <div style={{ color: TEXT.muted }} data-testid="apollo-de440-note">
               这条轨迹只在上述 CR3BP 里成立：把同一 TLI 初态放进 DE440 月球与太阳引力、不重新打靶，最低月面高度为 {apolloDe440.minLunarAltitudeKm.value.toFixed(0).replace("-", "−")} km，即撞上月球，到不了地球再入界面（Codex 敏感性报告 <code>f7-apollo-free-return-de440</code>）。
+              在 DE440 里重新打靶后的轨迹见上方“DE440 打靶”。
+            </div>
+          </>
+        ) : frDe ? (
+          <>
+            <div className="space-y-0.5" style={{ color: TEXT.secondary }} data-testid="free-return-de440-summary"
+              data-propagation-ms={Math.round(frDe.propagationMs)} data-steps={frDe.diagnostics.acceptedSteps}>
+              <div>TLI：CR3BP 设计的 TLI 状态再加修正 Δv {frDe.deltaVMagnitudeMPerSec.toFixed(1)} m/s（Codex 在 DE440 里打靶）</div>
+              <div>近月高度 {frDeEvent("lunar-perilune")!.altitudeKm.toFixed(4)} km（目标 250）· 真空近地点 {frDeEvent("earth-perigee")!.altitudeKm.toFixed(4)} km（目标 45）</div>
+              <div>再入界面 121.92 km：速度 {frDeEvent("earth-interface-in")!.speedKmPerSec.toFixed(3)} km/s，航迹角 {frDeEvent("earth-interface-in")!.flightPathAngleDeg.toFixed(3).replace("-", "−")}°</div>
+              <div>页面内积分 {frDe.diagnostics.acceptedSteps.toLocaleString("zh-CN")} 步，用时 {(frDe.propagationMs / 1000).toFixed(1)} s。</div>
+            </div>
+            <div style={{ color: TEXT.muted }}>
+              模型：地心 ICRF，地球点质量加 DE440 月球、太阳差分点质量引力，DOP853 相对容差 2e-14、最大步长 30 s；不含非球形引力、太阳光压、大气，近地点以下按真空计算。
+              样本间隔 30 s，样本之间三次 Hermite 插值（近似，近地点处位置误差约 0.1 m）。模型与修正量：Codex（<code>apolloFreeReturnHighFidelity.ts</code>、闭合报告 <code>f7-apollo-free-return-closure</code>）。天体纹理朝向为示意。
             </div>
           </>
         ) : null}

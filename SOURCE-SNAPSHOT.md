@@ -1,11 +1,11 @@
 # Orbit Atlas source snapshot (GitHub `main`)
 
-Source commit: `3dd942fe` (`3dd942fe0c62f533718bceb44a6a943a138c40dc`) on the local branch `claude/f9-voyager`: Codex's
-12-04 delivery merged (time scales, start epoch `?epoch=`, lunar phase fix, frozen Galilean
-shadow ephemeris, F7 / F8 / S7 / S8 / X5 / X6 reports), Jupiter's moon shadows driven by
-that ephemeris (art item 7-c), the Saturn ring shadow checked at 2024-12-15 (7-a), the lunar
-eclipse page rechecked against DE440 (7-b), and the F7-d free-return DE440 note.
-Published parent: `71f3a474` (F10-v3 occlusion and phone items snapshot on `main`).
+Source commit: `47ad64b6` (`47ad64b6091dfdd2e282a8abc3679ca3d714871b`) on the local branch `claude/f9-voyager`: Codex's
+F7 free-return targeting/closure delivery merged; the F7-d DE440 free return replayed on
+`/flight/earth-moon?mission=free-return&model=de440` (event times within 0.12 ms of the closure
+report); a design draft for drawing the Galilean moons at their ephemeris positions (7-c);
+and the Moon's blocky close-up texture fixed (KTX2 transcoder falls back to `public/basis/`).
+Published parent: `0b32cf4a` (Codex 12-04 delivery and eclipse rechecks snapshot on `main`).
 The June 2026 `main` is kept unchanged as `archive/main-2026-06`.
 
 The local development history is not published: it carries data files above GitHub's

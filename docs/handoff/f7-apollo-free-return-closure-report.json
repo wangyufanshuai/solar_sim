@@ -1,0 +1,253 @@
+{
+  "schema": "f7-apollo-free-return-closure",
+  "fixture": "app/lib/flight/fixtures/apollo-free-return.json",
+  "kernel": {
+    "revision": "de440s-2020-12-21",
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  "model": {
+    "frame": "Earth-centred ICRF",
+    "epochTdbSeconds": 0,
+    "gravity": "Earth point mass and DE440 Moon/Sun differential point-mass gravity",
+    "nominalTli": {
+      "positionM": [
+        3637380.8304156438,
+        5223959.047851768,
+        1658794.428227328
+      ],
+      "velocityMPerSec": [
+        9898.026618637132,
+        -4052.533394554705,
+        -2318.572686699879
+      ],
+      "massKg": 1
+    },
+    "correctedTli": {
+      "positionM": [
+        3637380.8304156438,
+        5223959.047851768,
+        1658794.428227328
+      ],
+      "velocityMPerSec": [
+        9849.805667139071,
+        -4158.922908916231,
+        -2355.459810039879
+      ],
+      "massKg": 1
+    },
+    "endTimeS": 534000,
+    "gmKm3PerSec2": {
+      "earth": 398600.43550702266,
+      "moon": 4902.80011845755,
+      "sun": 132712440041.27942
+    },
+    "omissions": [
+      "gravity harmonics",
+      "atmosphere",
+      "solar radiation pressure",
+      "finite burn",
+      "navigation uncertainty"
+    ]
+  },
+  "seed": {
+    "deltaVMPerSec": [
+      -48.2209398,
+      -106.38951139,
+      -36.88712334
+    ],
+    "lunarTimeS": 265846.4874646447,
+    "earthTimeS": 532662.733596553
+  },
+  "deltaVMPerSec": [
+    -48.220951498060195,
+    -106.38951436152624,
+    -36.88712334
+  ],
+  "deltaVMagnitudeMPerSec": 122.49346430630511,
+  "goals": [
+    {
+      "name": "lunar altitude",
+      "unit": "km",
+      "target": 250,
+      "tolerance": 0.00001
+    },
+    {
+      "name": "lunar radial speed",
+      "unit": "m/s",
+      "target": 0,
+      "tolerance": 0.00001
+    },
+    {
+      "name": "Earth altitude",
+      "unit": "km",
+      "target": 45,
+      "tolerance": 0.00001
+    },
+    {
+      "name": "Earth radial speed",
+      "unit": "m/s",
+      "target": 0,
+      "tolerance": 0.00001
+    }
+  ],
+  "targeting": {
+    "status": "feasible",
+    "stopReason": "converged",
+    "controlValues": [
+      -48.220951498060195,
+      -106.38951436152624,
+      265846.4871121856,
+      532662.7328857401
+    ],
+    "goalValues": [
+      250.00000000380464,
+      1.3225090183105764e-9,
+      44.99999999872489,
+      -0.000003574134008970913
+    ],
+    "residuals": [
+      3.804643711191602e-9,
+      1.3225090183105764e-9,
+      -1.2751115718856454e-9,
+      -0.000003574134008970913
+    ],
+    "tolerances": [
+      0.00001,
+      0.00001,
+      0.00001,
+      0.00001
+    ],
+    "residualRatios": [
+      0.00038046437111916015,
+      0.00013225090183105763,
+      -0.00012751115718856454,
+      -0.3574134008970913
+    ],
+    "normalizedResiduals": [
+      0.00038046437111916015,
+      0.00013225090183105763,
+      -0.00012751115718856454,
+      -0.3574134008970913
+    ],
+    "objective": 0.06387225882167939,
+    "maxResidualRatio": 0.3574134008970913,
+    "jacobianRank": 4,
+    "jacobian": [
+      [
+        1336.5540728578185,
+        -528.5352754668031,
+        -1.2382770353106064e-7,
+        0
+      ],
+      [
+        -715.0749768524323,
+        171.35536712905034,
+        2.17346020309373,
+        0
+      ],
+      [
+        23225.542339964053,
+        -9216.778049161207,
+        -0.00000953748439336197,
+        1.4847500992619476e-8
+      ],
+      [
+        -888142.6171463736,
+        351459.28684425086,
+        0.0002467498851112654,
+        9.454227386857443
+      ]
+    ],
+    "jacobianAtControlValues": [
+      -48.22095148950852,
+      -106.38951433989646,
+      265846.487113292,
+      532662.7328857977
+    ],
+    "boundHits": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "iterations": 4,
+    "evaluations": 38
+  },
+  "integrator": {
+    "maxStepS": 30,
+    "relativeTolerance": 2e-14,
+    "absoluteTolerance": [
+      0.000001,
+      0.000001,
+      0.000001,
+      1e-9,
+      1e-9,
+      1e-9,
+      1e-9
+    ]
+  },
+  "replay": {
+    "sampleCount": 893,
+    "lunarApsisTimeS": 265846.4871121856,
+    "earthApsisTimeS": 532662.7328857401,
+    "earthPeriapsisEventTimeS": 532662.7328862151,
+    "diagnostics": {
+      "acceptedSteps": 17804,
+      "rejectedSteps": 0,
+      "maxNormalizedError": 0.003948264384491295,
+      "minStepS": 1,
+      "maxStepS": 30
+    }
+  },
+  "reference": {
+    "scipyVersion": "1.17.1",
+    "spiceypyVersion": "8.3.0",
+    "cspiceVersion": "CSPICE_N0067",
+    "functionEvaluations": 145136,
+    "maxPositionDifferenceM": 0.01138610032470944,
+    "maxVelocityDifferenceMPerSec": 0.000009876409227223809,
+    "surfaceCrossings": {
+      "earth": [],
+      "moon": []
+    },
+    "events": {
+      "perilune": {
+        "timeS": 265846.4871121933,
+        "altitudeKm": 250.0000000250809,
+        "radialSpeedMPerSec": 1.5116104894615027e-11,
+        "speedKmPerSec": 2.605077603125129,
+        "flightPathAngleDeg": 3.324618860104209e-13
+      },
+      "perigee": {
+        "timeS": 532662.7328872228,
+        "altitudeKm": 45.00000037952668,
+        "radialSpeedMPerSec": 3.3367251307285956e-10,
+        "speedKmPerSec": 11.080738398329142,
+        "flightPathAngleDeg": 1.7253386959736758e-12
+      },
+      "interfaceIn": {
+        "timeS": 532534.6587872163,
+        "altitudeKm": 121.91999999995369,
+        "radialSpeedMPerSec": -1191.651277933094,
+        "speedKmPerSec": 11.014264985433991,
+        "flightPathAngleDeg": -6.211081415664077
+      },
+      "interfaceOut": {
+        "timeS": 532790.8069906594,
+        "altitudeKm": 121.9199999999546,
+        "radialSpeedMPerSec": 1191.6512142246156,
+        "speedKmPerSec": 11.014264766179807,
+        "flightPathAngleDeg": 6.211081206424972
+      }
+    }
+  },
+  "referenceResidualsKm": [
+    2.50809080171166e-8,
+    3.795266820816323e-7
+  ],
+  "apsisTimingDifferencesS": {
+    "lunarTarget": -7.683411240577698e-9,
+    "earthTarget": -0.0000014826655387878418,
+    "earthDenseOutput": -0.0000010076910257339478
+  }
+}
