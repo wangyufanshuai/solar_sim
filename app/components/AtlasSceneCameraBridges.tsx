@@ -10,6 +10,7 @@ import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { BodyLiveMetrics } from "../lib/bodyLiveMetrics";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
+import { displayPosAu } from "../lib/displayPositions";
 import type { AtlasBackgroundSubjectVisibilityProfile, AtlasCloseupRingShowcaseProfile } from "../lib/simulationDiagnosticsTypes";
 import { applyFloatingOffsetScene, updateFloatingOrigin, type FloatingOriginState } from "../lib/floatingOrigin";
 import { lodConfigForTier } from "../lib/galacticLod";
@@ -184,8 +185,9 @@ export function SelectionMetricsBridge({ selectedBodyIndex, physicsRef, floating
     if (!p || selectedBodyIndex == null || selectedBodyIndex < 0 || selectedBodyIndex >= p.n) { bodyMetricsRef.current = null; return; }
     const i = selectedBodyIndex;
     const origin = floatingOriginRef.current;
-    const [bx, by, bz] = applyFloatingOffsetScene(p.posAu[3 * i]!, p.posAu[3 * i + 1]!, p.posAu[3 * i + 2]!, origin);
-    const [sx, sy, sz] = applyFloatingOffsetScene(p.posAu[0]!, p.posAu[1]!, p.posAu[2]!, origin);
+    const pos = displayPosAu(p); // 美 7-c: distances of the drawn globe
+    const [bx, by, bz] = applyFloatingOffsetScene(pos[3 * i]!, pos[3 * i + 1]!, pos[3 * i + 2]!, origin);
+    const [sx, sy, sz] = applyFloatingOffsetScene(pos[0]!, pos[1]!, pos[2]!, origin);
     bodyPos.current.set(bx, by, bz); sunPos.current.set(sx, sy, sz);
     const vx = p.velM[3 * i] ?? 0; const vy = p.velM[3 * i + 1] ?? 0; const vz = p.velM[3 * i + 2] ?? 0;
     bodyMetricsRef.current = { speedKms: Math.hypot(vx, vy, vz) / 1000, distSunAu: bodyPos.current.distanceTo(sunPos.current) / AU_TO_SCENE, distCameraAu: camera.position.distanceTo(bodyPos.current) / AU_TO_SCENE };
@@ -249,10 +251,11 @@ export function CinematicSubjectFramingBridge({
     }
 
     const origin = floatingOriginRef.current;
+    const pos = displayPosAu(physics); // 美 7-c: the drawn globe
     presentationPosition(
-      physics.posAu[3 * selectedBodyIndex]!,
-      physics.posAu[3 * selectedBodyIndex + 1]!,
-      physics.posAu[3 * selectedBodyIndex + 2]!,
+      pos[3 * selectedBodyIndex]!,
+      pos[3 * selectedBodyIndex + 1]!,
+      pos[3 * selectedBodyIndex + 2]!,
       presentationMode,
       atlasScaleMode,
       origin,

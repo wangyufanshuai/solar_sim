@@ -441,7 +441,7 @@ function AtlasRuntimeScene({
             selectedBodyId={simulation.selectedBodyIndex != null ? SOLAR_SYSTEM_BODIES[simulation.selectedBodyIndex]?.id : undefined}
           />
         ) : null}
-        <AtlasBodyScreenProbe simDaysRef={simulation.simDaysRef} physicsRef={simulation.physicsRef} />
+        <AtlasBodyScreenProbe simDaysRef={simulation.simDaysRef} physicsRef={simulation.physicsRef} presentationMode={simulation.presentationMode} atlasScaleMode={simulation.atlasScaleMode} floatingOriginRef={simulation.floatingOriginRef} />
         {showKerrSceneVisual ? (
           <>
             <KerrCameraFramingBridge controlsRef={controlsRef} />

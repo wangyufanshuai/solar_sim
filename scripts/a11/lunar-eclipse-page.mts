@@ -143,6 +143,12 @@ await page.mouse.click(hit.x, hit.y);
 await page.waitForTimeout(500);
 await page.keyboard.press("Escape").catch(() => {});
 await page.waitForFunction(() => (window as unknown as { __m7bPausedAt?: number }).__m7bPausedAt !== undefined, undefined, { timeout: 120_000 });
+// 美 11: the selected Moon switches to its Hapke surface when the LRO maps arrive; wait for it so
+// every readback below sees the same shading (no-op on builds without the hook)
+await page.waitForFunction(() => {
+  const h = (window as unknown as { __atlasMoonHapkeV1?: () => { active: boolean } }).__atlasMoonHapkeV1;
+  return !h || h().active;
+}, undefined, { timeout: 60_000 });
 await page.waitForTimeout(1500);
 
 type Axis = { occluderKm: number[] };

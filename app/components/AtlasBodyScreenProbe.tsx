@@ -10,6 +10,11 @@ import { galileanShadowEphemerisState, galileanShadowPositionsKm, requestGalilea
 import { EPOCH_JD_TDB, SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
 import { isPhysicsRuntime } from "../lib/physicsRuntime";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
+import { displayPosAu, displayTdbSeconds, galileanDisplayWeight } from "../lib/displayPositions";
+import { presentationPosition } from "../lib/atlasSceneFocusCameraRuntime";
+import type { OrbitAtlasScaleMode, SolarPresentationMode } from "../lib/orbitAtlasPresentation";
+import type { FloatingOriginState } from "../lib/floatingOrigin";
+import { moonHapkeSwitches } from "./moonHapkeSurface";
 
 /**
  * Dev-only measurement hook (scripts/a5-opening-shots.mts): window.__atlasBodyScreenV1() returns
@@ -50,10 +55,20 @@ import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
  * the clock shown with them is clockDays. Frames with seqStart ≠ seqRender are ambiguous (the
  * bodies may have read either step) and are flagged. Main-thread physics: seq is −1 and posDays
  * is the clock at the start of the frame.
+ *
+ * window.__atlasGalileanDisplayV1() (美 7-c body-position check, scripts/a11/galilean-display-check.mts):
+ * for Io, Europa, Ganymede and Callisto the drawn globe's screen centre (its `atlas-body:<id>` group,
+ * CSS px) and two predictions placed with the scene's own presentation mapping: `ephemerisPx` from
+ * Jupiter's N-body position + the Galilean ephemeris vector (galileanShadowPositionsKm, read here
+ * directly, not through displayPositions.ts) and `nbodyPx` from the moon's N-body position; plus
+ * the positions' TDB time, the blend weight and whether displayPosAu is posAu itself.
  */
 const AU_KM = 149597870.7;
 const BODY_INDEX = new Map(SOLAR_SYSTEM_BODIES.map((d, i) => [d.id, i] as const));
-export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDaysRef?: MutableRefObject<number>; physicsRef?: MutableRefObject<SolarSystemPhysicsRef | null> } = {}) {
+export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef, presentationMode, atlasScaleMode, floatingOriginRef }: {
+  simDaysRef?: MutableRefObject<number>; physicsRef?: MutableRefObject<SolarSystemPhysicsRef | null>;
+  presentationMode?: SolarPresentationMode; atlasScaleMode?: OrbitAtlasScaleMode; floatingOriginRef?: MutableRefObject<FloatingOriginState>;
+} = {}) {
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
@@ -246,7 +261,7 @@ export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDa
       if (ph && bi !== undefined && si !== undefined) {
         const days = () => (isPhysicsRuntime(ph) ? ph.getSimDays() : simDaysRef?.current ?? NaN);
         const d0 = days();
-        const pos = ph.posAu;
+        const pos = displayPosAu(ph); // 美 7-c: the geometry the globes and shadows are drawn from
         const rel = (j: number) => [0, 1, 2].map((k) => (pos[3 * j + k]! - pos[3 * bi + k]!) * AU_KM);
         const occluders = (ECLIPSE_OCCLUDERS[id] ?? []).flatMap((oid) => { const j = BODY_INDEX.get(oid); return j === undefined ? [] : [{ id: oid, km: rel(j) }]; });
         const sunKm = rel(si);
@@ -306,6 +321,37 @@ export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDa
       if (controls) { controls.target.copy(centre); controls.update(); }
       cam.updateMatrixWorld();
       return { position: cam.position.toArray(), distance: cam.position.distanceTo(centre), displayR };
+    };
+    (window as unknown as { __atlasMoonHapkeV1?: (o?: { detail?: boolean; normalMap?: boolean; indirect?: boolean }) => unknown }).__atlasMoonHapkeV1 = (o) => {
+      // diagnostic (美 11 brightness check): switches of the selected Moon's Hapke surface, and the
+      // geometry the CPU reference needs: the surface mesh's world matrix and sphere radius, the Sun
+      // light's colour × intensity (the irradiance E; decay 0) and world position
+      if (o?.detail !== undefined) moonHapkeSwitches.uHapkeDetail.value = o.detail ? 1 : 0;
+      if (o?.normalMap !== undefined) moonHapkeSwitches.uHapkeNormalMap.value = o.normalMap ? 1 : 0;
+      if (o?.indirect !== undefined) moonHapkeSwitches.uHapkeIndirect.value = o.indirect ? 1 : 0;
+      const mesh = scene.getObjectByName("moon-hapke-surface") as THREE.Mesh | undefined;
+      let sun: THREE.PointLight | null = null;
+      const pointLights: Array<{ name: string; parent: string; visible: boolean; irradiance: number[]; position: number[] }> = [];
+      scene.traverse((x) => {
+        const l = x as THREE.PointLight;
+        if (!l.isPointLight) return;
+        if (!sun && l.visible) sun = l;
+        pointLights.push({ name: l.name, parent: l.parent?.name ?? "", visible: l.visible, irradiance: l.color.clone().multiplyScalar(l.intensity).toArray(), position: l.getWorldPosition(new THREE.Vector3()).toArray() });
+      });
+      const light = sun as THREE.PointLight | null;
+      mesh?.updateWorldMatrix(true, false);
+      light?.updateWorldMatrix(true, false);
+      return {
+        active: Boolean(mesh),
+        // the program in use was built with the Hapke patch (its uniforms are attached at compile time)
+        compiled: Boolean(mesh && (gl.properties.get(mesh.material as THREE.Material) as { uniforms?: Record<string, unknown> }).uniforms?.uHapkeDetail),
+        switches: { detail: moonHapkeSwitches.uHapkeDetail.value, normalMap: moonHapkeSwitches.uHapkeNormalMap.value, indirect: moonHapkeSwitches.uHapkeIndirect.value },
+        layers: mesh?.parent ? mesh.parent.children.map((c) => ({ name: c.name, type: c.type, material: ((c as THREE.Mesh).material as THREE.Material | undefined)?.type ?? null, visible: c.visible, renderOrder: c.renderOrder })) : null,
+        matrixWorld: mesh ? mesh.matrixWorld.toArray() : null,
+        radius: mesh ? ((mesh.geometry as THREE.SphereGeometry).parameters?.radius ?? null) : null,
+        pointLights,
+        sun: light ? { irradiance: light.color.clone().multiplyScalar(light.intensity).toArray(), decay: light.decay, distance: light.distance, position: light.getWorldPosition(new THREE.Vector3()).toArray() } : null,
+      };
     };
     (window as unknown as { __atlasObjectInfoV1?: (name: string, plainPoints?: boolean) => unknown }).__atlasObjectInfoV1 = (name: string, plainPoints?: boolean) => {
       // diagnostic: visibility chain, draw count and scalar uniforms of a named object;
@@ -404,10 +450,29 @@ export default function AtlasBodyScreenProbe({ simDaysRef, physicsRef }: { simDa
       });
       return { bodies: out, lights, camera: cam.position.toArray(), toneMapping: gl.toneMapping, toneMappingExposure: gl.toneMappingExposure };
     };
+    (w as { __atlasGalileanDisplayV1?: () => unknown }).__atlasGalileanDisplayV1 = () => {
+      const ph = physicsRef?.current;
+      if (!ph || !presentationMode || !atlasScaleMode || !floatingOriginRef) return null;
+      const t = displayTdbSeconds(ph);
+      const eph = galileanShadowPositionsKm(t);
+      const ji = BODY_INDEX.get("jupiter")!;
+      const cam = camera as THREE.PerspectiveCamera;
+      const px = (v: THREE.Vector3) => { const n = v.clone().project(cam); return [(n.x + 1) / 2 * size.width, (1 - n.y) / 2 * size.height]; };
+      const place = (x: number, y: number, z: number) => px(presentationPosition(x, y, z, presentationMode, atlasScaleMode, floatingOriginRef.current, new THREE.Vector3()));
+      const moons = ["io", "europa", "ganymede", "callisto"].map((id) => {
+        const i = BODY_INDEX.get(id)!;
+        const g = scene.getObjectByName(`atlas-body:${id}`);
+        const drawn = g ? px(g.getWorldPosition(new THREE.Vector3())) : null;
+        const e = eph?.[id];
+        const ephemerisPx = e ? place(...([0, 1, 2].map((c) => ph.posAu[3 * ji + c]! + e[c]! / AU_KM) as [number, number, number])) : null;
+        return { id, drawnPx: drawn, ephemerisPx, nbodyPx: place(ph.posAu[3 * i]!, ph.posAu[3 * i + 1]!, ph.posAu[3 * i + 2]!) };
+      });
+      return { tdbSeconds: t, weight: galileanDisplayWeight(t), ephemerisLoaded: eph !== null, displayIsPosAu: displayPosAu(ph) === ph.posAu, moons };
+    };
     return () => {
       restoreLatitudeTables();
       delete w.__atlasEarthEquatorialGainV1;
-      delete w.__atlasBodyScreenV1; delete (window as unknown as { __atlasBodyOverlaysV1?: unknown }).__atlasBodyOverlaysV1; delete (window as unknown as { __atlasBodyPlainMaterialV1?: unknown }).__atlasBodyPlainMaterialV1; delete (window as unknown as { __atlasIsolateBodyV1?: unknown }).__atlasIsolateBodyV1; delete (window as unknown as { __atlasShadowAxisV1?: unknown }).__atlasShadowAxisV1; delete (window as unknown as { __atlasRingShadowV1?: unknown }).__atlasRingShadowV1; delete (window as unknown as { __atlasBodyViewV1?: unknown }).__atlasBodyViewV1; };
-  }, [camera, getThree, gl, scene, size, simDaysRef, physicsRef]);
+      delete w.__atlasBodyScreenV1; delete (window as unknown as { __atlasBodyOverlaysV1?: unknown }).__atlasBodyOverlaysV1; delete (window as unknown as { __atlasBodyPlainMaterialV1?: unknown }).__atlasBodyPlainMaterialV1; delete (window as unknown as { __atlasIsolateBodyV1?: unknown }).__atlasIsolateBodyV1; delete (window as unknown as { __atlasShadowAxisV1?: unknown }).__atlasShadowAxisV1; delete (window as unknown as { __atlasRingShadowV1?: unknown }).__atlasRingShadowV1; delete (window as unknown as { __atlasBodyViewV1?: unknown }).__atlasBodyViewV1; delete (window as unknown as { __atlasGalileanDisplayV1?: unknown }).__atlasGalileanDisplayV1; delete (window as unknown as { __atlasMoonHapkeV1?: unknown }).__atlasMoonHapkeV1; };
+  }, [camera, getThree, gl, scene, size, simDaysRef, physicsRef, presentationMode, atlasScaleMode, floatingOriginRef]);
   return null;
 }

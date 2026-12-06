@@ -1,9 +1,10 @@
 # Orbit Atlas source snapshot (GitHub `main`)
 
-Source commit: `d7b40b95` (`d7b40b959afff66be472b90ef14d51d32c7c20b2`) on the local branch `claude/f9-voyager`: the Moon,
-Mars and Saturn close-ups no longer use the v49 roughness maps (they are contrast-stretched
-albedo and produced a mirror glint at the sub-viewer point); Earth keeps its ocean/land map.
-Published parent: `69795d31` (F7-d DE440 free return on the page, Moon KTX2 transcoder fix).
+Source commit: `f1de434e` (`f1de434e56ef387aa3884b976e8cec10df4b78ad`) on the local branch `claude/f9-voyager`: the selected Moon on
+the home page is lit with the LROC Hapke photometry (per-pixel error vs the model 0.05-0.16 %),
+Galilean globes sit at their ephemeris positions, a local asset 404 survey, and the LOLA normal
+map rebuilt without its resampling grid.
+Published parent: `b68fc9c0` (v49 roughness maps removed from the Moon, Mars and Saturn close-ups).
 The June 2026 `main` is kept unchanged as `archive/main-2026-06`.
 
 The local development history is not published: it carries data files above GitHub's

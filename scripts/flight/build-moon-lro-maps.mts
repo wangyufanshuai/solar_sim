@@ -62,8 +62,14 @@ const dem = await sharp(join(dir, "ldem_16.tif"), { limitInputPixels: false }).e
 const DW = dem.info.width, DH = dem.info.height;
 const h = new Float32Array(dem.data.buffer, dem.data.byteOffset, DW * DH);
 const W = 2048, H = 1024, fx = DW / W, fy = DH / H;
-const hd = new Float64Array(W * H);
-for (let y = 0; y < DH; y++) for (let x = 0; x < DW; x++) hd[Math.floor(y / fy) * W + Math.floor(x / fx)]! += h[y * DW + x]! / (fx * fy);
+// box mean over the source pixels whose index falls in each output texel; fx = 2.8125 is not an
+// integer, so a texel gets 2 or 3 source columns (and rows) and is divided by its own count
+const hd = new Float64Array(W * H), hn = new Float64Array(W * H);
+for (let y = 0; y < DH; y++) for (let x = 0; x < DW; x++) {
+  const c = Math.floor(y / fy) * W + Math.floor(x / fx);
+  hd[c]! += h[y * DW + x]!; hn[c]! += 1;
+}
+for (let c = 0; c < W * H; c++) hd[c]! /= hn[c]!;
 const nrm = Buffer.alloc(W * H * 3), dLat = Math.PI / H, dLon = (2 * Math.PI) / W;
 for (let y = 0; y < H; y++) {
   const lat = Math.PI / 2 - (y + 0.5) * dLat, dxKm = 2 * MOON_R_KM * Math.max(0.02, Math.cos(lat)) * dLon, dyKm = 2 * MOON_R_KM * dLat;

@@ -30,6 +30,7 @@ import { V76_CLOSEUP_VISUAL_BUDGETS } from "../lib/atlasCloseupVisualFidelity";
 import { SCIENTIFIC_VISUAL_FIDELITY_V152_BUDGETS } from "../lib/scientificVisualFidelityV152";
 import { createAtlasVisualTokenSignatureV300, useAtlasVisualRuntimeConsumerV300 } from "../lib/atlasVisualRuntimeConsumptionV300";
 import { usePlanetPresentationMaterials } from "./usePlanetPresentationMaterials";
+import { moonHapkeOnBeforeCompile, useMoonHapkeAssets } from "./moonHapkeSurface";
 
 const _nightLayerWorldPos = new THREE.Vector3();
 // A real albedo map already carries the body's colour, so a textured surface is lit with a white
@@ -378,13 +379,19 @@ export default function Planet({
   );
   const surfacePhotometry = bodyId === "venus" ? null : photometry;
   const cloudPhotometry = overviewLayerBody ? photometry : null;
+  // 美 11: the selected Moon is lit with the LROC Hapke model of the Orion close-up
+  // (moonHapkeSurface.ts) once its maps have loaded; until then, and when not selected, it stays
+  // on the 美 9 surface. Like the 美 9 overview it is then a plain reflector without overlays.
+  const hapkeAssets = useMoonHapkeAssets(bodyId === "moon" && selected && hasRealTexture);
+  const hapkeMoon = bodyId === "moon" && selected && hasRealTexture && hapkeAssets !== null;
   const surfacePatch = useMemo(
-    () => (surfacePhotometry ? photometricOnBeforeCompile(surfacePhotometry, eclipseUniforms ? eclipsePatch : undefined) : eclipsePatch),
-    [surfacePhotometry, eclipsePatch, eclipseUniforms],
+    () => (hapkeMoon && hapkeAssets ? moonHapkeOnBeforeCompile(hapkeAssets, eclipseUniforms ? eclipsePatch : undefined)
+      : surfacePhotometry ? photometricOnBeforeCompile(surfacePhotometry, eclipseUniforms ? eclipsePatch : undefined) : eclipsePatch),
+    [hapkeMoon, hapkeAssets, surfacePhotometry, eclipsePatch, eclipseUniforms],
   );
   const surfaceProgramKey = useMemo(
-    () => () => `planet-surface:${surfacePhotometry ? "photometric" : "plain"}:${eclipseUniforms ? "eclipse" : "none"}`,
-    [surfacePhotometry, eclipseUniforms],
+    () => () => `planet-surface:${hapkeMoon ? "hapke" : surfacePhotometry ? "photometric" : "plain"}:${eclipseUniforms ? "eclipse" : "none"}`,
+    [hapkeMoon, surfacePhotometry, eclipseUniforms],
   );
   const cloudPatch = useMemo(
     () => (cloudPhotometry ? photometricOnBeforeCompile(cloudPhotometry, eclipseUniforms ? eclipsePatch : undefined) : eclipsePatch),
@@ -394,7 +401,12 @@ export default function Planet({
     () => () => `planet-clouds:${cloudPhotometry ? "photometric" : "plain"}:${eclipseUniforms ? "eclipse" : "none"}`,
     [cloudPhotometry, eclipseUniforms],
   );
-  const plainReflector = Boolean(photometry) && !selected;
+  const plainReflector = (Boolean(photometry) && !selected) || hapkeMoon;
+  // a new patch needs a new program; three only re-evaluates the program when the material version changes
+  useEffect(() => {
+    const m = visualRef.current?.material as THREE.Material | undefined;
+    if (m) m.needsUpdate = true;
+  }, [surfacePatch]);
   const closeupAtmosphere = selected ? CLOSEUP_ATMOSPHERES.get(bodyId) : undefined;
 
   return (
@@ -412,6 +424,7 @@ export default function Planet({
       </mesh>
       <mesh
         ref={visualRef}
+        name={hapkeMoon ? "moon-hapke-surface" : undefined}
         renderOrder={2}
         visible={true}
         castShadow
@@ -458,7 +471,7 @@ export default function Planet({
           customProgramCacheKey={surfaceProgramKey}
         />
       </mesh>
-      {selected && hasRealTexture && selectedSurfaceFillOpacity > 0 ? (
+      {selected && hasRealTexture && selectedSurfaceFillOpacity > 0 && !hapkeMoon ? (
         <mesh ref={selectedFillRef} renderOrder={2.66} frustumCulled={false}>
           <sphereGeometry args={[radius * 1.0016, wSeg, hSeg]} />
           <meshBasicMaterial
@@ -480,13 +493,13 @@ export default function Planet({
           <primitive object={keyLightFillMaterial} attach="material" />
         </mesh>
       ) : null}
-      {depthLightingLayerActive ? (
+      {depthLightingLayerActive && !hapkeMoon ? (
         <mesh renderOrder={2.86} frustumCulled={false}>
           <sphereGeometry args={[radius * 1.0032, wSeg, hSeg]} />
           <primitive object={depthLightingMaterial} attach="material" />
         </mesh>
       ) : null}
-      {colorGradeLayerActive ? (
+      {colorGradeLayerActive && !hapkeMoon ? (
         <mesh renderOrder={2.9} frustumCulled={false}>
           <sphereGeometry args={[radius * 1.0038, wSeg, hSeg]} />
           <primitive object={colorGradeMaterial} attach="material" />

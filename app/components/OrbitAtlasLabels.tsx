@@ -13,6 +13,7 @@ import {
   type OrbitAtlasScaleMode,
 } from "../lib/orbitAtlasPresentation";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
+import { displayPosAu } from "../lib/displayPositions";
 
 const LABEL_OFFSET: Readonly<Record<string, [number, number]>> = {
   sun: [12, -16],
@@ -90,10 +91,11 @@ function AtlasBodyLabel({
       if (root) root.visible = false;
       return;
     }
+    const pos = displayPosAu(physics); // 美 7-c: where the globe is drawn
     mapOrbitAtlasPositionAu(
-      physics.posAu[bodyIndex * 3]!,
-      physics.posAu[bodyIndex * 3 + 1]!,
-      physics.posAu[bodyIndex * 3 + 2]!,
+      pos[bodyIndex * 3]!,
+      pos[bodyIndex * 3 + 1]!,
+      pos[bodyIndex * 3 + 2]!,
       scaleMode,
       root.position,
     );
@@ -107,7 +109,7 @@ function AtlasBodyLabel({
       for (let j = 0; j < physics.n && j < SOLAR_SYSTEM_BODIES.length && visible; j++) {
         if (j === bodyIndex) continue;
         const other = SOLAR_SYSTEM_BODIES[j]!;
-        mapOrbitAtlasPositionAu(physics.posAu[j * 3]!, physics.posAu[j * 3 + 1]!, physics.posAu[j * 3 + 2]!, scaleMode, _otherPos);
+        mapOrbitAtlasPositionAu(pos[j * 3]!, pos[j * 3 + 1]!, pos[j * 3 + 2]!, scaleMode, _otherPos);
         if (camera.position.distanceTo(_otherPos) >= myDist) continue;
         const rPx = discRadiusPx(camera, _otherPos, orbitAtlasBodyDisplayRadius(other.id, other.radiusScene, false, other.showRings), size.height);
         if (rPx < 4) continue;

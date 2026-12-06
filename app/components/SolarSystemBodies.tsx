@@ -6,8 +6,8 @@ import { bodyPoleQuaternion } from "../lib/bodyPoles";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import CelestialBody from "./CelestialBody";
 import { createEclipseUniforms, ECLIPSE_OCCLUDERS, updateEclipseUniforms, type EclipseUniforms } from "../lib/eclipseShadow";
-import { galileanShadowPositionsKm, inGalileanShadowWindow, JOVIAN_SHADOW_BODY_IDS, requestGalileanShadowEphemeris } from "../lib/galileanShadowSource";
-import { isPhysicsRuntime } from "../lib/physicsRuntime";
+import { inGalileanShadowWindow, JOVIAN_SHADOW_BODY_IDS, requestGalileanShadowEphemeris } from "../lib/galileanShadowSource";
+import { displayPosAu, displayTdbSeconds, jovianDisplayKm, registerDisplayClock } from "../lib/displayPositions";
 import OrbitTrail, { type OrbitTrailHandle } from "./OrbitTrail";
 import {
   EARTH_MOON_VIEW_MESH_SCALE,
@@ -541,6 +541,9 @@ export default function SolarSystemBodies({
     const origin = floatingOriginRef.current;
     const refs = refsArray.current;
     const n = SOLAR_SYSTEM_BODIES.length;
+    // 美 7-c: globes at the display positions (posAu, or the Galilean ephemeris inside its window)
+    registerDisplayClock(p, simDaysRef);
+    const pos = displayPosAu(p);
 
     for (let i = 0; i < n; i++) {
       const r = refs[i]!;
@@ -550,17 +553,17 @@ export default function SolarSystemBodies({
       const k = i * 3;
       if (presentationMode === "orbit-atlas") {
         mapOrbitAtlasPositionAu(
-          p.posAu[k]!,
-          p.posAu[k + 1]!,
-          p.posAu[k + 2]!,
+          pos[k]!,
+          pos[k + 1]!,
+          pos[k + 2]!,
           atlasScaleMode,
           _tmpPos,
         );
       } else {
         const [sx, sy, sz] = applyFloatingOffsetScene(
-          p.posAu[k]!,
-          p.posAu[k + 1]!,
-          p.posAu[k + 2]!,
+          pos[k]!,
+          pos[k + 1]!,
+          pos[k + 2]!,
           origin
         );
         _tmpPos.set(sx, sy, sz);
@@ -579,15 +582,16 @@ export default function SolarSystemBodies({
         r.spinAngleRef.current = r.spinRadPerSimDay * simDaysRef.current;
       }
     }
-    // 美 7-c: Jovian shadows from the Galilean shadow ephemeris, at the time the positions belong to
-    // (worker physics: its completed step; main thread: the clock). Fetched once a Jovian body is selected.
-    const tdbSeconds = (isPhysicsRuntime(p) ? p.getSimDays() : simDaysRef.current) * 86400;
+    // 美 7-c: Jovian shadows from the same display geometry as the globes (displayPositions.ts), at the
+    // time the positions belong to (worker physics: its completed step; main thread: the clock).
+    // The Galilean ephemeris is fetched once a Jovian body is selected.
+    const tdbSeconds = displayTdbSeconds(p);
     const selectedId = selectedBodyIndex === null ? null : SOLAR_SYSTEM_BODIES[selectedBodyIndex]?.id;
     if (selectedId && JOVIAN_SHADOW_BODY_IDS.has(selectedId) && inGalileanShadowWindow(tdbSeconds)) requestGalileanShadowEphemeris();
-    const jovianKm = galileanShadowPositionsKm(tdbSeconds);
+    const jovianKm = jovianDisplayKm(p);
     for (let i = 0; i < n; i++) {
       const e = refs[i]!.eclipse;
-      if (e) updateEclipseUniforms(e, SOLAR_SYSTEM_BODIES[i]!.id, p.posAu, bodyIndexOfId, jovianKm);
+      if (e) updateEclipseUniforms(e, SOLAR_SYSTEM_BODIES[i]!.id, pos, bodyIndexOfId, jovianKm);
     }
   });
 

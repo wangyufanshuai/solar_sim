@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { SolarSystemPhysicsRef } from "../lib/solarSystemRef";
+import { displayPosAu } from "../lib/displayPositions";
 import type { FloatingOriginState } from "../lib/floatingOrigin";
 import { lodConfigForTier } from "../lib/galacticLod";
 import { EARTH_BODY_INDEX, MOON_BODY_INDEX, SOLAR_SYSTEM_BODIES } from "../data/planetsJ2000";
@@ -390,9 +391,10 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     const focusBodyTarget = (bodyIndex: number): THREE.Vector3 | null => {
       const physics = physicsRef.current;
       if (!physics || bodyIndex < 0 || bodyIndex >= physics.n) return null;
+      const pos = displayPosAu(physics);
       return presentationPosition(
-        physics.posAu[3 * bodyIndex]!, physics.posAu[3 * bodyIndex + 1]!,
-        physics.posAu[3 * bodyIndex + 2]!, presentationMode, atlasScaleMode,
+        pos[3 * bodyIndex]!, pos[3 * bodyIndex + 1]!,
+        pos[3 * bodyIndex + 2]!, presentationMode, atlasScaleMode,
         floatingOriginRef.current, new THREE.Vector3(),
       );
     };
@@ -657,6 +659,7 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
       writeActualCameraState();
       return;
     }
+    const pos = displayPosAu(p); // 美 7-c: focus and lock follow the drawn globe
     if (request && request.nonce !== lastRequestNonceRef.current) {
       lastRequestNonceRef.current = request.nonce;
       focusRef.current = null;
@@ -741,8 +744,8 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     }
     if (f?.kind === "earthMoon") {
       if (EARTH_BODY_INDEX >= p.n || MOON_BODY_INDEX >= p.n) { focusRef.current = null; return; }
-      presentationPosition(p.posAu[3 * EARTH_BODY_INDEX]!, p.posAu[3 * EARTH_BODY_INDEX + 1]!, p.posAu[3 * EARTH_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpEarth.current);
-      presentationPosition(p.posAu[3 * MOON_BODY_INDEX]!, p.posAu[3 * MOON_BODY_INDEX + 1]!, p.posAu[3 * MOON_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpMoon.current);
+      presentationPosition(pos[3 * EARTH_BODY_INDEX]!, pos[3 * EARTH_BODY_INDEX + 1]!, pos[3 * EARTH_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpEarth.current);
+      presentationPosition(pos[3 * MOON_BODY_INDEX]!, pos[3 * MOON_BODY_INDEX + 1]!, pos[3 * MOON_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpMoon.current);
       tmpTarget.current.lerpVectors(tmpEarth.current, tmpMoon.current, 0.5);
       const idealDist = THREE.MathUtils.clamp(tmpEarth.current.distanceTo(tmpMoon.current) * 16, 4.2, 48);
       tmpDir.current.subVectors(camera.position, controls.target).normalize();
@@ -816,7 +819,7 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
         return;
       }
       if (f.index >= p.n) { focusRef.current = null; lockBodyIndexRef.current = null; return; }
-      presentationPosition(p.posAu[3 * f.index]!, p.posAu[3 * f.index + 1]!, p.posAu[3 * f.index + 2]!, presentationMode, atlasScaleMode, origin, tmpTarget.current);
+      presentationPosition(pos[3 * f.index]!, pos[3 * f.index + 1]!, pos[3 * f.index + 2]!, presentationMode, atlasScaleMode, origin, tmpTarget.current);
       const def = SOLAR_SYSTEM_BODIES[f.index]!;
       const frame = solveBodyCameraFrame(def, f.mode, presentationMode, atlasScaleMode, camera, viewportWidth, viewportHeight);
       applyCameraFrameProjection(camera, frame, viewportWidth, viewportHeight, frameProjectionKeyRef);
@@ -842,7 +845,7 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
         // Photographic pose fixed relative to the body: FOCUS_PHASE_AZIMUTH_RAD from the
         // sub-solar meridian and FOCUS_ELEVATION_RAD above the equator, so the disc is
         // mostly lit with the terminator in view, whatever the overview angle was.
-        presentationPosition(p.posAu[3 * SUN_BODY_INDEX]!, p.posAu[3 * SUN_BODY_INDEX + 1]!, p.posAu[3 * SUN_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpSun.current);
+        presentationPosition(pos[3 * SUN_BODY_INDEX]!, pos[3 * SUN_BODY_INDEX + 1]!, pos[3 * SUN_BODY_INDEX + 2]!, presentationMode, atlasScaleMode, origin, tmpSun.current);
         tmpSun.current.sub(tmpTarget.current);
         if (tmpSun.current.lengthSq() > 1e-12) {
           tmpSun.current.normalize();
@@ -864,7 +867,7 @@ export function CameraFocusBodyBridge({ physicsRef, floatingOriginRef, earthMoon
     if (li !== null) {
       if (li < 0 || li >= p.n) { lockBodyIndexRef.current = null; lockInitializedRef.current = false; controls.enableDamping = prevDampingRef.current; return; }
       if (controls.enableDamping) { prevDampingRef.current = true; controls.enableDamping = false; }
-      presentationPosition(p.posAu[3 * li]!, p.posAu[3 * li + 1]!, p.posAu[3 * li + 2]!, presentationMode, atlasScaleMode, origin, tmpTarget.current);
+      presentationPosition(pos[3 * li]!, pos[3 * li + 1]!, pos[3 * li + 2]!, presentationMode, atlasScaleMode, origin, tmpTarget.current);
       if (!lockInitializedRef.current) {
         lockTargetSmooth.current.copy(tmpTarget.current);
         lockInitializedRef.current = true;

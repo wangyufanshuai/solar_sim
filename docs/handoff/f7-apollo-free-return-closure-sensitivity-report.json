@@ -1,0 +1,277 @@
+{
+  "schema": "f7-apollo-free-return-closure-sensitivity-v1",
+  "generatedBy": "scripts/validate-apollo-free-return-closure-sensitivity.mts",
+  "input": {
+    "closureReport": {
+      "path": "docs/handoff/f7-apollo-free-return-closure-report.json",
+      "sha256Utf8Lf": "bde586c7e69a42deb095df93ffda2be9ba1f084adab741010a6299b6d75a0257"
+    },
+    "ephemeris": {
+      "revision": "de440s-2020-12-21",
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+    },
+    "frame": "Earth-centred ICRF",
+    "fixedEpochsTdbSecondsFromJ2000": {
+      "lunarApsis": 265846.4871121856,
+      "earthApsis": 532662.7328857401
+    },
+    "forceModel": "Earth point mass and DE440 Moon/Sun differential point-mass gravity"
+  },
+  "observables": [
+    "lunar altitude km at the nominal lunar apsis epoch",
+    "lunar radial speed m/s relative to the DE440 Moon",
+    "Earth altitude km at the nominal Earth apsis epoch",
+    "Earth radial speed m/s"
+  ],
+  "nominal": [
+    250.00000000380464,
+    1.3225090183105764e-9,
+    44.99999999872489,
+    -0.000003574134008970913
+  ],
+  "controls": [
+    "Δvx",
+    "Δvy",
+    "Δvz"
+  ],
+  "localDerivative": {
+    "halfWidthMPerSec": 0.00005,
+    "jacobianRows": [
+      [
+        1336.554338845417,
+        -528.5354893089789,
+        -306.22782669524895
+      ],
+      [
+        -715.0752710103611,
+        171.35611413175647,
+        122.156954279436
+      ],
+      [
+        23224.825514635086,
+        -9216.780957503943,
+        -5331.963810403977
+      ],
+      [
+        -888123.7090499564,
+        351458.3516784465,
+        203568.07902802835
+      ]
+    ],
+    "doubleWidthJacobianRows": [
+      [
+        1336.5541290306737,
+        -528.535561559238,
+        -306.2276685091092
+      ],
+      [
+        -715.0751444792008,
+        171.35609576834173,
+        122.1568539417483
+      ],
+      [
+        23222.68328390237,
+        -9216.649701979804,
+        -5331.927928382356
+      ],
+      [
+        -888066.053768672,
+        351454.87792778073,
+        203567.14039314847
+      ]
+    ],
+    "halfIntegrationStepJacobianRows": [
+      [
+        1336.554230101683,
+        -528.5353774274881,
+        -306.2280076460411
+      ],
+      [
+        -715.0751849929934,
+        171.3560028477642,
+        122.15700919848085
+      ],
+      [
+        23224.840285092796,
+        -9216.783043284522,
+        -5331.960883268039
+      ],
+      [
+        -888123.9244814102,
+        351458.3554883726,
+        203568.126949532
+      ]
+    ],
+    "perturbationStepRelativeDifferences": [
+      5.16563571148073e-7,
+      8.21383344811393e-7,
+      0.00009223883001255555,
+      0.00006491807469708623
+    ],
+    "integrationStepRelativeDifferences": [
+      5.909021631265761e-7,
+      6.494311151161186e-7,
+      6.359767184162943e-7,
+      2.425691368491618e-7
+    ],
+    "derivativeRelativeLimit": 0.001
+  },
+  "finiteProbes": [
+    {
+      "stepMPerSec": 1,
+      "trials": [
+        {
+          "axis": "Δvx",
+          "positive": [
+            1693.0595006363988,
+            -266.02458153393474,
+            204534.12771122958,
+            -1278.5855334511186
+          ],
+          "negative": [
+            -473.8385264156582,
+            2031.0501118833913,
+            125104.9775056498,
+            2069.6045051864603
+          ],
+          "centeredSecondDifference": [
+            719.2209742131313,
+            1765.0255303468116,
+            329549.10521688196,
+            791.0189788836096
+          ]
+        },
+        {
+          "axis": "Δvy",
+          "positive": [
+            -249.53904308835763,
+            298.91020802137245,
+            113854.27063673802,
+            2365.6290015228283
+          ],
+          "negative": [
+            794.8811494348033,
+            -105.84797194359479,
+            112575.73391382936,
+            -2075.2482135997425
+          ],
+          "centeredSecondDifference": [
+            45.3421063388364,
+            193.06223607513266,
+            226340.00455056992,
+            290.3807950713538
+          ]
+        },
+        {
+          "axis": "Δvz",
+          "positive": [
+            -46.17962463437084,
+            165.07636334632966,
+            79640.09361086339,
+            2810.8534594604903
+          ],
+          "negative": [
+            563.239152514871,
+            -92.75642574725205,
+            76298.74742828804,
+            -2612.064692007316
+          ],
+          "centeredSecondDifference": [
+            17.05952787289084,
+            72.31993759643258,
+            155848.84103915398,
+            198.7887746014424
+          ]
+        }
+      ]
+    },
+    {
+      "stepMPerSec": 0.1,
+      "trials": [
+        {
+          "axis": "Δvx",
+          "positive": [
+            385.5711644478338,
+            -63.53880133346641,
+            40053.88509770096,
+            -3546.0239440977525
+          ],
+          "negative": [
+            118.63623471701567,
+            80.85421894939671,
+            42084.5263126089,
+            3710.1095320294494
+          ],
+          "centeredSecondDifference": [
+            4.207399157240161,
+            17.315417613285284,
+            82048.4114103124,
+            164.0855950799649
+          ]
+        },
+        {
+          "axis": "Δvy",
+          "positive": [
+            197.36161376304312,
+            18.051931362517863,
+            17960.416793353987,
+            4908.325098999776
+          ],
+          "negative": [
+            303.0569531544563,
+            -16.278370873046146,
+            17375.38166204668,
+            -4684.325522880499
+          ],
+          "centeredSecondDifference": [
+            0.4185669098901599,
+            1.7735604868266983,
+            35245.798455403215,
+            223.99958326754478
+          ]
+        },
+        {
+          "axis": "Δvz",
+          "positive": [
+            219.46148038657134,
+            12.574366251268383,
+            9775.286994600188,
+            5495.516785797008
+          ],
+          "negative": [
+            280.70405557382037,
+            -11.870348475001276,
+            9660.506490687709,
+            -5200.24084439941
+          ],
+          "centeredSecondDifference": [
+            0.16553595278242028,
+            0.7040177736220898,
+            19345.793485290447,
+            295.27594854586624
+          ]
+        }
+      ]
+    }
+  ],
+  "numericalError": {
+    "comparison": "same controls and epochs, maxStepS 30 versus 15, relativeTolerance 2e-14",
+    "nominalMinusReference": [
+      -1.4517809177050367e-8,
+      -2.6329480341106176e-10,
+      -2.709230102482252e-7,
+      0.000014587600062133007
+    ],
+    "absoluteLimitsInObservableUnits": [
+      0.000001,
+      0.0001,
+      0.000001,
+      0.0001
+    ]
+  },
+  "interpretation": [
+    "The Jacobian describes local fixed-epoch sensitivity around the converged continuous-apsis solution.",
+    "The Δvz column measures the ICRF Z response that was held fixed during the four-control closure solve.",
+    "Finite probes use point-mass continuation, including trials with below-surface samples. A sampled altitude is not an apsis or a collision test."
+  ]
+}
